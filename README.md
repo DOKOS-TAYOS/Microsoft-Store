@@ -1,2 +1,28 @@
-# Microsoft-Store
-Free scientific Windows applications: catalogue, privacy notices and support.
+# Microsoft Store applications by Alejandro Mata Ali
+
+A shared catalogue and support hub for free scientific Windows applications by [Alejandro Mata Ali (DOKOS-TAYOS)](https://github.com/DOKOS-TAYOS).
+
+## Applications
+
+| Application | Description | Public source code | Microsoft Store |
+| --- | --- | --- | --- |
+| RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | Release pending |
+| DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | Release pending |
+
+The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information and support; it does not contain the application source code.
+
+## Support
+
+Use the [issue tracker](https://github.com/DOKOS-TAYOS/Microsoft-Store/issues/new/choose) for installation problems, bug reports and feature requests related to the Microsoft Store editions. Include the application name, version and a reproducible example. See [SUPPORT.md](SUPPORT.md) before sharing any files.
+
+## Privacy
+
+See the [privacy policy index](privacy/README.md) for the status of each Windows edition's privacy notice.
+
+## More projects and educational resources
+
+- [GitHub profile and other software](https://github.com/DOKOS-TAYOS)
+- [When Physics on YouTube](https://www.youtube.com/@whenphysics)
+- [Developer links](https://linktr.ee/Dokos_Tayos)
+
+This is an independent developer support repository, not a Microsoft service.

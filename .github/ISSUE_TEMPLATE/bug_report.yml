@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible issue with a Microsoft Store edition.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Use synthetic examples and remove private data, credentials and identifying paths."
+  - type: dropdown
+    id: app
+    attributes:
+      label: Application
+      options:
+        - RegressionLab
+        - DifferentialLab
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: "e.g. 1.1.4"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: "e.g. Windows 11, x64"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a small synthetic example if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics (optional)
+      description: Remove private data and personal paths before sharing.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public issue
+      options:
+        - label: I have removed confidential and personal information from this report.
+          required: true
