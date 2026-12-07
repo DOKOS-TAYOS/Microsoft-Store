@@ -1,0 +1,98 @@
+# Inactive template. Validate with actionlint and activate at .github/workflows/store-build.yml.
+name: Store candidate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'scripts/**'
+      - '.github/workflows/store-build.yml'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Application to validate
+        required: true
+        type: choice
+        default: both
+        options:
+          - both
+          - RegressionLab
+          - DifferentialLab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-${{ github.event_name }}-${{ github.ref }}-${{ inputs.app || 'both' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Store candidate (${{ matrix.app }})
+    runs-on: windows-2025
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: ${{ fromJSON(inputs.app == 'RegressionLab' && '["RegressionLab"]' || inputs.app == 'DifferentialLab' && '["DifferentialLab"]' || '["RegressionLab","DifferentialLab"]') }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Materialize exact source
+        run: python scripts/prepare_source.py "${{ matrix.app }}"
+
+      - name: Validate source
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m venv .venv
+          $py = '.\.venv\Scripts\python.exe'
+          & $py -m pip install -e ".[dev]" pillow
+          & $py -m pip check
+          & $py -m ruff check .
+          & $py -m ruff format . --check
+          if ('${{ matrix.app }}' -eq 'DifferentialLab') {
+            & $py -m pytest --cov --cov-fail-under=70
+            & $py -m pyright
+          } else {
+            & $py -m pytest
+          }
+
+      - name: Build unsigned candidate in clean environment
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $buildEnv = Join-Path $env:RUNNER_TEMP 'store-build-venv'
+          python -m venv $buildEnv
+          $py = Join-Path $buildEnv 'Scripts\python.exe'
+          & $py -m pip install . "pyinstaller==6.22.3" pillow
+          & $py -m pip check
+          if ('${{ matrix.app }}' -eq 'DifferentialLab') {
+            & $py scripts/package_smoke.py
+          }
+          & $py scripts/build_store.py
+          & $py scripts/build_store.py --listing-assets-only
+
+      - name: Record candidate digest
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one MSIX' }
+          Get-FileHash -Algorithm SHA256 $package[0].FullName
+          Write-Host 'Candidate generated; functional, installation, privacy and license checks remain.'
+      # Deliberately no binary artifact upload or signing before release license review.

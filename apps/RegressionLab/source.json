@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/DOKOS-TAYOS/RegressionLab.git",
+  "commit": "93febf553db4e404ce768859ee9cfb799feba17d",
+  "expected_blobs": {
+    "CHANGELOG.md": "95ffebd98ab7690046bac874750dbb1c8a0a6bff",
+    "packaging/store_identity.json": "b246aeddaa2b3f619f95d6ce04e0613e4dc4f71a",
+    "pyproject.toml": "ce96a9a5cf1ce907f18df3ddecf2c73b4e97d420",
+    "requirements-dev.txt": "e3d1a0a36c388fa10b776bfd20642869868ef442",
+    "scripts/build_store.py": "af04a5c1cd1b3ca1a693d1ca84de5da06163bcae",
+    "src/config/env.py": "8635298d0db94242d72dacf939905891eed4a894",
+    "src/config/equation_registry.py": "e066dcb392e9bb646f6c63f1628a05201a9602cd",
+    "src/config/paths.py": "cbe69383858f5777ce8fb465d36bebcca17bd356",
+    "src/config/runtime_paths.py": "5e74e9708392ce42b9e951c66ac1c2c4faf7acd8",
+    "src/frontend/ui_main_menu.py": "11d27f22c6c057da67e74e19eb8ee869954c5240",
+    "src/utils/logger.py": "5c514286df41fa6ef23345d51caef00a394e9185",
+    "src/utils/update_checker.py": "98f6d75384aa60c9b2e1e29903d8b870e22ed288",
+    "tests/test_frozen_paths.py": "9262aae890e03cbd6ea279403ff01af78b2c067c",
+    "tests/test_frozen_restart.py": "785802e4cb0fc76b9d2130196d5fdd074865a7ab",
+    "tests/test_frozen_updates.py": "7b5160dd2647e5673ba68a818a088ffdec3e3ac9",
+    "tests/test_store_manifest.py": "c562aa148119c16eb1c282407b6adf0e097d30e6"
+  }
+}
