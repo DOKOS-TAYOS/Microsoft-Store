@@ -495,7 +495,7 @@ def smoke_test(app: str, distribution: Path, output: Path) -> dict[str, Any]:
     local_app_data = (smoke_root / "LocalAppData").resolve()
     app_data = (smoke_root / "RoamingAppData").resolve()
     temp = (smoke_root / "Temp").resolve()
-    log_file = (smoke_root / f"{app}.log").resolve()
+    log_file = (local_app_data / app / f"{app}.log").resolve()
     smoke_paths = (local_app_data, app_data, temp, log_file)
     if any(not path.is_absolute() for path in smoke_paths):
         raise ValueError("Smoke-test environment paths must be absolute")
@@ -601,7 +601,7 @@ def inspect_outputs(app: str, smoke_root: Path) -> dict[str, Any]:
         raise RuntimeError(
             f"Application data directory was not created or writable: {data_root.resolve()}"
         )
-    log_path = (smoke_root / f"{app}.log").resolve()
+    log_path = (data_root / f"{app}.log").resolve()
     log_info: dict[str, Any] = {"exists": log_path.is_file(), "error_lines": []}
     if log_path.is_file():
         content = log_path.read_text(encoding="utf-8", errors="replace")

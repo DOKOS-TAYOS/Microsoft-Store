@@ -768,10 +768,10 @@ index 0000000..9899ee7
 +    assert success is False
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
-index 0000000..5676fb4
+index 0000000..471718f
 --- /dev/null
 +++ b/tests/test_store_manifest.py
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,145 @@
 +"""Platform-independent tests for Store manifest generation."""
 +
 +import importlib.util
@@ -909,15 +909,11 @@ index 0000000..5676fb4
 +    with pytest.raises(FileNotFoundError, match="license unavailable"):
 +        build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 10))
 +
-+    (tcl_root / "tk8.6/tk.tcl").write_text(
-+        "package require -exact Tk 8.6.16\n", encoding="utf-8"
-+    )
++    (tcl_root / "tk8.6/tk.tcl").write_text("package require -exact Tk 8.6.16\n", encoding="utf-8")
 +    with pytest.raises(ValueError, match="runtime does not match"):
 +        build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 10))
 +
 +    for prefix in ("tcl", "tk"):
-+        (tcl_root / f"{prefix}8.6/license.terms").write_text(
-+            "installed notice", encoding="utf-8"
-+        )
++        (tcl_root / f"{prefix}8.6/license.terms").write_text("installed notice", encoding="utf-8")
 +    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
 +    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)
