@@ -1,4 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 4255d24..c2a91db 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
@@ -14,6 +15,7 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
  ### Changed
 diff --git a/packaging/store_identity.json b/packaging/store_identity.json
 new file mode 100644
+index 0000000..a31de9c
 --- /dev/null
 +++ b/packaging/store_identity.json
 @@ -0,0 +1,11 @@
@@ -29,6 +31,7 @@ new file mode 100644
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
+index 39419d3..16cf598 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -1,5 +1,5 @@
@@ -49,9 +52,10 @@ diff --git a/pyproject.toml b/pyproject.toml
      "pyright>=1.1,<2.0",
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
+index 0000000..3cd0131
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,352 @@
+@@ -0,0 +1,419 @@
 +"""Build the Windows x64 frozen application and an unsigned Store MSIX.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -191,16 +195,67 @@ new file mode 100644
 +        write_square_icon(source, directory / name, size)
 +
 +
++def collect_tcltk_notices(
++    tcl_root: Path,
++    fallback_root: Path | None,
++    python_version: tuple[int, ...],
++) -> list[tuple[str, Path, Path]]:
++    """Use installed notices, or the matching official CPython dependency notices."""
++    notices = []
++    for component, prefix, version_file in (
++        ("Tcl", "tcl", "init.tcl"),
++        ("Tk", "tk", "tk.tcl"),
++    ):
++        relative_root = Path("runtime") / component
++        sources = sorted(tcl_root.glob(f"{prefix}*/license.terms"))
++        for source in sources:
++            relative = source.relative_to(tcl_root)
++            notices.append((component, source, relative_root / relative))
++        if sources:
++            continue
++        if fallback_root is None or python_version != (3, 12, 10):
++            message = f"{component} license unavailable for Python {python_version}"
++            raise FileNotFoundError(message)
++        version_path = tcl_root / f"{prefix}8.6" / version_file
++        marker = rf"package require -exact {component}[ \t]+8\.6\.15"
++        content = version_path.read_text(encoding="utf-8", errors="replace")
++        lines = content.splitlines()
++        if not any(re.fullmatch(marker, line.strip()) for line in lines):
++            raise ValueError(f"{component} runtime does not match fallback 8.6.15")
++        source = fallback_root / component / "license.terms"
++        if not source.is_file():
++            raise FileNotFoundError(f"Missing official runtime notice: {source}")
++        notices.append((component, source, relative_root / "license.terms"))
++    return notices
++
++
 +def copy_notices(directory: Path) -> None:
 +    """Include project notices and collect installed dependency license files.
 +
-+    The latter is deliberately over-inclusive. Review actual bundled components,
-+    including Python, Tcl/Tk and native libraries, before Store submission.
++    Dependency notices are deliberately over-inclusive. Runtime notices come
++    from the installation or the matching official CPython dependency release.
 +    """
 +    licenses = directory / "licenses"
 +    licenses.mkdir()
 +    for name in ("license.md", "NOTICE", "THIRD_PARTY_LICENSES.md"):
 +        shutil.copy2(ROOT / name, licenses / name)
++    runtime_root = Path(sys.base_prefix)
++    python_license = runtime_root / "LICENSE.txt"
++    if not python_license.is_file():
++        raise FileNotFoundError(f"CPython license is missing: {python_license}")
++    runtime_notices = [("Python", python_license, Path("runtime") / "Python" / "LICENSE.txt")]
++    fallback = os.environ.get("STORE_TCLTK_LICENSE_DIR")
++    runtime_notices.extend(
++        collect_tcltk_notices(
++            runtime_root / "tcl",
++            Path(fallback) if fallback else None,
++            sys.version_info[:3],
++        )
++    )
++    for _component, source, relative in runtime_notices:
++        destination = licenses / relative
++        destination.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copy2(source, destination)
 +    records = []
 +    for dist in metadata.distributions():
 +        name = dist.metadata.get("Name") or "unknown"
@@ -332,6 +387,22 @@ new file mode 100644
 +            raise ValueError("Package executable does not match")
 +        if app.get("EntryPoint") != "Windows.FullTrustApplication":
 +            raise ValueError("Package entry point does not match")
++        runtime_notice_entries = {name.casefold() for name in archive.namelist()}
++        required_runtime_notices = (
++            "licenses/runtime/python/license.txt",
++            "licenses/runtime/tcl/",
++            "licenses/runtime/tk/",
++        )
++        missing_notices = [
++            notice
++            for notice in required_runtime_notices
++            if not any(
++                name.startswith(notice) if notice.endswith("/") else name == notice
++                for name in runtime_notice_entries
++            )
++        ]
++        if missing_notices:
++            raise ValueError(f"MSIX is missing Python/Tcl/Tk runtime notices: {missing_notices}")
 +        capabilities = manifest.findall("f:Capabilities/rescap:Capability", ns)
 +        if not any(item.get("Name") == "runFullTrust" for item in capabilities):
 +            raise ValueError("Missing full-trust capability")
@@ -405,9 +476,10 @@ new file mode 100644
 +if __name__ == "__main__":
 +    main()
 diff --git a/src/config/env.py b/src/config/env.py
+index 0c3faae..a3fed04 100644
 --- a/src/config/env.py
 +++ b/src/config/env.py
-@@ -13,13 +13,14 @@
+@@ -13,13 +13,14 @@ from config.constants import (
      LOG_LEVELS,
      MARKER_FORMATS,
  )
@@ -432,6 +504,7 @@ diff --git a/src/config/env.py b/src/config/env.py
  
  
 diff --git a/src/config/paths.py b/src/config/paths.py
+index 424e047..d082935 100644
 --- a/src/config/paths.py
 +++ b/src/config/paths.py
 @@ -3,18 +3,16 @@
@@ -474,6 +547,7 @@ diff --git a/src/config/paths.py b/src/config/paths.py
 +    return get_project_root() / ".env"
 diff --git a/src/config/runtime_paths.py b/src/config/runtime_paths.py
 new file mode 100644
+index 0000000..6a7ab82
 --- /dev/null
 +++ b/src/config/runtime_paths.py
 @@ -0,0 +1,28 @@
@@ -506,6 +580,7 @@ new file mode 100644
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "DifferentialLab"
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
+index 77cb9d1..e3c01d3 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
 @@ -2,6 +2,7 @@
@@ -516,7 +591,7 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
  import subprocess
  import sys
  import tkinter as tk
-@@ -10,6 +11,7 @@
+@@ -10,6 +11,7 @@ from tkinter import messagebox, ttk
  from typing import Any, cast
  
  from config import APP_NAME, APP_VERSION, get_env_from_schema
@@ -524,7 +599,7 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
  from frontend.theme import configure_ttk_styles
  from frontend.ui_dialogs import ToolTip, setup_arrow_enter_navigation
  from frontend.window_utils import bind_wraplength, fit_and_center
-@@ -20,6 +22,8 @@
+@@ -20,6 +22,8 @@ logger = get_logger(__name__)
  
  def _build_restart_command() -> list[str]:
      """Build the command used to restart the application."""
@@ -546,7 +621,7 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
  
  
  class MainMenu:
-@@ -65,7 +73,7 @@ def _build_ui(self) -> None:
+@@ -65,7 +73,7 @@ class MainMenu:
          main_frame.pack(fill=tk.BOTH, expand=True)
  
          # Logo
@@ -556,9 +631,10 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
 diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
+index 055063b..8ae7de5 100644
 --- a/src/utils/update_checker.py
 +++ b/src/utils/update_checker.py
-@@ -9,6 +9,7 @@
+@@ -9,6 +9,7 @@ from __future__ import annotations
  
  import re
  import subprocess
@@ -598,6 +674,7 @@ diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
      git_dir = root / ".git"
      if not git_dir.exists() or not git_dir.is_dir():
 diff --git a/tests/frontend/test_main_menu.py b/tests/frontend/test_main_menu.py
+index 77eb8c4..f47bf2b 100644
 --- a/tests/frontend/test_main_menu.py
 +++ b/tests/frontend/test_main_menu.py
 @@ -87,3 +87,18 @@ def test_config_destroys_window_after_restart_starts() -> None:
@@ -621,6 +698,7 @@ diff --git a/tests/frontend/test_main_menu.py b/tests/frontend/test_main_menu.py
 +    assert popen.call_args.kwargs["env"]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
 diff --git a/tests/test_frozen_paths.py b/tests/test_frozen_paths.py
 new file mode 100644
+index 0000000..ef48969
 --- /dev/null
 +++ b/tests/test_frozen_paths.py
 @@ -0,0 +1,35 @@
@@ -661,6 +739,7 @@ new file mode 100644
 +    assert not resources.exists()
 diff --git a/tests/test_frozen_updates.py b/tests/test_frozen_updates.py
 new file mode 100644
+index 0000000..9899ee7
 --- /dev/null
 +++ b/tests/test_frozen_updates.py
 @@ -0,0 +1,23 @@
@@ -689,9 +768,10 @@ new file mode 100644
 +    assert success is False
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
+index 0000000..471718f
 --- /dev/null
 +++ b/tests/test_store_manifest.py
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,145 @@
 +"""Platform-independent tests for Store manifest generation."""
 +
 +import importlib.util
@@ -754,7 +834,16 @@ new file mode 100644
 +        assert icon.mode == "RGBA"
 +
 +
-+def test_msix_structure_and_identity(tmp_path: Path) -> None:
++@pytest.mark.parametrize(
++    "missing_notice",
++    [
++        None,
++        "licenses/runtime/Python/LICENSE.txt",
++        "licenses/runtime/Tcl/tcl8.6/license.terms",
++        "licenses/runtime/Tk/tk8.6/license.terms",
++    ],
++)
++def test_msix_structure_and_identity(tmp_path: Path, missing_notice: str | None) -> None:
 +    """Check the archive validator against a synthetic package, not an installable MSIX."""
 +    identity = json.loads((ROOT / "packaging" / "store_identity.json").read_text(encoding="utf-8"))
 +    manifest = tmp_path / "AppxManifest.xml"
@@ -769,8 +858,17 @@ new file mode 100644
 +            "Assets/StoreLogo.png",
 +            "Assets/Square150x150Logo.png",
 +            "Assets/Square44x44Logo.png",
++            "licenses/runtime/Python/LICENSE.txt",
++            "licenses/runtime/Tcl/tcl8.6/license.terms",
++            "licenses/runtime/Tk/tk8.6/license.terms",
 +        ):
-+            package.writestr(name, b"synthetic test data")
++            if name != missing_notice:
++                package.writestr(name, b"synthetic test data")
++
++    if missing_notice is not None:
++        with pytest.raises(ValueError, match="missing Python/Tcl/Tk runtime notices"):
++            build_store.validate_msix(archive, identity, "1.2.3")
++        return
 +
 +    assert len(build_store.validate_msix(archive, identity, "1.2.3")) == 64
 +    with pytest.raises(ValueError, match="identity"):
@@ -783,3 +881,39 @@ new file mode 100644
 +        package.writestr("AppxManifest.xml", b"")
 +    with pytest.raises(ValueError, match="Missing package entries"):
 +        build_store.validate_msix(archive, {}, "1.2.3")
++
++
++def test_tcltk_license_fallback(tmp_path: Path) -> None:
++    tcl_root = tmp_path / "tcl"
++    fallback = tmp_path / "fallback"
++    for component, prefix, script in (
++        ("Tcl", "tcl", "init.tcl"),
++        ("Tk", "tk", "tk.tcl"),
++    ):
++        installed = tcl_root / f"{prefix}8.6"
++        installed.mkdir(parents=True)
++        (installed / script).write_text(
++            f"package require -exact {component} 8.6.15\n", encoding="utf-8"
++        )
++        notice = fallback / component / "license.terms"
++        notice.parent.mkdir(parents=True)
++        notice.write_text("synthetic notice", encoding="utf-8")
++
++    notices = build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 10))
++    assert notices == [
++        ("Tcl", fallback / "Tcl/license.terms", Path("runtime/Tcl/license.terms")),
++        ("Tk", fallback / "Tk/license.terms", Path("runtime/Tk/license.terms")),
++    ]
++    with pytest.raises(FileNotFoundError, match="license unavailable"):
++        build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 11))
++    with pytest.raises(FileNotFoundError, match="license unavailable"):
++        build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 10))
++
++    (tcl_root / "tk8.6/tk.tcl").write_text("package require -exact Tk 8.6.16\n", encoding="utf-8")
++    with pytest.raises(ValueError, match="runtime does not match"):
++        build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 10))
++
++    for prefix in ("tcl", "tk"):
++        (tcl_root / f"{prefix}8.6/license.terms").write_text("installed notice", encoding="utf-8")
++    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
++    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)

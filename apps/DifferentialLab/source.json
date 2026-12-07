@@ -5,7 +5,7 @@
     "CHANGELOG.md": "c2a91db7b38b2ae800353881307bb707b13bc7de",
     "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
     "pyproject.toml": "16cf59871c1e0f11d9330e83d1f8f941f7ee30fd",
-    "scripts/build_store.py": "a6c5b40b58e76a801717132153847197d5461e40",
+    "scripts/build_store.py": "3cd01312e4bdc0197ed3eb59bfed0384bc20a70d",
     "src/config/env.py": "a3fed0442e50ba702be89bf161707b594ea70c42",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
@@ -14,6 +14,6 @@
     "tests/frontend/test_main_menu.py": "f47bf2be4b7fd1e0f6c02253e50ba9c4bd0fee4c",
     "tests/test_frozen_paths.py": "ef48969be0bbcb9fc4683099d6321cc10770ed70",
     "tests/test_frozen_updates.py": "9899ee7cc6063fe2fa621e8aaf6040007b656438",
-    "tests/test_store_manifest.py": "ada5f5134188b4403d7de72ef85560f3ecab530c"
+    "tests/test_store_manifest.py": "471718fed607551de5becc5236e7637e5f5190d3"
   }
 }

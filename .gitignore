@@ -1,4 +1,5 @@
 .work/
+.release-evidence/
 .venv/
 __pycache__/
 *.pyc
