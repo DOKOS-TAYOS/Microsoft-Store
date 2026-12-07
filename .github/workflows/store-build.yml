@@ -20,6 +20,11 @@ on:
           - both
           - RegressionLab
           - DifferentialLab
+      approved_license_fingerprint:
+        description: Reviewed license fingerprint (one app on main; empty for evidence only)
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -50,6 +55,19 @@ jobs:
         with:
           python-version: "3.12"
           architecture: x64
+
+      - name: Validate candidate delivery request
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved_license_fingerprint != '' }}
+        env:
+          APPROVED_LICENSE_FINGERPRINT: ${{ inputs.approved_license_fingerprint }}
+          REQUESTED_APP: ${{ inputs.app }}
+        run: |
+          if ($env:GITHUB_REF -ne 'refs/heads/main' -or $env:REQUESTED_APP -eq 'both') {
+            throw 'Delivery requires a single application on main.'
+          }
+          if ($env:APPROVED_LICENSE_FINGERPRINT -notmatch '^[0-9a-f]{64}$') {
+            throw 'Supply the fingerprint of the reviewed license evidence.'
+          }
 
       - name: Materialize exact source
         run: python scripts/prepare_source.py "${{ matrix.app }}"
@@ -144,7 +162,27 @@ jobs:
           $report = Get-Content dist/store/release-evidence/msix-test.json -Raw | ConvertFrom-Json
           if ($report.status -eq 'failed') { throw "MSIX installation test failed: $($report.reason)" }
 
-      - name: Retain JSON release evidence
+      - name: Verify reviewed license inputs before delivery
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved_license_fingerprint != '' }}
+        working-directory: .work/${{ matrix.app }}
+        env:
+          APPROVED_LICENSE_FINGERPRINT: ${{ inputs.approved_license_fingerprint }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $review = Get-Content dist/store/release-evidence/license-review.json -Raw | ConvertFrom-Json
+          $report = Get-Content dist/store/release-evidence/release-evidence.json -Raw | ConvertFrom-Json
+          if ($review.fingerprint -ne $env:APPROVED_LICENSE_FINGERPRINT) {
+            throw 'License or native dependency inputs changed; review the new evidence before delivery.'
+          }
+          if ($report.msix_test.status -ne 'passed' -or $report.msix_test.responsive_window.responsive -ne $true -or $report.msix_test.wack.status -ne 'report-generated') {
+            throw 'Candidate delivery requires successful installation, a responsive main window and a WACK report.'
+          }
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1 -or (Get-FileHash -Algorithm SHA256 $package[0].FullName).Hash -ne $report.package.sha256) {
+            throw 'The unsigned candidate differs from the release evidence.'
+          }
+
+      - name: Retain release evidence
         uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -153,6 +191,18 @@ jobs:
             .work/${{ matrix.app }}/dist/store/release-evidence/*.json
             .work/${{ matrix.app }}/dist/store/release-evidence/*.png
             .work/${{ matrix.app }}/dist/store/release-evidence/*.xml
+            .work/${{ matrix.app }}/dist/store/release-evidence/license-texts.zip
           if-no-files-found: ignore
           retention-days: 7
-      # Deliberately no binary artifact upload or signing before release license review.
+      - name: Retain approved unsigned Store candidate
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approved_license_fingerprint != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-unsigned-candidate-${{ github.run_id }}
+          path: |
+            .work/${{ matrix.app }}/dist/store/**/*.msix
+            .work/${{ matrix.app }}/dist/store/release-evidence/release-evidence.json
+            .work/${{ matrix.app }}/dist/store-listing/*.png
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
