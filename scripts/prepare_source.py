@@ -16,7 +16,7 @@ def git(directory: Path, *args: str) -> str:
     """Run Git with argument boundaries intact and fail on errors."""
     return subprocess.check_output(
         ["git", "-C", str(directory), *args], text=True
-    ).strip()
+    ).rstrip("\r\n")
 
 
 def prepare(app: str, destination: Path) -> None:
