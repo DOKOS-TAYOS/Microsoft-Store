@@ -1,0 +1,886 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++### Security
++
++- Raise the optional development Black floor to 26.10.1 to exclude affected releases for CVE-2024-21503 and CVE-2026-32274 and the scanner-reported bundled Action advisory CVE-2026-114134. No formatter-driven source changes or runtime dependency changes.
++- Raise isolated build requirements to setuptools 84.1.0+ and wheel 0.46.2+, and the development pytest floor to 9.0.3+; preserve the existing runtime dependencies and pytest upper bound.
++
+ ## [1.1.4] - 2026-08-24
+ 
+ ### Fixed
+diff --git a/packaging/store_identity.json b/packaging/store_identity.json
+new file mode 100644
+--- /dev/null
++++ b/packaging/store_identity.json
+@@ -0,0 +1,13 @@
++{
++  "name": "Alejandro-Mata-Ali.RegressionLab",
++  "publisher": "CN=C9F72B23-F122-4038-8C0F-6C4448ADE087",
++  "publisher_display_name": "Alejandro-Mata-Ali",
++  "store_id": "9MWSB69HRS4R",
++  "display_name": "RegressionLab",
++  "description": "Scientific curve fitting and experimental data analysis.",
++  "languages": [
++    "es-es",
++    "en-us",
++    "de-de"
++  ]
++}
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=61.0", "wheel"]
++requires = ["setuptools>=84.1.0", "wheel>=0.46.2"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -37,9 +37,9 @@ dependencies = [
+ 
+ [project.optional-dependencies]
+ dev = [
+-    "pytest>=7.0,<10.0",
++    "pytest>=9.0.3,<10.0",
+     "pytest-cov>=4.0,<8.0",
+-    "black>=23.0,<27.0",
++    "black>=26.10.1,<27.0",
+     "ruff>=0.15.22,<0.17",
+     "mypy>=1.0,<3.0",
+     "pre-commit>=3.0,<5.0",
+diff --git a/requirements-dev.txt b/requirements-dev.txt
+--- a/requirements-dev.txt
++++ b/requirements-dev.txt
+@@ -5,11 +5,11 @@
+ -r requirements.txt
+ 
+ # Testing
+-pytest>=7.0,<10.0
++pytest>=9.0.3,<10.0
+ pytest-cov>=4.0,<8.0
+ 
+ # Code formatting
+-black>=23.0,<27.0
++black>=26.10.1,<27.0
+ 
+ # Linting
+ ruff>=0.15.22,<0.17
+diff --git a/scripts/build_store.py b/scripts/build_store.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/build_store.py
+@@ -0,0 +1,375 @@
++"""Build the Windows x64 frozen application and an unsigned Store MSIX.
++
++Run from a dedicated build environment with the project's runtime dependencies,
++PyInstaller and Pillow installed. This script never signs or submits a package.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import importlib.metadata as metadata
++import json
++import os
++import platform
++import re
++import shutil
++import struct
++import subprocess
++import sys
++import tempfile
++import tomllib
++import xml.etree.ElementTree as ET
++import zipfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++APP = "RegressionLab"
++FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
++UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
++RESCAP = FOUNDATION + "/restrictedcapabilities"
++DATA_FILES = [
++    ["src/locales", "locales"],
++    ["src/config/equations.yaml", "config"],
++    ["images/RegressionLab_logo_app.png", "images"],
++]
++LOCAL_PACKAGES = [
++    "config",
++    "fitting",
++    "frontend",
++    "loaders",
++    "data_analysis",
++    "plotting",
++    "utils",
++]
++
++
++def package_version(version: str) -> str:
++    """Map a stable three-component Python version to a Store package version."""
++    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
++        raise ValueError(f"Expected a stable Major.Minor.Patch version: {version}")
++    parts = [int(part) for part in version.split(".")]
++    if not 1 <= parts[0] <= 65535 or any(part > 65535 for part in parts):
++        raise ValueError(f"Version is outside the MSIX range: {version}")
++    return ".".join(str(part) for part in [*parts, 0])
++
++
++def write_manifest(path: Path, identity: dict, version: str) -> None:
++    """Write the full-trust desktop manifest with the reserved Store identity."""
++    ET.register_namespace("", FOUNDATION)
++    ET.register_namespace("uap", UAP)
++    ET.register_namespace("rescap", RESCAP)
++
++    def tag(name: str) -> str:
++        return f"{{{FOUNDATION}}}{name}"
++
++    package = ET.Element(tag("Package"), {"IgnorableNamespaces": "uap rescap"})
++    ET.SubElement(
++        package,
++        tag("Identity"),
++        Name=identity["name"],
++        Publisher=identity["publisher"],
++        Version=package_version(version),
++        ProcessorArchitecture="x64",
++    )
++    properties = ET.SubElement(package, tag("Properties"))
++    for name, value in (
++        ("DisplayName", identity["display_name"]),
++        ("PublisherDisplayName", identity["publisher_display_name"]),
++        ("Description", identity["description"]),
++        ("Logo", r"Assets\StoreLogo.png"),
++    ):
++        ET.SubElement(properties, tag(name)).text = value
++    resources = ET.SubElement(package, tag("Resources"))
++    for language in identity["languages"]:
++        ET.SubElement(resources, tag("Resource"), Language=language)
++    dependencies = ET.SubElement(package, tag("Dependencies"))
++    ET.SubElement(
++        dependencies,
++        tag("TargetDeviceFamily"),
++        Name="Windows.Desktop",
++        MinVersion="10.0.19041.0",
++        MaxVersionTested="10.0.19041.0",
++    )
++    applications = ET.SubElement(package, tag("Applications"))
++    app = ET.SubElement(
++        applications,
++        tag("Application"),
++        Id="App",
++        Executable=f"{APP}.exe",
++        EntryPoint="Windows.FullTrustApplication",
++    )
++    ET.SubElement(
++        app,
++        f"{{{UAP}}}VisualElements",
++        DisplayName=identity["display_name"],
++        Description=identity["description"],
++        Square150x150Logo=r"Assets\Square150x150Logo.png",
++        Square44x44Logo=r"Assets\Square44x44Logo.png",
++        BackgroundColor="transparent",
++    )
++    capabilities = ET.SubElement(package, tag("Capabilities"))
++    ET.SubElement(capabilities, f"{{{RESCAP}}}Capability", Name="runFullTrust")
++    ET.indent(package)
++    ET.ElementTree(package).write(path, encoding="utf-8", xml_declaration=True)
++
++
++def write_square_icon(source: Path, destination: Path, size: int) -> None:
++    """Fit the original artwork into a transparent square without distortion."""
++    from PIL import Image, ImageOps
++
++    with Image.open(source) as original:
++        image = original.convert("RGBA")
++        icon = ImageOps.contain(image, (size, size), Image.Resampling.LANCZOS)
++        canvas = Image.new("RGBA", (size, size))
++        canvas.alpha_composite(
++            icon, ((size - icon.width) // 2, (size - icon.height) // 2)
++        )
++        canvas.save(destination, format="PNG")
++
++
++def make_assets(directory: Path) -> None:
++    """Generate exact-size package icons from the existing project artwork."""
++    directory.mkdir()
++    source = ROOT / "images" / f"{APP}_icon.png"
++    for size, name in (
++        (50, "StoreLogo.png"),
++        (150, "Square150x150Logo.png"),
++        (44, "Square44x44Logo.png"),
++    ):
++        write_square_icon(source, directory / name, size)
++
++
++def copy_notices(directory: Path) -> None:
++    """Include project notices and collect installed dependency license files.
++
++    The latter is deliberately over-inclusive. Review actual bundled components,
++    including Python, Tcl/Tk and native libraries, before Store submission.
++    """
++    licenses = directory / "licenses"
++    licenses.mkdir()
++    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"):
++        shutil.copy2(ROOT / name, licenses / name)
++    records = []
++    for dist in metadata.distributions():
++        name = dist.metadata.get("Name") or "unknown"
++        safe_name = re.sub(r"[^a-zA-Z0-9_.-]", "_", name)
++        records.append(f"{name}=={dist.version}")
++        for item in dist.files or []:
++            parts = [part.lower() for part in item.parts]
++            if not any(part.endswith(".dist-info") for part in parts):
++                continue
++            if not (
++                "licenses" in parts
++                or re.match(r"^(license|licence|copying|notice)", item.name.lower())
++            ):
++                continue
++            source = Path(dist.locate_file(item))
++            if not source.is_file():
++                continue
++            dest = licenses / "dependencies" / safe_name / item
++            if not dest.resolve().is_relative_to(licenses.resolve()):
++                raise ValueError(f"Unsafe license path: {item}")
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copy2(source, dest)
++    (licenses / "build-environment.txt").write_text(
++        "\n".join(sorted(set(records), key=str.casefold)) + "\n", encoding="utf-8"
++    )
++
++
++def find_makeappx() -> Path:
++    """Find MakeAppx in PATH or a standard Windows SDK installation."""
++    found = shutil.which("makeappx.exe")
++    if found:
++        return Path(found)
++    program_files = os.environ.get("ProgramFiles(x86)")
++    if program_files:
++        sdk = Path(program_files) / "Windows Kits" / "10" / "bin"
++        candidates = [
++            p
++            for p in sdk.glob("*/x64/makeappx.exe")
++            if re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", p.parent.parent.name)
++        ]
++        if candidates:
++            return max(
++                candidates,
++                key=lambda p: tuple(map(int, p.parent.parent.name.split("."))),
++            )
++    raise FileNotFoundError("Install the free Windows SDK or pass --makeappx PATH.")
++
++
++def freeze(work: Path, destination: Path) -> Path:
++    """Build the one-directory executable, including dynamic application imports."""
++    source = ROOT / "src"
++    command = [
++        sys.executable,
++        "-m",
++        "PyInstaller",
++        "--noconfirm",
++        "--clean",
++        "--onedir",
++        "--windowed",
++        "--noupx",
++        "--name",
++        APP,
++        "--distpath",
++        str(destination),
++        "--workpath",
++        str(work / "pyinstaller"),
++        "--specpath",
++        str(work),
++        "--paths",
++        str(source),
++        "--icon",
++        str(ROOT / "images" / f"{APP}_icon.ico"),
++        "--copy-metadata",
++        "regressionlab",
++        "--hidden-import",
++        "matplotlib.backends.backend_tkagg",
++    ]
++    for relative, target in DATA_FILES:
++        resource = ROOT / relative
++        if not resource.exists():
++            raise FileNotFoundError(resource)
++        command.extend(["--add-data", f"{resource}:{target}"])
++    for package in LOCAL_PACKAGES:
++        command.extend(["--collect-submodules", package])
++    command.extend(
++        ["--exclude-module", "streamlit", "--exclude-module", "streamlit_app"]
++    )
++    command.append(str(source / "main_program.py"))
++    env = dict(os.environ, PYTHONPATH=str(source))
++    subprocess.run(command, cwd=ROOT, env=env, check=True)
++    frozen = destination / APP
++    if not (frozen / f"{APP}.exe").is_file():
++        raise FileNotFoundError(f"PyInstaller did not produce {APP}.exe")
++    copy_notices(frozen)
++    return frozen
++
++
++def validate_msix(path: Path, identity: dict, version: str) -> str:
++    """Check package structure and identity; return a SHA-256 integrity digest.
++
++    This is not a substitute for MakeAppx validation, installation testing or WACK.
++    """
++    required = {
++        "AppxManifest.xml",
++        "AppxBlockMap.xml",
++        "[Content_Types].xml",
++        f"{APP}.exe",
++        "Assets/StoreLogo.png",
++        "Assets/Square150x150Logo.png",
++        "Assets/Square44x44Logo.png",
++    }
++    with zipfile.ZipFile(path) as archive:
++        missing = required.difference(archive.namelist())
++        if missing:
++            raise ValueError(f"Missing package entries: {sorted(missing)}")
++        bad_entry = archive.testzip()
++        if bad_entry is not None:
++            raise ValueError(f"Invalid package entry: {bad_entry}")
++        manifest = ET.fromstring(archive.read("AppxManifest.xml"))
++        ns = {"f": FOUNDATION, "rescap": RESCAP}
++        expected = {
++            "Name": identity["name"],
++            "Publisher": identity["publisher"],
++            "Version": package_version(version),
++            "ProcessorArchitecture": "x64",
++        }
++        actual = manifest.find("f:Identity", ns)
++        if actual is None or any(
++            actual.get(key) != value for key, value in expected.items()
++        ):
++            raise ValueError(
++                "Package identity does not match the reserved Store identity"
++            )
++        publisher = manifest.findtext(
++            "f:Properties/f:PublisherDisplayName", namespaces=ns
++        )
++        if publisher != identity["publisher_display_name"]:
++            raise ValueError("Package publisher display name does not match")
++        app = manifest.find("f:Applications/f:Application", ns)
++        if app is None or app.get("Executable") != f"{APP}.exe":
++            raise ValueError("Package executable does not match")
++        if app.get("EntryPoint") != "Windows.FullTrustApplication":
++            raise ValueError("Package entry point does not match")
++        capabilities = manifest.findall("f:Capabilities/rescap:Capability", ns)
++        if not any(item.get("Name") == "runFullTrust" for item in capabilities):
++            raise ValueError("Missing full-trust capability")
++    with path.open("rb") as stream:
++        return hashlib.file_digest(stream, "sha256").hexdigest()
++
++
++def main() -> None:
++    """Build into a new output directory; never overwrite existing releases."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--makeappx", type=Path, help="Path to MakeAppx.exe")
++    parser.add_argument(
++        "--freeze-only", action="store_true", help="Skip MSIX packaging"
++    )
++    parser.add_argument(
++        "--listing-assets-only",
++        action="store_true",
++        help="Generate the Store listing icon without building the Windows executable",
++    )
++    args = parser.parse_args()
++    if args.listing_assets_only:
++        destination = ROOT / "dist" / "store-listing"
++        destination.mkdir(parents=True, exist_ok=True)
++        icon = destination / f"{APP}_300x300.png"
++        write_square_icon(ROOT / "images" / f"{APP}_icon.png", icon, 300)
++        print(f"Store listing icon: {icon}")
++        return
++    if (
++        sys.platform != "win32"
++        or struct.calcsize("P") != 8
++        or platform.machine().lower() not in ("amd64", "x86_64")
++    ):
++        parser.error("Use an x64 Windows Python environment.")
++    if sys.version_info[:2] != (3, 12):
++        parser.error("Use Python 3.12 for the initial Store build.")
++    makeappx = (
++        None if args.freeze_only else (args.makeappx or find_makeappx()).resolve()
++    )
++    if makeappx is not None and not makeappx.is_file():
++        parser.error(f"MakeAppx not found: {makeappx}")
++    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
++    version = project["project"]["version"]
++    package_version(version)
++    identity = json.loads(
++        (ROOT / "packaging" / "store_identity.json").read_text(encoding="utf-8")
++    )
++    output = ROOT / "dist" / "store"
++    output.mkdir(parents=True, exist_ok=True)
++    destination = Path(tempfile.mkdtemp(prefix=f"{APP}-{version}-", dir=output))
++    build_root = ROOT / "build"
++    build_root.mkdir(exist_ok=True)
++    with tempfile.TemporaryDirectory(prefix="store-", dir=build_root) as tmp:
++        work = Path(tmp)
++        frozen = freeze(work, destination)
++        print(f"Standalone distribution: {frozen}")
++        if makeappx is None:
++            return
++        staging = work / "package"
++        shutil.copytree(frozen, staging)
++        make_assets(staging / "Assets")
++        write_manifest(staging / "AppxManifest.xml", identity, version)
++        target = destination / f"{APP}_{package_version(version)}_x64.msix"
++        subprocess.run(
++            [str(makeappx), "pack", "/d", str(staging), "/p", str(target)],
++            check=True,
++        )
++        if not target.is_file():
++            raise FileNotFoundError(target)
++        digest = validate_msix(target, identity, version)
++        target.with_suffix(".msix.sha256").write_text(
++            f"{digest}  {target.name}\n", encoding="ascii"
++        )
++        print(
++            f"Unsigned MSIX (structural checks passed; Windows validation pending): {target}"
++        )
++        print(f"SHA-256: {digest}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/config/env.py b/src/config/env.py
+--- a/src/config/env.py
++++ b/src/config/env.py
+@@ -9,15 +9,15 @@
+     SUPPORTED_LANGUAGE_CODES,
+     VALID_LANGUAGE_INPUTS,
+ )
++from config.runtime_paths import get_data_root
+ 
+ # Type for env schema cast_type (str, int, float, bool)
+ _EnvCastType = Type[Union[str, int, float, bool]]
+ 
+ try:
+     from dotenv import load_dotenv
+ 
+-    # Project root: __file__ is src/config/env.py -> parent=config, parent.parent=src, parent.parent.parent=project root
+-    _env_path = Path(__file__).resolve().parent.parent.parent / ".env"
++    _env_path = get_data_root() / ".env"
+     load_dotenv(dotenv_path=_env_path, override=True)
+ except ImportError:
+     pass
+@@ -479,6 +479,7 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
+         if " " in value or "#" in value or "\n" in value:
+             value = f'"{value}"'
+         lines.append(f"{key}={value}")
++    env_path.parent.mkdir(parents=True, exist_ok=True)
+     env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+ 
+ 
+diff --git a/src/config/equation_registry.py b/src/config/equation_registry.py
+--- a/src/config/equation_registry.py
++++ b/src/config/equation_registry.py
+@@ -9,6 +9,8 @@
+ 
+ import yaml
+ 
++from config.runtime_paths import get_data_root, is_frozen
++
+ EQUATION_TYPE_PYTHON = "python"
+ EQUATION_TYPE_EXPRESSION = "expression"
+ _VALID_EQUATION_TYPES = frozenset({EQUATION_TYPE_PYTHON, EQUATION_TYPE_EXPRESSION})
+@@ -21,7 +23,8 @@ def _registry_paths(
+     """Return (base_yaml_path, user_yaml_path)."""
+     config_dir = Path(__file__).resolve().parent
+     base = base_path if base_path is not None else config_dir / "equations.yaml"
+-    user = user_path if user_path is not None else config_dir / "equations.user.yaml"
++    user_dir = get_data_root() if is_frozen() else config_dir
++    user = user_path if user_path is not None else user_dir / "equations.user.yaml"
+     return base, user
+ 
+ 
+diff --git a/src/config/paths.py b/src/config/paths.py
+--- a/src/config/paths.py
++++ b/src/config/paths.py
+@@ -4,6 +4,7 @@
+ from typing import Optional
+ 
+ from config.env import get_env
++from config.runtime_paths import get_data_root
+ 
+ # Map common format variants to canonical extensions (for _normalize_plot_format)
+ _PLOT_FORMAT_MAPPING: dict[str, str] = {
+@@ -50,16 +51,14 @@ def _normalize_plot_format(value: str) -> str:
+ 
+ def get_project_root() -> Path:
+     """
+-    Get the project root directory (parent of ``src/``).
++    Get the writable application root (parent of ``src/`` in source mode).
+ 
+-    The function resolves the path based on the current file location, so it
+-    works even when the package is installed or executed from another folder.
++    Frozen Windows distributions use the per-user application data folder.
+ 
+     Returns:
+         Absolute :class:`pathlib.Path` to the project root.
+     """
+-    # __file__ is src/config/paths.py -> parent=config, parent.parent=src, parent.parent.parent=project root
+-    return Path(__file__).resolve().parent.parent.parent
++    return get_data_root()
+ 
+ 
+ def ensure_output_directory(output_dir: Optional[str] = None) -> str:
+diff --git a/src/config/runtime_paths.py b/src/config/runtime_paths.py
+new file mode 100644
+--- /dev/null
++++ b/src/config/runtime_paths.py
+@@ -0,0 +1,28 @@
++"""Separate immutable application resources from writable user data."""
++
++import os
++import sys
++from pathlib import Path
++
++
++def is_frozen() -> bool:
++    """Return whether the application is running as a frozen executable."""
++    return bool(getattr(sys, "frozen", False))
++
++
++def get_resource_root() -> Path:
++    """Return the root containing bundled read-only resources."""
++    if is_frozen():
++        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent)).resolve()
++    return Path(__file__).resolve().parents[2]
++
++
++def get_data_root() -> Path:
++    """Return the source root or the packaged application's per-user data root."""
++    if not is_frozen():
++        return get_resource_root()
++    configured = os.environ.get("LOCALAPPDATA")
++    local = Path(configured) if configured else Path.home() / "AppData" / "Local"
++    if not local.is_absolute():
++        local = Path.home() / "AppData" / "Local"
++    return local / "RegressionLab"
+diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
+--- a/src/frontend/ui_main_menu.py
++++ b/src/frontend/ui_main_menu.py
+@@ -6,7 +6,6 @@
+ # Standard library
+ import os
+ import sys
+-from pathlib import Path
+ from tkinter import Tk, Toplevel, TOP, LEFT, RIGHT
+ from tkinter import ttk
+ from typing import Callable
+@@ -20,6 +19,7 @@
+     __version__,
+     configure_ttk_styles,
+ )
++from config.runtime_paths import get_resource_root
+ from frontend.keyboard_nav import setup_arrow_enter_navigation
+ from frontend.ui_dialogs.tooltip import bind_tooltip
+ from frontend.window_utils import place_window_centered
+@@ -63,7 +63,7 @@ def create_main_menu(
+ 
+     # Load and display logo (PNG with possible transparency; scale by width, keep aspect ratio)
+     logo_label = None
+-    project_root = Path(__file__).resolve().parent.parent.parent
++    project_root = get_resource_root()
+     logo_path = project_root / "images" / "RegressionLab_logo_app.png"
+     if logo_path.exists():
+         try:
+@@ -213,7 +213,11 @@ def _handle_config(menu: Tk) -> None:
+ 
+     if show_config_dialog(menu):
+         menu.destroy()
+-        os.execv(sys.executable, [sys.executable] + sys.argv)
++        if getattr(sys, "frozen", False):
++            env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
++            os.execve(sys.executable, [sys.executable, *sys.argv[1:]], env)
++        else:
++            os.execv(sys.executable, [sys.executable] + sys.argv)
+ 
+ 
+ def show_exit_confirmation(parent_menu: Tk) -> None:
+diff --git a/src/utils/logger.py b/src/utils/logger.py
+--- a/src/utils/logger.py
++++ b/src/utils/logger.py
+@@ -22,6 +22,7 @@
+ 
+ # Local imports
+ from config import DEFAULT_LOG_FILE, DEFAULT_LOG_LEVEL, get_env
++from config.runtime_paths import get_data_root, is_frozen
+ from i18n import t
+ 
+ # Format defaults
+@@ -161,8 +162,8 @@ def setup_logging(
+ 
+     # Create log directory if it doesn't exist (when path has a directory component)
+     log_path = Path(log_file)
+-    if len(log_path.parts) > 1:
+-        log_path.parent.mkdir(parents=True, exist_ok=True)
++    if is_frozen() and not log_path.is_absolute():
++        log_path = get_data_root() / log_path
+ 
+     # Create formatters
+     # Use standard formatter for file (no colors)
+@@ -179,7 +180,8 @@ def setup_logging(
+ 
+     # Add file handler
+     try:
+-        file_handler = logging.FileHandler(log_file, encoding="utf-8")
++        log_path.parent.mkdir(parents=True, exist_ok=True)
++        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+         file_handler.setLevel(level)
+         file_handler.setFormatter(file_formatter)
+         root_logger.addHandler(file_handler)
+diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
+--- a/src/utils/update_checker.py
++++ b/src/utils/update_checker.py
+@@ -8,6 +8,7 @@
+ 
+ import re
+ import subprocess
++import sys
+ from pathlib import Path
+ from typing import Optional, Tuple
+ from urllib.request import Request, urlopen
+@@ -37,6 +38,10 @@ def should_run_check() -> bool:
+     Returns:
+         True if enough time has passed since last check, or no previous check.
+     """
++    # Frozen distributions are updated by their installer or Microsoft Store.
++    if getattr(sys, "frozen", False):
++        return False
++
+     if not get_env("CHECK_UPDATES", True, bool):
+         return False
+ 
+@@ -134,6 +139,9 @@ def is_update_available(current_version: str) -> Optional[str]:
+     Returns:
+         The latest version string if newer, else None.
+     """
++    if getattr(sys, "frozen", False):
++        return None
++
+     latest = _fetch_latest_version()
+     if not latest:
+         return None
+@@ -158,6 +166,9 @@ def perform_git_pull() -> Tuple[bool, str]:
+     Returns:
+         Tuple of (success, message). Message is user-friendly.
+     """
++    if getattr(sys, "frozen", False):
++        return False, "update.no_git_repo"
++
+     root = get_project_root()
+     git_dir = root / ".git"
+     if not git_dir.exists() or not git_dir.is_dir():
+diff --git a/tests/test_frozen_paths.py b/tests/test_frozen_paths.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_frozen_paths.py
+@@ -0,0 +1,35 @@
++"""Check that packaged RegressionLab separates data from bundled resources."""
++
++import sys
++from pathlib import Path
++
++import pytest
++
++from config import ensure_output_directory, get_project_root, write_env_file
++from config.equation_registry import _registry_paths
++from config.runtime_paths import get_data_root, get_resource_root
++
++
++def test_source_paths(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(sys, "frozen", False, raising=False)
++    assert get_data_root() == get_resource_root()
++    assert get_project_root() == get_data_root()
++
++
++def test_frozen_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
++    resources = tmp_path / "installed"
++    local = tmp_path / "local"
++    monkeypatch.setattr(sys, "frozen", True, raising=False)
++    monkeypatch.setattr(sys, "_MEIPASS", str(resources), raising=False)
++    monkeypatch.setenv("LOCALAPPDATA", str(local))
++    expected = local / "RegressionLab"
++
++    assert get_resource_root() == resources
++    assert get_project_root() == expected
++    assert Path(ensure_output_directory("output")) == expected / "output"
++    assert (expected / "output").is_dir()
++    _, user_yaml = _registry_paths()
++    assert user_yaml == expected / "equations.user.yaml"
++    write_env_file(expected / ".env", {"LANGUAGE": "en"})
++    assert (expected / ".env").is_file()
++    assert not resources.exists()
+diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_frozen_restart.py
+@@ -0,0 +1,23 @@
++"""Regression test for restarting a frozen application after saving settings."""
++
++import sys
++from unittest.mock import Mock, patch
++
++import frontend.ui_main_menu as ui_main_menu
++
++
++def test_frozen_restart_preserves_arguments_and_resets_bootloader() -> None:
++    menu = Mock()
++    executable = r"C:\Program Files\RegressionLab\RegressionLab.exe"
++    with (
++        patch.object(sys, "frozen", True, create=True),
++        patch.object(sys, "executable", executable),
++        patch.object(sys, "argv", [executable, "--example"]),
++        patch("frontend.ui_dialogs.show_config_dialog", return_value=True),
++        patch.object(ui_main_menu.os, "execve") as execve,
++    ):
++        ui_main_menu._handle_config(menu)
++    menu.destroy.assert_called_once_with()
++    args = execve.call_args.args
++    assert args[:2] == (executable, [executable, "--example"])
++    assert args[2]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
+diff --git a/tests/test_frozen_updates.py b/tests/test_frozen_updates.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_frozen_updates.py
+@@ -0,0 +1,25 @@
++"""Frozen distributions must not use the source checkout updater."""
++
++import sys
++
++import pytest
++
++from utils import update_checker
++
++
++def test_frozen_distribution_disables_source_updates(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """Block source update checks and Git operations before accessing the filesystem."""
++    monkeypatch.setattr(sys, "frozen", True, raising=False)
++
++    def unexpected_call(*args: object, **kwargs: object) -> None:
++        pytest.fail("A frozen distribution must not use the source updater")
++
++    monkeypatch.setattr(update_checker, "_fetch_latest_version", unexpected_call)
++    monkeypatch.setattr(update_checker, "get_project_root", unexpected_call)
++
++    assert update_checker.should_run_check() is False
++    assert update_checker.is_update_available("0.0.0") is None
++    success, _ = update_checker.perform_git_pull()
++    assert success is False
+diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_store_manifest.py
+@@ -0,0 +1,101 @@
++"""Platform-independent tests for Store manifest generation."""
++
++import importlib.util
++import json
++import xml.etree.ElementTree as ET
++import zipfile
++from pathlib import Path
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++SPEC = importlib.util.spec_from_file_location(
++    "build_store", ROOT / "scripts" / "build_store.py"
++)
++assert SPEC is not None and SPEC.loader is not None
++build_store = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(build_store)
++
++
++@pytest.mark.parametrize("version", ["1.2", "1.2.3rc1", "0.1.1", "1.65536.0"])
++def test_invalid_store_version(version: str) -> None:
++    with pytest.raises(ValueError):
++        build_store.package_version(version)
++
++
++def test_manifest_identity(tmp_path: Path) -> None:
++    identity = json.loads(
++        (ROOT / "packaging" / "store_identity.json").read_text(encoding="utf-8")
++    )
++    path = tmp_path / "AppxManifest.xml"
++    build_store.write_manifest(path, identity, "1.2.3")
++    ns = {
++        "f": build_store.FOUNDATION,
++        "uap": build_store.UAP,
++        "rescap": build_store.RESCAP,
++    }
++    manifest = ET.parse(path)
++    package_identity = manifest.find("f:Identity", ns)
++    assert package_identity is not None
++    assert package_identity.attrib == {
++        "Name": "Alejandro-Mata-Ali.RegressionLab",
++        "Publisher": identity["publisher"],
++        "Version": "1.2.3.0",
++        "ProcessorArchitecture": "x64",
++    }
++    assert (
++        manifest.findtext("f:Properties/f:PublisherDisplayName", namespaces=ns)
++        == identity["publisher_display_name"]
++    )
++    application = manifest.find("f:Applications/f:Application", ns)
++    assert application is not None
++    assert application.attrib["Executable"] == "RegressionLab.exe"
++    assert application.attrib["EntryPoint"] == "Windows.FullTrustApplication"
++    capability = manifest.find("f:Capabilities/rescap:Capability", ns)
++    assert capability is not None and capability.attrib["Name"] == "runFullTrust"
++
++
++def test_store_listing_icon(tmp_path: Path) -> None:
++    """A listing icon uses the existing artwork and the required square size."""
++    from PIL import Image
++
++    source = ROOT / "images" / "RegressionLab_icon.png"
++    destination = tmp_path / "listing.png"
++    build_store.write_square_icon(source, destination, 300)
++    with Image.open(destination) as icon:
++        assert icon.format == "PNG"
++        assert icon.size == (300, 300)
++        assert icon.mode == "RGBA"
++
++
++def test_msix_structure_and_identity(tmp_path: Path) -> None:
++    """Check the archive validator against a synthetic package, not an installable MSIX."""
++    identity = json.loads(
++        (ROOT / "packaging" / "store_identity.json").read_text(encoding="utf-8")
++    )
++    manifest = tmp_path / "AppxManifest.xml"
++    build_store.write_manifest(manifest, identity, "1.2.3")
++    archive = tmp_path / "test.msix"
++    with zipfile.ZipFile(archive, "w") as package:
++        package.write(manifest, "AppxManifest.xml")
++        for name in (
++            "AppxBlockMap.xml",
++            "[Content_Types].xml",
++            f"{build_store.APP}.exe",
++            "Assets/StoreLogo.png",
++            "Assets/Square150x150Logo.png",
++            "Assets/Square44x44Logo.png",
++        ):
++            package.writestr(name, b"synthetic test data")
++
++    assert len(build_store.validate_msix(archive, identity, "1.2.3")) == 64
++    with pytest.raises(ValueError, match="identity"):
++        build_store.validate_msix(archive, identity, "1.2.4")
++
++
++def test_msix_missing_entries(tmp_path: Path) -> None:
++    archive = tmp_path / "incomplete.msix"
++    with zipfile.ZipFile(archive, "w") as package:
++        package.writestr("AppxManifest.xml", b"")
++    with pytest.raises(ValueError, match="Missing package entries"):
++        build_store.validate_msix(archive, {}, "1.2.3")

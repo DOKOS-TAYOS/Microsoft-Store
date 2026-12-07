@@ -9,7 +9,11 @@ A shared catalogue and support hub for free scientific Windows applications by [
 | RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | Release pending |
 | DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | Release pending |
 
-The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information and support; it does not contain the application source code.
+The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information, support and reproducible Store build adaptations. The full scientific source remains in the original projects.
+
+## Build infrastructure
+
+See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Store publication remains pending.
 
 ## Release compliance
 
