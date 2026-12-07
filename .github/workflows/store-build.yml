@@ -1,4 +1,4 @@
-# Inactive template. Validate with actionlint and activate at .github/workflows/store-build.yml.
+# Validate with actionlint before merging changes.
 name: Store candidate
 
 on:
@@ -81,9 +81,15 @@ jobs:
           $env:TEMP = $env:RUNNER_TEMP
           $env:TMP = $env:RUNNER_TEMP
           $buildEnv = Join-Path $env:RUNNER_TEMP 'store-build-venv'
+          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
+          $baseline = Join-Path $env:RUNNER_TEMP "store-${{ matrix.app }}-build-baseline.json"
           python -m venv $buildEnv
           $py = Join-Path $buildEnv 'Scripts\python.exe'
-          & $py -m pip install . "pyinstaller==6.22.3" pillow
+          & $py $evidenceScript capture-baseline --output $baseline
+          & $py -m pip install .
+          & $py $evidenceScript snapshot-dependencies --app "${{ matrix.app }}" --output dist/store/release-evidence --baseline $baseline --project-root $PWD
+          & $py -m pip install "pyinstaller==6.22.3" pillow
+          & $py $evidenceScript verify-dependencies --app "${{ matrix.app }}" --baseline $baseline --snapshot dist/store/release-evidence/dependencies.json
           & $py -m pip check
           if ('${{ matrix.app }}' -eq 'DifferentialLab') {
             & $py scripts/package_smoke.py
@@ -99,4 +105,23 @@ jobs:
           if ($package.Count -ne 1) { throw 'Expected exactly one MSIX' }
           Get-FileHash -Algorithm SHA256 $package[0].FullName
           Write-Host 'Candidate generated; functional, installation, privacy and license checks remain.'
+
+      - name: Inspect frozen release candidate
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
+          & $py $evidenceScript report --app "${{ matrix.app }}" --output dist/store/release-evidence --project-root $PWD
+
+      - name: Retain JSON release evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-release-evidence-${{ github.run_id }}
+          path: |
+            .work/${{ matrix.app }}/dist/store/release-evidence/*.json
+            .work/${{ matrix.app }}/dist/store/release-evidence/*.png
+          if-no-files-found: error
+          retention-days: 7
       # Deliberately no binary artifact upload or signing before release license review.

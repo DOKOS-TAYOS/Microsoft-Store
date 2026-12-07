@@ -17,7 +17,7 @@ The app-specific build scripts and tests are kept unchanged from the previous su
 
 ## CI workflow
 
-The active workflow at `.github/workflows/store-build.yml` runs for pull requests to `main` that change `apps/**`, `scripts/**`, or the workflow itself. A manual run can select one application or both. It uses standard `windows-2025` GitHub-hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, and runs the app jobs one at a time. Source lint, formatting, full tests and applicable type checks gate a clean build. The workflow does not run on branch pushes, upload MSIX binaries, or publish releases before the release license checklist is satisfied. It records SHA-256 digests in the run log.
+The active workflow at `.github/workflows/store-build.yml` runs for pull requests to `main` that change `apps/**`, `scripts/**`, or the workflow itself. A manual run can select one application or both. It uses standard `windows-2025` GitHub-hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, and runs the app jobs one at a time. Source lint, formatting, full tests and applicable type checks gate a clean build. After a successful build, it records the resolved production Python dependencies, a CycloneDX SBOM, the complete frozen-file inventory and hashes, native/runtime/license findings, bounded startup and output checks, and runner capabilities. JSON evidence is retained for seven days; a screenshot is included only when an interactive desktop and responsive application window are available. The workflow does not upload MSIX binaries or publish releases before the release license checklist is satisfied. It records the candidate SHA-256 digest in the run log.
 
 GitHub Actions' public runner compute is free for eligible standard hosted runners. Artifact storage and other billable resources are separate; keep future diagnostic artifacts short-lived and only upload reviewed redistributable contents. Do not add a private-source token to this public workflow.
 
@@ -25,7 +25,7 @@ GitHub Actions' public runner compute is free for eligible standard hosted runne
 
 - Validate source reconstruction and current CI before merging this migration.
 - Run the Windows build from the reconstructed source. Check actual dependencies and redistribution notices using [RELEASE_LICENSE_CHECKLIST.md](RELEASE_LICENSE_CHECKLIST.md).
-- Add bounded frozen-application startup and representative numerical/GUI smoke checks; distinguish Windows Server runner behavior from Windows 11 consumer behavior. Test installation, upgrade and removal and WACK wherever supported. No unsigned test package should be installed by weakening host security.
+- Add representative numerical/GUI smoke checks beyond bounded startup; distinguish Windows Server runner behavior from Windows 11 consumer behavior. Test installation, upgrade and removal and WACK wherever supported. No unsigned test package should be installed by weakening host security.
 - Generate authentic listing screenshots from validated applications, review runtime data flows and final privacy notices, and resolve outstanding IARC answers.
 - Do not submit to Microsoft Store or delete the previous repositories until reproducibility, remaining unique work and user approval are established.
 
