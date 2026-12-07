@@ -279,7 +279,17 @@ def classify_files(distribution: Path) -> dict[str, Any]:
     python_license_notices = []
     for path in license_notices:
         parts = path.casefold().split("/")
-        if "dependencies" not in parts and any("python" in part for part in parts):
+        if "dependencies" in parts:
+            continue
+        runtime_path = any(
+            part in {"python", "cpython", "psf"}
+            or re.fullmatch(r"python(?:[-_]?\d+(?:\.\d+)*)", part)
+            for part in parts
+        )
+        runtime_filename = bool(
+            re.search(r"python|cpython|psf", Path(path).name, re.IGNORECASE)
+        )
+        if runtime_path or runtime_filename:
             python_license_notices.append(path)
     tcl_tk_license_notices = [
         path
