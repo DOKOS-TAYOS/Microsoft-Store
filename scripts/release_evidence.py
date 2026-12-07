@@ -376,6 +376,58 @@ def inspect_msix_archive(
     }
 
 
+def retain_license_review(
+    app: str,
+    output: Path,
+    project_root: Path,
+    package: dict[str, Any],
+    bundle: dict[str, Any],
+    snapshot: Path,
+) -> str:
+    """Retain the actual notices and identify the reviewed distribution inputs."""
+    bundled = {item["path"]: item for item in bundle["files"]}
+    packaged = {item["path"]: item for item in package["files"]}
+    notice_paths = sorted(
+        set(bundle["license_notice_files"])
+        | {path for path in bundled if path.startswith("licenses/")}
+    )
+    native_paths = sorted(bundle["native_libraries"])
+    for path in notice_paths + native_paths:
+        if path not in packaged or packaged[path]["sha256"] != bundled[path]["sha256"]:
+            raise ValueError(f"License review inventory differs in MSIX: {path}")
+    with (
+        zipfile.ZipFile(project_root / package["path"]) as source,
+        zipfile.ZipFile(
+            output / "license-texts.zip", "w", compression=zipfile.ZIP_DEFLATED
+        ) as notices,
+    ):
+        for path in notice_paths:
+            notices.writestr(path, source.read(path))
+    deps = json.loads(snapshot.read_text(encoding="utf-8"))
+    scope = {
+        "application": app,
+        "source_recipe_sha256": sha256_file(ROOT / "apps" / app / "source.json"),
+        "source_patch_sha256": sha256_file(ROOT / "apps" / app / "source.patch"),
+        "python": deps["python"],
+        "dependencies": sorted(
+            (item["name"], item["version"]) for item in deps["dependencies"]
+        ),
+        "license_files": [packaged[path] for path in notice_paths],
+        "native_files": [packaged[path] for path in native_paths],
+    }
+    fingerprint = hashlib.sha256(
+        json.dumps(scope, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    (output / "license-review.json").write_text(
+        json.dumps(
+            {"fingerprint": fingerprint, "scope": scope}, indent=2, ensure_ascii=False
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return fingerprint
+
+
 def window_desktop_available() -> tuple[bool, str]:
     """Check whether Windows exposes an interactive input desktop to this job."""
     if sys.platform != "win32":
@@ -775,6 +827,9 @@ def create_release_report(
         )
     bundle = classify_files(distribution)
     package = inspect_msix_archive(app, project_root, distribution, bundle)
+    license_fingerprint = retain_license_review(
+        app, output, project_root, package, bundle, snapshot
+    )
     generate_sbom(app, snapshot, bundle, output, project_root)
     startup = smoke_test(app, distribution, output)
     writable = inspect_outputs(app, output / "smoke-data")
@@ -792,6 +847,7 @@ def create_release_report(
         "distribution": str(distribution.relative_to(project_root)),
         "bundle": bundle,
         "package": package,
+        "license_fingerprint": license_fingerprint,
         "startup": startup,
         "outputs": writable,
         "msix_test": msix_test,

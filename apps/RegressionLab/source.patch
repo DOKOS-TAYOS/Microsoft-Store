@@ -76,10 +76,10 @@ index c609cf4..e3d1a0a 100644
  ruff>=0.15.22,<0.17
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000..c9cbab9
+index 0000000..9bb0fd9
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,446 @@
+@@ -0,0 +1,454 @@
 +"""Build the Windows x64 frozen application and an unsigned Store MSIX.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -290,6 +290,14 @@ index 0000000..c9cbab9
 +        name = dist.metadata.get("Name") or "unknown"
 +        safe_name = re.sub(r"[^a-zA-Z0-9_.-]", "_", name)
 +        records.append(f"{name}=={dist.version}")
++        if name.casefold() == "certifi":
++            (licenses / "CERTIFI_SOURCE_NOTICE.txt").write_text(
++                f"Certifi {dist.version} is distributed under MPL 2.0.\n"
++                "The corresponding unmodified source distribution is available at:\n"
++                f"https://pypi.org/project/certifi/{dist.version}/#files\n"
++                "License: https://www.mozilla.org/MPL/2.0/\n",
++                encoding="utf-8",
++            )
 +        for item in dist.files or []:
 +            parts = [part.lower() for part in item.parts]
 +            if not any(part.endswith(".dist-info") for part in parts):
