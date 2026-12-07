@@ -106,6 +106,23 @@ jobs:
           Get-FileHash -Algorithm SHA256 $package[0].FullName
           Write-Host 'Candidate generated; functional, installation, privacy and license checks remain.'
 
+      - name: Test signed MSIX copy on disposable runner
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one unsigned candidate MSIX' }
+          $evidence = (Resolve-Path dist/store/release-evidence).Path
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
+          & (Join-Path $env:GITHUB_WORKSPACE 'scripts\test_msix_install.ps1') `
+            -App '${{ matrix.app }}' `
+            -PackagePath $package[0].FullName `
+            -EvidenceDirectory $evidence `
+            -Python $py `
+            -EvidenceScript $evidenceScript
+
       - name: Inspect frozen release candidate
         working-directory: .work/${{ matrix.app }}
         run: |
@@ -113,15 +130,27 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
           $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
-          & $py $evidenceScript report --app "${{ matrix.app }}" --output dist/store/release-evidence --project-root $PWD
+          & $py $evidenceScript report `
+            --app "${{ matrix.app }}" `
+            --output dist/store/release-evidence `
+            --project-root $PWD `
+            --msix-test dist/store/release-evidence/msix-test.json
+
+      - name: Enforce MSIX installation outcome
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $report = Get-Content dist/store/release-evidence/msix-test.json -Raw | ConvertFrom-Json
+          if ($report.status -eq 'failed') { throw "MSIX installation test failed: $($report.reason)" }
 
       - name: Retain JSON release evidence
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ matrix.app }}-release-evidence-${{ github.run_id }}
           path: |
             .work/${{ matrix.app }}/dist/store/release-evidence/*.json
             .work/${{ matrix.app }}/dist/store/release-evidence/*.png
-          if-no-files-found: error
+            .work/${{ matrix.app }}/dist/store/release-evidence/*.xml
+          if-no-files-found: ignore
           retention-days: 7
       # Deliberately no binary artifact upload or signing before release license review.

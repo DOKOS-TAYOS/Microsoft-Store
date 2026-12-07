@@ -11,11 +11,13 @@ import re
 import subprocess
 import sys
 import time
-import tomllib
+import zipfile
 from ctypes import wintypes
 from importlib import metadata
 from pathlib import Path
 from typing import Any
+
+import tomllib
 
 APPS = ("RegressionLab", "DifferentialLab")
 APP_DISTRIBUTIONS = {
@@ -171,6 +173,7 @@ def generate_sbom(
             "type": "framework",
             "name": "CPython runtime",
             "version": inventory["python"],
+            "licenses": [{"license": {"name": "Python Software Foundation License"}}],
             "properties": [
                 {"name": "bundled.file", "value": path}
                 for path in bundle["python_runtime_files"]
@@ -182,6 +185,7 @@ def generate_sbom(
             {
                 "type": "framework",
                 "name": "Tcl/Tk runtime",
+                "licenses": [{"license": {"name": "Tcl/Tk License"}}],
                 "properties": [
                     {"name": "bundled.file", "value": path}
                     for path in bundle["tcl_tk_runtime_files"]
@@ -308,6 +312,70 @@ def classify_files(distribution: Path) -> dict[str, Any]:
     }
 
 
+def inspect_msix_archive(
+    app: str, project_root: Path, distribution: Path, bundle: dict[str, Any]
+) -> dict[str, Any]:
+    """Inventory the final unsigned MSIX and verify copied license text hashes."""
+    packages = sorted((project_root / "dist" / "store").rglob("*.msix"))
+    if len(packages) != 1:
+        raise ValueError(f"Expected one final MSIX for {app}; found {len(packages)}")
+    package = packages[0]
+    files = []
+    license_notices = set(bundle["license_notice_files"])
+    verified_notices = []
+    with zipfile.ZipFile(package) as archive:
+        if any(name.casefold() == "appxsignature.p7x" for name in archive.namelist()):
+            raise ValueError("The retained Store candidate must remain unsigned.")
+        invalid_entry = archive.testzip()
+        if invalid_entry:
+            raise ValueError(f"Invalid MSIX archive entry: {invalid_entry}")
+        for info in sorted(
+            archive.infolist(), key=lambda entry: entry.filename.casefold()
+        ):
+            if info.is_dir():
+                continue
+            data = archive.read(info.filename)
+            digest = hashlib.sha256(data).hexdigest()
+            files.append(
+                {"path": info.filename, "size": info.file_size, "sha256": digest}
+            )
+            if info.filename in license_notices:
+                source = distribution / Path(info.filename)
+                if not source.is_file() or sha256_file(source) != digest:
+                    raise ValueError(
+                        f"Bundled license text differs in MSIX: {info.filename}"
+                    )
+                verified_notices.append(info.filename)
+        missing_notices = license_notices.difference(verified_notices)
+        if missing_notices:
+            raise ValueError(
+                f"MSIX is missing dependency license files: {sorted(missing_notices)}"
+            )
+    runtime_notices = {
+        path
+        for path in bundle["license_notice_files"]
+        if path.startswith("licenses/runtime/")
+    }
+    if not any(
+        path.casefold() == "licenses/runtime/python/license.txt"
+        for path in runtime_notices
+    ):
+        raise ValueError("The final MSIX is missing the complete CPython license.")
+    if not any("/tcl" in path.casefold() for path in runtime_notices):
+        raise ValueError("The final MSIX is missing Tcl license terms.")
+    if not any("/tk" in path.casefold() for path in runtime_notices):
+        raise ValueError("The final MSIX is missing Tk license terms.")
+    return {
+        "path": str(package.relative_to(project_root)),
+        "sha256": sha256_file(package),
+        "file_count": len(files),
+        "files": files,
+        "verified_license_notice_count": len(verified_notices),
+        "verified_license_notices": sorted(verified_notices, key=str.casefold),
+        "signed": False,
+    }
+
+
 def window_desktop_available() -> tuple[bool, str]:
     """Check whether Windows exposes an interactive input desktop to this job."""
     if sys.platform != "win32":
@@ -373,12 +441,46 @@ def responsive_windows(process_id: int) -> list[dict[str, Any]]:
     return found
 
 
-def capture_screenshot(output: Path, window_handle: int) -> str | None:
+def wait_for_window(
+    process_id: int, timeout: float, screenshot: Path | None
+) -> dict[str, Any]:
+    """Wait a bounded time for a responsive window owned by a process."""
+    interactive, reason = window_desktop_available()
+    start = time.monotonic()
+    windows: list[dict[str, Any]] = []
+    while interactive and time.monotonic() - start < timeout:
+        windows = responsive_windows(process_id)
+        if windows:
+            break
+        time.sleep(0.5)
+    result: dict[str, Any] = {
+        "interactive_desktop": interactive,
+        "desktop_reason": reason,
+        "responsive": bool(windows),
+        "main_window": (
+            {"title": windows[0]["title"], "responsive": True} if windows else None
+        ),
+        "screenshot": None,
+    }
+    if windows and screenshot:
+        result["screenshot"] = capture_screenshot(
+            screenshot.parent, windows[0]["handle"], screenshot.name
+        )
+        captured = result["screenshot"]
+        if isinstance(captured, str) and not captured.startswith("unavailable:"):
+            result["screenshot"] = str(screenshot.parent / captured)
+    return result
+
+
+def capture_screenshot(
+    output: Path, window_handle: int, filename: str = "startup-screenshot.png"
+) -> str | None:
     """Save only the application's visible window when screen capture is supported."""
     try:
         from PIL import ImageGrab
 
-        screenshot = output / "startup-screenshot.png"
+        output.mkdir(parents=True, exist_ok=True)
+        screenshot = output / filename
         image = ImageGrab.grab(window=window_handle)
         image.save(screenshot)
         return screenshot.name
@@ -389,19 +491,25 @@ def capture_screenshot(output: Path, window_handle: int) -> str | None:
 def smoke_test(app: str, distribution: Path, output: Path) -> dict[str, Any]:
     """Run the frozen executable for at most 25 seconds and inspect outputs."""
     executable = distribution / f"{app}.exe"
-    smoke_root = output / "smoke-data"
-    local_app_data = smoke_root / "LocalAppData"
-    temp = smoke_root / "Temp"
+    smoke_root = (output / "smoke-data").resolve()
+    local_app_data = (smoke_root / "LocalAppData").resolve()
+    app_data = (smoke_root / "RoamingAppData").resolve()
+    temp = (smoke_root / "Temp").resolve()
+    log_file = (smoke_root / f"{app}.log").resolve()
+    smoke_paths = (local_app_data, app_data, temp, log_file)
+    if any(not path.is_absolute() for path in smoke_paths):
+        raise ValueError("Smoke-test environment paths must be absolute")
     local_app_data.mkdir(parents=True, exist_ok=True)
+    app_data.mkdir(parents=True, exist_ok=True)
     temp.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update(
         {
             "LOCALAPPDATA": str(local_app_data),
-            "APPDATA": str(smoke_root / "RoamingAppData"),
+            "APPDATA": str(app_data),
             "TEMP": str(temp),
             "TMP": str(temp),
-            "LOG_FILE": str(smoke_root / f"{app}.log"),
+            "LOG_FILE": str(log_file),
             "LOG_LEVEL": "INFO",
             "LOG_CONSOLE": "false",
         }
@@ -441,6 +549,13 @@ def smoke_test(app: str, distribution: Path, output: Path) -> dict[str, Any]:
             "status": "responsive-window"
             if main_window
             else "process-started-gui-unsupported",
+            "environment_paths": {
+                "LOCALAPPDATA": str(local_app_data),
+                "APPDATA": str(app_data),
+                "TEMP": str(temp),
+                "TMP": str(temp),
+                "LOG_FILE": str(log_file),
+            },
             "duration_seconds": round(time.monotonic() - start, 2),
             "interactive_desktop": interactive,
             "desktop_reason": desktop_reason,
@@ -482,7 +597,11 @@ def inspect_outputs(app: str, smoke_root: Path) -> dict[str, Any]:
             data_writable = True
         finally:
             probe.unlink(missing_ok=True)
-    log_path = smoke_root / f"{app}.log"
+    if not data_root.is_dir() or not data_writable:
+        raise RuntimeError(
+            f"Application data directory was not created or writable: {data_root.resolve()}"
+        )
+    log_path = (smoke_root / f"{app}.log").resolve()
     log_info: dict[str, Any] = {"exists": log_path.is_file(), "error_lines": []}
     if log_path.is_file():
         content = log_path.read_text(encoding="utf-8", errors="replace")
@@ -502,36 +621,46 @@ def inspect_outputs(app: str, smoke_root: Path) -> dict[str, Any]:
             raise RuntimeError(
                 f"Application log contains error output: {error_lines[0]}"
             )
+    else:
+        raise RuntimeError(f"Application did not create its log file: {log_path}")
     return {
         "writable_data_root_exists": data_root.is_dir(),
+        "writable_data_root": str(data_root.resolve()),
         "writable_data_root_write_check": data_writable,
         "writable_data_files": data_files,
-        "log": log_info,
+        "log": {"path": str(log_path), **log_info},
     }
 
 
-def runner_capabilities() -> dict[str, Any]:
+def runner_capabilities(msix_test: dict[str, Any] | None = None) -> dict[str, Any]:
     """Record SDK, MSIX-install and WACK tooling without changing host policy."""
     makeappx = find_makeappx()
     appcert = find_appcert()
     add_appx = shutil_which("Add-AppxPackage")
+    installation = (msix_test or {}).get("installation", "not-run")
+    wack_result = (msix_test or {}).get("wack", {})
+    install_status = (msix_test or {}).get("status", "not-run")
     return {
         "windows_sdk_makeappx": makeappx,
         "appcert_wack_tool": appcert,
         "add_appx_package_command": add_appx,
         "msix_installation": {
             "runner_command_available": bool(add_appx),
-            "candidate_test_supported": False,
-            "reason": "The workflow builds an unsigned candidate; installation would require signing and trusting a certificate.",
+            "candidate_test_supported": installation == "passed",
+            "status": installation if installation != "not-run" else install_status,
+            "reason": (msix_test or {}).get("reason")
+            or (
+                "Temporary signed copy installed, launched and removed; original unsigned MSIX unchanged."
+                if installation == "passed"
+                else ""
+            ),
         },
         "wack": {
             "tool_available": bool(appcert),
-            "candidate_test_supported": False,
-            "reason": (
-                "The unsigned candidate cannot be installed for WACK without changing signing or trust policy."
-                if appcert
-                else "App Certification Kit is not installed on this runner."
-            ),
+            "candidate_test_supported": wack_result.get("status")
+            in {"report-generated", "failed"},
+            "status": wack_result.get("status", "not-run"),
+            "reason": wack_result.get("reason"),
         },
     }
 
@@ -622,8 +751,8 @@ def write_summary(app: str, evidence: dict[str, Any], output: Path) -> None:
         f"- Tcl/Tk license notices: {len(runtime['tcl_tk_license_notice_files'])}",
         f"- Startup smoke: {smoke['status']} ({smoke['duration_seconds']} s)",
         f"- Add-AppxPackage cmdlet: {'available' if capabilities['add_appx_package_command'] else 'unavailable'}",
-        f"- MSIX installation: unsupported — {capabilities['msix_installation']['reason']}",
-        f"- WACK: {'tool available' if capabilities['wack']['tool_available'] else 'tool unavailable'}; candidate test unsupported — {capabilities['wack']['reason']}",
+        f"- MSIX installation: {capabilities['msix_installation']['status']} — {capabilities['msix_installation']['reason']}",
+        f"- WACK: {capabilities['wack']['status']} — {capabilities['wack']['reason']}",
         f"- Evidence JSON and SBOM: `{output}`",
         "",
         "The startup check is bounded and does not prove functional correctness.",
@@ -632,7 +761,9 @@ def write_summary(app: str, evidence: dict[str, Any], output: Path) -> None:
         summary.write("\n".join(lines) + "\n")
 
 
-def create_release_report(app: str, output: Path, project_root: Path) -> None:
+def create_release_report(
+    app: str, output: Path, project_root: Path, msix_test_path: Path | None = None
+) -> None:
     """Generate inventories and smoke evidence after a successful package build."""
     if app not in APPS:
         raise ValueError(f"Unsupported application: {app}")
@@ -643,9 +774,15 @@ def create_release_report(app: str, output: Path, project_root: Path) -> None:
             "Production dependency snapshot is missing; capture it before installing build tools."
         )
     bundle = classify_files(distribution)
+    package = inspect_msix_archive(app, project_root, distribution, bundle)
     generate_sbom(app, snapshot, bundle, output, project_root)
     startup = smoke_test(app, distribution, output)
     writable = inspect_outputs(app, output / "smoke-data")
+    msix_test = (
+        json.loads(msix_test_path.read_text(encoding="utf-8-sig"))
+        if msix_test_path and msix_test_path.is_file()
+        else None
+    )
     report = {
         "format": "windows-store-release-evidence-v1",
         "application": app,
@@ -654,13 +791,39 @@ def create_release_report(app: str, output: Path, project_root: Path) -> None:
         )["commit"],
         "distribution": str(distribution.relative_to(project_root)),
         "bundle": bundle,
+        "package": package,
         "startup": startup,
         "outputs": writable,
-        "runner_capabilities": runner_capabilities(),
+        "msix_test": msix_test,
+        "runner_capabilities": runner_capabilities(msix_test),
         "limitations": [
             "Startup evidence does not establish application feature correctness.",
+            "No synthetic-data numerical GUI workflow is automated; only startup and main-window responsiveness are checked.",
             "An unavailable interactive desktop prevents main-window responsiveness and screenshot checks.",
-            "MSIX installation and WACK are not run against an unsigned candidate.",
+            *(
+                ["MSIX installation was unsupported on this runner."]
+                if msix_test and msix_test.get("status") == "unsupported"
+                else []
+            ),
+            *(
+                ["WACK could not complete on this runner."]
+                if msix_test
+                and msix_test.get("wack", {}).get("status") == "unsupported"
+                else []
+            ),
+            *(
+                ["Review the generated WACK report before publication."]
+                if msix_test
+                and msix_test.get("wack", {}).get("status") == "report-generated"
+                else []
+            ),
+            *(
+                ["Installed-package main-window responsiveness was not observable."]
+                if msix_test
+                and isinstance(msix_test.get("responsive_window"), dict)
+                and not msix_test["responsive_window"].get("interactive_desktop")
+                else []
+            ),
         ],
     }
     (output / "release-evidence.json").write_text(
@@ -697,6 +860,11 @@ def main() -> None:
     report_parser.add_argument("--app", choices=APPS, required=True)
     report_parser.add_argument("--output", type=Path, required=True)
     report_parser.add_argument("--project-root", type=Path, required=True)
+    report_parser.add_argument("--msix-test", type=Path)
+    window_parser = subparsers.add_parser("window-check")
+    window_parser.add_argument("--pid", type=int, required=True)
+    window_parser.add_argument("--timeout", type=float, default=20)
+    window_parser.add_argument("--screenshot", type=Path)
     args = parser.parse_args()
     if args.command == "capture-baseline":
         capture_baseline(args.output)
@@ -704,8 +872,11 @@ def main() -> None:
         dependency_snapshot(args.app, args.baseline, args.output, args.project_root)
     elif args.command == "verify-dependencies":
         verify_dependency_snapshot(args.app, args.baseline, args.snapshot)
+    elif args.command == "report":
+        create_release_report(args.app, args.output, args.project_root, args.msix_test)
     else:
-        create_release_report(args.app, args.output, args.project_root)
+        result = wait_for_window(args.pid, args.timeout, args.screenshot)
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

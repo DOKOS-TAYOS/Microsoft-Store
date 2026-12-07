@@ -6,7 +6,7 @@
     "packaging/store_identity.json": "b246aeddaa2b3f619f95d6ce04e0613e4dc4f71a",
     "pyproject.toml": "ce96a9a5cf1ce907f18df3ddecf2c73b4e97d420",
     "requirements-dev.txt": "e3d1a0a36c388fa10b776bfd20642869868ef442",
-    "scripts/build_store.py": "af04a5c1cd1b3ca1a693d1ca84de5da06163bcae",
+    "scripts/build_store.py": "22964265455aef57c8148f1bb100b46917a0ebba",
     "src/config/env.py": "8635298d0db94242d72dacf939905891eed4a894",
     "src/config/equation_registry.py": "e066dcb392e9bb646f6c63f1628a05201a9602cd",
     "src/config/paths.py": "cbe69383858f5777ce8fb465d36bebcca17bd356",

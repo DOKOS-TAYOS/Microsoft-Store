@@ -1,4 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 4a435b4..95ffebd 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
@@ -15,6 +16,7 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
  ### Fixed
 diff --git a/packaging/store_identity.json b/packaging/store_identity.json
 new file mode 100644
+index 0000000..b246aed
 --- /dev/null
 +++ b/packaging/store_identity.json
 @@ -0,0 +1,13 @@
@@ -32,6 +34,7 @@ new file mode 100644
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
+index 4bb535f..ce96a9a 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -1,5 +1,5 @@
@@ -54,6 +57,7 @@ diff --git a/pyproject.toml b/pyproject.toml
      "mypy>=1.0,<3.0",
      "pre-commit>=3.0,<5.0",
 diff --git a/requirements-dev.txt b/requirements-dev.txt
+index c609cf4..e3d1a0a 100644
 --- a/requirements-dev.txt
 +++ b/requirements-dev.txt
 @@ -5,11 +5,11 @@
@@ -72,9 +76,10 @@ diff --git a/requirements-dev.txt b/requirements-dev.txt
  ruff>=0.15.22,<0.17
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
+index 0000000..2296426
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,375 @@
+@@ -0,0 +1,419 @@
 +"""Build the Windows x64 frozen application and an unsigned Store MSIX.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -220,13 +225,39 @@ new file mode 100644
 +def copy_notices(directory: Path) -> None:
 +    """Include project notices and collect installed dependency license files.
 +
-+    The latter is deliberately over-inclusive. Review actual bundled components,
-+    including Python, Tcl/Tk and native libraries, before Store submission.
++    Dependency notices are deliberately over-inclusive. Runtime notices come
++    from the exact Python installation used for this frozen build.
 +    """
 +    licenses = directory / "licenses"
 +    licenses.mkdir()
 +    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"):
 +        shutil.copy2(ROOT / name, licenses / name)
++    runtime_root = Path(sys.base_prefix)
++    python_license = runtime_root / "LICENSE.txt"
++    if not python_license.is_file():
++        raise FileNotFoundError(f"CPython license is missing: {python_license}")
++    runtime_notices = [
++        ("Python", python_license, Path("runtime") / "Python" / "LICENSE.txt")
++    ]
++    tcl_root = runtime_root / "tcl"
++    tcl_notices = sorted(tcl_root.glob("tcl*/license.terms"))
++    tk_notices = sorted(tcl_root.glob("tk*/license.terms"))
++    if not tcl_notices or not tk_notices:
++        raise FileNotFoundError(
++            f"Tcl/Tk runtime license terms are missing under {tcl_root}"
++        )
++    runtime_notices.extend(
++        ("Tcl", source, Path("runtime") / "Tcl" / source.relative_to(tcl_root))
++        for source in tcl_notices
++    )
++    runtime_notices.extend(
++        ("Tk", source, Path("runtime") / "Tk" / source.relative_to(tcl_root))
++        for source in tk_notices
++    )
++    for _component, source, relative in runtime_notices:
++        destination = licenses / relative
++        destination.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copy2(source, destination)
 +    records = []
 +    for dist in metadata.distributions():
 +        name = dist.metadata.get("Name") or "unknown"
@@ -370,6 +401,24 @@ new file mode 100644
 +            raise ValueError("Package executable does not match")
 +        if app.get("EntryPoint") != "Windows.FullTrustApplication":
 +            raise ValueError("Package entry point does not match")
++        runtime_notice_entries = {name.casefold() for name in archive.namelist()}
++        required_runtime_notices = (
++            "licenses/runtime/python/license.txt",
++            "licenses/runtime/tcl/",
++            "licenses/runtime/tk/",
++        )
++        missing_notices = [
++            notice
++            for notice in required_runtime_notices
++            if not any(
++                name.startswith(notice) if notice.endswith("/") else name == notice
++                for name in runtime_notice_entries
++            )
++        ]
++        if missing_notices:
++            raise ValueError(
++                f"MSIX is missing Python/Tcl/Tk runtime notices: {missing_notices}"
++            )
 +        capabilities = manifest.findall("f:Capabilities/rescap:Capability", ns)
 +        if not any(item.get("Name") == "runFullTrust" for item in capabilities):
 +            raise ValueError("Missing full-trust capability")
@@ -451,9 +500,10 @@ new file mode 100644
 +if __name__ == "__main__":
 +    main()
 diff --git a/src/config/env.py b/src/config/env.py
+index f114305..8635298 100644
 --- a/src/config/env.py
 +++ b/src/config/env.py
-@@ -9,15 +9,15 @@
+@@ -9,6 +9,7 @@ from config.constants import (
      SUPPORTED_LANGUAGE_CODES,
      VALID_LANGUAGE_INPUTS,
  )
@@ -461,7 +511,7 @@ diff --git a/src/config/env.py b/src/config/env.py
  
  # Type for env schema cast_type (str, int, float, bool)
  _EnvCastType = Type[Union[str, int, float, bool]]
- 
+@@ -16,8 +17,7 @@ _EnvCastType = Type[Union[str, int, float, bool]]
  try:
      from dotenv import load_dotenv
  
@@ -480,9 +530,10 @@ diff --git a/src/config/env.py b/src/config/env.py
  
  
 diff --git a/src/config/equation_registry.py b/src/config/equation_registry.py
+index 8210f41..e066dcb 100644
 --- a/src/config/equation_registry.py
 +++ b/src/config/equation_registry.py
-@@ -9,6 +9,8 @@
+@@ -9,6 +9,8 @@ from typing import Any, Optional
  
  import yaml
  
@@ -502,9 +553,10 @@ diff --git a/src/config/equation_registry.py b/src/config/equation_registry.py
  
  
 diff --git a/src/config/paths.py b/src/config/paths.py
+index 8feb3f7..cbe6938 100644
 --- a/src/config/paths.py
 +++ b/src/config/paths.py
-@@ -4,6 +4,7 @@
+@@ -4,6 +4,7 @@ from pathlib import Path
  from typing import Optional
  
  from config.env import get_env
@@ -512,7 +564,7 @@ diff --git a/src/config/paths.py b/src/config/paths.py
  
  # Map common format variants to canonical extensions (for _normalize_plot_format)
  _PLOT_FORMAT_MAPPING: dict[str, str] = {
-@@ -50,16 +51,14 @@ def _normalize_plot_format(value: str) -> str:
+@@ -50,16 +51,14 @@ FILE_CONFIG = {
  
  def get_project_root() -> Path:
      """
@@ -534,6 +586,7 @@ diff --git a/src/config/paths.py b/src/config/paths.py
  def ensure_output_directory(output_dir: Optional[str] = None) -> str:
 diff --git a/src/config/runtime_paths.py b/src/config/runtime_paths.py
 new file mode 100644
+index 0000000..5e74e97
 --- /dev/null
 +++ b/src/config/runtime_paths.py
 @@ -0,0 +1,28 @@
@@ -566,9 +619,10 @@ new file mode 100644
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "RegressionLab"
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
+index a2f8429..11d27f2 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -6,7 +6,6 @@
+@@ -6,7 +6,6 @@ Contains the main application window and exit confirmation dialog.
  # Standard library
  import os
  import sys
@@ -576,7 +630,7 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
  from tkinter import Tk, Toplevel, TOP, LEFT, RIGHT
  from tkinter import ttk
  from typing import Callable
-@@ -20,6 +19,7 @@
+@@ -20,6 +19,7 @@ from config import (
      __version__,
      configure_ttk_styles,
  )
@@ -607,9 +661,10 @@ diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
  
  def show_exit_confirmation(parent_menu: Tk) -> None:
 diff --git a/src/utils/logger.py b/src/utils/logger.py
+index 3681a15..5c51428 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
-@@ -22,6 +22,7 @@
+@@ -22,6 +22,7 @@ except ImportError:
  
  # Local imports
  from config import DEFAULT_LOG_FILE, DEFAULT_LOG_LEVEL, get_env
@@ -639,9 +694,10 @@ diff --git a/src/utils/logger.py b/src/utils/logger.py
          file_handler.setFormatter(file_formatter)
          root_logger.addHandler(file_handler)
 diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
+index 43267ae..98f6d75 100644
 --- a/src/utils/update_checker.py
 +++ b/src/utils/update_checker.py
-@@ -8,6 +8,7 @@
+@@ -8,6 +8,7 @@ without overwriting user data (input/, output/, .env, etc.).
  
  import re
  import subprocess
@@ -682,6 +738,7 @@ diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
      if not git_dir.exists() or not git_dir.is_dir():
 diff --git a/tests/test_frozen_paths.py b/tests/test_frozen_paths.py
 new file mode 100644
+index 0000000..9262aae
 --- /dev/null
 +++ b/tests/test_frozen_paths.py
 @@ -0,0 +1,35 @@
@@ -722,6 +779,7 @@ new file mode 100644
 +    assert not resources.exists()
 diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
 new file mode 100644
+index 0000000..785802e
 --- /dev/null
 +++ b/tests/test_frozen_restart.py
 @@ -0,0 +1,23 @@
@@ -750,6 +808,7 @@ new file mode 100644
 +    assert args[2]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
 diff --git a/tests/test_frozen_updates.py b/tests/test_frozen_updates.py
 new file mode 100644
+index 0000000..7b5160d
 --- /dev/null
 +++ b/tests/test_frozen_updates.py
 @@ -0,0 +1,25 @@
@@ -780,6 +839,7 @@ new file mode 100644
 +    assert success is False
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
+index 0000000..c562aa1
 --- /dev/null
 +++ b/tests/test_store_manifest.py
 @@ -0,0 +1,101 @@
