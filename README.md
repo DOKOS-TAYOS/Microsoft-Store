@@ -11,6 +11,10 @@ A shared catalogue and support hub for free scientific Windows applications by [
 
 The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information and support; it does not contain the application source code.
 
+## Release compliance
+
+Each Store publication or update must pass the [release license checklist](RELEASE_LICENSE_CHECKLIST.md), including inspection of the actual distributed packages.
+
 ## Support
 
 Use the [issue tracker](https://github.com/DOKOS-TAYOS/Microsoft-Store/issues/new/choose) for installation problems, bug reports and feature requests related to the Microsoft Store editions. Include the application name, version and a reproducible example. See [SUPPORT.md](SUPPORT.md) before sharing any files.
