@@ -15,11 +15,9 @@ Each command creates a new checkout under `.work/`, fetches the pinned public co
 
 The app-specific build scripts and tests are kept unchanged from the previous successful packaging candidates. The central orchestration is shared; internal build-script deduplication can follow verified parity rather than precede it.
 
-## CI activation
+## CI workflow
 
-`ci/store-build.yml` is an inactive template. Before moving it to `.github/workflows/store-build.yml`, verify the patch reconstruction for both apps, run actionlint, verify the pinned build-tool availability, and review current Actions security and billing rules. No workflow runs merely because this template is present.
-
-The proposed workflow uses standard Windows x64 hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, one app at a time, no redundant push build, and a manual application selector. Source lint, formatting, full tests and applicable type checks gate a clean build. It deliberately does not upload MSIX binaries or publish releases before the release license checklist is satisfied. It records SHA-256 digests in the run log.
+The active workflow at `.github/workflows/store-build.yml` runs for pull requests to `main` that change `apps/**`, `scripts/**`, or the workflow itself. A manual run can select one application or both. It uses standard `windows-2025` GitHub-hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, and runs the app jobs one at a time. Source lint, formatting, full tests and applicable type checks gate a clean build. The workflow does not run on branch pushes, upload MSIX binaries, or publish releases before the release license checklist is satisfied. It records SHA-256 digests in the run log.
 
 GitHub Actions' public runner compute is free for eligible standard hosted runners. Artifact storage and other billable resources are separate; keep future diagnostic artifacts short-lived and only upload reviewed redistributable contents. Do not add a private-source token to this public workflow.
 
