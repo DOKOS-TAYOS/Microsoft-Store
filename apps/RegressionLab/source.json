@@ -17,6 +17,6 @@
     "tests/test_frozen_paths.py": "9262aae890e03cbd6ea279403ff01af78b2c067c",
     "tests/test_frozen_restart.py": "785802e4cb0fc76b9d2130196d5fdd074865a7ab",
     "tests/test_frozen_updates.py": "7b5160dd2647e5673ba68a818a088ffdec3e3ac9",
-    "tests/test_store_manifest.py": "c562aa148119c16eb1c282407b6adf0e097d30e6"
+    "tests/test_store_manifest.py": "3b8e09a5b4500c29a6a5cfd8ec9564c4bcbf7bae"
   }
 }

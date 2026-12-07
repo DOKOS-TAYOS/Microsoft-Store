@@ -14,6 +14,6 @@
     "tests/frontend/test_main_menu.py": "f47bf2be4b7fd1e0f6c02253e50ba9c4bd0fee4c",
     "tests/test_frozen_paths.py": "ef48969be0bbcb9fc4683099d6321cc10770ed70",
     "tests/test_frozen_updates.py": "9899ee7cc6063fe2fa621e8aaf6040007b656438",
-    "tests/test_store_manifest.py": "ada5f5134188b4403d7de72ef85560f3ecab530c"
+    "tests/test_store_manifest.py": "1b9af8c6a5e0150d50531f67ff51f702da741fa1"
   }
 }
