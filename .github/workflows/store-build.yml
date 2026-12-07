@@ -58,6 +58,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
+          $env:TEMP = $env:RUNNER_TEMP
+          $env:TMP = $env:RUNNER_TEMP
           python -m venv .venv
           $py = '.\.venv\Scripts\python.exe'
           & $py -m pip install -e ".[dev]" pillow
@@ -76,6 +78,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
+          $env:TEMP = $env:RUNNER_TEMP
+          $env:TMP = $env:RUNNER_TEMP
           $buildEnv = Join-Path $env:RUNNER_TEMP 'store-build-venv'
           python -m venv $buildEnv
           $py = Join-Path $buildEnv 'Scripts\python.exe'
