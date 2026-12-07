@@ -7,6 +7,7 @@ on:
     paths:
       - 'apps/**'
       - 'scripts/**'
+      - 'licenses/runtime/**'
       - '.github/workflows/store-build.yml'
   workflow_dispatch:
     inputs:
@@ -94,6 +95,7 @@ jobs:
           if ('${{ matrix.app }}' -eq 'DifferentialLab') {
             & $py scripts/package_smoke.py
           }
+          $env:STORE_TCLTK_LICENSE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-tcltk-8.6.15.2'
           & $py scripts/build_store.py
           & $py scripts/build_store.py --listing-assets-only
 

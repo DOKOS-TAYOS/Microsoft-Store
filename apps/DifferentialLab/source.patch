@@ -52,10 +52,10 @@ index 39419d3..16cf598 100644
      "pyright>=1.1,<2.0",
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000..97d9f7f
+index 0000000..3cd0131
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,390 @@
+@@ -0,0 +1,419 @@
 +"""Build the Windows x64 frozen application and an unsigned Store MSIX.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -195,11 +195,45 @@ index 0000000..97d9f7f
 +        write_square_icon(source, directory / name, size)
 +
 +
++def collect_tcltk_notices(
++    tcl_root: Path,
++    fallback_root: Path | None,
++    python_version: tuple[int, ...],
++) -> list[tuple[str, Path, Path]]:
++    """Use installed notices, or the matching official CPython dependency notices."""
++    notices = []
++    for component, prefix, version_file in (
++        ("Tcl", "tcl", "init.tcl"),
++        ("Tk", "tk", "tk.tcl"),
++    ):
++        relative_root = Path("runtime") / component
++        sources = sorted(tcl_root.glob(f"{prefix}*/license.terms"))
++        for source in sources:
++            relative = source.relative_to(tcl_root)
++            notices.append((component, source, relative_root / relative))
++        if sources:
++            continue
++        if fallback_root is None or python_version != (3, 12, 10):
++            message = f"{component} license unavailable for Python {python_version}"
++            raise FileNotFoundError(message)
++        version_path = tcl_root / f"{prefix}8.6" / version_file
++        marker = rf"package require -exact {component}[ \t]+8\.6\.15"
++        content = version_path.read_text(encoding="utf-8", errors="replace")
++        lines = content.splitlines()
++        if not any(re.fullmatch(marker, line.strip()) for line in lines):
++            raise ValueError(f"{component} runtime does not match fallback 8.6.15")
++        source = fallback_root / component / "license.terms"
++        if not source.is_file():
++            raise FileNotFoundError(f"Missing official runtime notice: {source}")
++        notices.append((component, source, relative_root / "license.terms"))
++    return notices
++
++
 +def copy_notices(directory: Path) -> None:
 +    """Include project notices and collect installed dependency license files.
 +
 +    Dependency notices are deliberately over-inclusive. Runtime notices come
-+    from the exact Python installation used for this frozen build.
++    from the installation or the matching official CPython dependency release.
 +    """
 +    licenses = directory / "licenses"
 +    licenses.mkdir()
@@ -210,18 +244,13 @@ index 0000000..97d9f7f
 +    if not python_license.is_file():
 +        raise FileNotFoundError(f"CPython license is missing: {python_license}")
 +    runtime_notices = [("Python", python_license, Path("runtime") / "Python" / "LICENSE.txt")]
-+    tcl_root = runtime_root / "tcl"
-+    tcl_notices = sorted(tcl_root.glob("tcl*/license.terms"))
-+    tk_notices = sorted(tcl_root.glob("tk*/license.terms"))
-+    if not tcl_notices or not tk_notices:
-+        raise FileNotFoundError(f"Tcl/Tk runtime license terms are missing under {tcl_root}")
++    fallback = os.environ.get("STORE_TCLTK_LICENSE_DIR")
 +    runtime_notices.extend(
-+        ("Tcl", source, Path("runtime") / "Tcl" / source.relative_to(tcl_root))
-+        for source in tcl_notices
-+    )
-+    runtime_notices.extend(
-+        ("Tk", source, Path("runtime") / "Tk" / source.relative_to(tcl_root))
-+        for source in tk_notices
++        collect_tcltk_notices(
++            runtime_root / "tcl",
++            Path(fallback) if fallback else None,
++            sys.version_info[:3],
++        )
 +    )
 +    for _component, source, relative in runtime_notices:
 +        destination = licenses / relative
@@ -739,10 +768,10 @@ index 0000000..9899ee7
 +    assert success is False
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
-index 0000000..1b9af8c
+index 0000000..5676fb4
 --- /dev/null
 +++ b/tests/test_store_manifest.py
-@@ -0,0 +1,109 @@
+@@ -0,0 +1,149 @@
 +"""Platform-independent tests for Store manifest generation."""
 +
 +import importlib.util
@@ -852,3 +881,43 @@ index 0000000..1b9af8c
 +        package.writestr("AppxManifest.xml", b"")
 +    with pytest.raises(ValueError, match="Missing package entries"):
 +        build_store.validate_msix(archive, {}, "1.2.3")
++
++
++def test_tcltk_license_fallback(tmp_path: Path) -> None:
++    tcl_root = tmp_path / "tcl"
++    fallback = tmp_path / "fallback"
++    for component, prefix, script in (
++        ("Tcl", "tcl", "init.tcl"),
++        ("Tk", "tk", "tk.tcl"),
++    ):
++        installed = tcl_root / f"{prefix}8.6"
++        installed.mkdir(parents=True)
++        (installed / script).write_text(
++            f"package require -exact {component} 8.6.15\n", encoding="utf-8"
++        )
++        notice = fallback / component / "license.terms"
++        notice.parent.mkdir(parents=True)
++        notice.write_text("synthetic notice", encoding="utf-8")
++
++    notices = build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 10))
++    assert notices == [
++        ("Tcl", fallback / "Tcl/license.terms", Path("runtime/Tcl/license.terms")),
++        ("Tk", fallback / "Tk/license.terms", Path("runtime/Tk/license.terms")),
++    ]
++    with pytest.raises(FileNotFoundError, match="license unavailable"):
++        build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 11))
++    with pytest.raises(FileNotFoundError, match="license unavailable"):
++        build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 10))
++
++    (tcl_root / "tk8.6/tk.tcl").write_text(
++        "package require -exact Tk 8.6.16\n", encoding="utf-8"
++    )
++    with pytest.raises(ValueError, match="runtime does not match"):
++        build_store.collect_tcltk_notices(tcl_root, fallback, (3, 12, 10))
++
++    for prefix in ("tcl", "tk"):
++        (tcl_root / f"{prefix}8.6/license.terms").write_text(
++            "installed notice", encoding="utf-8"
++        )
++    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
++    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)
