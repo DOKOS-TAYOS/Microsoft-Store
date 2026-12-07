@@ -3,3 +3,4 @@
 *.json text eol=lf
 *.yml text eol=lf
 licenses/runtime/cpython-tcltk-8.6.15.2/**/license.terms -text
+licenses/runtime/cpython-3.12.10/**/LICENSE.txt -text

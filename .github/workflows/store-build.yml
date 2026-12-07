@@ -114,6 +114,7 @@ jobs:
             & $py scripts/package_smoke.py
           }
           $env:STORE_TCLTK_LICENSE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-tcltk-8.6.15.2'
+          $env:STORE_CPYTHON_NOTICE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-3.12.10'
           & $py scripts/build_store.py
           & $py scripts/build_store.py --listing-assets-only
 

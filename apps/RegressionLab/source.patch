@@ -76,10 +76,10 @@ index c609cf4..e3d1a0a 100644
  ruff>=0.15.22,<0.17
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000..9bb0fd9
+index 0000000..c77296c
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,454 @@
+@@ -0,0 +1,462 @@
 +"""Build the Windows x64 frozen application and an unsigned Store MSIX.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -281,6 +281,14 @@ index 0000000..9bb0fd9
 +            sys.version_info[:3],
 +        )
 +    )
++    extra_notices = os.environ.get("STORE_CPYTHON_NOTICE_DIR")
++    if not extra_notices or sys.version_info[:3] != (3, 12, 10):
++        raise ValueError("Review and supply the matching CPython runtime notices")
++    for component in ("OpenSSL", "Expat", "zlib"):
++        relative = Path(component) / "LICENSE.txt"
++        runtime_notices.append(
++            (component, Path(extra_notices) / relative, Path("runtime") / relative)
++        )
 +    for _component, source, relative in runtime_notices:
 +        destination = licenses / relative
 +        destination.parent.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@
     "CHANGELOG.md": "c2a91db7b38b2ae800353881307bb707b13bc7de",
     "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
     "pyproject.toml": "16cf59871c1e0f11d9330e83d1f8f941f7ee30fd",
-    "scripts/build_store.py": "3cd01312e4bdc0197ed3eb59bfed0384bc20a70d",
+    "scripts/build_store.py": "871dfa59b5f3510fd9d491d13a9739ebaaa523ca",
     "src/config/env.py": "a3fed0442e50ba702be89bf161707b594ea70c42",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
