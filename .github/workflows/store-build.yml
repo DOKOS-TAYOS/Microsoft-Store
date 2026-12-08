@@ -118,6 +118,18 @@ jobs:
           & $py scripts/build_store.py
           & $py scripts/build_store.py --listing-assets-only
 
+      - name: Inspect native runtime compatibility with Microsoft VCLibs
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\inspect_vclibs.py') `
+            --package $package[0].FullName `
+            --output dist/store/release-evidence/vclibs-assessment.json
+
       - name: Record candidate digest
         working-directory: .work/${{ matrix.app }}
         run: |
