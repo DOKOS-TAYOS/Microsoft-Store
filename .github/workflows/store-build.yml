@@ -130,6 +130,42 @@ jobs:
             --package $package[0].FullName `
             --output dist/store/release-evidence/vclibs-assessment.json
 
+      - name: Experimental Win32 activation with official app-local CRT
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'store/vclibs-preflight' }}
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          $evidence = (Resolve-Path dist/store/release-evidence).Path
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -property installationPath
+          if (-not $vs) { throw 'Visual Studio installation not found' }
+          $crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC') -Directory |
+            Where-Object { $_.Name -match '^\d+(\.\d+){2,3}$' } |
+            Sort-Object { [version]$_.Name } -Descending |
+            ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'x64') -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue } |
+            Select-Object -First 1
+          if (-not $crt) { throw 'Official x64 CRT REDIST directory not found' }
+          $signatures = @(Get-ChildItem -LiteralPath $crt.FullName -Filter *.dll -File | ForEach-Object {
+            $sig = Get-AuthenticodeSignature -LiteralPath $_.FullName
+            [ordered]@{ name = $_.Name; status = [string]$sig.Status; signer = $sig.SignerCertificate.Subject; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
+          })
+          $signatures | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'redist-signatures.json') -Encoding utf8
+          if (-not $signatures.Count -or @($signatures | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch 'CN=Microsoft (Corporation|Windows)(,|$)' }).Count) { throw 'REDIST signature verification failed' }
+          $makeappx = (Get-Command makeappx.exe -ErrorAction SilentlyContinue).Source
+          if (-not $makeappx) {
+            $makeappx = Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin') -Filter makeappx.exe -Recurse |
+              Where-Object { $_.FullName -match '\\x64\\makeappx\.exe$' -and $_.Directory.Parent.Name -match '^\d+(\.\d+){3}$' } |
+              Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $makeappx) { throw 'MakeAppx not found' }
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\probe_win32_runtime.py') `
+            --package $package[0].FullName --app '${{ matrix.app }}' --redist $crt.FullName `
+            --makeappx $makeappx --output (Join-Path $evidence 'win32-runtime-probe.json')
+
       - name: Record candidate digest
         working-directory: .work/${{ matrix.app }}
         run: |
