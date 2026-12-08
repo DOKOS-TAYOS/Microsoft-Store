@@ -86,3 +86,55 @@ def test_oscillator(tmp_path,kind):
     if kind=='pass': assert verify_oscillator(path)['max_abs_error']==0
     else:
         with pytest.raises(NumericalMismatch): verify_oscillator(path)
+
+
+@pytest.mark.parametrize("mode", ["ok", "unreviewed", "wrong_path", "wrong_alias", "missing_symbol"])
+def test_reviewed_dynamic_reference(tmp_path, mode):
+    from system_runtime import SCIPY_TEST_DLL, SCIPY_TEST_PATH, SCIPY_TEST_SYMBOLS
+    internal = tmp_path / "_internal"
+    internal.mkdir()
+    dll = internal / SCIPY_TEST_DLL
+    dll.write_bytes(b"old")
+    item = {"distribution": "scipy", "path": SCIPY_TEST_PATH, "aliases": [SCIPY_TEST_DLL]}
+    if mode == "wrong_path":
+        item["path"] = "scipy/something_else.py"
+    if mode == "wrong_alias":
+        item["aliases"] = [SCIPY_TEST_DLL, "ucrtbase.dll"]
+    def resolve(name, symbols):
+        assert name == SCIPY_TEST_DLL
+        assert symbols == SCIPY_TEST_SYMBOLS
+        if mode == "missing_symbol":
+            raise OSError("missing dynamic symbol")
+        return "ucrtbase.dll"
+    def run():
+        return remove_system_copies(tmp_path, MANIFEST, read_imports=lambda p,n: {},
+                                    resolve=resolve, check_loader=lambda n: [item],
+                                    review_reference=lambda item: mode != "unreviewed")
+    if mode == "ok":
+        result = run()
+        assert not dll.exists()
+        assert result["reviewed_dynamic_references"][0]["symbols"] == ["cos", "sin", "tan"]
+        assert result["resolved_on_build_host"][0]["host"] == "ucrtbase.dll"
+    else:
+        with pytest.raises((ValueError, OSError)):
+            run()
+        assert dll.exists()
+
+
+def test_exact_reference_provenance(tmp_path, monkeypatch):
+    import system_runtime as sr
+    from types import SimpleNamespace
+    source = tmp_path / "test.py"
+    source.write_bytes(b"synthetic reviewed source\n")
+    raw = source.read_bytes()
+    git_blob = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+    monkeypatch.setattr(sr, "SCIPY_TEST_BLOB", git_blob)
+    dist = SimpleNamespace(version="1.18.1", locate_file=lambda path: source)
+    monkeypatch.setattr(sr.metadata, "distribution", lambda name: dist)
+    item = {"distribution": "scipy", "path": sr.SCIPY_TEST_PATH, "aliases": [sr.SCIPY_TEST_DLL]}
+    assert sr.reviewed_test_reference(item)
+    dist.version = "1.18.2"
+    assert not sr.reviewed_test_reference(item)
+    dist.version = "1.18.1"
+    source.write_bytes(b"changed\n")
+    assert not sr.reviewed_test_reference(item)

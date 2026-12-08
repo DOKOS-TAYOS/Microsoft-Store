@@ -5,6 +5,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import os
+from importlib import metadata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Callable
@@ -114,6 +115,25 @@ def resolve_system(name: str, symbols: set[str]) -> str:
     return Path(module.value).name.lower()
 
 
+# Reviewed upstream SciPy 1.18.1 test, not a generic exception for test files.
+SCIPY_TEST_PATH = "scipy/integrate/tests/test_quadpack.py"
+SCIPY_TEST_BLOB = "af55e1af7cea85dbd54302dc612017cff1abd7bb"
+SCIPY_TEST_DLL = "api-ms-win-crt-math-l1-1-0.dll"
+SCIPY_TEST_SYMBOLS = frozenset({"sin", "cos", "tan"})
+
+
+def reviewed_test_reference(item: dict) -> bool:
+    if (item.get("distribution") != "scipy" or item.get("path") != SCIPY_TEST_PATH
+            or item.get("aliases") != [SCIPY_TEST_DLL]):
+        return False
+    dist = metadata.distribution("scipy")
+    if dist.version != "1.18.1":
+        return False
+    source = Path(dist.locate_file(SCIPY_TEST_PATH)).read_bytes().replace(b"\r\n", b"\n")
+    blob = hashlib.sha1(f"blob {len(source)}\0".encode("ascii") + source).hexdigest()
+    return blob == SCIPY_TEST_BLOB
+
+
 def remove_system_copies(
     staging: Path,
     manifest: bytes,
@@ -121,6 +141,7 @@ def remove_system_copies(
     read_imports: Callable[[Path, set[str]], dict[str, set[str]]] = imports_for,
     resolve: Callable[[str, set[str]], str] = resolve_system,
     check_loader: Callable[[set[str]], list[dict]] | None = None,
+    review_reference: Callable[[dict], bool] = reviewed_test_reference,
 ) -> dict:
     """Validate every recorded import of removed DLLs before changing staging."""
     minimum = desktop_minimum(manifest)
@@ -130,11 +151,20 @@ def remove_system_copies(
         if path.parent != staging / "_internal" or path.name.lower() not in SYSTEM_NAMES:
             raise ValueError(f"Unexpected system runtime copy: {path.relative_to(staging)}")
     names = {p.name.lower() for p in copies}
+    requirements: dict[str, set[str]] = {name: set() for name in names}
+    reviewed_dynamic = []
     if check_loader is not None and names:
         references = check_loader(names)
-        if any(item.get("aliases") for item in references):
-            raise ValueError(f"Wheel loader references excluded system files: {references}")
-    requirements: dict[str, set[str]] = {name: set() for name in names}
+        for item in references:
+            if not item.get("aliases"):
+                continue
+            if (item.get("distribution") != "scipy" or item.get("path") != SCIPY_TEST_PATH
+                    or item.get("aliases") != [SCIPY_TEST_DLL]
+                    or SCIPY_TEST_DLL not in names or not review_reference(item)):
+                raise ValueError(f"Wheel loader references excluded system files: {item}")
+            requirements[SCIPY_TEST_DLL].update(SCIPY_TEST_SYMBOLS)
+            reviewed_dynamic.append({**item, "upstream_git_blob": SCIPY_TEST_BLOB,
+                                     "symbols": sorted(SCIPY_TEST_SYMBOLS)})
     for path in native:
         if path not in copies:
             for name, symbols in read_imports(path, names).items():
@@ -146,4 +176,5 @@ def remove_system_copies(
     for path in copies:
         path.unlink()
     return {"minimum_windows": minimum, "removed": removed, "resolved_on_build_host": resolved,
+            "reviewed_dynamic_references": reviewed_dynamic,
             "limitation": "Static normal/delay imports checked on build host only; not a clean Windows 10 test or exhaustive dynamic loader proof."}
