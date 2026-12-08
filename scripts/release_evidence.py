@@ -19,6 +19,8 @@ from typing import Any
 
 import tomllib
 
+from runtime_review import runtime_scope
+
 APPS = ("RegressionLab", "DifferentialLab")
 APP_DISTRIBUTIONS = {
     "RegressionLab": "regressionlab",
@@ -414,6 +416,7 @@ def retain_license_review(
         ),
         "license_files": [packaged[path] for path in notice_paths],
         "native_files": [packaged[path] for path in native_paths],
+        "runtime_review": runtime_scope(package, output, ROOT),
     }
     fingerprint = hashlib.sha256(
         json.dumps(scope, sort_keys=True, separators=(",", ":")).encode("utf-8")

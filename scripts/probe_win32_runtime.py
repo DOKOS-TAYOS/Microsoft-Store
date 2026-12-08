@@ -17,6 +17,7 @@ from typing import Any
 
 import pefile
 from inspect_vclibs import canonical, inspect_pe, wheel_loader_references
+from runtime_review import NOTICE, modification_notice
 
 FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -230,6 +231,11 @@ def main() -> None:
                 manifest = change_manifest(archive.read("AppxManifest.xml"))
             (staging / "AppxManifest.xml").write_bytes(manifest)
             report.update(normalize(staging, args.redist))
+            notice = staging / NOTICE
+            notice.parent.mkdir(parents=True, exist_ok=True)
+            if notice.exists():
+                raise ValueError("Unexpected existing binary modification notice")
+            notice.write_bytes(modification_notice(report))
             candidate = Path(temp) / "candidate.msix"
             subprocess.run([str(args.makeappx), "pack", "/d", str(staging), "/p", str(candidate)], check=True)
             with zipfile.ZipFile(candidate) as archive:

@@ -130,8 +130,7 @@ jobs:
             --package $package[0].FullName `
             --output dist/store/release-evidence/vclibs-assessment.json
 
-      - name: Experimental Win32 activation with official app-local CRT
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'store/vclibs-preflight' }}
+      - name: Normalize Win32 package with official app-local CRT
         working-directory: .work/${{ matrix.app }}
         run: |
           $ErrorActionPreference = 'Stop'
@@ -226,6 +225,9 @@ jobs:
           if ($report.msix_test.status -ne 'passed' -or $report.msix_test.responsive_window.responsive -ne $true -or $report.msix_test.wack.status -ne 'report-generated') {
             throw 'Candidate delivery requires successful installation, a responsive main window and a WACK report.'
           }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\runtime_review.py') --wack 'dist/store/release-evidence/${{ matrix.app }}-wack-report.xml'
+          if ($LASTEXITCODE -ne 0) { throw 'Mandatory WACK gate failed' }
           $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
           if ($package.Count -ne 1 -or (Get-FileHash -Algorithm SHA256 $package[0].FullName).Hash -ne $report.package.sha256) {
             throw 'The unsigned candidate differs from the release evidence.'

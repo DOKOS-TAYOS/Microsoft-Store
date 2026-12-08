@@ -21,6 +21,12 @@ The active workflow at `.github/workflows/store-build.yml` runs for pull request
 
 GitHub Actions' public runner compute is free for eligible standard hosted runners. Artifact storage and other billable resources are separate; keep future diagnostic artifacts short-lived and only upload reviewed redistributable contents. Do not add a private-source token to this public workflow.
 
+## Win32 app-local runtime
+
+The two current recipes use the explicit `win32App` / `mediumIL` manifest and original x64 Microsoft REDIST binaries from the stable Visual Studio installation. The same normalization runs in pull requests and manual builds. It rejects older or incompatible runtime files, invalid signing identities, signed consumer modifications and unresolved loader aliases; it records original and modified PE hashes and keeps historical wheel RECORD metadata. Upstream license notices and `licenses/THIRD_PARTY_BINARY_MODIFICATIONS.txt` must be included in the MSIX. The fingerprint additionally binds the actual manifest, the runtime/signature inventory, modifications and packaging scripts. A changed recipe or runtime requires a new review. WACK must report no mandatory failures before delivery; warnings and optional results still require review.
+
+This is a technical packaging recipe, not a grant of redistribution rights. Before approving a fingerprint, the developer must establish their Visual Studio redistribution entitlement, confirm applicable Store requirements for this activation model, review third-party modifications and any source availability obligations, and satisfy the functional and privacy gates. Do not treat successful installation or the Win32 manifest as certification or a proven exemption from the Desktop Bridge framework guidance. See [RELEASE_LICENSE_CHECKLIST.md](RELEASE_LICENSE_CHECKLIST.md).
+
 ## Retrieve a reviewed Store candidate
 
 1. Download the evidence artifact from a successful run. Review `license-texts.zip`, `license-review.json`, the SBOM, native inventory, installation results and WACK report against [RELEASE_LICENSE_CHECKLIST.md](RELEASE_LICENSE_CHECKLIST.md). Resolve any source availability, attribution, native redistribution and other applicable obligations before proceeding. The fingerprint is an input consistency check, not an automated legal determination.
