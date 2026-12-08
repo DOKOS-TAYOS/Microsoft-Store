@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import hashlib
 import json
 import shutil
@@ -84,6 +86,31 @@ def change_manifest(data: bytes) -> bytes:
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
+def record_aliases(path: Path, data: bytes, old: list[Path], aliases: dict[str, str]) -> list[str]:
+    """Recognize original wheel inventory rows, not executable loader references."""
+    if path.name != "RECORD" or not path.parent.name.endswith(".dist-info"):
+        raise ValueError(f"Not wheel inventory metadata: {path}")
+    distribution = path.parent.name.split("-", 1)[0].casefold()
+    known = {p.relative_to(path.parent.parent).as_posix().casefold()
+             for p in old if p.is_relative_to(path.parent.parent)
+             and p.parent.name.casefold() == distribution + ".libs"
+             and p.name.lower() in aliases}
+    matches = []
+    if b"\0" in data:
+        raise ValueError(f"Unexpected binary data in RECORD: {path}")
+    for row in csv.reader(io.StringIO(data.decode("utf-8"), newline=""), strict=True):
+        if len(row) != 3:
+            raise ValueError(f"Invalid RECORD row: {path}")
+        if not any(a in field.casefold() for a in aliases for field in row):
+            continue
+        if row[0].casefold() not in known or any(a in field.casefold() for a in aliases for field in row[1:]):
+            raise ValueError(f"Unrecognized CRT alias in RECORD: {path}: {row[0]}")
+        matches.append(row[0])
+    if not matches:
+        raise ValueError(f"Unrecognized alias encoding in RECORD: {path}")
+    return sorted(matches)
+
+
 def normalize(frozen: Path, redist: Path) -> dict[str, Any]:
     native = sorted(p for p in frozen.rglob("*") if p.is_file() and p.suffix.lower() in NATIVE)
     old = [p for p in native if canonical(p.name)]
@@ -137,14 +164,29 @@ def normalize(frozen: Path, redist: Path) -> dict[str, Any]:
         missing = symbols - set(chosen[name][1]["exports"])
         if missing:
             raise ValueError(f"Missing REDIST exports for {name}: {sorted(missing)}")
-    # Reject any alias outside edited import descriptors (including uncompressed loader data).
+    # Preserve original wheel RECORD metadata as historical provenance only. It is
+    # not an inventory of the frozen application; package hashes are recorded separately.
     encodings = [a.encode(enc) for a in aliases for enc in ("ascii", "utf-16le")]
-    for path in frozen.rglob("*"):
+    historical_records = []
+    unresolved = []
+    for path in sorted(frozen.rglob("*")):
         if not path.is_file() or path in old:
             continue
         data = edits[path] if path in edits else path.read_bytes()
-        if any(a in data.lower() for a in encodings):
-            raise ValueError(f"Unresolved CRT alias: {path}")
+        if not any(a in data.lower() for a in encodings):
+            continue
+        if path.name == "RECORD" and path.parent.parent == frozen / "_internal" and path.parent.name.endswith(".dist-info"):
+            try:
+                rows = record_aliases(path, data, old, aliases)
+                historical_records.append({"path": path.relative_to(frozen).as_posix(),
+                                           "sha256": digest(data), "original_alias_rows": rows})
+                continue
+            except (ValueError, csv.Error) as exc:
+                unresolved.append(str(exc))
+                continue
+        unresolved.append(path.relative_to(frozen).as_posix())
+    if unresolved:
+        raise ValueError(f"Unresolved CRT aliases: {unresolved}")
     for path, data in edits.items():
         path.write_bytes(data)
     for path in old:
@@ -159,7 +201,8 @@ def normalize(frozen: Path, redist: Path) -> dict[str, Any]:
             raise ValueError(f"REDIST bytes changed: {target}")
         runtime.append({"name": source.name, "sha256": digest(data), "version": info["version"], "source": str(source)})
     return {"aliases": aliases, "edited_consumers": changes, "runtime": runtime,
-            "previous_versions": original_versions, "loader_references": references}
+            "previous_versions": original_versions, "loader_references": references,
+            "historical_wheel_records": historical_records}
 
 
 def main() -> None:
