@@ -1,0 +1,99 @@
+name: Temporary VCLibs framework probe
+on:
+  push:
+    branches: [store/vclibs-framework-probe]
+    paths: ['.github/workflows/vclibs-framework-probe.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: d9a51e6ff6bc4a5399df5d491252be38c425486e
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47953468087
+          github-token: ${{ github.token }}
+          pattern: '*-release-evidence-47953468087'
+          path: preflight
+      - name: Fetch current WinGet framework and compare
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install pefile==2024.8.26
+          New-Item -ItemType Directory -Force probe, frameworks | Out-Null
+          try {
+            $release = Invoke-RestMethod 'https://api.github.com/repos/microsoft/winget-cli/releases/tags/v1.29.380' -TimeoutSec 30
+            $asset = @($release.assets | Where-Object name -eq 'DesktopAppInstaller_Dependencies.zip')
+            if ($asset.Count -ne 1) { throw 'Expected one official dependency archive' }
+            $archive = Join-Path $env:RUNNER_TEMP 'winget-dependencies.zip'
+            Invoke-WebRequest $asset[0].browser_download_url -OutFile $archive -TimeoutSec 120
+            if ($asset[0].digest -and ('sha256:' + (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()) -ne $asset[0].digest) { throw 'Release asset digest mismatch' }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+            try {
+              $entries = @($zip.Entries | Where-Object { $_.FullName -match '(?i)^x64[/\\]Microsoft\.VCLibs\.140\.00\.UWPDesktop.*\.appx$' })
+              if ($entries.Count -ne 1) { throw 'Expected one x64 Desktop framework' }
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($entries[0], (Join-Path $PWD 'frameworks/winget.appx'), $true)
+            } finally { $zip.Dispose() }
+          } catch { $_.Exception.Message | Set-Content probe/winget-error.txt }
+          @'
+          import json, sys, os
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from inspect_vclibs import inspect_framework, compare
+          reports = {p.parent.name.split('-release-evidence-')[0]: json.loads(p.read_text(encoding='utf-8')) for p in Path('preflight').rglob('vclibs-assessment.json')}
+          assert set(reports) == {'RegressionLab', 'DifferentialLab'}, reports.keys()
+          sdk = Path(os.environ['ProgramFiles(x86)']) / 'Microsoft SDKs/Windows Kits/10/ExtensionSDKs/Microsoft.VCLibs.Desktop/14.0'
+          candidates = list(Path('frameworks').glob('*.appx')) + list(sdk.glob('**/Retail/x64/*.appx'))
+          result = {'candidates': [], 'errors': []}
+          for p in candidates:
+              try:
+                  framework = inspect_framework(p.read_bytes(), str(p))
+                  checks = {app: compare(r['runtime_files'], r['consumers'], framework) for app, r in reports.items()}
+                  result['candidates'].append({'path': str(p), 'identity': framework['identity'], 'sha256': framework['sha256'], 'checks': checks})
+              except Exception as exc:
+                  result['errors'].append({'path': str(p), 'error': str(exc)})
+          result['compatible'] = any(all(c['all_imports_resolved'] and c['all_copies_not_older'] for c in f['checks'].values()) for f in result['candidates'])
+          Path('probe/current.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
+          print('Framework candidates:', [(x['identity']['Version'], {a: (v['all_imports_resolved'], v['all_copies_not_older']) for a, v in x['checks'].items()}) for x in result['candidates']])
+          '@ | Set-Content -Encoding utf8 probe_framework.py
+          python probe_framework.py
+          Copy-Item probe/current.json probe/before-install.json
+      - name: Inspect official latest UWP tools component if needed
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((Get-Content probe/current.json -Raw | ConvertFrom-Json).compatible) { 'Compatible candidate already found' | Set-Content probe/vs-status.txt; exit 0 }
+          $installer = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer'
+          $vswhere = Join-Path $installer 'vswhere.exe'
+          $component = 'Microsoft.VisualStudio.ComponentGroup.UWP.VC'
+          $vs = & $vswhere -latest -products '*' -version '[18.0,19.0)' -property installationPath
+          if (-not $vs) { 'VS 2026 not found' | Set-Content probe/vs-status.txt; exit 0 }
+          $installed = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires $component -property installationPath
+          if ($installed) { 'Latest UWP component already present' | Set-Content probe/vs-status.txt; exit 0 }
+          $setup = Join-Path $installer 'setup.exe'
+          $arguments = @('modify', '--installPath', ('"' + $vs + '"'), '--add', $component, '--quiet', '--norestart')
+          $p = Start-Process -FilePath $setup -ArgumentList $arguments -PassThru
+          if (-not $p.WaitForExit(600000)) { 'Installer timed out on disposable runner' | Set-Content probe/vs-status.txt; Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; exit 0 }
+          ('Installer exit: ' + $p.ExitCode) | Set-Content probe/vs-status.txt
+          & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires $component -property installationPath | Add-Content probe/vs-status.txt
+          python probe_framework.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vclibs-framework-probe
+          path: probe/
+          retention-days: 7
+          if-no-files-found: warn
