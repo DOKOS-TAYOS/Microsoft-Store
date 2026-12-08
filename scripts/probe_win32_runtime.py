@@ -18,6 +18,7 @@ from typing import Any
 import pefile
 from inspect_vclibs import canonical, inspect_pe, wheel_loader_references
 from runtime_review import NOTICE, modification_notice
+from system_runtime import remove_system_copies
 
 FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -231,6 +232,9 @@ def main() -> None:
                 manifest = change_manifest(archive.read("AppxManifest.xml"))
             (staging / "AppxManifest.xml").write_bytes(manifest)
             report.update(normalize(staging, args.redist))
+            report["system_runtime"] = remove_system_copies(
+                staging, manifest, check_loader=wheel_loader_references
+            )
             notice = staging / NOTICE
             notice.parent.mkdir(parents=True, exist_ok=True)
             if notice.exists():

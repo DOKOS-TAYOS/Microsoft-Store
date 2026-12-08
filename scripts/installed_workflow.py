@@ -1,0 +1,295 @@
+"""Bounded installed-package GUI acceptance on the disposable Windows runner."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import ctypes as C
+import ctypes.wintypes as W
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+
+class Unverified(RuntimeError):
+    """The automated interaction could not establish the requested evidence."""
+
+
+class NumericalMismatch(ValueError):
+    """The actual result differs from the independent numerical oracle."""
+
+
+NUM = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+
+
+def verify_linear(log: str) -> dict:
+    matches = re.findall(r"\by\s*=\s*(" + NUM + r")\s*x\s*\+\s*(" + NUM + r")", log)
+    if not matches:
+        raise Unverified("No completed linear equation in the new application log")
+    slope, intercept = map(float, matches[-1])
+    if not all(math.isfinite(x) for x in (slope, intercept)) or abs(slope - 2) > 1e-5 or abs(intercept - 3) > 1e-5:
+        raise NumericalMismatch(f"Expected y=2x+3; got slope={slope}, intercept={intercept}")
+    return {"slope": slope, "intercept": intercept}
+
+
+def verify_oscillator(path: Path) -> dict:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames not in (["x", "f"], ["x", "f0"], ["x", "f0", "f1"]):
+            raise Unverified(f"Unexpected scalar solution columns: {reader.fieldnames}")
+        rows = [(float(row["x"]), float(row[reader.fieldnames[1]])) for row in reader]
+    if len(rows) != 1000 or not all(math.isfinite(x) and math.isfinite(y) for x, y in rows):
+        raise NumericalMismatch("Expected 1000 finite solution samples")
+    if abs(rows[0][0]) > 1e-8 or abs(rows[-1][0] - 20) > 1e-8 or any(a[0] >= b[0] for a, b in zip(rows, rows[1:])):
+        raise NumericalMismatch("Unexpected oscillator domain")
+    error = max(abs(y - math.cos(x)) for x, y in rows)
+    if error > 0.002:
+        raise NumericalMismatch(f"Oscillator maximum error {error:.8g} exceeds 0.002")
+    return {"points": len(rows), "max_abs_error": error, "first_y": rows[0][1], "last_y": rows[-1][1]}
+
+
+class Desktop:
+    def __init__(self, pid: int):
+        self.pid = pid
+        self.u = C.WinDLL("user32", use_last_error=True)
+        self.u.GetForegroundWindow.restype = W.HWND
+        self.u.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
+        self.u.GetWindowThreadProcessId.restype = W.DWORD
+        self.u.GetWindowTextW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
+        self.u.GetWindowRect.argtypes = [W.HWND, C.POINTER(W.RECT)]
+        self.u.SetForegroundWindow.argtypes = [W.HWND]
+        self.u.IsWindowVisible.argtypes = [W.HWND]
+        self.u.GetClassNameW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
+        self.u.PostMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
+        self.u.keybd_event.argtypes = [W.BYTE, W.BYTE, W.DWORD, W.WPARAM]
+        self.callback = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+        self.u.EnumWindows.argtypes = [self.callback, W.LPARAM]
+        self.u.EnumChildWindows.argtypes = [W.HWND, self.callback, W.LPARAM]
+        self.steps: list[str] = []
+
+    def title(self, hwnd: int) -> str:
+        value = C.create_unicode_buffer(2048)
+        self.u.GetWindowTextW(hwnd, value, len(value))
+        return value.value
+
+    def windows(self) -> list[tuple[int, str]]:
+        result = []
+        @self.callback
+        def visit(hwnd, _):
+            owner = W.DWORD()
+            self.u.GetWindowThreadProcessId(hwnd, C.byref(owner))
+            if owner.value == self.pid and self.u.IsWindowVisible(hwnd):
+                result.append((hwnd, self.title(hwnd)))
+            return True
+        self.u.EnumWindows(visit, 0)
+        return result
+
+    def wait(self, titles: set[str], seconds: int = 35) -> int:
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            matches = [(h, t) for h, t in self.windows() if t in titles]
+            if len(matches) == 1:
+                self.steps.append(matches[0][1])
+                return matches[0][0]
+            time.sleep(0.25)
+        raise Unverified(f"Expected {sorted(titles)}; visible windows: {[t for _, t in self.windows()]}")
+
+    def activate(self, hwnd: int) -> None:
+        if self.u.GetForegroundWindow() != hwnd:
+            self.u.SetForegroundWindow(hwnd)
+            time.sleep(0.25)
+        if self.u.GetForegroundWindow() != hwnd or hwnd not in {h for h, _ in self.windows()}:
+            raise Unverified("Could not establish foreground of the expected application window")
+
+    def key(self, hwnd: int, vk: int, modifier: int = 0) -> None:
+        self.activate(hwnd)
+        if modifier:
+            self.u.keybd_event(modifier, 0, 0, 0)
+        try:
+            self.u.keybd_event(vk, 0, 0, 0)
+            self.u.keybd_event(vk, 0, 2, 0)
+        finally:
+            if modifier:
+                self.u.keybd_event(modifier, 0, 2, 0)
+        time.sleep(0.3)
+
+    def text(self, hwnd: int, value: str) -> None:
+        # Unicode input avoids dependence on the Windows keyboard layout.
+        self.activate(hwnd)
+        class Keyboard(C.Structure):
+            _fields_ = [("vk", W.WORD), ("scan", W.WORD), ("flags", W.DWORD), ("time", W.DWORD), ("extra", W.WPARAM)]
+        class Mouse(C.Structure):
+            _fields_ = [("x", W.LONG), ("y", W.LONG), ("data", W.DWORD), ("flags", W.DWORD), ("time", W.DWORD), ("extra", W.WPARAM)]
+        class InputUnion(C.Union):
+            _fields_ = [("key", Keyboard), ("mouse", Mouse)]
+        class Input(C.Structure):
+            _anonymous_ = ("data",)
+            _fields_ = [("kind", W.DWORD), ("data", InputUnion)]
+        raw = value.encode("utf-16-le")
+        units = [int.from_bytes(raw[i:i + 2], "little") for i in range(0, len(raw), 2)]
+        events = (Input * (2 * len(units)))()
+        for i, unit in enumerate(units):
+            events[2*i].kind = events[2*i+1].kind = 1
+            events[2*i].key = Keyboard(0, unit, 4, 0, 0)
+            events[2*i+1].key = Keyboard(0, unit, 6, 0, 0)
+        self.u.SendInput.argtypes = [W.UINT, C.POINTER(Input), C.c_int]
+        self.u.SendInput.restype = W.UINT
+        if self.u.SendInput(len(events), events, C.sizeof(Input)) != len(events):
+            raise Unverified("Unicode keyboard injection was not accepted")
+        time.sleep(0.4)
+
+    def choose_no(self, hwnd: int) -> None:
+        buttons = []
+        @self.callback
+        def visit(child, _):
+            name = C.create_unicode_buffer(256)
+            self.u.GetClassNameW(child, name, len(name))
+            if name.value == "Button" and self.title(child).replace("&", "").casefold() in {"no", "nein"}:
+                buttons.append(child)
+            return True
+        self.u.EnumChildWindows(hwnd, visit, 0)
+        self.activate(hwnd)
+        if len(buttons) != 1 or not self.u.PostMessageW(buttons[0], 0x00F5, 0, 0):
+            raise Unverified("Native No button could not be selected uniquely")
+
+    def file_dialog(self, hwnd: int, path: Path) -> None:
+        self.key(hwnd, ord("N"), 0x12)  # Alt+N: standard English filename field
+        self.key(hwnd, ord("A"), 0x11)
+        self.text(hwnd, str(path))
+        self.key(hwnd, 13)
+
+    def screenshot(self, hwnd: int, path: Path) -> None:
+        from PIL import ImageGrab
+        self.activate(hwnd)
+        rect = W.RECT()
+        if not self.u.GetWindowRect(hwnd, C.byref(rect)):
+            raise Unverified("Could not locate result window")
+        ImageGrab.grab(bbox=(rect.left, rect.top, rect.right, rect.bottom)).save(path)
+
+
+def observed_process(pid: int, install: Path) -> dict:
+    """Record actual module paths and one process-specific TCP/UDP snapshot."""
+    command = f'''$ErrorActionPreference='Stop'; $p=Get-Process -Id {pid};
+    $mods=@(); $me=$null; $net=$null; $ne=$null;
+    try {{ $mods=@($p.Modules | ForEach-Object {{ [ordered]@{{ name=$_.ModuleName; path=$_.FileName }} }}) }} catch {{ $me=$_.Exception.Message }};
+    try {{ $net=[ordered]@{{ tcp=@(Get-NetTCPConnection -ErrorAction Stop | Where-Object OwningProcess -eq {pid} | ForEach-Object {{ [string]$_.State }}); udp_count=@(Get-NetUDPEndpoint -ErrorAction Stop | Where-Object OwningProcess -eq {pid}).Count }} }} catch {{ $ne=$_.Exception.Message }};
+    [ordered]@{{ path=$p.Path; modules=$mods; module_error=$me; network=$net; network_error=$ne }} | ConvertTo-Json -Depth 6 -Compress'''
+    try:
+        output = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", command], capture_output=True, text=True, timeout=30, check=True, creationflags=0x08000000)
+        record = json.loads(output.stdout)
+        record["from_installed_package"] = bool(record["path"]) and Path(record["path"]).resolve().is_relative_to(install.resolve())
+        for item in record["modules"]:
+            path = Path(item["path"])
+            if path.resolve().is_relative_to(install.resolve()):
+                item["package_relative_path"] = path.resolve().relative_to(install.resolve()).as_posix()
+                if re.fullmatch(r"(?:msvcp140|vcruntime140|concrt140|vcomp140|vccorlib140)(?:_[a-z0-9_]+)?\.dll", item["name"], re.I):
+                    item["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        return record
+    except Exception as exc:
+        return {"observation_error": str(exc)}
+
+
+def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path, report: dict) -> None:
+    logs = [(p / "regressionlab.log", (p / "regressionlab.log").stat().st_size) for p in app_roots if (p / "regressionlab.log").is_file()]
+    fixture = temp / "linear.csv"
+    fixture.write_text("x,y,uy\n" + "".join(f"{x},{2*x+3},0.1\n" for x in range(1, 8)), encoding="ascii")
+    equation = desktop.wait({"Tipo de ecuación", "Equation type", "Gleichungstyp"})
+    desktop.key(equation, 13)
+    loop = desktop.wait({"Ajuste normal", "Normal fitting", "Normale Anpassung"})
+    desktop.choose_no(loop)
+    upload = desktop.wait({"Subir archivo de datos", "Upload data file", "Datendatei hochladen"})
+    desktop.file_dialog(upload, fixture)
+    variables = desktop.wait({"Datos", "Data", "Daten"})
+    name = "store_acceptance_linear"
+    desktop.text(variables, name)
+    desktop.key(variables, 13)
+    result = desktop.wait({name}, seconds=60)
+    desktop.screenshot(result, output / "RegressionLab-functional.png")
+    current = "\n".join(path.read_bytes()[offset:].decode("utf-8", errors="replace") for path, offset in logs if path.is_file())
+    report["numerics"] = verify_linear(current)
+    plots = [p for root in app_roots for p in (root / "output").glob(f"*{name}*") if p.is_file()]
+    if not plots:
+        raise Unverified("No generated plot found in the default writable output directory")
+    report["plots"] = [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in plots]
+    report["plot_found"] = True
+    if re.search(r"\b(?:ERROR|CRITICAL)\b", current):
+        raise NumericalMismatch("Error or critical record in the new fitting log")
+
+
+def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> None:
+    equation = desktop.wait({"Choose an Equation"})
+    # Source sets focus to category list, preceded by the search entry and followed by equation list.
+    desktop.key(equation, 9, 0x10)
+    desktop.text(equation, "Simple Harmonic Oscillator")
+    desktop.key(equation, 9)
+    desktop.key(equation, 9)
+    desktop.key(equation, 13)
+    config = desktop.wait({"Solve - Simple Harmonic Oscillator"})
+    desktop.key(config, 13)  # source explicitly focuses Solve
+    result = desktop.wait({"Results — Simple Harmonic Oscillator"}, seconds=90)
+    desktop.screenshot(result, output / "DifferentialLab-functional.png")
+    desktop.key(result, 0x25)
+    desktop.key(result, 0x25)
+    desktop.key(result, 13)  # Close -> Export JSON -> Export CSV
+    save = desktop.wait({"Save As", "Guardar como", "Speichern unter"})
+    destination = temp / "oscillator.csv"
+    desktop.file_dialog(save, destination)
+    desktop.wait({"Export saved"})
+    if not destination.is_file():
+        raise Unverified("CSV export did not create the requested file")
+    report["numerics"] = verify_oscillator(destination)
+    report["csv_sha256"] = hashlib.sha256(destination.read_bytes()).hexdigest()
+    (output / "oscillator-export.json").write_text(json.dumps({"csv": destination.read_text(encoding="utf-8-sig"), **report["numerics"]}, indent=2), encoding="utf-8")
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--app", choices=("RegressionLab", "DifferentialLab"), required=True)
+    p.add_argument("--pid", type=int, required=True)
+    p.add_argument("--install-location", type=Path, required=True)
+    p.add_argument("--family", required=True)
+    p.add_argument("--output", type=Path, required=True)
+    a = p.parse_args()
+    report = {"app": a.app, "status": "not-verified", "observations": [], "limitations": "GUI navigation assumes pinned focus order and English native file dialog accelerators. Process TCP/UDP snapshots are not exhaustive network tracing or clean-device evidence."}
+    desktop = None
+    try:
+        desktop = Desktop(a.pid)
+        before = observed_process(a.pid, a.install_location)
+        report["observations"].append(before)
+        if not before.get("from_installed_package"):
+            raise Unverified("Could not verify the process was started from the installed MSIX")
+        main_windows = [(h, t) for h, t in desktop.windows() if t.startswith(a.app)]
+        if len(main_windows) != 1:
+            raise Unverified("Main window could not be identified uniquely")
+        desktop.key(main_windows[0][0], 13)
+        local = Path(os.environ["LOCALAPPDATA"])
+        roots = [local / a.app, local / "Packages" / a.family / "LocalCache" / "Local" / a.app]
+        with tempfile.TemporaryDirectory(prefix="store-acceptance-") as temp:
+            if a.app == "RegressionLab":
+                regression(desktop, roots, Path(temp), a.output, report)
+            else:
+                differential(desktop, Path(temp), a.output, report)
+        report["status"] = "passed"
+    except NumericalMismatch as exc:
+        report.update(status="failed", reason=str(exc))
+    except Exception as exc:
+        report.update(status="not-verified", reason=str(exc))
+    finally:
+        report["observations"].append(observed_process(a.pid, a.install_location))
+        if desktop is not None:
+            report["steps"] = desktop.steps
+            report["visible_titles"] = [t for _, t in desktop.windows()]
+        (a.output / "installed-workflow.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Installed scientific workflow: {report['status']}: {report.get('reason', '')}")
+    if report["status"] == "failed":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

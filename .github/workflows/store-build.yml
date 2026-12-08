@@ -92,6 +92,13 @@ jobs:
             & $py -m pytest
           }
 
+      - name: Validate central runtime and numerical oracles
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = Join-Path $env:GITHUB_WORKSPACE '.work/${{ matrix.app }}/.venv/Scripts/python.exe'
+          & $py -m pytest -q scripts/tests/test_runtime_and_workflow.py
+
       - name: Build unsigned candidate in clean environment
         working-directory: .work/${{ matrix.app }}
         run: |

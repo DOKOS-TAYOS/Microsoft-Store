@@ -857,7 +857,12 @@ def create_release_report(
         "runner_capabilities": runner_capabilities(msix_test),
         "limitations": [
             "Startup evidence does not establish application feature correctness.",
-            "No synthetic-data numerical GUI workflow is automated; only startup and main-window responsiveness are checked.",
+            *(
+                ["Installed numerical GUI acceptance did not complete; review installed-workflow.json and perform the remaining manual tests."]
+                if not msix_test or msix_test.get("functional_workflow", {}).get("status") != "passed"
+                else ["Installed synthetic numerical smoke passed; clean consumer-device and remaining GUI workflows still need acceptance."]
+            ),
+            "Process network snapshots do not establish absence of network transmission.",
             "An unavailable interactive desktop prevents main-window responsiveness and screenshot checks.",
             *(
                 ["MSIX installation was unsupported on this runner."]

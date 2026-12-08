@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from system_runtime import SYSTEM_NAMES
+
 NOTICE = "licenses/THIRD_PARTY_BINARY_MODIFICATIONS.txt"
 INPUTS = (
     ".github/workflows/store-build.yml",
@@ -18,6 +20,8 @@ INPUTS = (
     "scripts/runtime_review.py",
     "scripts/release_evidence.py",
     "scripts/test_msix_install.ps1",
+    "scripts/system_runtime.py",
+    "scripts/installed_workflow.py",
 )
 
 
@@ -53,6 +57,15 @@ def runtime_scope(package: dict[str, Any], output: Path, root: Path) -> dict[str
     if report["status"] != "built-experimental-only" or report["candidate_sha256"] != package["sha256"]:
         raise ValueError("Runtime report does not match final MSIX")
     files = {item["path"]: item for item in package["files"]}
+    system = report["system_runtime"]
+    removed = [item["path"] for item in system["removed"]]
+    if len(removed) != len(set(removed)) or any(
+            path != f"_internal/{Path(path).name}" or Path(path).name.lower() not in SYSTEM_NAMES
+            for path in removed):
+        raise ValueError("Invalid removed system-runtime inventory")
+    if any(Path(path).name.lower() == "ucrtbase.dll" or Path(path).name.lower().startswith("api-ms-win-")
+           for path in files):
+        raise ValueError("Unexpected bundled Windows system runtime")
     notice_hash = hashlib.sha256(modification_notice(report)).hexdigest()
     if files[NOTICE]["sha256"] != notice_hash:
         raise ValueError("Missing or inconsistent binary modification notice")
@@ -81,6 +94,7 @@ def runtime_scope(package: dict[str, Any], output: Path, root: Path) -> dict[str
         "runtime": sorted(runtime, key=lambda x: x["name"]),
         "modified_consumers": sorted(report["edited_consumers"], key=lambda x: x["path"]),
         "original_wheel_records": sorted(report["historical_wheel_records"], key=lambda x: x["path"]),
+        "system_runtime_policy": {"minimum_windows": system["minimum_windows"], "removed_paths": sorted(removed)},
     }
 
 
