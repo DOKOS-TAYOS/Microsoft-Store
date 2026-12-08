@@ -154,7 +154,7 @@ jobs:
             [ordered]@{ name = $_.Name; status = [string]$sig.Status; signer = $sig.SignerCertificate.Subject; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
           })
           $signatures | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'redist-signatures.json') -Encoding utf8
-          if (-not $signatures.Count -or @($signatures | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch 'CN=Microsoft (Corporation|Windows)(,|$)' }).Count) { throw 'REDIST signature verification failed' }
+          if (-not $signatures.Count -or @($signatures | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch '^CN=Microsoft (Corporation|Windows|Windows Software Compatibility Publisher)(,|$)' -or $_.signer -notmatch '(?:^|, )O=Microsoft Corporation(?:,|$)' }).Count) { throw 'REDIST signature verification failed' }
           $makeappx = (Get-Command makeappx.exe -ErrorAction SilentlyContinue).Source
           if (-not $makeappx) {
             $makeappx = Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin') -Filter makeappx.exe -Recurse |
