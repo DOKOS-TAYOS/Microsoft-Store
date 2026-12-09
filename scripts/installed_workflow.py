@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from typing import Callable
 
 
 class Unverified(RuntimeError):
@@ -54,6 +55,16 @@ def verify_oscillator(path: Path) -> dict:
     return {"points": len(rows), "max_abs_error": error, "first_y": rows[0][1], "last_y": rows[-1][1]}
 
 
+def select_window(
+    matches: list[tuple[int, str]], foreground: int | None
+) -> tuple[int, str] | None:
+    """Use a unique eligible window or the matching foreground window, never enumeration order."""
+    if len(matches) == 1:
+        return matches[0]
+    active = [item for item in matches if item[0] == foreground]
+    return active[0] if len(active) == 1 else None
+
+
 class Desktop:
     def __init__(self, pid: int):
         self.pid = pid
@@ -65,6 +76,12 @@ class Desktop:
         self.u.GetWindowRect.argtypes = [W.HWND, C.POINTER(W.RECT)]
         self.u.SetForegroundWindow.argtypes = [W.HWND]
         self.u.IsWindowVisible.argtypes = [W.HWND]
+        self.u.IsWindowEnabled.argtypes = [W.HWND]
+        self.u.IsIconic.argtypes = [W.HWND]
+        self.u.GetWindow.argtypes = [W.HWND, W.UINT]
+        self.u.GetWindow.restype = W.HWND
+        self.u.GetAncestor.argtypes = [W.HWND, W.UINT]
+        self.u.GetAncestor.restype = W.HWND
         self.u.GetClassNameW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
         self.u.PostMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
         self.u.keybd_event.argtypes = [W.BYTE, W.BYTE, W.DWORD, W.WPARAM]
@@ -72,6 +89,7 @@ class Desktop:
         self.u.EnumWindows.argtypes = [self.callback, W.LPARAM]
         self.u.EnumChildWindows.argtypes = [W.HWND, self.callback, W.LPARAM]
         self.steps: list[str] = []
+        self.selections: list[dict] = []
 
     def title(self, hwnd: int) -> str:
         value = C.create_unicode_buffer(2048)
@@ -90,15 +108,58 @@ class Desktop:
         self.u.EnumWindows(visit, 0)
         return result
 
-    def wait(self, titles: set[str], seconds: int = 35) -> int:
+    def window_details(self) -> list[dict]:
+        """Describe visible windows of the installed process for bounded diagnostics."""
+        foreground = self.u.GetForegroundWindow()
+        details = []
+        for hwnd, title in self.windows():
+            name = C.create_unicode_buffer(256)
+            self.u.GetClassNameW(hwnd, name, len(name))
+            rect = W.RECT()
+            has_rect = bool(self.u.GetWindowRect(hwnd, C.byref(rect)))
+            enabled = bool(self.u.IsWindowEnabled(hwnd))
+            minimized = bool(self.u.IsIconic(hwnd))
+            details.append({
+                "handle": hwnd,
+                "title": title,
+                "class": name.value,
+                "owner": self.u.GetWindow(hwnd, 4),  # GW_OWNER
+                "root_owner": self.u.GetAncestor(hwnd, 3),  # GA_ROOTOWNER
+                "foreground": hwnd == foreground,
+                "enabled": enabled,
+                "minimized": minimized,
+                "rect": [rect.left, rect.top, rect.right, rect.bottom] if has_rect else None,
+                "eligible": enabled and not minimized and has_rect
+                and rect.right > rect.left and rect.bottom > rect.top,
+            })
+        return details
+
+    def wait_matching(
+        self, predicate: Callable[[str], bool], description: str, seconds: int = 35
+    ) -> int:
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
-            matches = [(h, t) for h, t in self.windows() if t in titles]
-            if len(matches) == 1:
-                self.steps.append(matches[0][1])
-                return matches[0][0]
+            details = self.window_details()
+            matches = [(w["handle"], w["title"]) for w in details
+                       if w["eligible"] and predicate(w["title"])]
+            foreground = next((w["handle"] for w in details if w["foreground"]), None)
+            selected = select_window(matches, foreground)
+            if selected is not None:
+                self.steps.append(selected[1])
+                self.selections.append({
+                    "expected": description,
+                    "selected": selected[0],
+                    "reason": "unique-eligible" if len(matches) == 1 else "matching-foreground",
+                    "windows": details,
+                })
+                return selected[0]
             time.sleep(0.25)
-        raise Unverified(f"Expected {sorted(titles)}; visible windows: {[t for _, t in self.windows()]}")
+        self.selections.append({"expected": description, "selected": None,
+                                "windows": self.window_details()})
+        raise Unverified(f"Could not identify an eligible window for {description}")
+
+    def wait(self, titles: set[str], seconds: int = 35) -> int:
+        return self.wait_matching(lambda title: title in titles, str(sorted(titles)), seconds)
 
     def activate(self, hwnd: int) -> None:
         if self.u.GetForegroundWindow() != hwnd:
@@ -264,10 +325,8 @@ def main() -> None:
         report["observations"].append(before)
         if not before.get("from_installed_package"):
             raise Unverified("Could not verify the process was started from the installed MSIX")
-        main_windows = [(h, t) for h, t in desktop.windows() if t.startswith(a.app)]
-        if len(main_windows) != 1:
-            raise Unverified("Main window could not be identified uniquely")
-        desktop.key(main_windows[0][0], 13)
+        main_window = desktop.wait_matching(lambda title: title.startswith(a.app), a.app)
+        desktop.key(main_window, 13)
         local = Path(os.environ["LOCALAPPDATA"])
         roots = [local / a.app, local / "Packages" / a.family / "LocalCache" / "Local" / a.app]
         with tempfile.TemporaryDirectory(prefix="store-acceptance-") as temp:
@@ -285,6 +344,7 @@ def main() -> None:
         if desktop is not None:
             report["steps"] = desktop.steps
             report["visible_titles"] = [t for _, t in desktop.windows()]
+            report["window_selections"] = desktop.selections
         (a.output / "installed-workflow.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Installed scientific workflow: {report['status']}: {report.get('reason', '')}")
     if report["status"] == "failed":

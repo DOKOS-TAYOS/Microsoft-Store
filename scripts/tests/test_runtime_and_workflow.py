@@ -138,3 +138,23 @@ def test_exact_reference_provenance(tmp_path, monkeypatch):
     dist.version = "1.18.1"
     source.write_bytes(b"changed\n")
     assert not sr.reviewed_test_reference(item)
+
+
+@pytest.mark.parametrize(
+    ("matches", "foreground", "expected"),
+    [
+        ([], 2, None),
+        ([(1, "App")], None, (1, "App")),
+        ([(1, "App"), (2, "App")], 2, (2, "App")),
+        ([(2, "App"), (1, "App")], 2, (2, "App")),
+        ([(1, "App"), (2, "App")], 3, None),
+        ([(1, "App"), (2, "App")], None, None),
+    ],
+)
+def test_select_window(
+    matches: list[tuple[int, str]], foreground: int | None,
+    expected: tuple[int, str] | None,
+) -> None:
+    from installed_workflow import select_window
+
+    assert select_window(matches, foreground) == expected
