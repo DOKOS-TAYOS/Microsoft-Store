@@ -65,6 +65,24 @@ def select_window(
     return active[0] if len(active) == 1 else None
 
 
+def log_tails(roots: list[Path], app: str, limit: int = 8192) -> list[dict]:
+    """Retain bounded diagnostic tails from the synthetic runner's known app paths."""
+    filename = {"RegressionLab": "regressionlab.log", "DifferentialLab": "differential_lab.log"}[app]
+    result = []
+    for index, root in enumerate(roots):
+        path = root / filename
+        if path.is_file():
+            try:
+                with path.open("rb") as stream:
+                    size = stream.seek(0, 2)
+                    stream.seek(max(0, size - limit))
+                    result.append({"root_index": index, "file": filename, "bytes": size,
+                                   "tail": stream.read(limit).decode("utf-8", errors="replace")})
+            except OSError as exc:
+                result.append({"root_index": index, "file": filename, "error": str(exc)})
+    return result
+
+
 class Desktop:
     def __init__(self, pid: int):
         self.pid = pid
@@ -83,6 +101,9 @@ class Desktop:
         self.u.GetAncestor.argtypes = [W.HWND, W.UINT]
         self.u.GetAncestor.restype = W.HWND
         self.u.GetClassNameW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
+        self.u.SendMessageTimeoutW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM,
+                                               W.UINT, W.UINT, C.POINTER(C.c_size_t)]
+        self.u.SendMessageTimeoutW.restype = W.LPARAM
         self.u.PostMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
         self.u.keybd_event.argtypes = [W.BYTE, W.BYTE, W.DWORD, W.WPARAM]
         self.callback = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
@@ -225,6 +246,42 @@ class Desktop:
         self.text(hwnd, str(path))
         self.key(hwnd, 13)
 
+    def failure_details(self, path: Path) -> dict:
+        """Capture the actual foreground of this process only, without dismissing errors."""
+        details = self.window_details()
+        report = {"windows": details, "native_dialog_text": []}
+        active = next((w for w in details if w["foreground"] and w["eligible"]), None)
+        if active is None:
+            return report
+        hwnd = active["handle"]
+        if active["class"] == "#32770":
+            texts = report["native_dialog_text"]
+
+            @self.callback
+            def visit(child, _):
+                if len(texts) >= 16:
+                    return False
+                name = C.create_unicode_buffer(256)
+                self.u.GetClassNameW(child, name, len(name))
+                owner = W.DWORD()
+                self.u.GetWindowThreadProcessId(child, C.byref(owner))
+                if owner.value == self.pid and name.value == "Static" and self.u.IsWindowVisible(child):
+                    buffer = C.create_unicode_buffer(2048)
+                    count = C.c_size_t()
+                    if self.u.SendMessageTimeoutW(child, 0x000D, len(buffer), C.addressof(buffer),
+                                                  2, 250, C.byref(count)) and buffer.value:
+                        texts.append(buffer.value)
+                return True
+
+            self.u.EnumChildWindows(hwnd, visit, 0)
+        if self.u.GetForegroundWindow() == hwnd:
+            try:
+                self.screenshot(hwnd, path)
+                report["screenshot"] = path.name
+            except Exception as exc:
+                report["screenshot_error"] = str(exc)
+        return report
+
     def screenshot(self, hwnd: int, path: Path) -> None:
         from PIL import ImageGrab
         self.activate(hwnd)
@@ -292,7 +349,13 @@ def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> No
     desktop.key(equation, 9)
     desktop.key(equation, 13)
     config = desktop.wait({"Solve - Simple Harmonic Oscillator"})
-    desktop.key(config, 13)  # source explicitly focuses Solve
+    # The pinned dialog creates Back, Cancel, Solve before the form, then
+    # make_modal calls focus_force on the Toplevel (overriding btn_solve.focus_set).
+    # Traverse those first three buttons from the dialog and invoke Solve with Space.
+    desktop.screenshot(config, output / "DifferentialLab-configuration.png")
+    for _ in range(3):
+        desktop.key(config, 9)
+    desktop.key(config, 32)
     result = desktop.wait({"Results — Simple Harmonic Oscillator"}, seconds=90)
     desktop.screenshot(result, output / "DifferentialLab-functional.png")
     desktop.key(result, 0x25)
@@ -319,16 +382,17 @@ def main() -> None:
     a = p.parse_args()
     report = {"app": a.app, "status": "not-verified", "observations": [], "limitations": "GUI navigation assumes pinned focus order and English native file dialog accelerators. Process TCP/UDP snapshots are not exhaustive network tracing or clean-device evidence."}
     desktop = None
+    roots: list[Path] = []
     try:
         desktop = Desktop(a.pid)
         before = observed_process(a.pid, a.install_location)
         report["observations"].append(before)
         if not before.get("from_installed_package"):
             raise Unverified("Could not verify the process was started from the installed MSIX")
-        main_window = desktop.wait_matching(lambda title: title.startswith(a.app), a.app)
-        desktop.key(main_window, 13)
         local = Path(os.environ["LOCALAPPDATA"])
         roots = [local / a.app, local / "Packages" / a.family / "LocalCache" / "Local" / a.app]
+        main_window = desktop.wait_matching(lambda title: title.startswith(a.app), a.app)
+        desktop.key(main_window, 13)
         with tempfile.TemporaryDirectory(prefix="store-acceptance-") as temp:
             if a.app == "RegressionLab":
                 regression(desktop, roots, Path(temp), a.output, report)
@@ -341,6 +405,13 @@ def main() -> None:
         report.update(status="not-verified", reason=str(exc))
     finally:
         report["observations"].append(observed_process(a.pid, a.install_location))
+        if report["status"] != "passed":
+            report["diagnostic_logs"] = log_tails(roots, a.app)
+            if desktop is not None:
+                try:
+                    report["failure_details"] = desktop.failure_details(a.output / f"{a.app}-failure.png")
+                except Exception as exc:
+                    report["diagnostic_error"] = str(exc)
         if desktop is not None:
             report["steps"] = desktop.steps
             report["visible_titles"] = [t for _, t in desktop.windows()]

@@ -158,3 +158,15 @@ def test_select_window(
     from installed_workflow import select_window
 
     assert select_window(matches, foreground) == expected
+
+
+@pytest.mark.parametrize("app, filename", [("RegressionLab", "regressionlab.log"),
+                                            ("DifferentialLab", "differential_lab.log")])
+def test_log_tails(tmp_path: Path, app: str, filename: str) -> None:
+    from installed_workflow import log_tails
+
+    (tmp_path / filename).write_bytes(b"old-" + b"new-error")
+    (tmp_path / "unrelated.log").write_bytes(b"not part of the test")
+    assert log_tails([tmp_path / "missing", tmp_path], app, limit=9) == [
+        {"root_index": 1, "file": filename, "bytes": 13, "tail": "new-error"}
+    ]
