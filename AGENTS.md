@@ -1,0 +1,23 @@
+# Maintainer and AI instructions
+
+This repository is the shared distribution and support hub for Windows Microsoft Store editions. The original public application repositories remain the canonical scientific sources.
+
+## Start here
+
+- [README.md](README.md): project scope and public support.
+- [docs/STORE_RELEASE_PLAYBOOK.md](docs/STORE_RELEASE_PLAYBOOK.md): architecture, decisions, reusable workflow, licensing, Store configuration, maintenance.
+- [docs/RELEASE_STATUS.md](docs/RELEASE_STATUS.md): dated current state, evidence, remaining gates and exact next action.
+- [BUILD.md](BUILD.md): actual build commands and workflow.
+- [RELEASE_LICENSE_CHECKLIST.md](RELEASE_LICENSE_CHECKLIST.md): release-specific compliance.
+- [docs/FUNCTIONAL_ACCEPTANCE.md](docs/FUNCTIONAL_ACCEPTANCE.md): installed scientific smoke and consumer validation.
+
+Check current branch, relevant PRs, evidence and the actual recipe before executing. The checkpoint may describe unmerged work; never assume it is on main. Update the checkpoint after material progress rather than creating another historical handoff as the primary source of truth.
+
+## Operational invariants
+
+- Preserve scientific source and licenses, user data, unrelated work and repository safeguards. Do not delete original or earlier private repositories without checking unique work and authorization.
+- Reuse the current supported build workflow. Do not trigger equivalent CI solely to repeat successful evidence. Scope changes and tests to actual changed inputs. For new apps prefer the simplest supported packaging model; the current native import-normalization recipe is conditional and is not a universal requirement.
+- Review actual final payload and third-party rights; never interpret an MIT license, a valid signature, a fingerprint match, or WACK success as a blanket redistribution approval. Keep precise evidence and distinguish startup from installed functional tests and Store certification from legal compliance.
+- Do not disable Smart App Control, signing policy, protections, required reviews or checks. Do not upload unpublished binaries to public artifacts; exact distribution authorization and review are separate from code integration. Use private preparation and approved test channels as appropriate.
+- Investigate new doubts from official sources and actual evidence first. Do not send the maintainer to support for an already answered question. Ask only for a necessary decision, Windows execution, or authenticated portal action unavailable to the agent, with exact instructions.
+- Publish or integrate only through authorized, protected paths. Do not invent certification or publication status, privacy guarantees, rating or screenshots. Do not expose private contracts, credentials, portal data or personal paths.
