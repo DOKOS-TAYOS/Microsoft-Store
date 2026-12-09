@@ -1,25 +1,25 @@
 # Installed-package acceptance
 
-Use an actual reviewed candidate, not an earlier build or source checkout. Record candidate SHA-256, signing-copy provenance, package identity, Windows version, date, and results. Use a disposable clean Windows VM for temporarily signed test copies or an authorized Store-signed distribution; never weaken personal-device security. Use only synthetic data and do not rerun an entire upstream scientific test suite to establish a minimal installed smoke.
+Use an actual reviewed candidate, not an earlier build or source checkout. Evidence-only GitHub Actions on Windows Server can validate the build recipe and installed smoke; it is not acceptance of distinct local MSIX bytes or clean consumer Windows. Record candidate SHA-256, signing-copy provenance, package identity, Windows version, date, and results. Use a disposable clean Windows VM for temporarily signed test copies or an authorized Store-signed distribution; never weaken personal-device security. Use only synthetic data and do not rerun an entire upstream scientific test suite to establish a minimal installed smoke.
 
 ## RegressionLab
 
 Pinned source documentation: [usage](https://github.com/DOKOS-TAYOS/RegressionLab/blob/93febf553db4e404ce768859ee9cfb799feba17d/docs/usage.md). Save this synthetic fixture as linear.csv:
 ```csv
-x,y,uy
-1,5,0.1
-2,7,0.1
-3,9,0.1
-4,11,0.1
-5,13,0.1
-6,15,0.1
-7,17,0.1
+x,ux,y,uy
+1,0.1,5,0.1
+2,0.1,7,0.1
+3,0.1,9,0.1
+4,0.1,11,0.1
+5,0.1,13,0.1
+6,0.1,15,0.1
+7,0.1,17,0.1
 ```
 Open from Start, choose Normal Fitting, linear equation with intercept and non-loop mode; load CSV, choose x and y, verify uncertainty recognition. Require slope 2 and intercept 3 (absolute tolerance 1e-5), R² near 1, prediction at x=8 equal to 19 (absolute tolerance 1e-4). Save and open a plot; check no error dialogs or attributable ERROR/CRITICAL log records. Optional additional XLSX test using the same fixture.
 
 ## DifferentialLab
 
-Pinned source [user guide](https://github.com/DOKOS-TAYOS/DifferentialLab/blob/7fdbe76883232a09e786b662d0f2e3d077c0b125/docs/user-guide.md). Choose predefined Exponential Growth / Decay ODE, k=-1, f(0)=1, domain [0,2], 101 samples, RK45 if selectable, no event. If configurable use rtol 1e-6 and atol 1e-9; otherwise record actual defaults. Solution is exp(-x), endpoint 0.1353352832366127. Export CSV and JSON, save a static plot; check log and errors. Validate the actual x and solution columns (not derivatives), finite values, increasing domain, endpoints, sample count and maximum absolute error <= 0.002. If documented configuration requires a different sample count, record it; do not silently relax error tolerance. The alternative CI oscillator test checks cos(x) on [0,20] at 1000 samples; record which test ran and actual results.
+Pinned source [user guide](https://github.com/DOKOS-TAYOS/DifferentialLab/blob/7fdbe76883232a09e786b662d0f2e3d077c0b125/docs/user-guide.md). Choose predefined Exponential Growth / Decay ODE, k=-1, f(0)=1, domain [0,2], 101 samples, RK45 if selectable, no event. If configurable use rtol 1e-6 and atol 1e-9; otherwise record actual defaults. Solution is exp(-x), endpoint 0.1353352832366127. Export CSV and JSON, save a static plot; check log and errors. Validate the actual x and solution columns (not derivatives), finite values, increasing domain, endpoints, sample count and maximum absolute error <= 0.002. If documented configuration requires a different sample count, record it; do not silently relax error tolerance. The complementary oscillator oracle checks cos(x) on [0,20] at 1000 samples. The current automated CI uses the default Riccati equation f'=1+0.5f-0.1f², f(0)=0 on [0,5], 1000 samples; compare the exported solution with the independent closed form in installed_workflow.py, maximum absolute error <= 0.002. Record which test ran and actual results.
 
 ## Shared acceptance and evidence
 
@@ -30,4 +30,4 @@ Pinned source [user guide](https://github.com/DOKOS-TAYOS/DifferentialLab/blob/7
 - Confirm uninstall behavior, and for updates check preservation of user settings and data. Record OS version and whether device is clean consumer Windows; a build host is not a clean consumer device.
 - Preserve the original unsigned MSIX. A signed test copy has a different hash; bind it to its original by documented derivation and payload comparison. No sensitive logs or user datasets in public evidence.
 
-The most recent historical CI installed and launched both apps, but stopped before any numerical workflow because two visible windows had identical titles. These are acceptance instructions, not observed numerical results. Do not mark the release functional gate passed until actual evidence exists.
+See [current checkpoint](RELEASE_STATUS.md) for verified observed results. RegressionLab's bounded CI smoke now passes; DifferentialLab solver succeeded but CSV validation remains pending. Full consumer acceptance of the exact delivery candidates is still pending. Do not equate green CI with numerical or consumer acceptance.
