@@ -55,6 +55,79 @@ def verify_oscillator(path: Path) -> dict:
     return {"points": len(rows), "max_abs_error": error, "first_y": rows[0][1], "last_y": rows[-1][1]}
 
 
+def riccati_exact(x: float) -> float:
+    """Independent closed form for f'=1+0.5f-0.1f², f(0)=0."""
+    delta = math.sqrt(65.0)
+    upper, lower = (5 + delta) / 2, (5 - delta) / 2
+    ratio = (upper / lower) * math.exp(-delta * x / 10)
+    return (upper - ratio * lower) / (1 - ratio)
+
+
+def verify_riccati(path: Path) -> dict:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames not in (["x", "f"], ["x", "f0"]):
+            raise Unverified(f"Unexpected first-order solution columns: {reader.fieldnames}")
+        rows = [(float(row["x"]), float(row[reader.fieldnames[1]])) for row in reader]
+    if len(rows) != 1000 or not all(math.isfinite(x) and math.isfinite(y) for x, y in rows):
+        raise NumericalMismatch("Expected 1000 finite Riccati samples")
+    if abs(rows[0][0]) > 1e-8 or abs(rows[-1][0] - 5) > 1e-8 or any(a[0] >= b[0] for a, b in zip(rows, rows[1:])):
+        raise NumericalMismatch("Unexpected Riccati domain")
+    error = max(abs(y - riccati_exact(x)) for x, y in rows)
+    if error > 0.002:
+        raise NumericalMismatch(f"Riccati maximum error {error:.8g} exceeds 0.002")
+    return {"equation": "Riccati Equation", "points": len(rows), "max_abs_error": error,
+            "first_y": rows[0][1], "last_y": rows[-1][1]}
+
+
+def footer_target(
+    controls: list[dict], client: list[int], count: int, from_right: int,
+    right_only: bool, scale: float = 1.0,
+) -> dict:
+    """Recognize the pinned Tk sibling button layout, rejecting ambiguity."""
+    left, top, right, bottom = client
+    groups: dict[int, list[dict]] = {}
+    for control in controls:
+        x1, y1, x2, y2 = control["rect"]
+        if (not left <= x1 < x2 <= right or not top <= y1 < y2 <= bottom
+                or not 45 * scale <= x2 - x1 <= 320 * scale
+                or not 16 * scale <= y2 - y1 <= 80 * scale
+                or not 0 <= bottom - y2 <= 45 * scale
+                or (right_only and (x1 + x2) / 2 <= (left + right) / 2)):
+            continue
+        groups.setdefault(control["parent"], []).append(control)
+    matches = []
+    for group in groups.values():
+        group.sort(key=lambda c: c["rect"][0])
+        if len(group) != count or right - group[-1]["rect"][2] > 45 * scale:
+            continue
+        if not right_only and group[0]["rect"][0] - left > 45 * scale:
+            continue
+        if max(c["rect"][3] for c in group) - min(c["rect"][3] for c in group) > 20 * scale:
+            continue
+        if any(a["rect"][2] > b["rect"][0] for a, b in zip(group, group[1:])):
+            continue
+        matches.append(group[-from_right])
+    if len(matches) != 1:
+        raise Unverified("Could not uniquely identify the expected footer control group")
+    return matches[0]
+
+
+def equation_text_target(controls: list[dict], client: list[int], scale: float) -> dict:
+    """The RegressionLab result has one centered Text widget above its middle frame."""
+    left, top, right, bottom = client
+    matches = []
+    for control in controls:
+        x1, y1, x2, y2 = control["rect"]
+        if (left <= x1 < x2 <= right and top <= y1 < y2 <= bottom
+                and 0 <= y1 - top <= 35 * scale and 20 * scale <= y2 - y1 <= 120 * scale
+                and x2 - x1 >= 70 * scale and abs((x1 + x2 - left - right) / 2) <= 35 * scale):
+            matches.append(control)
+    if len(matches) != 1:
+        raise Unverified("Could not uniquely identify the centered result equation Text widget")
+    return matches[0]
+
+
 def select_window(
     matches: list[tuple[int, str]], foreground: int | None
 ) -> tuple[int, str] | None:
@@ -92,6 +165,18 @@ class Desktop:
         self.u.GetWindowThreadProcessId.restype = W.DWORD
         self.u.GetWindowTextW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
         self.u.GetWindowRect.argtypes = [W.HWND, C.POINTER(W.RECT)]
+        self.u.GetClientRect.argtypes = [W.HWND, C.POINTER(W.RECT)]
+        self.u.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+        self.u.GetParent.argtypes = [W.HWND]
+        self.u.GetParent.restype = W.HWND
+        self.u.GetDpiForWindow.argtypes = [W.HWND]
+        self.u.GetDpiForWindow.restype = W.UINT
+        self.u.WindowFromPoint.argtypes = [W.POINT]
+        self.u.WindowFromPoint.restype = W.HWND
+        self.u.SetCursorPos.argtypes = [C.c_int, C.c_int]
+        self.u.mouse_event.argtypes = [W.DWORD, W.DWORD, W.DWORD, W.DWORD, W.WPARAM]
+        self.u.GetClipboardSequenceNumber.restype = W.DWORD
+        self.u.GetClipboardOwner.restype = W.HWND
         self.u.SetForegroundWindow.argtypes = [W.HWND]
         self.u.IsWindowVisible.argtypes = [W.HWND]
         self.u.IsWindowEnabled.argtypes = [W.HWND]
@@ -111,6 +196,7 @@ class Desktop:
         self.u.EnumChildWindows.argtypes = [W.HWND, self.callback, W.LPARAM]
         self.steps: list[str] = []
         self.selections: list[dict] = []
+        self.control_actions: list[dict] = []
 
     def title(self, hwnd: int) -> str:
         value = C.create_unicode_buffer(2048)
@@ -226,6 +312,85 @@ class Desktop:
             raise Unverified("Unicode keyboard injection was not accepted")
         time.sleep(0.4)
 
+    def controls(self, hwnd: int) -> tuple[list[dict], list[int], float]:
+        self.activate(hwnd)
+        rect = W.RECT()
+        origin = W.POINT()
+        if not self.u.GetClientRect(hwnd, C.byref(rect)) or not self.u.ClientToScreen(hwnd, C.byref(origin)):
+            raise Unverified("Could not establish the client area of the expected window")
+        client = [origin.x, origin.y, origin.x + rect.right, origin.y + rect.bottom]
+        scale = (self.u.GetDpiForWindow(hwnd) or 96) / 96
+        children = []
+
+        @self.callback
+        def visit(child, _):
+            owner = W.DWORD()
+            self.u.GetWindowThreadProcessId(child, C.byref(owner))
+            name = C.create_unicode_buffer(256)
+            self.u.GetClassNameW(child, name, len(name))
+            box = W.RECT()
+            if (owner.value == self.pid and self.u.IsWindowVisible(child)
+                    and self.u.IsWindowEnabled(child) and name.value == "TkChild"
+                    and not self.u.GetWindow(child, 5)  # GW_CHILD: exclude container windows
+                    and self.u.GetWindowRect(child, C.byref(box))):
+                children.append({"handle": child, "parent": self.u.GetParent(child),
+                                 "rect": [box.left, box.top, box.right, box.bottom]})
+            return True
+
+        self.u.EnumChildWindows(hwnd, visit, 0)
+        return children, client, scale
+
+    def click_control(self, hwnd: int, control: dict) -> None:
+        self.activate(hwnd)
+        left, top, right, bottom = control["rect"]
+        x, y = (left + right) // 2, (top + bottom) // 2
+        hit = self.u.WindowFromPoint(W.POINT(x, y))
+        if hit != control["handle"] or self.u.GetAncestor(hit, 2) != hwnd:
+            raise Unverified("Pointer target does not match the identified control")
+        if not self.u.SetCursorPos(x, y) or self.u.GetForegroundWindow() != hwnd:
+            raise Unverified("Could not establish the pointer target")
+        if self.u.WindowFromPoint(W.POINT(x, y)) != hit:
+            raise Unverified("Control moved before the click")
+        self.u.mouse_event(0x0002, 0, 0, 0, 0)
+        self.u.mouse_event(0x0004, 0, 0, 0, 0)
+        time.sleep(0.5)
+
+    def footer(self, hwnd: int, label: str, count: int, from_right: int, right_only: bool) -> None:
+        children, client, scale = self.controls(hwnd)
+        event = {"action": label, "client": client, "scale": scale, "controls": children}
+        self.control_actions.append(event)
+        target = footer_target(children, client, count, from_right, right_only, scale)
+        event["selected"] = target
+        self.click_control(hwnd, target)
+
+    def copy_equation(self, hwnd: int) -> str:
+        children, client, scale = self.controls(hwnd)
+        event = {"action": "copy result equation", "client": client, "controls": children}
+        self.control_actions.append(event)
+        target = equation_text_target(children, client, scale)
+        event["selected"] = target
+        self.click_control(hwnd, target)
+        # Read-only Tk Text supports selection and copy. Require fresh clipboard ownership
+        # by the installed app; never consume existing clipboard data from another process.
+        sequence = self.u.GetClipboardSequenceNumber()
+        self.key(hwnd, 0x24, 0x11)  # Ctrl+Home
+        self.u.keybd_event(0x11, 0, 0, 0)
+        try:
+            self.key(hwnd, 0x23, 0x10)  # Ctrl+Shift+End
+        finally:
+            self.u.keybd_event(0x11, 0, 2, 0)
+        self.key(hwnd, ord("C"), 0x11)
+        owner = W.DWORD()
+        self.u.GetWindowThreadProcessId(self.u.GetClipboardOwner(), C.byref(owner))
+        if self.u.GetClipboardSequenceNumber() == sequence or owner.value != self.pid:
+            raise Unverified("Could not establish a fresh equation copy from the installed process")
+        text = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", "Get-Clipboard -Raw"],
+                              capture_output=True, encoding="utf-8", check=True, timeout=10,
+                              creationflags=0x08000000).stdout
+        if self.u.GetClipboardOwner() is None or self.u.GetClipboardSequenceNumber() == sequence:
+            raise Unverified("Equation clipboard evidence became unavailable")
+        return text[:4096]
+
     def choose_no(self, hwnd: int) -> None:
         buttons = []
         @self.callback
@@ -316,7 +481,7 @@ def observed_process(pid: int, install: Path) -> dict:
 def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path, report: dict) -> None:
     logs = [(p / "regressionlab.log", (p / "regressionlab.log").stat().st_size) for p in app_roots if (p / "regressionlab.log").is_file()]
     fixture = temp / "linear.csv"
-    fixture.write_text("x,y,uy\n" + "".join(f"{x},{2*x+3},0.1\n" for x in range(1, 8)), encoding="ascii")
+    fixture.write_text("x,ux,y,uy\n" + "".join(f"{x},0.1,{2*x+3},0.1\n" for x in range(1, 8)), encoding="ascii")
     equation = desktop.wait({"Tipo de ecuación", "Equation type", "Gleichungstyp"})
     desktop.key(equation, 13)
     loop = desktop.wait({"Ajuste normal", "Normal fitting", "Normale Anpassung"})
@@ -330,7 +495,16 @@ def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path
     result = desktop.wait({name}, seconds=60)
     desktop.screenshot(result, output / "RegressionLab-functional.png")
     current = "\n".join(path.read_bytes()[offset:].decode("utf-8", errors="replace") for path, offset in logs if path.is_file())
-    report["numerics"] = verify_linear(current)
+    try:
+        report["numerics"] = verify_linear(current)
+        report["numerical_source"] = "fresh application log"
+    except Unverified:
+        # This version can emit untranslated log keys. Use the actual displayed
+        # equation if the log does not contain coefficients; never ignore a mismatch.
+        copied = desktop.copy_equation(result)
+        report["displayed_equation"] = copied
+        report["numerics"] = verify_linear(copied)
+        report["numerical_source"] = "copied installed result Text widget"
     plots = [p for root in app_roots for p in (root / "output").glob(f"*{name}*") if p.is_file()]
     if not plots:
         raise Unverified("No generated plot found in the default writable output directory")
@@ -342,34 +516,26 @@ def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path
 
 def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> None:
     equation = desktop.wait({"Choose an Equation"})
-    # Source sets focus to category list, preceded by the search entry and followed by equation list.
-    desktop.key(equation, 9, 0x10)
-    desktop.text(equation, "Simple Harmonic Oscillator")
-    desktop.key(equation, 9)
-    desktop.key(equation, 9)
-    desktop.key(equation, 13)
-    config = desktop.wait({"Solve - Simple Harmonic Oscillator"})
-    # The pinned dialog creates Back, Cancel, Solve before the form, then
-    # make_modal calls focus_force on the Toplevel (overriding btn_solve.focus_set).
-    # Traverse those first three buttons from the dialog and invoke Solve with Space.
+    # The pinned catalog sorts categories, then keeps YAML order within a category.
+    # A new ODE session selects Mathematics / Riccati first. Use the exact title
+    # as a gate, and an independent Riccati oracle rather than the oscillator oracle.
+    desktop.screenshot(equation, output / "DifferentialLab-equation.png")
+    desktop.footer(equation, "Continue", count=2, from_right=1, right_only=False)
+    config = desktop.wait({"Solve - Riccati Equation"})
     desktop.screenshot(config, output / "DifferentialLab-configuration.png")
-    for _ in range(3):
-        desktop.key(config, 9)
-    desktop.key(config, 32)
-    result = desktop.wait({"Results — Simple Harmonic Oscillator"}, seconds=90)
+    desktop.footer(config, "Solve", count=2, from_right=1, right_only=True)
+    result = desktop.wait({"Results — Riccati Equation"}, seconds=90)
     desktop.screenshot(result, output / "DifferentialLab-functional.png")
-    desktop.key(result, 0x25)
-    desktop.key(result, 0x25)
-    desktop.key(result, 13)  # Close -> Export JSON -> Export CSV
+    desktop.footer(result, "Export CSV", count=3, from_right=3, right_only=True)
     save = desktop.wait({"Save As", "Guardar como", "Speichern unter"})
-    destination = temp / "oscillator.csv"
+    destination = temp / "riccati.csv"
     desktop.file_dialog(save, destination)
     desktop.wait({"Export saved"})
     if not destination.is_file():
         raise Unverified("CSV export did not create the requested file")
-    report["numerics"] = verify_oscillator(destination)
+    report["numerics"] = verify_riccati(destination)
     report["csv_sha256"] = hashlib.sha256(destination.read_bytes()).hexdigest()
-    (output / "oscillator-export.json").write_text(json.dumps({"csv": destination.read_text(encoding="utf-8-sig"), **report["numerics"]}, indent=2), encoding="utf-8")
+    (output / "riccati-export.json").write_text(json.dumps({"csv": destination.read_text(encoding="utf-8-sig"), **report["numerics"]}, indent=2), encoding="utf-8")
 
 
 def main() -> None:
@@ -380,7 +546,7 @@ def main() -> None:
     p.add_argument("--family", required=True)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    report = {"app": a.app, "status": "not-verified", "observations": [], "limitations": "GUI navigation assumes pinned focus order and English native file dialog accelerators. Process TCP/UDP snapshots are not exhaustive network tracing or clean-device evidence."}
+    report = {"app": a.app, "status": "not-verified", "observations": [], "limitations": "GUI navigation assumes the pinned Tk layout and English native file dialog accelerators. Controls are selected by validated visible sibling geometry, not accessibility names. Process TCP/UDP snapshots are not exhaustive network tracing or clean-device evidence."}
     desktop = None
     roots: list[Path] = []
     try:
@@ -416,6 +582,7 @@ def main() -> None:
             report["steps"] = desktop.steps
             report["visible_titles"] = [t for _, t in desktop.windows()]
             report["window_selections"] = desktop.selections
+            report["control_actions"] = desktop.control_actions
         (a.output / "installed-workflow.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Installed scientific workflow: {report['status']}: {report.get('reason', '')}")
     if report["status"] == "failed":

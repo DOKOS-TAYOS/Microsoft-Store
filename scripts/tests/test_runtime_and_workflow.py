@@ -170,3 +170,62 @@ def test_log_tails(tmp_path: Path, app: str, filename: str) -> None:
     assert log_tails([tmp_path / "missing", tmp_path], app, limit=9) == [
         {"root_index": 1, "file": filename, "bytes": 13, "tail": "new-error"}
     ]
+
+
+@pytest.mark.parametrize("kind", ["pass", "wrong", "short", "nan", "domain"])
+def test_riccati(tmp_path: Path, kind: str) -> None:
+    from installed_workflow import riccati_exact, verify_riccati
+
+    path = tmp_path / "riccati.csv"
+    # A second algebraic form derived by separation of variables.
+    d = math.sqrt(65)
+    high, low = (5 + d) / 2, (5 - d) / 2
+    assert abs(riccati_exact(0.0)) < 1e-12
+    assert abs(riccati_exact(5.0) - 5.963542360537478) < 1e-12
+    with path.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["x", "f"])
+        for i in range(999 if kind == "short" else 1000):
+            x = i * (4 if kind == "domain" else 5) / 999
+            y = high * (1 - math.exp(-d * x / 10)) / (1 - high / low * math.exp(-d * x / 10))
+            if kind == "wrong":
+                y += 0.01
+            if kind == "nan" and i == 5:
+                y = math.nan
+            writer.writerow([x, y])
+    if kind == "pass":
+        assert verify_riccati(path)["max_abs_error"] < 1e-12
+    else:
+        with pytest.raises(NumericalMismatch):
+            verify_riccati(path)
+
+
+def test_footer_geometry() -> None:
+    from installed_workflow import footer_target
+
+    # Configuration screenshot: the right sibling group is Cancel then Solve.
+    controls = [{"handle": 1, "parent": 10, "rect": [16, 678, 114, 707]},
+                {"handle": 2, "parent": 11, "rect": [678, 678, 775, 707]},
+                {"handle": 3, "parent": 11, "rect": [785, 671, 920, 714]}]
+    client = [8, 31, 929, 720]
+    assert footer_target(controls, client, 2, 1, True)["handle"] == 3
+    with pytest.raises(Unverified):
+        footer_target(controls, client, 3, 3, True)
+    with pytest.raises(Unverified):
+        footer_target(controls + [{**controls[2], "handle": 4}], client, 2, 1, True)
+    results = [{"handle": n, "parent": 11, "rect": [x, 678, x + 96, 707]}
+               for n, x in [(1, 600), (2, 708), (3, 816)]]
+    assert footer_target(results, client, 3, 3, True)["handle"] == 1
+    equation = [controls[0], {**controls[2], "parent": 10}]
+    assert footer_target(equation, client, 2, 1, False)["handle"] == 3
+
+
+def test_equation_text_geometry() -> None:
+    from installed_workflow import equation_text_target
+
+    controls = [{"handle": 1, "parent": 10, "rect": [400, 40, 600, 92]},
+                {"handle": 2, "parent": 11, "rect": [40, 110, 500, 530]}]
+    client = [10, 30, 990, 700]
+    assert equation_text_target(controls, client, 1.0)["handle"] == 1
+    with pytest.raises(Unverified):
+        equation_text_target(controls + [{**controls[0], "handle": 3}], client, 1.0)
