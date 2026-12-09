@@ -172,7 +172,7 @@ def test_log_tails(tmp_path: Path, app: str, filename: str) -> None:
     ]
 
 
-@pytest.mark.parametrize("kind", ["pass", "wrong", "short", "nan", "domain"])
+@pytest.mark.parametrize("kind", ["pass", "wrong", "short", "nan", "domain", "wrong_derivative", "nan_derivative", "short_row", "nonnumeric"])
 def test_riccati(tmp_path: Path, kind: str) -> None:
     from installed_workflow import riccati_exact, verify_riccati
 
@@ -184,20 +184,49 @@ def test_riccati(tmp_path: Path, kind: str) -> None:
     assert abs(riccati_exact(5.0) - 5.963542360537478) < 1e-12
     with path.open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["x", "f"])
+        writer.writerow(["x", "f0", "f1"])
         for i in range(999 if kind == "short" else 1000):
             x = i * (4 if kind == "domain" else 5) / 999
             y = high * (1 - math.exp(-d * x / 10)) / (1 - high / low * math.exp(-d * x / 10))
+            dy = 1 + 0.5 * y - 0.1 * y**2
             if kind == "wrong":
                 y += 0.01
             if kind == "nan" and i == 5:
                 y = math.nan
-            writer.writerow([x, y])
+            if kind == "wrong_derivative":
+                dy += 0.01
+            if kind == "nan_derivative" and i == 5:
+                dy = math.nan
+            if kind == "short_row" and i == 5:
+                writer.writerow([x, y])
+                continue
+            if kind == "nonnumeric" and i == 5:
+                writer.writerow([x, y, "bad"])
+                continue
+            writer.writerow([x, y, dy])
     if kind == "pass":
-        assert verify_riccati(path)["max_abs_error"] < 1e-12
+        result = verify_riccati(path)
+        assert result["max_abs_error"] < 1e-12
+        assert result["max_derivative_abs_error"] < 1e-12
     else:
         with pytest.raises(NumericalMismatch):
             verify_riccati(path)
+
+
+def test_riccati_retains_unrecognized_export(tmp_path: Path) -> None:
+    import base64
+    import json
+    from installed_workflow import retain_riccati_export, verify_riccati
+
+    path = tmp_path / "riccati.csv"
+    raw = b"\xef\xbb\xbfx,f\r\n0,0\r\n"
+    path.write_bytes(raw)
+    evidence = retain_riccati_export(path, tmp_path)
+    with pytest.raises(Unverified):
+        verify_riccati(path)
+    assert json.loads((tmp_path / "riccati-export.json").read_text()) == evidence
+    assert base64.b64decode(evidence["csv_base64"], validate=True) == raw
+    assert evidence["csv_sha256"] == hashlib.sha256(raw).hexdigest()
 
 
 def test_footer_geometry() -> None:

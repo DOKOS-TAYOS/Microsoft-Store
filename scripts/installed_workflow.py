@@ -64,20 +64,45 @@ def riccati_exact(x: float) -> float:
 
 
 def verify_riccati(path: Path) -> dict:
+    # The pinned pipeline appends the highest derivative to the solution for display/export.
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames not in (["x", "f"], ["x", "f0"]):
-            raise Unverified(f"Unexpected first-order solution columns: {reader.fieldnames}")
-        rows = [(float(row["x"]), float(row[reader.fieldnames[1]])) for row in reader]
-    if len(rows) != 1000 or not all(math.isfinite(x) and math.isfinite(y) for x, y in rows):
-        raise NumericalMismatch("Expected 1000 finite Riccati samples")
+        reader = csv.reader(stream)
+        headers = next(reader, None)
+        if headers != ["x", "f0", "f1"]:
+            raise Unverified(f"Unexpected Riccati solution/derivative columns: {headers}")
+        rows = []
+        for row in reader:
+            if len(row) != 3:
+                raise NumericalMismatch("Expected exactly three values per Riccati sample")
+            try:
+                rows.append(tuple(map(float, row)))
+            except ValueError as exc:
+                raise NumericalMismatch("Non-numeric Riccati sample") from exc
+    if len(rows) != 1000 or not all(math.isfinite(v) for row in rows for v in row):
+        raise NumericalMismatch("Expected 1000 finite Riccati solution/derivative samples")
     if abs(rows[0][0]) > 1e-8 or abs(rows[-1][0] - 5) > 1e-8 or any(a[0] >= b[0] for a, b in zip(rows, rows[1:])):
         raise NumericalMismatch("Unexpected Riccati domain")
-    error = max(abs(y - riccati_exact(x)) for x, y in rows)
-    if error > 0.002:
-        raise NumericalMismatch(f"Riccati maximum error {error:.8g} exceeds 0.002")
+    expected = [riccati_exact(x) for x, _, _ in rows]
+    error = max(abs(y - exact) for (_, y, _), exact in zip(rows, expected))
+    derivative_error = max(abs(dy - (1 + 0.5 * exact - 0.1 * exact**2))
+                           for (_, _, dy), exact in zip(rows, expected))
+    if error > 0.002 or derivative_error > 0.002:
+        raise NumericalMismatch(f"Riccati errors: solution={error:.8g}, derivative={derivative_error:.8g}; limit 0.002")
     return {"equation": "Riccati Equation", "points": len(rows), "max_abs_error": error,
+            "max_derivative_abs_error": derivative_error,
             "first_y": rows[0][1], "last_y": rows[-1][1]}
+
+
+def retain_riccati_export(path: Path, output: Path) -> dict:
+    """Keep the fresh synthetic CSV independently of the numerical oracle outcome."""
+    raw = path.read_bytes()
+    if len(raw) > 1024 * 1024:
+        raise Unverified("Synthetic Riccati export exceeds the evidence size limit")
+    import base64
+    evidence = {"csv_base64": base64.b64encode(raw).decode("ascii"),
+                "csv_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+    (output / "riccati-export.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+    return evidence
 
 
 def footer_target(
@@ -589,13 +614,16 @@ def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> No
     desktop.footer(result, "Export CSV", count=3, from_right=3, right_only=True)
     save = desktop.wait_stable_foreground({"Save As", "Guardar como", "Speichern unter"})
     destination = temp / "riccati.csv"
-    desktop.file_dialog(save, destination)
-    desktop.wait_stable_foreground({"Export saved"})
+    try:
+        desktop.file_dialog(save, destination)
+        desktop.wait_stable_foreground({"Export saved"})
+    finally:
+        if destination.is_file():
+            evidence = retain_riccati_export(destination, output)
+            report["csv_sha256"] = evidence["csv_sha256"]
     if not destination.is_file():
         raise Unverified("CSV export did not create the requested file")
     report["numerics"] = verify_riccati(destination)
-    report["csv_sha256"] = hashlib.sha256(destination.read_bytes()).hexdigest()
-    (output / "riccati-export.json").write_text(json.dumps({"csv": destination.read_text(encoding="utf-8-sig"), **report["numerics"]}, indent=2), encoding="utf-8")
 
 
 def main() -> None:
