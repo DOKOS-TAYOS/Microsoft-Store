@@ -81,7 +81,7 @@ foreach ($name in $apps) {
         else { & $dev -m pytest }
         & $dev -m pytest -q (Join-Path $Repo 'scripts/tests/test_runtime_and_workflow.py')
         & $PythonExe -m venv $buildEnv
-        $py = Join-Path $buildEnv 'Scripts\python.exe'
+        $py = Join-Path $buildEnv 'Scripts/python.exe'
         & $py $evidenceScript capture-baseline --output $baseline
         & $py -m pip install -c $constraints .
         & $py $evidenceScript snapshot-dependencies --app $name --output dist/store/release-evidence --baseline $baseline --project-root $project
