@@ -15,6 +15,8 @@ The Microsoft Store editions are intended to be free, without paid features or s
 
 See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Store publication remains pending.
 
+For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store release playbook](docs/STORE_RELEASE_PLAYBOOK.md), the [current release checkpoint](docs/RELEASE_STATUS.md), and the [installed-package acceptance guide](docs/FUNCTIONAL_ACCEPTANCE.md). These document reusable decisions, actual evidence, open questions and next steps; a checkpoint may describe work on an unmerged PR.
+
 ## Release compliance
 
 Each Store publication or update must pass the [release license checklist](RELEASE_LICENSE_CHECKLIST.md), including inspection of the actual distributed packages.
