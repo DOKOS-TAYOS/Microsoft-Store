@@ -1,0 +1,24 @@
+# Versions observed in validated run 48064589648, DifferentialLab.
+# Version constraints, not wheel hashes or a guarantee of byte-identical builds.
+altgraph==0.17.5
+contourpy==1.4.0
+cycler==0.12.1
+differential-lab==1.0.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pefile==2024.8.26
+pillow==13.0.0
+pip==25.0.1
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pyparsing==3.3.3
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+pywin32-ctypes==0.2.3
+pyyaml==6.0.4
+scipy==1.18.1
+setuptools==84.2.1
+tzdata==2026.6
