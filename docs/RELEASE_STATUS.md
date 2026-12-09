@@ -25,9 +25,9 @@ Checkpoint: 2026-12-09, based on the verified r29 handoff and remote PR #6 snaps
 
 ## Next action: prepare privately on Windows
 
-Use the verified handoff r29, `support/build_private_r29.ps1` and the two matching constraints files. This is a pinned bootstrap snapshot, not a general reusable build recipe or a Windows-tested script. It checks CPython 3.12.10 x64, Git, PowerShell 7, exact Visual Studio REDIST 14.52.37025 and MakeAppx 10.0.26100.0; it uses the reviewed PR head, 54/22 version constraints and local output under LOCALAPPDATA by default. It runs builds/tests and reports, and does not upload, sign, install or submit MSIX. Its report may launch a frozen executable. The build host is not the clean acceptance device. Version pins do not lock wheel bytes, SDK or isolated build inputs.
+Use the verified handoff r29, `support/build_private_r29.ps1` and the two matching constraints files, or the byte-identical [repository snapshot](local-build-r29/build_private_r29.ps1) with [RegressionLab constraints](local-build-r29/RegressionLab-constraints-r29.txt) and [DifferentialLab constraints](local-build-r29/DifferentialLab-constraints-r29.txt). Download all three files into the same local directory. This is a pinned bootstrap snapshot, not a general reusable build recipe or a Windows-tested script. It checks CPython 3.12.10 x64, Git, PowerShell 7, exact Visual Studio REDIST 14.52.37025 and MakeAppx 10.0.26100.0; it uses the reviewed PR head, 54/22 version constraints and local output under LOCALAPPDATA by default. It runs builds/tests and reports, and does not upload, sign, install or submit MSIX. Its report may launch a frozen executable. The build host is not the clean acceptance device. Version pins do not lock wheel bytes, SDK or isolated build inputs.
 
-Open PowerShell 7 in the extracted handoff's support directory:
+Open PowerShell 7 in the directory containing the three files (the extracted handoff's support directory or the repository snapshot):
 ```powershell
 .\build_private_r29.ps1
 ```
