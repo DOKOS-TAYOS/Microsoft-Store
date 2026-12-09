@@ -229,3 +229,55 @@ def test_equation_text_geometry() -> None:
     assert equation_text_target(controls, client, 1.0)["handle"] == 1
     with pytest.raises(Unverified):
         equation_text_target(controls + [{**controls[0], "handle": 3}], client, 1.0)
+
+
+@pytest.mark.parametrize("mode", ["background", "wrong-title", "disabled", "ambiguous", "ready"])
+def test_foreground_signature(mode: str) -> None:
+    from installed_workflow import foreground_signature
+
+    window = {"handle": 11, "title": "Results", "owner": 1, "root_owner": 1,
+              "rect": [10, 20, 900, 700], "eligible": True, "foreground": True}
+    if mode == "background":
+        window["foreground"] = False
+    if mode == "wrong-title":
+        window["title"] = "Other"
+    if mode == "disabled":
+        window["eligible"] = False
+    windows = [window]
+    if mode == "ambiguous":
+        windows.append({**window, "handle": 12})
+    expected = (11, "Results", 1, 1, (10, 20, 900, 700)) if mode == "ready" else None
+    assert foreground_signature(windows, {"Results"}) == expected
+
+
+def test_foreground_stability_reacquires_replaced_handle() -> None:
+    from installed_workflow import ForegroundStability
+
+    tracker = ForegroundStability()
+    early = (328372, "Results", None, 328372, (51, 18, 988, 709))
+    ready = (66444, "Results", 66066, 66066, (51, 18, 988, 709))
+    for _ in range(4):
+        assert tracker.observe(early) is None
+    assert tracker.observe(None) is None
+    for _ in range(4):
+        assert tracker.observe(ready) is None
+    assert tracker.observe(ready) == 66444
+
+
+@pytest.mark.parametrize("change", ["handle", "owner", "layout", "foreground"])
+def test_foreground_stability_resets_on_transition(change: str) -> None:
+    from installed_workflow import ForegroundStability
+
+    tracker = ForegroundStability(required=2)
+    before = (11, "Results", 1, 1, (10, 20, 900, 700))
+    after = {"handle": (12, *before[1:]),
+             "owner": (11, "Results", 2, 2, before[-1]),
+             "layout": (*before[:-1], (20, 30, 900, 700)),
+             "foreground": None}[change]
+    assert tracker.observe(before) is None
+    assert tracker.observe(after) is None
+    if after is not None:
+        assert tracker.observe(after) == after[0]
+    else:
+        assert tracker.observe(before) is None
+        assert tracker.observe(before) == 11

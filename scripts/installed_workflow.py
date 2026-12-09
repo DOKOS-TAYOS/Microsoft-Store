@@ -138,6 +138,35 @@ def select_window(
     return active[0] if len(active) == 1 else None
 
 
+def foreground_signature(windows: list[dict], titles: set[str]) -> tuple | None:
+    """Only a unique, eligible matching foreground window may establish readiness."""
+    matches = [w for w in windows if w["eligible"] and w["foreground"] and w["title"] in titles]
+    if len(matches) != 1:
+        return None
+    w = matches[0]
+    return (w["handle"], w["title"], w["owner"], w["root_owner"], tuple(w["rect"]))
+
+
+class ForegroundStability:
+    """Require consecutive identical observations; reset when the HWND or layout changes."""
+
+    def __init__(self, required: int = 5):
+        if required < 2:
+            raise ValueError("At least two foreground observations are required")
+        self.required = required
+        self.signature: tuple | None = None
+        self.count = 0
+
+    def observe(self, signature: tuple | None) -> int | None:
+        if signature is None:
+            self.signature = None
+            self.count = 0
+            return None
+        self.count = self.count + 1 if signature == self.signature else 1
+        self.signature = signature
+        return signature[0] if self.count >= self.required else None
+
+
 def log_tails(roots: list[Path], app: str, limit: int = 8192) -> list[dict]:
     """Retain bounded diagnostic tails from the synthetic runner's known app paths."""
     filename = {"RegressionLab": "regressionlab.log", "DifferentialLab": "differential_lab.log"}[app]
@@ -267,6 +296,34 @@ class Desktop:
 
     def wait(self, titles: set[str], seconds: int = 35) -> int:
         return self.wait_matching(lambda title: title in titles, str(sorted(titles)), seconds)
+
+    def wait_stable_foreground(self, titles: set[str], seconds: int = 35) -> int:
+        """Do not activate a transient Tk wrapper; let the expected modal finish opening."""
+        deadline = time.monotonic() + seconds
+        tracker = ForegroundStability()
+        transitions = []
+        details = []
+        while time.monotonic() < deadline:
+            details = self.window_details()
+            signature = foreground_signature(details, titles)
+            if signature is not None and self.u.GetForegroundWindow() != signature[0]:
+                signature = None
+            if not transitions or signature != tracker.signature:
+                transitions.append({"elapsed": round(seconds - (deadline - time.monotonic()), 3),
+                                    "signature": signature})
+            selected = tracker.observe(signature)
+            if selected is not None:
+                self.steps.append(signature[1])
+                self.selections.append({"expected": str(sorted(titles)), "selected": selected,
+                                        "reason": "stable-matching-foreground",
+                                        "consecutive_observations": tracker.count,
+                                        "transitions": transitions, "windows": details})
+                return selected
+            time.sleep(0.25)
+        self.selections.append({"expected": str(sorted(titles)), "selected": None,
+                                "reason": "stable-foreground-timeout",
+                                "transitions": transitions, "windows": details})
+        raise Unverified(f"No stable foreground window for {sorted(titles)}")
 
     def activate(self, hwnd: int) -> None:
         if self.u.GetForegroundWindow() != hwnd:
@@ -524,13 +581,16 @@ def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> No
     config = desktop.wait({"Solve - Riccati Equation"})
     desktop.screenshot(config, output / "DifferentialLab-configuration.png")
     desktop.footer(config, "Solve", count=2, from_right=1, right_only=True)
-    result = desktop.wait({"Results — Riccati Equation"}, seconds=90)
+    result_titles = {"Results — Riccati Equation"}
+    result = desktop.wait_stable_foreground(result_titles, seconds=90)
     desktop.screenshot(result, output / "DifferentialLab-functional.png")
+    # The HWND can change during modal initialization; reacquire after capture.
+    result = desktop.wait_stable_foreground(result_titles)
     desktop.footer(result, "Export CSV", count=3, from_right=3, right_only=True)
-    save = desktop.wait({"Save As", "Guardar como", "Speichern unter"})
+    save = desktop.wait_stable_foreground({"Save As", "Guardar como", "Speichern unter"})
     destination = temp / "riccati.csv"
     desktop.file_dialog(save, destination)
-    desktop.wait({"Export saved"})
+    desktop.wait_stable_foreground({"Export saved"})
     if not destination.is_file():
         raise Unverified("CSV export did not create the requested file")
     report["numerics"] = verify_riccati(destination)
