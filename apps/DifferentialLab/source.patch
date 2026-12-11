@@ -639,20 +639,19 @@ index 77cb9d1..e3c01d3 100644
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 6cc00c3..cf077ed 100644
+index 6cc00c3..7bf232e 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
-@@ -105,6 +105,9 @@
+@@ -105,6 +105,8 @@
          get_env,
      )
- 
 +    from config.runtime_paths import is_frozen
-+
+ 
 +    frozen = is_frozen()
      level_name = cast(str, get_env("LOG_LEVEL", DEFAULT_LOG_LEVEL, str))
      log_file = cast(str, get_env("LOG_FILE", DEFAULT_LOG_FILE, str))
      max_bytes = cast(int, get_env("LOG_MAX_BYTES", DEFAULT_LOG_MAX_BYTES, int))
-@@ -117,7 +120,8 @@
+@@ -117,7 +119,8 @@
      root.propagate = False
  
      file_error: tuple[Path, OSError] | None = None
@@ -662,7 +661,7 @@ index 6cc00c3..cf077ed 100644
          log_path = _resolve_log_path(log_file)
          try:
              log_path.parent.mkdir(parents=True, exist_ok=True)
-@@ -133,8 +137,12 @@
+@@ -133,8 +136,12 @@
          except OSError as exc:
              file_error = (log_path, exc)
  

@@ -310,3 +310,48 @@ def test_foreground_stability_resets_on_transition(change: str) -> None:
     else:
         assert tracker.observe(before) is None
         assert tracker.observe(before) == 11
+
+
+@pytest.mark.parametrize("app", ["RegressionLab", "DifferentialLab"])
+def test_startup_outputs_allow_absent_data_root(tmp_path: Path, app: str) -> None:
+    from release_evidence import inspect_outputs
+
+    (tmp_path / "LocalAppData").mkdir()
+    result = inspect_outputs(app, tmp_path)
+    assert result["writable_data_root_exists"] is False
+    assert result["writable_data_root_write_check"] is None
+    assert result["log"]["expected_absent"] is True
+    assert not (tmp_path / "LocalAppData" / app).exists()
+
+
+def test_startup_outputs_allow_preferences(tmp_path: Path) -> None:
+    from release_evidence import inspect_outputs
+
+    root = tmp_path / "LocalAppData" / "RegressionLab"
+    root.mkdir(parents=True)
+    (root / ".env").write_text("LANGUAGE=en", encoding="utf-8")
+    result = inspect_outputs("RegressionLab", tmp_path)
+    assert result["writable_data_root_write_check"] is True
+    assert result["writable_data_files"] == [".env"]
+    assert sorted(p.name for p in root.iterdir()) == [".env"]
+
+
+@pytest.mark.parametrize(
+    "app, relative",
+    [
+        ("RegressionLab", "RegressionLab.log"),
+        ("DifferentialLab", "differential_lab.log.1"),
+        ("DifferentialLab", "logs/diagnostics.log"),
+        ("RegressionLab", "output/fit.png"),
+    ],
+)
+def test_startup_outputs_reject_automatic_persistence(
+    tmp_path: Path, app: str, relative: str
+) -> None:
+    from release_evidence import inspect_outputs
+
+    path = tmp_path / "LocalAppData" / app / relative
+    path.parent.mkdir(parents=True)
+    path.write_text("synthetic data", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="persistent logs|automatic plot files"):
+        inspect_outputs(app, tmp_path)
