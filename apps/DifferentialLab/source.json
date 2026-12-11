@@ -10,12 +10,12 @@
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
     "src/frontend/ui_main_menu.py": "e3c01d38d74c64db585d7a2411e17a6608fb8621",
-    "src/utils/logger.py": "e5ea1c3942b3a46b43a943f70e413392cd572bec",
+    "src/utils/logger.py": "cf077ed4edaa02968f3d9d709a99ae3ab3312530",
     "src/utils/update_checker.py": "8ae7de5c164d6d42bd72af91d14d8d3ace6809b6",
     "tests/frontend/test_main_menu.py": "f47bf2be4b7fd1e0f6c02253e50ba9c4bd0fee4c",
     "tests/test_frozen_paths.py": "ef48969be0bbcb9fc4683099d6321cc10770ed70",
     "tests/test_frozen_updates.py": "9899ee7cc6063fe2fa621e8aaf6040007b656438",
     "tests/test_store_manifest.py": "471718fed607551de5becc5236e7637e5f5190d3",
-    "tests/utils/test_logger.py": "32a45d893a26ff3927bc1680270bf6a21c6241b2"
+    "tests/utils/test_logger.py": "d68c3bb86c3616cf05ef474772f106b866f210ad"
   }
 }

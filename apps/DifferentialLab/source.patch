@@ -639,7 +639,7 @@ index 77cb9d1..e3c01d3 100644
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 6cc00c3..e5ea1c3 100644
+index 6cc00c3..cf077ed 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
 @@ -105,6 +105,9 @@
@@ -662,12 +662,14 @@ index 6cc00c3..e5ea1c3 100644
          log_path = _resolve_log_path(log_file)
          try:
              log_path.parent.mkdir(parents=True, exist_ok=True)
-@@ -133,8 +137,10 @@
+@@ -133,8 +137,12 @@
          except OSError as exc:
              file_error = (log_path, exc)
  
 -    if console_requested or file_error is not None or not root.handlers:
-+    if console_requested or file_error is not None or (not root.handlers and not frozen):
++    allow_fallback = not frozen and not root.handlers
++    console_enabled = console_requested or file_error is not None or allow_fallback
++    if console_enabled and (not frozen or sys.stderr is not None):
          _add_console_handler(root, level, formatter)
 +    if not root.handlers:
 +        root.addHandler(logging.NullHandler())
@@ -962,7 +964,7 @@ index 0000000..471718f
 +    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
 +    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)
 diff --git a/tests/utils/test_logger.py b/tests/utils/test_logger.py
-index f584428..32a45d8 100644
+index f584428..d68c3bb 100644
 --- a/tests/utils/test_logger.py
 +++ b/tests/utils/test_logger.py
 @@ -145,3 +145,19 @@
@@ -983,5 +985,5 @@ index f584428..32a45d8 100644
 +    root.error("synthetic private input")
 +
 +    assert not destination.parent.exists()
-+    assert not any(isinstance(handler, logging.FileHandler) for handler in root.handlers)
++    assert not any(isinstance(h, logging.FileHandler) for h in root.handlers)
 +    assert any(isinstance(handler, logging.NullHandler) for handler in root.handlers)

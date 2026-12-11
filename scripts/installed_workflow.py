@@ -592,16 +592,19 @@ def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path
     desktop.key(result, ord("S"), 0x11)
     save = desktop.wait({"Save", "Save As", "Guardar", "Guardar como", "Speichern", "Speichern unter"})
     desktop.file_dialog(save, destination)
-    deadline = time.monotonic() + 15
-    while not destination.is_file() and time.monotonic() < deadline:
-        time.sleep(0.25)
-    if not destination.is_file():
-        raise Unverified("Explicit plot export did not create the requested file")
     from PIL import Image
-    with Image.open(destination) as image:
-        if image.format != "PNG":
-            raise NumericalMismatch("Explicit plot export did not produce PNG")
-        image.verify()
+    deadline = time.monotonic() + 15
+    while True:
+        try:
+            with Image.open(destination) as image:
+                if image.format != "PNG":
+                    raise NumericalMismatch("Explicit plot export did not produce PNG")
+                image.load()
+            break
+        except (OSError, SyntaxError):
+            if time.monotonic() >= deadline:
+                raise Unverified("Explicit plot export did not create a readable PNG")
+            time.sleep(0.25)
     report["plots"] = [{"name": destination.name, "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(), "bytes": destination.stat().st_size}]
     report["plot_found"] = True
     report["plot_source"] = "explicit user-selected export"

@@ -662,7 +662,7 @@ index 0000000..5e74e97
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "RegressionLab"
 diff --git a/src/frontend/image_utils.py b/src/frontend/image_utils.py
-index 196bb5c..a72d9ff 100644
+index 196bb5c..add1d92 100644
 --- a/src/frontend/image_utils.py
 +++ b/src/frontend/image_utils.py
 @@ -1,6 +1,8 @@
@@ -683,6 +683,15 @@ index 196bb5c..a72d9ff 100644
      max_width: int,
      max_height: int,
  ) -> Optional[Any]:
+@@ -62,7 +64,7 @@
+     for raster formats or skip showing.
+ 
+     Args:
+-        path: Path to the image file.
++        path: Image file path or in-memory binary stream.
+         max_width: Maximum width in pixels.
+         max_height: Maximum height in pixels.
+ 
 @@ -74,7 +76,8 @@
      except ImportError:
          return None
@@ -693,15 +702,13 @@ index 196bb5c..a72d9ff 100644
      except OSError:
          return None
      w, h = img.size
-@@ -83,3 +86,52 @@
+@@ -83,3 +86,50 @@
          new_size = (int(w * ratio), int(h * ratio))
          img = img.resize(new_size, Image.Resampling.LANCZOS)
      return ImageTk.PhotoImage(img)
 +
 +
-+def load_figure_scaled(
-+    figure: Any, max_width: int, max_height: int
-+) -> Optional[Any]:
++def load_figure_scaled(figure: Any, max_width: int, max_height: int) -> Optional[Any]:
 +    """Render a figure to a transient PNG buffer, without creating a file."""
 +    from config import PLOT_CONFIG
 +
@@ -747,7 +754,7 @@ index 196bb5c..a72d9ff 100644
 +    except (OSError, ValueError) as error:
 +        messagebox.showerror(t("data_analysis.save"), str(error), parent=parent)
 diff --git a/src/frontend/ui_dialogs/data_selection.py b/src/frontend/ui_dialogs/data_selection.py
-index 4b95acd..6786506 100644
+index 4b95acd..352150a 100644
 --- a/src/frontend/ui_dialogs/data_selection.py
 +++ b/src/frontend/ui_dialogs/data_selection.py
 @@ -364,14 +364,14 @@
@@ -811,7 +818,7 @@ index 4b95acd..6786506 100644
          return (existing_win, existing_label)
  
      # Create new window
-@@ -419,7 +438,25 @@
+@@ -419,7 +438,28 @@
  
      label = ttk.Label(win, image=photo)
      label.image = photo
@@ -825,6 +832,9 @@ index 4b95acd..6786506 100644
 +            width=UI_STYLE["button_width"],
 +        )
 +        save_btn.pack(padx=UI_STYLE["padding"], pady=UI_STYLE["padding"])
++        bind_enter_to_accept(
++            [save_btn], lambda: save_figure_dialog(win, label._plot_figure)
++        )
 +        win.bind(
 +            "<Control-s>", lambda _event: save_figure_dialog(win, label._plot_figure)
 +        )
@@ -837,7 +847,7 @@ index 4b95acd..6786506 100644
      close_btn = ttk.Button(
          win,
          text=t("dialog.accept"),
-@@ -451,6 +488,7 @@
+@@ -451,6 +491,7 @@
      import pandas as pd
  
      from config import get_output_path
@@ -845,7 +855,7 @@ index 4b95acd..6786506 100644
      from loaders import get_variable_names
      from plotting import create_pair_plots
  
-@@ -522,6 +560,13 @@
+@@ -522,6 +563,13 @@
          text_widget.insert("1.0", _content_from(current_data[0]))
          text_widget.config(state="disabled")
  
@@ -859,7 +869,7 @@ index 4b95acd..6786506 100644
      def _refresh_pair_plot_if_open() -> None:
          if not isinstance(current_data[0], pd.DataFrame):
              return
-@@ -545,11 +590,10 @@
+@@ -545,11 +593,10 @@
                      if len(variables) > _PAIR_PLOT_MAX_VARS
                      else variables
                  )
@@ -873,7 +883,7 @@ index 4b95acd..6786506 100644
                  t("dialog.pair_plots_title"),
                  existing_win=pw,
                  existing_label=pl,
-@@ -574,10 +618,9 @@
+@@ -574,10 +621,9 @@
              watch_data_level._pair_plot_vars = (
                  plot_vars if len(variables) > _PAIR_PLOT_MAX_VARS else None
              )
@@ -887,7 +897,7 @@ index 4b95acd..6786506 100644
              if win is not None and label is not None:
                  watch_data_level._pair_plot_win = win
 diff --git a/src/frontend/ui_dialogs/result.py b/src/frontend/ui_dialogs/result.py
-index f3b85b4..d9b35ea 100644
+index f3b85b4..8c60e75 100644
 --- a/src/frontend/ui_dialogs/result.py
 +++ b/src/frontend/ui_dialogs/result.py
 @@ -6,14 +6,17 @@
@@ -965,7 +975,7 @@ index f3b85b4..d9b35ea 100644
          plot_level.imagen = load_image_scaled(
              display_path, _RESULT_PLOT_MAX_WIDTH, _RESULT_PLOT_MAX_HEIGHT
          )
-@@ -323,6 +341,18 @@
+@@ -323,6 +341,20 @@
          plot_level.label_parameters,
          plot_level.accept_button,
      ]
@@ -977,7 +987,9 @@ index f3b85b4..d9b35ea 100644
 +            width=UI_STYLE["button_width"],
 +        )
 +        save_button.pack(side="left", padx=_pad, pady=_pad)
-+        focusables.append(save_button)
++        bind_enter_to_accept(
++            [save_button], lambda: save_figure_dialog(plot_level, memory_figure)
++        )
 +        plot_level.bind(
 +            "<Control-s>", lambda _event: save_figure_dialog(plot_level, memory_figure)
 +        )
@@ -1072,7 +1084,7 @@ index 126fe1d..5718686 100644
  
              # Display the results in a Tkinter window
 diff --git a/src/plotting/plot_utils.py b/src/plotting/plot_utils.py
-index fb77860..2f443e9 100644
+index fb77860..96666c2 100644
 --- a/src/plotting/plot_utils.py
 +++ b/src/plotting/plot_utils.py
 @@ -12,6 +12,7 @@
@@ -1118,16 +1130,16 @@ index fb77860..2f443e9 100644
          output_path = Path(output_path)
          output_path.parent.mkdir(parents=True, exist_ok=True)
          save_path = str(output_path)
-@@ -429,6 +434,9 @@
+@@ -428,6 +433,9 @@
+             axis_font=fonta,
          )
  
-         logger.debug("Saving plot to: %s", save_path)
 +        if in_memory:
 +            plt.close(fig)
 +            return fig
+         logger.debug("Saving plot to: %s", save_path)
          return _save_figure(fig, save_path, plot_config, log_saved=True)
  
-     except Exception as e:
 @@ -447,7 +455,8 @@
      plot_config: Optional[Dict[str, Any]] = None,
      font_config: Optional[Dict[str, Any]] = None,
@@ -1207,10 +1219,18 @@ index fb77860..2f443e9 100644
              logger.info(
                  "3D plot prepared: %s (interactive, will save on close)", save_path
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 3681a15..14ca19c 100644
+index 3681a15..6a6f44a 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
-@@ -22,6 +22,7 @@
+@@ -7,6 +7,7 @@
+ 
+ # Standard library
+ import logging
++import sys
+ from pathlib import Path
+ from typing import Optional
+ 
+@@ -22,6 +23,7 @@
  
  # Local imports
  from config import DEFAULT_LOG_FILE, DEFAULT_LOG_LEVEL, get_env
@@ -1218,7 +1238,7 @@ index 3681a15..14ca19c 100644
  from i18n import t
  
  # Format defaults
-@@ -135,8 +136,8 @@
+@@ -135,8 +137,8 @@
      """
      Configure application-wide logging.
  
@@ -1229,7 +1249,7 @@ index 3681a15..14ca19c 100644
  
      Args:
          log_file: Path to log file. If None, uses LOG_FILE env var or default
-@@ -159,10 +160,8 @@
+@@ -159,10 +161,8 @@
      if console is None:
          console = _should_log_to_console()
  
@@ -1241,7 +1261,7 @@ index 3681a15..14ca19c 100644
  
      # Create formatters
      # Use standard formatter for file (no colors)
-@@ -175,16 +174,20 @@
+@@ -175,24 +175,31 @@
      root_logger.setLevel(level)
  
      # Remove existing handlers to avoid duplicates
@@ -1270,8 +1290,10 @@ index 3681a15..14ca19c 100644
 +            print(t("warning.log_file_warning", log_file=log_file, error=str(e)))
  
      # Add console handler if enabled
-     if console:
-@@ -193,6 +196,9 @@
+-    if console:
++    if console and (not is_frozen() or sys.stderr is not None):
+         console_handler = logging.StreamHandler()
+         console_handler.setLevel(level)
          console_handler.setFormatter(console_formatter)
          root_logger.addHandler(console_handler)
  
@@ -1426,7 +1448,7 @@ index 0000000..7b5160d
 +    success, _ = update_checker.perform_git_pull()
 +    assert success is False
 diff --git a/tests/test_logger.py b/tests/test_logger.py
-index 5232aac..6ef7aae 100644
+index 5232aac..95d942c 100644
 --- a/tests/test_logger.py
 +++ b/tests/test_logger.py
 @@ -3,6 +3,7 @@
@@ -1450,7 +1472,7 @@ index 5232aac..6ef7aae 100644
 +    root = logging.getLogger()
 +    root.error("synthetic private input")
 +    assert not destination.parent.exists()
-+    assert not any(isinstance(handler, logging.FileHandler) for handler in root.handlers)
++    assert not any(isinstance(h, logging.FileHandler) for h in root.handlers)
 +
 +
  class TestGetLogger:
