@@ -9,7 +9,7 @@
     "src/config/env.py": "a3fed0442e50ba702be89bf161707b594ea70c42",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
-    "src/frontend/ui_main_menu.py": "42131a73fb7fdb280c99111f0627d2fc523d5477",
+    "src/frontend/ui_main_menu.py": "fb3aa7109577443a797d6431abf4ea3c72e3db6b",
     "src/utils/logger.py": "7bf232ef5874c47a1f42c7542c38968fd24e23f1",
     "src/utils/update_checker.py": "8ae7de5c164d6d42bd72af91d14d8d3ace6809b6",
     "tests/frontend/test_main_menu.py": "69dead307f836d1fcb88699b7f291ae9840b2700",
