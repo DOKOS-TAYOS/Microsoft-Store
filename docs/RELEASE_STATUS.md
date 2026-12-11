@@ -1,5 +1,18 @@
 # Current release checkpoint
 
+## Latest checkpoint — 2026-12-11 (supersedes earlier candidate status below)
+
+The Store packaging adaptations in draft [PR #6](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/6) now disable automatic persistent application logs in both frozen editions and render RegressionLab plots in memory, with explicit PNG/JPEG/PDF export. Scientific source repositories remain unchanged.
+
+- [CI run 48835586805](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/48835586805), commit `f85e7f77f7456e199bb8d65bb0f0f7bfa7db4378`: both builds, installations, numerical workflows and release-evidence inspections passed. RegressionLab: 323 tests; DifferentialLab: 744 passed, 2 skipped, Pyright clean; 57 central tests per job. Installed RegressionLab explicit PNG export and DifferentialLab Riccati CSV export passed; no automatic persistent logs were found, and RegressionLab no longer writes plots merely to display them.
+- Both WACK reports: 12 mandatory passes, one DPI warning, no mandatory failures; nine optional passes and two previously known optional failures (archive use and blocked executables). Review DPI/accessibility on the consumer device. WACK is not Store certification.
+- Both evidence archives verified (ZIP integrity, all 145/89 retained license-file hashes, recomputed canonical license-scope fingerprints). All 230/148 native DLL/PYD hashes match the preceding validated CI. RegressionLab dependency updates idna 3.22 and pydeck 0.9.4 have unchanged license texts. No binary distribution approved or performed.
+- Latest PR head `9615122aba9d24fdce662da80e36ecc7715f1995`: frozen-only privacy notice and explicit link to the public privacy policy before scientific-data entry, localized EN/ES/DE for RegressionLab. [New CI run 48839931845](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/48839931845) is pending completion at this checkpoint; previous validation does not establish the latest head. Keep PR draft until applicable checks and review finish.
+- Earlier privately built packages described below remain historical evidence and must not be used for submission after these changes. Build new private candidates from the final verified source, retain exact package hashes, inventories, licenses and fingerprints, and compare them to reviewed CI evidence. Do not copy approval or fingerprints across different inputs. No unsigned MSIX retained in public CI.
+- Review remaining privacy-policy wording and explicitly saved settings, support-data handling, runtime redistribution terms and any applicable downstream assent before submission. The private-distribution, IARC, certification and publication gates remain separate. No certification, delivery or publication has occurred.
+
+The rest of this document is historical evidence; preserve the earlier package and CI records. The publisher's local worktree may contain a newer private checkpoint: reconcile it without overwriting local changes.
+
 Checkpoint: 2026-12-10, based on verified r30 local evidence, CI run 48407864815, publisher confirmation and the returned r36 Windows preflight result (r38) and received DifferentialLab screenshot (r39). Update this document when the state changes. Read [Store release playbook](STORE_RELEASE_PLAYBOOK.md) for the durable process. This public record deliberately excludes private contracts, local paths, private repositories' content and unsigned binaries.
 
 ## Current state
