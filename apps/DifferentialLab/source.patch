@@ -638,6 +638,42 @@ index 77cb9d1..e3c01d3 100644
          logo_path = base_dir / "images" / "DifferentialLab_logo.png"
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
+diff --git a/src/utils/logger.py b/src/utils/logger.py
+index 6cc00c3..e5ea1c3 100644
+--- a/src/utils/logger.py
++++ b/src/utils/logger.py
+@@ -105,6 +105,9 @@
+         get_env,
+     )
+ 
++    from config.runtime_paths import is_frozen
++
++    frozen = is_frozen()
+     level_name = cast(str, get_env("LOG_LEVEL", DEFAULT_LOG_LEVEL, str))
+     log_file = cast(str, get_env("LOG_FILE", DEFAULT_LOG_FILE, str))
+     max_bytes = cast(int, get_env("LOG_MAX_BYTES", DEFAULT_LOG_MAX_BYTES, int))
+@@ -117,7 +120,8 @@
+     root.propagate = False
+ 
+     file_error: tuple[Path, OSError] | None = None
+-    if log_file:
++    # Ignore persistent log settings in the frozen Store edition.
++    if log_file and not frozen:
+         log_path = _resolve_log_path(log_file)
+         try:
+             log_path.parent.mkdir(parents=True, exist_ok=True)
+@@ -133,8 +137,10 @@
+         except OSError as exc:
+             file_error = (log_path, exc)
+ 
+-    if console_requested or file_error is not None or not root.handlers:
++    if console_requested or file_error is not None or (not root.handlers and not frozen):
+         _add_console_handler(root, level, formatter)
++    if not root.handlers:
++        root.addHandler(logging.NullHandler())
+ 
+     if file_error is not None:
+         root.warning(
 diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
 index 055063b..8ae7de5 100644
 --- a/src/utils/update_checker.py
@@ -925,3 +961,27 @@ index 0000000..471718f
 +        (tcl_root / f"{prefix}8.6/license.terms").write_text("installed notice", encoding="utf-8")
 +    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
 +    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)
+diff --git a/tests/utils/test_logger.py b/tests/utils/test_logger.py
+index f584428..32a45d8 100644
+--- a/tests/utils/test_logger.py
++++ b/tests/utils/test_logger.py
+@@ -145,3 +145,19 @@
+ 
+     assert logger_module._CONFIGURED is False
+     assert logging.getLogger("differential_lab").handlers == []
++
++
++def test_frozen_logging_never_creates_a_file(
++    monkeypatch: pytest.MonkeyPatch,
++    tmp_path: Path,
++) -> None:
++    logger_module = _load_logger_module(monkeypatch, tmp_path)
++    monkeypatch.setattr(sys, "frozen", True, raising=False)
++    destination = tmp_path / "nested" / "app.log"
++    monkeypatch.setenv("LOG_FILE", str(destination))
++    root = logger_module._configure_root_logger(force=True)
++    root.error("synthetic private input")
++
++    assert not destination.parent.exists()
++    assert not any(isinstance(handler, logging.FileHandler) for handler in root.handlers)
++    assert any(isinstance(handler, logging.NullHandler) for handler in root.handlers)

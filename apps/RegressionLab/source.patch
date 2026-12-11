@@ -661,6 +661,329 @@ index 0000000..5e74e97
 +    if not local.is_absolute():
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "RegressionLab"
+diff --git a/src/frontend/image_utils.py b/src/frontend/image_utils.py
+index 196bb5c..a72d9ff 100644
+--- a/src/frontend/image_utils.py
++++ b/src/frontend/image_utils.py
+@@ -1,6 +1,8 @@
+ """Shared image loading and scaling for the Tkinter frontend."""
+ 
++from io import BytesIO
+ from pathlib import Path
++from tkinter import Toplevel
+ from typing import Any, Optional
+ 
+ 
+@@ -50,7 +52,7 @@
+ 
+ 
+ def load_image_scaled(
+-    path: str,
++    path: str | BytesIO,
+     max_width: int,
+     max_height: int,
+ ) -> Optional[Any]:
+@@ -74,7 +76,8 @@
+     except ImportError:
+         return None
+     try:
+-        img = Image.open(path).convert("RGB")
++        with Image.open(path) as source:
++            img = source.convert("RGB")
+     except OSError:
+         return None
+     w, h = img.size
+@@ -83,3 +86,52 @@
+         new_size = (int(w * ratio), int(h * ratio))
+         img = img.resize(new_size, Image.Resampling.LANCZOS)
+     return ImageTk.PhotoImage(img)
++
++
++def load_figure_scaled(
++    figure: Any, max_width: int, max_height: int
++) -> Optional[Any]:
++    """Render a figure to a transient PNG buffer, without creating a file."""
++    from config import PLOT_CONFIG
++
++    try:
++        with BytesIO() as buffer:
++            figure.savefig(
++                buffer, format="png", bbox_inches="tight", dpi=PLOT_CONFIG["dpi"]
++            )
++            buffer.seek(0)
++            return load_image_scaled(buffer, max_width, max_height)
++    except (OSError, ValueError):
++        return None
++
++
++def save_figure_dialog(parent: Toplevel, figure: Any) -> None:
++    """Save only to a destination explicitly selected by the user."""
++    from tkinter import filedialog, messagebox
++
++    from config import FILE_CONFIG, PLOT_CONFIG
++    from i18n import t
++
++    extension = FILE_CONFIG["plot_format"]
++    formats = {
++        "png": ("PNG", "*.png"),
++        "jpg": ("JPEG", "*.jpg"),
++        "pdf": ("PDF", "*.pdf"),
++    }
++    filetypes = [formats[extension]]
++    filetypes.extend(value for key, value in formats.items() if key != extension)
++    destination = filedialog.asksaveasfilename(
++        parent=parent,
++        title=t("data_analysis.save"),
++        initialfile=f"plot.{extension}",
++        defaultextension=f".{extension}",
++        filetypes=filetypes,
++    )
++    if not destination:
++        return
++    try:
++        if Path(destination).suffix.lower() not in (".png", ".jpg", ".jpeg", ".pdf"):
++            raise ValueError("PNG, JPG, PDF")
++        figure.savefig(destination, bbox_inches="tight", dpi=PLOT_CONFIG["dpi"])
++    except (OSError, ValueError) as error:
++        messagebox.showerror(t("data_analysis.save"), str(error), parent=parent)
+diff --git a/src/frontend/ui_dialogs/data_selection.py b/src/frontend/ui_dialogs/data_selection.py
+index 4b95acd..6786506 100644
+--- a/src/frontend/ui_dialogs/data_selection.py
++++ b/src/frontend/ui_dialogs/data_selection.py
+@@ -364,14 +364,14 @@
+ 
+ def _show_image_toplevel(
+     parent: Tk | Toplevel,
+-    image_path: str,
++    image_path: Any,
+     title: str,
+     *,
+     existing_win: Toplevel | None = None,
+     existing_label: ttk.Label | None = None,
+ ) -> tuple[Toplevel | None, ttk.Label | None]:
+     """
+-    Open or update a Toplevel window showing an image from file.
++    Open or update a Toplevel window showing a file or in-memory figure.
+ 
+     If existing_win/existing_label are provided and the window still exists,
+     updates the image in place. Otherwise creates a new window.
+@@ -382,14 +382,32 @@
+     from pathlib import Path
+ 
+     from frontend.image_utils import (
++        load_figure_scaled,
+         load_image_scaled,
+         plot_display_path,
+         preview_path_to_remove_after_display,
++        save_figure_dialog,
+     )
+ 
+-    display_path = plot_display_path(image_path)
+-    preview_to_remove = preview_path_to_remove_after_display(display_path, image_path)
+-    photo = load_image_scaled(display_path, _PAIR_PLOT_MAX_WIDTH, _PAIR_PLOT_MAX_HEIGHT)
++    memory_figure = None if isinstance(image_path, str) else image_path
++    preview_to_remove = None
++    if memory_figure is not None:
++        import matplotlib.pyplot as plt
++
++        try:
++            photo = load_figure_scaled(
++                memory_figure, _PAIR_PLOT_MAX_WIDTH, _PAIR_PLOT_MAX_HEIGHT
++            )
++        finally:
++            plt.close(memory_figure)
++    else:
++        display_path = plot_display_path(image_path)
++        preview_to_remove = preview_path_to_remove_after_display(
++            display_path, image_path
++        )
++        photo = load_image_scaled(
++            display_path, _PAIR_PLOT_MAX_WIDTH, _PAIR_PLOT_MAX_HEIGHT
++        )
+     if not photo:
+         return (existing_win, existing_label)
+ 
+@@ -401,6 +419,7 @@
+     ):
+         existing_label.configure(image=photo)
+         existing_label.image = photo
++        existing_label._plot_figure = memory_figure
+         return (existing_win, existing_label)
+ 
+     # Create new window
+@@ -419,7 +438,25 @@
+ 
+     label = ttk.Label(win, image=photo)
+     label.image = photo
++    label._plot_figure = memory_figure
+     label.pack(padx=UI_STYLE["padding"], pady=UI_STYLE["padding"])
++    if memory_figure is not None:
++        save_btn = ttk.Button(
++            win,
++            text=t("data_analysis.save"),
++            command=lambda: save_figure_dialog(win, label._plot_figure),
++            width=UI_STYLE["button_width"],
++        )
++        save_btn.pack(padx=UI_STYLE["padding"], pady=UI_STYLE["padding"])
++        win.bind(
++            "<Control-s>", lambda _event: save_figure_dialog(win, label._plot_figure)
++        )
++
++        def _release_figure(event: Any) -> None:
++            if event.widget is win:
++                label._plot_figure = None
++
++        win.bind("<Destroy>", _release_figure, add="+")
+     close_btn = ttk.Button(
+         win,
+         text=t("dialog.accept"),
+@@ -451,6 +488,7 @@
+     import pandas as pd
+ 
+     from config import get_output_path
++    from config.runtime_paths import is_frozen
+     from loaders import get_variable_names
+     from plotting import create_pair_plots
+ 
+@@ -522,6 +560,13 @@
+         text_widget.insert("1.0", _content_from(current_data[0]))
+         text_widget.config(state="disabled")
+ 
++    def _pair_plot_image(plot_vars: list[str]) -> Any:
++        if is_frozen():
++            return create_pair_plots(current_data[0], plot_vars)
++        output_path = get_output_path("pair_plot")
++        create_pair_plots(current_data[0], plot_vars, output_path=output_path)
++        return output_path
++
+     def _refresh_pair_plot_if_open() -> None:
+         if not isinstance(current_data[0], pd.DataFrame):
+             return
+@@ -545,11 +590,10 @@
+                     if len(variables) > _PAIR_PLOT_MAX_VARS
+                     else variables
+                 )
+-            output_path = get_output_path("pair_plot")
+-            create_pair_plots(current_data[0], plot_vars, output_path=output_path)
++            plot_image = _pair_plot_image(plot_vars)
+             _show_image_toplevel(
+                 watch_data_level,
+-                output_path,
++                plot_image,
+                 t("dialog.pair_plots_title"),
+                 existing_win=pw,
+                 existing_label=pl,
+@@ -574,10 +618,9 @@
+             watch_data_level._pair_plot_vars = (
+                 plot_vars if len(variables) > _PAIR_PLOT_MAX_VARS else None
+             )
+-            output_path = get_output_path("pair_plot")
+-            create_pair_plots(current_data[0], plot_vars, output_path=output_path)
++            plot_image = _pair_plot_image(plot_vars)
+             win, label = _show_image_toplevel(
+-                watch_data_level, output_path, t("dialog.pair_plots_title")
++                watch_data_level, plot_image, t("dialog.pair_plots_title")
+             )
+             if win is not None and label is not None:
+                 watch_data_level._pair_plot_win = win
+diff --git a/src/frontend/ui_dialogs/result.py b/src/frontend/ui_dialogs/result.py
+index f3b85b4..d9b35ea 100644
+--- a/src/frontend/ui_dialogs/result.py
++++ b/src/frontend/ui_dialogs/result.py
+@@ -6,14 +6,17 @@
+ 
+ import numpy as np
+ import matplotlib.pyplot as plt
++from matplotlib.figure import Figure
+ 
+ from config import PLOT_CONFIG, UI_STYLE
+ from frontend.window_utils import place_window_centered
+ from fitting.fitting_utils import format_scientific
+ from frontend.image_utils import (
++    load_figure_scaled,
+     load_image_scaled,
+     plot_display_path,
+     preview_path_to_remove_after_display,
++    save_figure_dialog,
+ )
+ from frontend.keyboard_nav import bind_enter_to_accept
+ from i18n import t
+@@ -168,7 +171,7 @@
+     fit_name: str,
+     text: str,
+     equation_str: str,
+-    output_path: str,
++    output_path: str | Figure,
+     figure_3d: Optional[Any] = None,
+     fit_info: Optional[Dict[str, Any]] = None,
+ ) -> Toplevel:
+@@ -182,7 +185,7 @@
+         fit_name: Name of the fit for window title.
+         text: Formatted text with parameters, uncertainties, and statistics.
+         equation_str: Formatted equation string with parameter values.
+-        output_path: Path to the plot image file to display.
++        output_path: A legacy plot path or an in-memory Figure.
+         figure_3d: Optional matplotlib Figure for 3D plot (embeds interactive canvas, rotatable with mouse).
+         fit_info: Optional dict with 'fit_func', 'params', 'cov', 'x_names' for prediction feature.
+ 
+@@ -193,11 +196,22 @@
+     plot_level.title(fit_name)
+     plot_level.configure(background=UI_STYLE["bg"])
+ 
+-    display_path = plot_display_path(output_path)
+-    preview_to_remove = preview_path_to_remove_after_display(display_path, output_path)
++    if isinstance(output_path, str):
++        memory_figure = figure_3d if not output_path else None
++    else:
++        memory_figure = output_path
++    display_path = ""
++    preview_to_remove = None
++    if isinstance(output_path, str) and output_path:
++        display_path = plot_display_path(output_path)
++        preview_to_remove = preview_path_to_remove_after_display(
++            display_path, output_path
++        )
+ 
+     def _on_close() -> None:
+-        if (
++        if memory_figure is not None:
++            plt.close(memory_figure)
++        elif (
+             hasattr(plot_level, "matplotlib_canvas")
+             and plot_level.matplotlib_canvas is not None
+         ):
+@@ -285,7 +299,11 @@
+ 
+         except Exception:
+             plot_level.matplotlib_canvas = None
+-    if plot_level.matplotlib_canvas is None:
++    if plot_level.matplotlib_canvas is None and memory_figure is not None:
++        plot_level.imagen = load_figure_scaled(
++            memory_figure, _RESULT_PLOT_MAX_WIDTH, _RESULT_PLOT_MAX_HEIGHT
++        )
++    elif plot_level.matplotlib_canvas is None:
+         plot_level.imagen = load_image_scaled(
+             display_path, _RESULT_PLOT_MAX_WIDTH, _RESULT_PLOT_MAX_HEIGHT
+         )
+@@ -323,6 +341,18 @@
+         plot_level.label_parameters,
+         plot_level.accept_button,
+     ]
++    if memory_figure is not None:
++        save_button = ttk.Button(
++            button_frame,
++            text=t("data_analysis.save"),
++            command=lambda: save_figure_dialog(plot_level, memory_figure),
++            width=UI_STYLE["button_width"],
++        )
++        save_button.pack(side="left", padx=_pad, pady=_pad)
++        focusables.append(save_button)
++        plot_level.bind(
++            "<Control-s>", lambda _event: save_figure_dialog(plot_level, memory_figure)
++        )
+     if fit_info is not None:
+         plot_level.prediction_button = ttk.Button(
+             button_frame,
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
 index a2f8429..11d27f2 100644
 --- a/src/frontend/ui_main_menu.py
@@ -703,39 +1026,261 @@ index a2f8429..11d27f2 100644
  
  
  def show_exit_confirmation(parent_menu: Tk) -> None:
+diff --git a/src/main_program.py b/src/main_program.py
+index 126fe1d..5718686 100644
+--- a/src/main_program.py
++++ b/src/main_program.py
+@@ -185,6 +185,7 @@
+     # Lazy import heavy modules only when visualization is actually needed
+     from plotting import create_plot
+     from frontend import create_result_window
++    from config.runtime_paths import is_frozen
+ 
+     def wrapped_function(
+         data: Any,
+@@ -212,6 +213,7 @@
+             uy = data.get("u%s" % y_name, [0.0] * len(y))
+             filename_base = plot_name if plot_name else fit_name
+             figure_3d = None
++            plot_options = {"in_memory": True} if is_frozen() else {}
+ 
+             if num_indep == 1:
+                 x = data[x_key]
+@@ -226,6 +228,7 @@
+                     x_key,
+                     y_name,
+                     fit_info=fit_info,
++                    **plot_options,
+                 )
+             elif num_indep == 2:
+                 # Two variables: 3D plot (interactive, rotatable with mouse)
+@@ -244,6 +247,7 @@
+                     y_name,
+                     interactive=True,
+                     fit_info=fit_info,
++                    **plot_options,
+                 )
+             else:
+                 # Multiple variables (>2): residual plot
+@@ -253,7 +257,7 @@
+                 residuals = np.array(y) - np.array(y_fitted)
+                 point_indices = list(range(len(y)))
+                 output_path = create_residual_plot(
+-                    residuals, point_indices, filename_base
++                    residuals, point_indices, filename_base, **plot_options
+                 )
+ 
+             # Display the results in a Tkinter window
+diff --git a/src/plotting/plot_utils.py b/src/plotting/plot_utils.py
+index fb77860..2f443e9 100644
+--- a/src/plotting/plot_utils.py
++++ b/src/plotting/plot_utils.py
+@@ -12,6 +12,7 @@
+ 
+ # Third-party packages
+ import matplotlib.pyplot as plt
++from matplotlib.figure import Figure
+ import numpy as np
+ import pandas as pd
+ 
+@@ -291,7 +292,8 @@
+     font_config: Optional[Dict[str, Any]] = None,
+     output_path: Optional[Union[str, Path]] = None,
+     fit_info: Optional[Dict[str, Any]] = None,
+-) -> str:
++    in_memory: bool = False,
++) -> Union[str, Figure]:
+     """
+     Create and save a plot with experimental data and fitted curve.
+ 
+@@ -307,11 +309,12 @@
+         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
+         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
+         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
++        in_memory: Return a figure without creating any plot files.
+         fit_info: Optional dict with 'fit_func' and 'params' to evaluate the curve at linspace
+             points for a smooth plot. If None, uses x and y_fitted directly.
+ 
+     Returns:
+-        Path to the saved plot file (as string).
++        Path to the saved plot file, or a Figure in memory mode.
+ 
+     Raises:
+         OSError: If the plot file cannot be written.
+@@ -320,7 +323,9 @@
+     logger.info(f"Creating plot: {fit_name}")
+     logger.debug(f"Data points: {len(x)}, x_label: {x_name}, y_label: {y_name}")
+ 
+-    if output_path is not None:
++    if in_memory:
++        save_path = ""
++    elif output_path is not None:
+         output_path = Path(output_path)
+         output_path.parent.mkdir(parents=True, exist_ok=True)
+         save_path = str(output_path)
+@@ -429,6 +434,9 @@
+         )
+ 
+         logger.debug("Saving plot to: %s", save_path)
++        if in_memory:
++            plt.close(fig)
++            return fig
+         return _save_figure(fig, save_path, plot_config, log_saved=True)
+ 
+     except Exception as e:
+@@ -447,7 +455,8 @@
+     plot_config: Optional[Dict[str, Any]] = None,
+     font_config: Optional[Dict[str, Any]] = None,
+     output_path: Optional[Union[str, Path]] = None,
+-) -> str:
++    in_memory: bool = False,
++) -> Union[str, Figure]:
+     """
+     Create a residual plot for multidimensional fitting.
+ 
+@@ -460,11 +469,14 @@
+         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
+         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
+         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
++        in_memory: Return a figure without creating any plot files.
+ 
+     Returns:
+-        Path to the saved plot file (as string).
++        Path to the saved plot file, or a Figure in memory mode.
+     """
+-    if output_path is not None:
++    if in_memory:
++        save_path = ""
++    elif output_path is not None:
+         output_path = Path(output_path)
+         output_path.parent.mkdir(parents=True, exist_ok=True)
+         save_path = str(output_path)
+@@ -506,6 +518,9 @@
+         ax.tick_params(axis="both", which="major", labelsize=font_config["tick_size"])
+         plt.tight_layout()
+ 
++        if in_memory:
++            plt.close(fig)
++            return fig
+         return _save_figure(fig, save_path, plot_config, log_saved=True)
+ 
+     except Exception as e:
+@@ -531,7 +546,8 @@
+     output_path: Optional[Union[str, Path]] = None,
+     interactive: bool = False,
+     fit_info: Optional[Dict[str, Any]] = None,
+-) -> Union[str, Tuple[str, Any]]:
++    in_memory: bool = False,
++) -> Union[str, Tuple[str, Any], Figure]:
+     """
+     Create a 3D plot for fitting with two independent variables.
+ 
+@@ -549,6 +565,7 @@
+         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
+         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
+         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
++        in_memory: Return a figure without creating any plot files.
+         interactive: If True, return (save_path, figure) for embedding in a window (rotatable with mouse).
+         fit_info: Optional dict with 'fit_func' and 'params' to evaluate the surface on a linspace
+             grid for a smooth plot. If None, interpolates z_fitted onto the grid.
+@@ -556,8 +573,11 @@
+     Returns:
+         If interactive=False: path to the saved plot file (str).
+         If interactive=True: tuple (save_path, figure) for embedding.
++        In memory mode the path is empty, or only the figure is returned.
+     """
+-    if output_path is not None:
++    if in_memory:
++        save_path = ""
++    elif output_path is not None:
+         output_path = Path(output_path)
+         output_path.parent.mkdir(parents=True, exist_ok=True)
+         save_path = str(output_path)
+@@ -686,6 +706,9 @@
+         ax.legend()
+ 
+         plt.tight_layout()
++        if in_memory:
++            plt.close(fig)
++            return ("", fig) if interactive else fig
+         if interactive:
+             logger.info(
+                 "3D plot prepared: %s (interactive, will save on close)", save_path
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 3681a15..5c51428 100644
+index 3681a15..14ca19c 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
-@@ -22,6 +22,7 @@ except ImportError:
+@@ -22,6 +22,7 @@
  
  # Local imports
  from config import DEFAULT_LOG_FILE, DEFAULT_LOG_LEVEL, get_env
-+from config.runtime_paths import get_data_root, is_frozen
++from config.runtime_paths import is_frozen
  from i18n import t
  
  # Format defaults
-@@ -161,8 +162,8 @@ def setup_logging(
+@@ -135,8 +136,8 @@
+     """
+     Configure application-wide logging.
  
-     # Create log directory if it doesn't exist (when path has a directory component)
+-    This function sets up logging to both file and console (optional).
+-    If no parameters are provided, it uses environment variables or defaults.
++    Source runs support file and optional console logging.
++    The frozen Store edition only permits non-persistent console logging.
+ 
+     Args:
+         log_file: Path to log file. If None, uses LOG_FILE env var or default
+@@ -159,10 +160,8 @@
+     if console is None:
+         console = _should_log_to_console()
+ 
+-    # Create log directory if it doesn't exist (when path has a directory component)
++    # The frozen Store edition never creates persistent application logs.
      log_path = Path(log_file)
 -    if len(log_path.parts) > 1:
 -        log_path.parent.mkdir(parents=True, exist_ok=True)
-+    if is_frozen() and not log_path.is_absolute():
-+        log_path = get_data_root() / log_path
  
      # Create formatters
      # Use standard formatter for file (no colors)
-@@ -179,7 +180,8 @@ def setup_logging(
+@@ -175,16 +174,20 @@
+     root_logger.setLevel(level)
  
-     # Add file handler
-     try:
+     # Remove existing handlers to avoid duplicates
+-    root_logger.handlers.clear()
++    for handler in list(root_logger.handlers):
++        root_logger.removeHandler(handler)
++        if isinstance(handler, logging.FileHandler):
++            handler.close()
+ 
+-    # Add file handler
+-    try:
 -        file_handler = logging.FileHandler(log_file, encoding="utf-8")
-+        log_path.parent.mkdir(parents=True, exist_ok=True)
-+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
-         file_handler.setLevel(level)
-         file_handler.setFormatter(file_formatter)
-         root_logger.addHandler(file_handler)
+-        file_handler.setLevel(level)
+-        file_handler.setFormatter(file_formatter)
+-        root_logger.addHandler(file_handler)
+-    except Exception as e:
+-        print(t("warning.log_file_warning", log_file=log_file, error=str(e)))
++    if not is_frozen():
++        try:
++            log_path.parent.mkdir(parents=True, exist_ok=True)
++            file_handler = logging.FileHandler(log_path, encoding="utf-8")
++            file_handler.setLevel(level)
++            file_handler.setFormatter(file_formatter)
++            root_logger.addHandler(file_handler)
++        except Exception as e:
++            print(t("warning.log_file_warning", log_file=log_file, error=str(e)))
+ 
+     # Add console handler if enabled
+     if console:
+@@ -193,6 +196,9 @@
+         console_handler.setFormatter(console_formatter)
+         root_logger.addHandler(console_handler)
+ 
++    if not root_logger.handlers:
++        root_logger.addHandler(logging.NullHandler())
++
+     # Log initial message
+     root_logger.info(t("log.logging_initialized"))
+     root_logger.debug(t("log.log_file", file=log_file))
 diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
 index 43267ae..98f6d75 100644
 --- a/src/utils/update_checker.py
@@ -880,6 +1425,126 @@ index 0000000..7b5160d
 +    assert update_checker.is_update_available("0.0.0") is None
 +    success, _ = update_checker.perform_git_pull()
 +    assert success is False
+diff --git a/tests/test_logger.py b/tests/test_logger.py
+index 5232aac..6ef7aae 100644
+--- a/tests/test_logger.py
++++ b/tests/test_logger.py
+@@ -3,6 +3,7 @@
+ """
+ 
+ import os
++import sys
+ import logging
+ import pytest
+ import tempfile
+@@ -171,6 +172,18 @@
+         assert Path(temp_log_file).exists()
+ 
+ 
++def test_frozen_logging_never_creates_a_file(
++    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
++) -> None:
++    monkeypatch.setattr(sys, "frozen", True, raising=False)
++    destination = tmp_path / "nested" / "app.log"
++    setup_logging(log_file=str(destination), console=False)
++    root = logging.getLogger()
++    root.error("synthetic private input")
++    assert not destination.parent.exists()
++    assert not any(isinstance(handler, logging.FileHandler) for handler in root.handlers)
++
++
+ class TestGetLogger:
+     """Tests for get_logger function."""
+ 
+diff --git a/tests/test_plot_utils.py b/tests/test_plot_utils.py
+index db8de65..1f03694 100644
+--- a/tests/test_plot_utils.py
++++ b/tests/test_plot_utils.py
+@@ -1,10 +1,12 @@
+ """Tests for plotting utilities."""
+ 
+ from pathlib import Path
++from unittest.mock import Mock
+ 
+ import matplotlib
+ import numpy as np
+ import pandas as pd
++import pytest
+ 
+ matplotlib.use("Agg")
+ 
+@@ -12,7 +14,12 @@
+ 
+ from config import PLOT_CONFIG
+ from loaders import excel_reader, get_variable_names
+-from plotting import create_pair_plots, create_plot
++from plotting import (
++    create_3d_plot,
++    create_pair_plots,
++    create_plot,
++    create_residual_plot,
++)
+ 
+ 
+ def test_pair_plots_preserve_dollar_delimited_column_names_as_mathtext() -> None:
+@@ -109,3 +116,57 @@
+ 
+     assert result == str(output_path)
+     assert output_path.exists()
++
++
++def test_in_memory_plots_do_not_create_output_files(
++    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
++) -> None:
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.setattr(
++        "plotting.plot_utils.get_output_path",
++        lambda *_: pytest.fail("In-memory plotting resolved an output path"),
++    )
++    x = np.array([0.0, 0.0, 1.0, 1.0])
++    y = np.array([0.0, 1.0, 0.0, 1.0])
++    z = x + y
++    figures = [
++        create_plot(x, z, x * 0, x * 0, z, "fit", "x", "z", in_memory=True),
++        create_residual_plot(z * 0, x, "residual", in_memory=True),
++        create_pair_plots(pd.DataFrame({"x": x, "y": y}), ["x", "y"]),
++    ]
++    path, figure_3d = create_3d_plot(
++        x, y, z, z, "surface", "x", "y", "z", interactive=True, in_memory=True
++    )
++    assert path == ""
++    figures.append(figure_3d)
++    try:
++        for figure in figures:
++            figure.canvas.draw()
++            assert figure.axes
++        assert not list(tmp_path.iterdir())
++    finally:
++        for figure in figures:
++            plt.close(figure)
++
++
++@pytest.mark.parametrize("extension", ["png", "jpg", "pdf"])
++def test_explicit_plot_export(
++    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, extension: str
++) -> None:
++    from frontend.image_utils import save_figure_dialog
++
++    figure, axes = plt.subplots()
++    axes.plot([0, 1], [1, 2])
++    destination = tmp_path / f"plot.{extension}"
++    try:
++        monkeypatch.setattr("tkinter.filedialog.asksaveasfilename", lambda **_: "")
++        save_figure_dialog(Mock(), figure)
++        assert not list(tmp_path.iterdir())
++        monkeypatch.setattr(
++            "tkinter.filedialog.asksaveasfilename", lambda **_: str(destination)
++        )
++        save_figure_dialog(Mock(), figure)
++        assert destination.stat().st_size > 0
++        assert list(tmp_path.iterdir()) == [destination]
++    finally:
++        plt.close(figure)
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
 index 0000000..fee7404

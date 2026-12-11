@@ -561,7 +561,6 @@ def observed_process(pid: int, install: Path) -> dict:
 
 
 def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path, report: dict) -> None:
-    logs = [(p / "regressionlab.log", (p / "regressionlab.log").stat().st_size) for p in app_roots if (p / "regressionlab.log").is_file()]
     fixture = temp / "linear.csv"
     fixture.write_text("x,ux,y,uy\n" + "".join(f"{x},0.1,{2*x+3},0.1\n" for x in range(1, 8)), encoding="ascii")
     equation = desktop.wait({"Tipo de ecuación", "Equation type", "Gleichungstyp"})
@@ -576,24 +575,39 @@ def regression(desktop: Desktop, app_roots: list[Path], temp: Path, output: Path
     desktop.key(variables, 13)
     result = desktop.wait({name}, seconds=60)
     desktop.screenshot(result, output / "RegressionLab-functional.png")
-    current = "\n".join(path.read_bytes()[offset:].decode("utf-8", errors="replace") for path, offset in logs if path.is_file())
-    try:
-        report["numerics"] = verify_linear(current)
-        report["numerical_source"] = "fresh application log"
-    except Unverified:
-        # This version can emit untranslated log keys. Use the actual displayed
-        # equation if the log does not contain coefficients; never ignore a mismatch.
-        copied = desktop.copy_equation(result)
-        report["displayed_equation"] = copied
-        report["numerics"] = verify_linear(copied)
-        report["numerical_source"] = "copied installed result Text widget"
-    plots = [p for root in app_roots for p in (root / "output").glob(f"*{name}*") if p.is_file()]
-    if not plots:
-        raise Unverified("No generated plot found in the default writable output directory")
-    report["plots"] = [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in plots]
+    copied = desktop.copy_equation(result)
+    report["displayed_equation"] = copied
+    report["numerics"] = verify_linear(copied)
+    report["numerical_source"] = "copied installed result Text widget"
+
+    def automatic_plots() -> list[Path]:
+        return [
+            p for root in app_roots for p in (root / "output").rglob("*")
+            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".pdf"}
+        ]
+
+    if automatic_plots():
+        raise NumericalMismatch("Displaying a result created an automatic plot file")
+    destination = temp / "explicit-plot.png"
+    desktop.key(result, ord("S"), 0x11)
+    save = desktop.wait({"Save", "Save As", "Guardar", "Guardar como", "Speichern", "Speichern unter"})
+    desktop.file_dialog(save, destination)
+    deadline = time.monotonic() + 15
+    while not destination.is_file() and time.monotonic() < deadline:
+        time.sleep(0.25)
+    if not destination.is_file():
+        raise Unverified("Explicit plot export did not create the requested file")
+    from PIL import Image
+    with Image.open(destination) as image:
+        if image.format != "PNG":
+            raise NumericalMismatch("Explicit plot export did not produce PNG")
+        image.verify()
+    report["plots"] = [{"name": destination.name, "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(), "bytes": destination.stat().st_size}]
     report["plot_found"] = True
-    if re.search(r"\b(?:ERROR|CRITICAL)\b", current):
-        raise NumericalMismatch("Error or critical record in the new fitting log")
+    report["plot_source"] = "explicit user-selected export"
+    if automatic_plots():
+        raise NumericalMismatch("Explicit export also created an automatic plot file")
+    report["automatic_plot_files"] = []
 
 
 def differential(desktop: Desktop, temp: Path, output: Path, report: dict) -> None:
@@ -652,6 +666,11 @@ def main() -> None:
                 regression(desktop, roots, Path(temp), a.output, report)
             else:
                 differential(desktop, Path(temp), a.output, report)
+        log_name = {"RegressionLab": "regressionlab.log", "DifferentialLab": "differential_lab.log"}[a.app]
+        automatic_logs = [p for root in roots for p in root.glob(f"{log_name}*") if p.is_file()]
+        report["automatic_log_files"] = [p.name for p in automatic_logs]
+        if automatic_logs:
+            raise NumericalMismatch("The installed application created a persistent log")
         report["status"] = "passed"
     except NumericalMismatch as exc:
         report.update(status="failed", reason=str(exc))
