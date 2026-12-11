@@ -588,10 +588,10 @@ index 0000000..6a7ab82
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "DifferentialLab"
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
-index 77cb9d1..e3c01d3 100644
+index 77cb9d1..42131a7 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -2,6 +2,7 @@
+@@ -2,14 +2,17 @@
  
  from __future__ import annotations
  
@@ -599,16 +599,30 @@ index 77cb9d1..e3c01d3 100644
  import subprocess
  import sys
  import tkinter as tk
-@@ -10,6 +11,7 @@ from tkinter import messagebox, ttk
++import webbrowser
+ from pathlib import Path
+ from tkinter import messagebox, ttk
  from typing import Any, cast
  
  from config import APP_NAME, APP_VERSION, get_env_from_schema
-+from config.runtime_paths import get_resource_root
++from config.runtime_paths import get_resource_root, is_frozen
  from frontend.theme import configure_ttk_styles
  from frontend.ui_dialogs import ToolTip, setup_arrow_enter_navigation
  from frontend.window_utils import bind_wraplength, fit_and_center
-@@ -20,6 +22,8 @@ logger = get_logger(__name__)
+@@ -17,9 +20,20 @@
  
+ logger = get_logger(__name__)
+ 
++_PRIVACY_URL = (
++    "https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/DifferentialLab.md"
++)
+ 
++
++def _open_privacy_policy() -> None:
++    """Open the published privacy notice only on explicit user action."""
++    webbrowser.open(_PRIVACY_URL)
++
++
  def _build_restart_command() -> list[str]:
      """Build the command used to restart the application."""
 +    if getattr(sys, "frozen", False):
@@ -616,7 +630,7 @@ index 77cb9d1..e3c01d3 100644
      if Path(sys.argv[0]).suffix.casefold() == ".py":
          return [sys.executable, sys.argv[0], *sys.argv[1:]]
  
-@@ -28,7 +32,11 @@ def _build_restart_command() -> list[str]:
+@@ -28,7 +42,11 @@
  
  def _restart_application() -> None:
      """Start a fresh DifferentialLab process."""
@@ -629,7 +643,7 @@ index 77cb9d1..e3c01d3 100644
  
  
  class MainMenu:
-@@ -65,7 +73,7 @@ class MainMenu:
+@@ -65,7 +83,7 @@
          main_frame.pack(fill=tk.BOTH, expand=True)
  
          # Logo
@@ -638,6 +652,43 @@ index 77cb9d1..e3c01d3 100644
          logo_path = base_dir / "images" / "DifferentialLab_logo.png"
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
+@@ -98,6 +116,28 @@
+         primary_frame = ttk.Frame(main_frame)
+         primary_frame.pack(fill=tk.X, expand=True, pady=(padding, 0))
+ 
++        privacy_navigation: list[list[ttk.Button]] = []
++        if is_frozen():
++            notice = ttk.Label(
++                primary_frame,
++                text=(
++                    "Use non-identifying scientific data. "
++                    "Do not enter sensitive personal data."
++                ),
++                style="Small.TLabel",
++                justify=tk.CENTER,
++            )
++            notice.pack(pady=(0, padding))
++            bind_wraplength(primary_frame, notice, pad=2 * padding, min_wrap=200)
++            privacy_button = ttk.Button(
++                primary_frame,
++                text="Privacy policy",
++                style="Secondary.TButton",
++                command=_open_privacy_policy,
++            )
++            privacy_button.pack(fill=tk.X, pady=(0, padding))
++            privacy_navigation.append([privacy_button])
++
+         btn_width: int = get_env_from_schema("UI_BUTTON_WIDTH")
+ 
+         self.btn_solve = ttk.Button(
+@@ -175,6 +215,7 @@
+ 
+         setup_arrow_enter_navigation(
+             [
++                *privacy_navigation,
+                 [self.btn_solve],
+                 [self.btn_transforms],
+                 [self.btn_complex],
 diff --git a/src/utils/logger.py b/src/utils/logger.py
 index 6cc00c3..7bf232e 100644
 --- a/src/utils/logger.py
@@ -719,10 +770,10 @@ index 055063b..8ae7de5 100644
      git_dir = root / ".git"
      if not git_dir.exists() or not git_dir.is_dir():
 diff --git a/tests/frontend/test_main_menu.py b/tests/frontend/test_main_menu.py
-index 77eb8c4..f47bf2b 100644
+index 77eb8c4..69dead3 100644
 --- a/tests/frontend/test_main_menu.py
 +++ b/tests/frontend/test_main_menu.py
-@@ -87,3 +87,18 @@ def test_config_destroys_window_after_restart_starts() -> None:
+@@ -87,3 +87,27 @@
      restart.assert_called_once_with()
      menu.root.destroy.assert_called_once_with()
      assert events == ["restart", "destroy"]
@@ -741,6 +792,15 @@ index 77eb8c4..f47bf2b 100644
 +    assert popen.call_args.args == ([executable, "--example"],)
 +    assert popen.call_args.kwargs["shell"] is False
 +    assert popen.call_args.kwargs["env"]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
++
++
++def test_privacy_policy_opens_only_on_request() -> None:
++    with patch.object(ui_main_menu.webbrowser, "open") as opener:
++        opener.assert_not_called()
++        ui_main_menu._open_privacy_policy()
++    opener.assert_called_once_with(
++        "https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/DifferentialLab.md"
++    )
 diff --git a/tests/test_frozen_paths.py b/tests/test_frozen_paths.py
 new file mode 100644
 index 0000000..ef48969

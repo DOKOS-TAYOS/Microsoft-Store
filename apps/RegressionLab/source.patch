@@ -997,26 +997,43 @@ index f3b85b4..8c60e75 100644
          plot_level.prediction_button = ttk.Button(
              button_frame,
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
-index a2f8429..11d27f2 100644
+index a2f8429..a1c5cd1 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -6,7 +6,6 @@ Contains the main application window and exit confirmation dialog.
+@@ -6,7 +6,7 @@
  # Standard library
  import os
  import sys
 -from pathlib import Path
++import webbrowser
  from tkinter import Tk, Toplevel, TOP, LEFT, RIGHT
  from tkinter import ttk
  from typing import Callable
-@@ -20,6 +19,7 @@ from config import (
+@@ -20,12 +20,23 @@
      __version__,
      configure_ttk_styles,
  )
-+from config.runtime_paths import get_resource_root
++from config.runtime_paths import get_resource_root, is_frozen
  from frontend.keyboard_nav import setup_arrow_enter_navigation
  from frontend.ui_dialogs.tooltip import bind_tooltip
  from frontend.window_utils import place_window_centered
-@@ -63,7 +63,7 @@ def create_main_menu(
+ from i18n import t
+ 
+ 
++_PRIVACY_URL = (
++    "https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/RegressionLab.md"
++)
++
++
++def _open_privacy_policy() -> None:
++    """Open the published privacy notice only on explicit user action."""
++    webbrowser.open(_PRIVACY_URL)
++
++
+ def create_main_menu(
+     normal_fitting_callback: Callable,
+     single_fit_multiple_datasets_callback: Callable,
+@@ -63,7 +74,7 @@
  
      # Load and display logo (PNG with possible transparency; scale by width, keep aspect ratio)
      logo_label = None
@@ -1025,7 +1042,41 @@ index a2f8429..11d27f2 100644
      logo_path = project_root / "images" / "RegressionLab_logo_app.png"
      if logo_path.exists():
          try:
-@@ -213,7 +213,11 @@ def _handle_config(menu: Tk) -> None:
+@@ -174,6 +185,25 @@
+     current_row += 1
+     version_label.grid(column=0, row=current_row, columnspan=2, padx=_pad, pady=(0, 6))
+     current_row += 1
++    privacy_navigation = []
++    if is_frozen():
++        notice = ttk.Label(
++            main_frame,
++            text=t("menu.store_privacy_notice"),
++            justify="center",
++            wraplength=560,
++        )
++        notice.grid(column=0, row=current_row, columnspan=2, padx=_pad, pady=4)
++        current_row += 1
++        privacy_button = ttk.Button(
++            main_frame,
++            text=t("menu.store_privacy_policy"),
++            command=_open_privacy_policy,
++            style="Secondary.TButton",
++        )
++        privacy_button.grid(column=0, row=current_row, columnspan=2, padx=_pad, pady=4)
++        privacy_navigation.append([privacy_button, None])
++        current_row += 1
+     normal_fitting_button.grid(column=0, row=current_row, padx=_pad, pady=_pad)
+     multiple_datasets_button.grid(column=1, row=current_row, padx=_pad, pady=_pad)
+     current_row += 1
+@@ -188,6 +218,7 @@
+ 
+     setup_arrow_enter_navigation(
+         [
++            *privacy_navigation,
+             [normal_fitting_button, multiple_datasets_button],
+             [multiple_fits_button, all_fits_button],
+             [help_button, view_data_button],
+@@ -213,7 +244,11 @@
  
      if show_config_dialog(menu):
          menu.destroy()
@@ -1038,6 +1089,42 @@ index a2f8429..11d27f2 100644
  
  
  def show_exit_confirmation(parent_menu: Tk) -> None:
+diff --git a/src/locales/de.json b/src/locales/de.json
+index e3ce0f8..0c7ac0f 100644
+--- a/src/locales/de.json
++++ b/src/locales/de.json
+@@ -1,5 +1,7 @@
+ {
+   "menu": {
++    "store_privacy_policy": "Datenschutzerklärung",
++    "store_privacy_notice": "Verwenden Sie nicht personenbezogene wissenschaftliche Daten. Geben Sie keine sensiblen personenbezogenen Daten ein.",
+     "title": "RegressionLab",
+     "welcome": "Willkommen, Wissenschaftler. Was möchten Sie tun?",
+     "normal_fitting": "Normale Anpassung",
+diff --git a/src/locales/en.json b/src/locales/en.json
+index 9bb47b2..99c055b 100644
+--- a/src/locales/en.json
++++ b/src/locales/en.json
+@@ -1,5 +1,7 @@
+ {
+   "menu": {
++    "store_privacy_policy": "Privacy policy",
++    "store_privacy_notice": "Use non-identifying scientific data. Do not enter sensitive personal data.",
+     "title": "RegressionLab",
+     "welcome": "Welcome, scientist. What would you like to do?",
+     "normal_fitting": "Normal fitting",
+diff --git a/src/locales/es.json b/src/locales/es.json
+index 32601a9..00ae589 100644
+--- a/src/locales/es.json
++++ b/src/locales/es.json
+@@ -1,5 +1,7 @@
+ {
+   "menu": {
++    "store_privacy_policy": "Política de privacidad",
++    "store_privacy_notice": "Utiliza datos científicos no identificativos. No introduzcas datos personales sensibles.",
+     "title": "RegressionLab",
+     "welcome": "Bienvenido, científico. ¿Qué deseas hacer?",
+     "normal_fitting": "Ajuste normal",
 diff --git a/src/main_program.py b/src/main_program.py
 index 126fe1d..5718686 100644
 --- a/src/main_program.py
@@ -1389,10 +1476,10 @@ index 0000000..9262aae
 +    assert not resources.exists()
 diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
 new file mode 100644
-index 0000000..785802e
+index 0000000..c1c9b97
 --- /dev/null
 +++ b/tests/test_frozen_restart.py
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,32 @@
 +"""Regression test for restarting a frozen application after saving settings."""
 +
 +import sys
@@ -1416,6 +1503,15 @@ index 0000000..785802e
 +    args = execve.call_args.args
 +    assert args[:2] == (executable, [executable, "--example"])
 +    assert args[2]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
++
++
++def test_privacy_policy_opens_only_on_request() -> None:
++    with patch.object(ui_main_menu.webbrowser, "open") as opener:
++        opener.assert_not_called()
++        ui_main_menu._open_privacy_policy()
++    opener.assert_called_once_with(
++        "https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/RegressionLab.md"
++    )
 diff --git a/tests/test_frozen_updates.py b/tests/test_frozen_updates.py
 new file mode 100644
 index 0000000..7b5160d
