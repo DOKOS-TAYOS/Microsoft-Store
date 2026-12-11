@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 4a435b4..95ffebd 100644
+index 4a435b450ef8e86f3b8643ca6689e117f9822161..95ffebd98ab7690046bac874750dbb1c8a0a6bff 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
@@ -16,7 +16,7 @@ index 4a435b4..95ffebd 100644
  ### Fixed
 diff --git a/packaging/store_identity.json b/packaging/store_identity.json
 new file mode 100644
-index 0000000..b246aed
+index 0000000000000000000000000000000000000000..b246aeddaa2b3f619f95d6ce04e0613e4dc4f71a
 --- /dev/null
 +++ b/packaging/store_identity.json
 @@ -0,0 +1,13 @@
@@ -34,7 +34,7 @@ index 0000000..b246aed
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
-index 4bb535f..ce96a9a 100644
+index 4bb535f0d9b20e6d7687b73cbc7444b3545c42c4..ce96a9a5cf1ce907f18df3ddecf2c73b4e97d420 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -1,5 +1,5 @@
@@ -57,7 +57,7 @@ index 4bb535f..ce96a9a 100644
      "mypy>=1.0,<3.0",
      "pre-commit>=3.0,<5.0",
 diff --git a/requirements-dev.txt b/requirements-dev.txt
-index c609cf4..e3d1a0a 100644
+index c609cf468ca44b862a949569370f0600e02ea7f8..e3d1a0a36c388fa10b776bfd20642869868ef442 100644
 --- a/requirements-dev.txt
 +++ b/requirements-dev.txt
 @@ -5,11 +5,11 @@
@@ -76,7 +76,7 @@ index c609cf4..e3d1a0a 100644
  ruff>=0.15.22,<0.17
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000..c77296c
+index 0000000000000000000000000000000000000000..c77296c190e38a525868acf0a965a260a6446242
 --- /dev/null
 +++ b/scripts/build_store.py
 @@ -0,0 +1,462 @@
@@ -543,37 +543,69 @@ index 0000000..c77296c
 +if __name__ == "__main__":
 +    main()
 diff --git a/src/config/env.py b/src/config/env.py
-index f114305..8635298 100644
+index f114305f4b2d707aae64616e20bc543dee394877..e412e67b495c47d77ea0a8dccf7f9e21db935e60 100644
 --- a/src/config/env.py
 +++ b/src/config/env.py
-@@ -9,6 +9,7 @@ from config.constants import (
+@@ -1,6 +1,7 @@
+ """Environment variable loading and .env schema."""
+ 
+ import os
++from io import StringIO
+ from pathlib import Path
+ from typing import Any, Type, Union
+ 
+@@ -9,6 +10,12 @@ from config.constants import (
      SUPPORTED_LANGUAGE_CODES,
      VALID_LANGUAGE_INPUTS,
  )
-+from config.runtime_paths import get_data_root
++from config.protected_settings import (
++    quote_dotenv_value,
++    read_protected_text,
++    write_protected_text,
++)
++from config.runtime_paths import get_data_root, is_frozen
  
  # Type for env schema cast_type (str, int, float, bool)
  _EnvCastType = Type[Union[str, int, float, bool]]
-@@ -16,8 +17,7 @@ _EnvCastType = Type[Union[str, int, float, bool]]
+@@ -16,9 +23,13 @@ _EnvCastType = Type[Union[str, int, float, bool]]
  try:
      from dotenv import load_dotenv
  
 -    # Project root: __file__ is src/config/env.py -> parent=config, parent.parent=src, parent.parent.parent=project root
 -    _env_path = Path(__file__).resolve().parent.parent.parent / ".env"
+-    load_dotenv(dotenv_path=_env_path, override=True)
 +    _env_path = get_data_root() / ".env"
-     load_dotenv(dotenv_path=_env_path, override=True)
++    if is_frozen():
++        protected_text = read_protected_text(_env_path)
++        if protected_text is not None:
++            load_dotenv(stream=StringIO(protected_text), override=True)
++    else:
++        load_dotenv(dotenv_path=_env_path, override=True)
  except ImportError:
      pass
-@@ -479,6 +479,7 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
-         if " " in value or "#" in value or "\n" in value:
+ 
+@@ -476,10 +487,17 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
+         if key not in values:
+             continue
+         value = values[key].strip()
+-        if " " in value or "#" in value or "\n" in value:
++        if is_frozen():
++            value = quote_dotenv_value(value)
++        elif " " in value or "#" in value or "\n" in value:
              value = f'"{value}"'
          lines.append(f"{key}={value}")
-+    env_path.parent.mkdir(parents=True, exist_ok=True)
-     env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+-    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
++    content = "\n".join(lines) + "\n"
++    if is_frozen():
++        write_protected_text(env_path, content)
++    else:
++        env_path.parent.mkdir(parents=True, exist_ok=True)
++        env_path.write_text(content, encoding="utf-8")
  
  
+ def initialize_and_validate_config() -> None:
 diff --git a/src/config/equation_registry.py b/src/config/equation_registry.py
-index 8210f41..e066dcb 100644
+index 8210f416de31e2f73953ebab20f008d314b473c4..e066dcb392e9bb646f6c63f1628a05201a9602cd 100644
 --- a/src/config/equation_registry.py
 +++ b/src/config/equation_registry.py
 @@ -9,6 +9,8 @@ from typing import Any, Optional
@@ -596,7 +628,7 @@ index 8210f41..e066dcb 100644
  
  
 diff --git a/src/config/paths.py b/src/config/paths.py
-index 8feb3f7..cbe6938 100644
+index 8feb3f7e6cffec2a80a4cdcb351672fd6290b47f..cbe69383858f5777ce8fb465d36bebcca17bd356 100644
 --- a/src/config/paths.py
 +++ b/src/config/paths.py
 @@ -4,6 +4,7 @@ from pathlib import Path
@@ -627,9 +659,242 @@ index 8feb3f7..cbe6938 100644
  
  
  def ensure_output_directory(output_dir: Optional[str] = None) -> str:
+diff --git a/src/config/protected_settings.py b/src/config/protected_settings.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a096dc3436ffe71dbcc69466cc08359466febb48
+--- /dev/null
++++ b/src/config/protected_settings.py
+@@ -0,0 +1,227 @@
++"""Current-user Windows DPAPI storage for application-owned settings.
++
++The legacy path is the original plaintext file, not a user-selected export.
++Only the sibling .dpapi file is written. Migration is resumable and does not
++remove the legacy file before verifying the new encrypted copy.
++"""
++
++from __future__ import annotations
++
++import ctypes
++import hashlib
++import hmac
++import os
++import sys
++import tempfile
++from pathlib import Path
++
++_MAGIC = b"DOKOS-SETTINGS-DPAPI\x01\n"
++_DIGEST_SIZE = hashlib.sha256().digest_size
++_UI_FORBIDDEN = 0x01
++_SEARCH_SYSTEM32 = 0x00000800
++
++
++class ProtectedSettingsError(OSError):
++    """An app-owned settings file could not be protected or recovered safely."""
++
++
++class _DataBlob(ctypes.Structure):
++    _fields_ = [
++        ("cbData", ctypes.c_uint32),
++        ("pbData", ctypes.POINTER(ctypes.c_ubyte)),
++    ]
++
++
++def _dpapi(data: bytes, *, decrypt: bool) -> bytes:
++    """Invoke DPAPI using the current user, with no UI or custom key."""
++    if sys.platform != "win32":
++        raise ProtectedSettingsError("Windows DPAPI is unavailable on this system.")
++    if not data or len(data) > 0xFFFFFFFF:
++        raise ProtectedSettingsError("Invalid protected settings payload size.")
++
++    crypt32 = ctypes.WinDLL(  # type: ignore[attr-defined]
++        "crypt32.dll", use_last_error=True, winmode=_SEARCH_SYSTEM32
++    )
++    kernel32 = ctypes.WinDLL(  # type: ignore[attr-defined]
++        "kernel32.dll", use_last_error=True, winmode=_SEARCH_SYSTEM32
++    )
++    blob_ptr = ctypes.POINTER(_DataBlob)
++    common_args = [
++        blob_ptr,
++        ctypes.c_void_p,
++        blob_ptr,
++        ctypes.c_void_p,
++        ctypes.c_void_p,
++        ctypes.c_uint32,
++        blob_ptr,
++    ]
++    operation = crypt32.CryptUnprotectData if decrypt else crypt32.CryptProtectData
++    operation.argtypes = common_args
++    operation.restype = ctypes.c_int  # Win32 BOOL
++    free = kernel32.LocalFree
++    free.argtypes = [ctypes.c_void_p]
++    free.restype = ctypes.c_void_p
++
++    input_buffer = (ctypes.c_ubyte * len(data)).from_buffer_copy(data)
++    source = _DataBlob(len(data), input_buffer)
++    output = _DataBlob()
++    try:
++        if not operation(
++            ctypes.byref(source),
++            None,
++            None,
++            None,
++            None,
++            _UI_FORBIDDEN,
++            ctypes.byref(output),
++        ):
++            code = ctypes.get_last_error()  # type: ignore[attr-defined]
++            raise ProtectedSettingsError(f"Windows DPAPI failed (error {code}).")
++        if not output.pbData or not output.cbData:
++            raise ProtectedSettingsError("Windows DPAPI returned no settings data.")
++        return ctypes.string_at(output.pbData, output.cbData)
++    finally:
++        ctypes.memset(input_buffer, 0, len(data))
++        if output.pbData:
++            if decrypt and output.cbData:
++                ctypes.memset(output.pbData, 0, output.cbData)
++            free(ctypes.cast(output.pbData, ctypes.c_void_p))
++
++
++def protected_path(legacy_path: Path) -> Path:
++    """Return the versioned encrypted sibling of the old application file."""
++    return legacy_path.with_name(legacy_path.name + ".dpapi")
++
++
++def _encode(text: str) -> bytes:
++    try:
++        data = text.encode("utf-8")
++    except UnicodeError:
++        raise ProtectedSettingsError("Invalid settings text.") from None
++    # The digest is inside DPAPI protection; it is an additional corruption
++    # check, not a replacement for DPAPI integrity or a custom cipher.
++    return _MAGIC + _dpapi(hashlib.sha256(data).digest() + data, decrypt=False)
++
++
++def _decode(raw: bytes) -> str:
++    if not raw.startswith(_MAGIC):
++        raise ProtectedSettingsError("Unrecognized protected settings format.")
++    data = _dpapi(raw[len(_MAGIC) :], decrypt=True)
++    if len(data) < _DIGEST_SIZE:
++        raise ProtectedSettingsError("Incomplete protected settings payload.")
++    digest, body = data[:_DIGEST_SIZE], data[_DIGEST_SIZE:]
++    if not hmac.compare_digest(digest, hashlib.sha256(body).digest()):
++        raise ProtectedSettingsError("Protected settings failed the integrity check.")
++    try:
++        return body.decode("utf-8")
++    except UnicodeError:
++        raise ProtectedSettingsError("Invalid protected settings text.") from None
++
++
++def _read_optional(path: Path) -> bytes | None:
++    try:
++        return path.read_bytes()
++    except FileNotFoundError:
++        return None
++    except OSError:
++        raise ProtectedSettingsError("Could not read application settings.") from None
++
++
++def _write_atomic(path: Path, raw: bytes, expected: bytes | None) -> None:
++    """Write ciphertext only, and replace only after a successful flush."""
++    temporary: Path | None = None
++    try:
++        path.parent.mkdir(parents=True, exist_ok=True)
++        with tempfile.NamedTemporaryFile(
++            mode="wb", dir=path.parent, prefix=path.name + ".", delete=False
++        ) as handle:
++            temporary = Path(handle.name)
++            handle.write(raw)
++            handle.flush()
++            os.fsync(handle.fileno())
++        if _read_optional(path) != expected:
++            raise ProtectedSettingsError("Settings changed during the operation.")
++        os.replace(temporary, path)
++    except ProtectedSettingsError:
++        raise
++    except OSError:
++        raise ProtectedSettingsError("Could not save protected settings.") from None
++    finally:
++        if temporary is not None:
++            try:
++                temporary.unlink(missing_ok=True)
++            except OSError:
++                # Any orphaned temporary file contains ciphertext, never plaintext.
++                pass
++
++
++def _save_verified(path: Path, text: str, expected: bytes | None) -> None:
++    raw = _encode(text)
++    if _decode(raw) != text:
++        raise ProtectedSettingsError("Protected settings round trip failed.")
++    _write_atomic(path, raw, expected)
++    if _read_optional(path) != raw:
++        raise ProtectedSettingsError("Saved protected settings could not be verified.")
++
++
++def _remove_migrated_legacy(path: Path, expected: bytes) -> None:
++    current = _read_optional(path)
++    if current is None:
++        return
++    if current != expected:
++        raise ProtectedSettingsError("Legacy settings changed during migration.")
++    try:
++        path.unlink()
++    except OSError:
++        raise ProtectedSettingsError(
++            "Protected settings were saved, but old plaintext could not be removed."
++        ) from None
++
++
++def read_protected_text(legacy_path: Path) -> str | None:
++    """Read encrypted settings; migrate legacy plaintext if necessary.
++
++    An existing unreadable encrypted file is never silently replaced or ignored.
++    If a migration was interrupted, remove the legacy copy only when its
++    contents exactly match the verified protected file.
++    """
++    path = protected_path(legacy_path)
++    encrypted = _read_optional(path)
++    if encrypted is not None:
++        text = _decode(encrypted)
++        legacy = _read_optional(legacy_path)
++        if legacy is not None:
++            if legacy != text.encode("utf-8"):
++                raise ProtectedSettingsError(
++                    "Legacy and protected settings differ; manual recovery is needed."
++                )
++            _remove_migrated_legacy(legacy_path, legacy)
++        return text
++
++    legacy = _read_optional(legacy_path)
++    if legacy is None:
++        return None
++    try:
++        text = legacy.decode("utf-8")
++    except UnicodeError:
++        raise ProtectedSettingsError("Invalid legacy settings text.") from None
++    _save_verified(path, text, None)
++    _remove_migrated_legacy(legacy_path, legacy)
++    return text
++
++
++def write_protected_text(legacy_path: Path, text: str) -> None:
++    """Save app-owned settings without overwriting unreadable prior data."""
++    current_text = read_protected_text(legacy_path)
++    path = protected_path(legacy_path)
++    expected = _read_optional(path)
++    if expected is not None and _decode(expected) != current_text:
++        raise ProtectedSettingsError("Settings changed before saving.")
++    if expected is None and current_text is not None:
++        raise ProtectedSettingsError("Protected settings disappeared before saving.")
++    _save_verified(path, text, expected)
++
++
++def quote_dotenv_value(value: str) -> str:
++    """Quote a value without interpreting Windows path backslashes as escapes."""
++    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 diff --git a/src/config/runtime_paths.py b/src/config/runtime_paths.py
 new file mode 100644
-index 0000000..5e74e97
+index 0000000000000000000000000000000000000000..5e74e9708392ce42b9e951c66ac1c2c4faf7acd8
 --- /dev/null
 +++ b/src/config/runtime_paths.py
 @@ -0,0 +1,28 @@
@@ -662,7 +927,7 @@ index 0000000..5e74e97
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "RegressionLab"
 diff --git a/src/frontend/image_utils.py b/src/frontend/image_utils.py
-index 196bb5c..add1d92 100644
+index 196bb5cb351ffc22ff02fca83a121587c1c67867..add1d92162c77fef10c6d3f39e1993d77c628a72 100644
 --- a/src/frontend/image_utils.py
 +++ b/src/frontend/image_utils.py
 @@ -1,6 +1,8 @@
@@ -674,7 +939,7 @@ index 196bb5c..add1d92 100644
  from typing import Any, Optional
  
  
-@@ -50,7 +52,7 @@
+@@ -50,7 +52,7 @@ def preview_path_to_remove_after_display(
  
  
  def load_image_scaled(
@@ -683,7 +948,7 @@ index 196bb5c..add1d92 100644
      max_width: int,
      max_height: int,
  ) -> Optional[Any]:
-@@ -62,7 +64,7 @@
+@@ -62,7 +64,7 @@ def load_image_scaled(
      for raster formats or skip showing.
  
      Args:
@@ -692,7 +957,7 @@ index 196bb5c..add1d92 100644
          max_width: Maximum width in pixels.
          max_height: Maximum height in pixels.
  
-@@ -74,7 +76,8 @@
+@@ -74,7 +76,8 @@ def load_image_scaled(
      except ImportError:
          return None
      try:
@@ -702,7 +967,7 @@ index 196bb5c..add1d92 100644
      except OSError:
          return None
      w, h = img.size
-@@ -83,3 +86,50 @@
+@@ -83,3 +86,50 @@ def load_image_scaled(
          new_size = (int(w * ratio), int(h * ratio))
          img = img.resize(new_size, Image.Resampling.LANCZOS)
      return ImageTk.PhotoImage(img)
@@ -754,10 +1019,10 @@ index 196bb5c..add1d92 100644
 +    except (OSError, ValueError) as error:
 +        messagebox.showerror(t("data_analysis.save"), str(error), parent=parent)
 diff --git a/src/frontend/ui_dialogs/data_selection.py b/src/frontend/ui_dialogs/data_selection.py
-index 4b95acd..352150a 100644
+index 4b95acd22ff01daac10c54499ed7a6c5fdf49ea1..352150adcb3bd09554397c5c8ce8a517c25b3963 100644
 --- a/src/frontend/ui_dialogs/data_selection.py
 +++ b/src/frontend/ui_dialogs/data_selection.py
-@@ -364,14 +364,14 @@
+@@ -364,14 +364,14 @@ def _ask_pair_plot_variables(
  
  def _show_image_toplevel(
      parent: Tk | Toplevel,
@@ -774,7 +1039,7 @@ index 4b95acd..352150a 100644
  
      If existing_win/existing_label are provided and the window still exists,
      updates the image in place. Otherwise creates a new window.
-@@ -382,14 +382,32 @@
+@@ -382,14 +382,32 @@ def _show_image_toplevel(
      from pathlib import Path
  
      from frontend.image_utils import (
@@ -810,7 +1075,7 @@ index 4b95acd..352150a 100644
      if not photo:
          return (existing_win, existing_label)
  
-@@ -401,6 +419,7 @@
+@@ -401,6 +419,7 @@ def _show_image_toplevel(
      ):
          existing_label.configure(image=photo)
          existing_label.image = photo
@@ -818,7 +1083,7 @@ index 4b95acd..352150a 100644
          return (existing_win, existing_label)
  
      # Create new window
-@@ -419,7 +438,28 @@
+@@ -419,7 +438,28 @@ def _show_image_toplevel(
  
      label = ttk.Label(win, image=photo)
      label.image = photo
@@ -847,7 +1112,7 @@ index 4b95acd..352150a 100644
      close_btn = ttk.Button(
          win,
          text=t("dialog.accept"),
-@@ -451,6 +491,7 @@
+@@ -451,6 +491,7 @@ def show_data_dialog(parent_window: Tk | Toplevel, data: Any) -> None:
      import pandas as pd
  
      from config import get_output_path
@@ -855,7 +1120,7 @@ index 4b95acd..352150a 100644
      from loaders import get_variable_names
      from plotting import create_pair_plots
  
-@@ -522,6 +563,13 @@
+@@ -522,6 +563,13 @@ def show_data_dialog(parent_window: Tk | Toplevel, data: Any) -> None:
          text_widget.insert("1.0", _content_from(current_data[0]))
          text_widget.config(state="disabled")
  
@@ -869,7 +1134,7 @@ index 4b95acd..352150a 100644
      def _refresh_pair_plot_if_open() -> None:
          if not isinstance(current_data[0], pd.DataFrame):
              return
-@@ -545,11 +593,10 @@
+@@ -545,11 +593,10 @@ def show_data_dialog(parent_window: Tk | Toplevel, data: Any) -> None:
                      if len(variables) > _PAIR_PLOT_MAX_VARS
                      else variables
                  )
@@ -883,7 +1148,7 @@ index 4b95acd..352150a 100644
                  t("dialog.pair_plots_title"),
                  existing_win=pw,
                  existing_label=pl,
-@@ -574,10 +621,9 @@
+@@ -574,10 +621,9 @@ def show_data_dialog(parent_window: Tk | Toplevel, data: Any) -> None:
              watch_data_level._pair_plot_vars = (
                  plot_vars if len(variables) > _PAIR_PLOT_MAX_VARS else None
              )
@@ -897,10 +1162,10 @@ index 4b95acd..352150a 100644
              if win is not None and label is not None:
                  watch_data_level._pair_plot_win = win
 diff --git a/src/frontend/ui_dialogs/result.py b/src/frontend/ui_dialogs/result.py
-index f3b85b4..8c60e75 100644
+index f3b85b4d2154ca27b1e2dd1f7069b4c3683f411a..8c60e757e656af2b5bc84de1baf23fe04b518436 100644
 --- a/src/frontend/ui_dialogs/result.py
 +++ b/src/frontend/ui_dialogs/result.py
-@@ -6,14 +6,17 @@
+@@ -6,14 +6,17 @@ from typing import Any, Dict, List, Optional, Tuple
  
  import numpy as np
  import matplotlib.pyplot as plt
@@ -918,7 +1183,7 @@ index f3b85b4..8c60e75 100644
  )
  from frontend.keyboard_nav import bind_enter_to_accept
  from i18n import t
-@@ -168,7 +171,7 @@
+@@ -168,7 +171,7 @@ def create_result_window(
      fit_name: str,
      text: str,
      equation_str: str,
@@ -927,7 +1192,7 @@ index f3b85b4..8c60e75 100644
      figure_3d: Optional[Any] = None,
      fit_info: Optional[Dict[str, Any]] = None,
  ) -> Toplevel:
-@@ -182,7 +185,7 @@
+@@ -182,7 +185,7 @@ def create_result_window(
          fit_name: Name of the fit for window title.
          text: Formatted text with parameters, uncertainties, and statistics.
          equation_str: Formatted equation string with parameter values.
@@ -936,7 +1201,7 @@ index f3b85b4..8c60e75 100644
          figure_3d: Optional matplotlib Figure for 3D plot (embeds interactive canvas, rotatable with mouse).
          fit_info: Optional dict with 'fit_func', 'params', 'cov', 'x_names' for prediction feature.
  
-@@ -193,11 +196,22 @@
+@@ -193,11 +196,22 @@ def create_result_window(
      plot_level.title(fit_name)
      plot_level.configure(background=UI_STYLE["bg"])
  
@@ -962,7 +1227,7 @@ index f3b85b4..8c60e75 100644
              hasattr(plot_level, "matplotlib_canvas")
              and plot_level.matplotlib_canvas is not None
          ):
-@@ -285,7 +299,11 @@
+@@ -285,7 +299,11 @@ def create_result_window(
  
          except Exception:
              plot_level.matplotlib_canvas = None
@@ -975,7 +1240,7 @@ index f3b85b4..8c60e75 100644
          plot_level.imagen = load_image_scaled(
              display_path, _RESULT_PLOT_MAX_WIDTH, _RESULT_PLOT_MAX_HEIGHT
          )
-@@ -323,6 +341,20 @@
+@@ -323,6 +341,20 @@ def create_result_window(
          plot_level.label_parameters,
          plot_level.accept_button,
      ]
@@ -997,10 +1262,10 @@ index f3b85b4..8c60e75 100644
          plot_level.prediction_button = ttk.Button(
              button_frame,
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
-index a2f8429..a1c5cd1 100644
+index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3f0a3e110 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -6,7 +6,7 @@
+@@ -6,7 +6,7 @@ Contains the main application window and exit confirmation dialog.
  # Standard library
  import os
  import sys
@@ -1009,7 +1274,7 @@ index a2f8429..a1c5cd1 100644
  from tkinter import Tk, Toplevel, TOP, LEFT, RIGHT
  from tkinter import ttk
  from typing import Callable
-@@ -20,12 +20,23 @@
+@@ -20,12 +20,23 @@ from config import (
      __version__,
      configure_ttk_styles,
  )
@@ -1033,7 +1298,7 @@ index a2f8429..a1c5cd1 100644
  def create_main_menu(
      normal_fitting_callback: Callable,
      single_fit_multiple_datasets_callback: Callable,
-@@ -63,7 +74,7 @@
+@@ -63,7 +74,7 @@ def create_main_menu(
  
      # Load and display logo (PNG with possible transparency; scale by width, keep aspect ratio)
      logo_label = None
@@ -1042,7 +1307,7 @@ index a2f8429..a1c5cd1 100644
      logo_path = project_root / "images" / "RegressionLab_logo_app.png"
      if logo_path.exists():
          try:
-@@ -174,6 +185,25 @@
+@@ -174,6 +185,25 @@ def create_main_menu(
      current_row += 1
      version_label.grid(column=0, row=current_row, columnspan=2, padx=_pad, pady=(0, 6))
      current_row += 1
@@ -1068,7 +1333,7 @@ index a2f8429..a1c5cd1 100644
      normal_fitting_button.grid(column=0, row=current_row, padx=_pad, pady=_pad)
      multiple_datasets_button.grid(column=1, row=current_row, padx=_pad, pady=_pad)
      current_row += 1
-@@ -188,6 +218,7 @@
+@@ -188,6 +218,7 @@ def create_main_menu(
  
      setup_arrow_enter_navigation(
          [
@@ -1076,7 +1341,7 @@ index a2f8429..a1c5cd1 100644
              [normal_fitting_button, multiple_datasets_button],
              [multiple_fits_button, all_fits_button],
              [help_button, view_data_button],
-@@ -213,7 +244,11 @@
+@@ -213,7 +244,11 @@ def _handle_config(menu: Tk) -> None:
  
      if show_config_dialog(menu):
          menu.destroy()
@@ -1090,7 +1355,7 @@ index a2f8429..a1c5cd1 100644
  
  def show_exit_confirmation(parent_menu: Tk) -> None:
 diff --git a/src/locales/de.json b/src/locales/de.json
-index e3ce0f8..0c7ac0f 100644
+index e3ce0f81359867ffee41d3b275ba8884c51d1e72..0c7ac0f8be31c86be2f8e13eaf8cd59dd3bb9bd1 100644
 --- a/src/locales/de.json
 +++ b/src/locales/de.json
 @@ -1,5 +1,7 @@
@@ -1102,7 +1367,7 @@ index e3ce0f8..0c7ac0f 100644
      "welcome": "Willkommen, Wissenschaftler. Was möchten Sie tun?",
      "normal_fitting": "Normale Anpassung",
 diff --git a/src/locales/en.json b/src/locales/en.json
-index 9bb47b2..99c055b 100644
+index 9bb47b29ce7a7fff54c90882d071598f282c2799..99c055b68393fb4c85f1f0c9053aecb643d305fd 100644
 --- a/src/locales/en.json
 +++ b/src/locales/en.json
 @@ -1,5 +1,7 @@
@@ -1114,7 +1379,7 @@ index 9bb47b2..99c055b 100644
      "welcome": "Welcome, scientist. What would you like to do?",
      "normal_fitting": "Normal fitting",
 diff --git a/src/locales/es.json b/src/locales/es.json
-index 32601a9..00ae589 100644
+index 32601a9eb67fbb391d5a7fa2f53e3819bc46d0aa..00ae5899d9305c236b48be3e3f439cd0c78724e1 100644
 --- a/src/locales/es.json
 +++ b/src/locales/es.json
 @@ -1,5 +1,7 @@
@@ -1126,10 +1391,10 @@ index 32601a9..00ae589 100644
      "welcome": "Bienvenido, científico. ¿Qué deseas hacer?",
      "normal_fitting": "Ajuste normal",
 diff --git a/src/main_program.py b/src/main_program.py
-index 126fe1d..5718686 100644
+index 126fe1d1c2a37bad0e56ec500b2763a3f4960da1..5718686d22003736e324f4572d669d40f9ed9400 100644
 --- a/src/main_program.py
 +++ b/src/main_program.py
-@@ -185,6 +185,7 @@
+@@ -185,6 +185,7 @@ def _wrap_with_visualization(base_fit_function: Callable, fit_name: str) -> Call
      # Lazy import heavy modules only when visualization is actually needed
      from plotting import create_plot
      from frontend import create_result_window
@@ -1137,7 +1402,7 @@ index 126fe1d..5718686 100644
  
      def wrapped_function(
          data: Any,
-@@ -212,6 +213,7 @@
+@@ -212,6 +213,7 @@ def _wrap_with_visualization(base_fit_function: Callable, fit_name: str) -> Call
              uy = data.get("u%s" % y_name, [0.0] * len(y))
              filename_base = plot_name if plot_name else fit_name
              figure_3d = None
@@ -1145,7 +1410,7 @@ index 126fe1d..5718686 100644
  
              if num_indep == 1:
                  x = data[x_key]
-@@ -226,6 +228,7 @@
+@@ -226,6 +228,7 @@ def _wrap_with_visualization(base_fit_function: Callable, fit_name: str) -> Call
                      x_key,
                      y_name,
                      fit_info=fit_info,
@@ -1153,7 +1418,7 @@ index 126fe1d..5718686 100644
                  )
              elif num_indep == 2:
                  # Two variables: 3D plot (interactive, rotatable with mouse)
-@@ -244,6 +247,7 @@
+@@ -244,6 +247,7 @@ def _wrap_with_visualization(base_fit_function: Callable, fit_name: str) -> Call
                      y_name,
                      interactive=True,
                      fit_info=fit_info,
@@ -1161,7 +1426,7 @@ index 126fe1d..5718686 100644
                  )
              else:
                  # Multiple variables (>2): residual plot
-@@ -253,7 +257,7 @@
+@@ -253,7 +257,7 @@ def _wrap_with_visualization(base_fit_function: Callable, fit_name: str) -> Call
                  residuals = np.array(y) - np.array(y_fitted)
                  point_indices = list(range(len(y)))
                  output_path = create_residual_plot(
@@ -1171,10 +1436,10 @@ index 126fe1d..5718686 100644
  
              # Display the results in a Tkinter window
 diff --git a/src/plotting/plot_utils.py b/src/plotting/plot_utils.py
-index fb77860..96666c2 100644
+index fb778604ef33305b9133e6f8ea5aad497c1e6914..96666c2088cfb674a49e1200b2d4a4f9027df375 100644
 --- a/src/plotting/plot_utils.py
 +++ b/src/plotting/plot_utils.py
-@@ -12,6 +12,7 @@
+@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
  
  # Third-party packages
  import matplotlib.pyplot as plt
@@ -1182,7 +1447,7 @@ index fb77860..96666c2 100644
  import numpy as np
  import pandas as pd
  
-@@ -291,7 +292,8 @@
+@@ -291,7 +292,8 @@ def create_plot(
      font_config: Optional[Dict[str, Any]] = None,
      output_path: Optional[Union[str, Path]] = None,
      fit_info: Optional[Dict[str, Any]] = None,
@@ -1192,7 +1457,7 @@ index fb77860..96666c2 100644
      """
      Create and save a plot with experimental data and fitted curve.
  
-@@ -307,11 +309,12 @@
+@@ -307,11 +309,12 @@ def create_plot(
          plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
          font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
          output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
@@ -1206,7 +1471,7 @@ index fb77860..96666c2 100644
  
      Raises:
          OSError: If the plot file cannot be written.
-@@ -320,7 +323,9 @@
+@@ -320,7 +323,9 @@ def create_plot(
      logger.info(f"Creating plot: {fit_name}")
      logger.debug(f"Data points: {len(x)}, x_label: {x_name}, y_label: {y_name}")
  
@@ -1217,7 +1482,7 @@ index fb77860..96666c2 100644
          output_path = Path(output_path)
          output_path.parent.mkdir(parents=True, exist_ok=True)
          save_path = str(output_path)
-@@ -428,6 +433,9 @@
+@@ -428,6 +433,9 @@ def create_plot(
              axis_font=fonta,
          )
  
@@ -1227,7 +1492,7 @@ index fb77860..96666c2 100644
          logger.debug("Saving plot to: %s", save_path)
          return _save_figure(fig, save_path, plot_config, log_saved=True)
  
-@@ -447,7 +455,8 @@
+@@ -447,7 +455,8 @@ def create_residual_plot(
      plot_config: Optional[Dict[str, Any]] = None,
      font_config: Optional[Dict[str, Any]] = None,
      output_path: Optional[Union[str, Path]] = None,
@@ -1237,7 +1502,7 @@ index fb77860..96666c2 100644
      """
      Create a residual plot for multidimensional fitting.
  
-@@ -460,11 +469,14 @@
+@@ -460,11 +469,14 @@ def create_residual_plot(
          plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
          font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
          output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
@@ -1254,7 +1519,7 @@ index fb77860..96666c2 100644
          output_path = Path(output_path)
          output_path.parent.mkdir(parents=True, exist_ok=True)
          save_path = str(output_path)
-@@ -506,6 +518,9 @@
+@@ -506,6 +518,9 @@ def create_residual_plot(
          ax.tick_params(axis="both", which="major", labelsize=font_config["tick_size"])
          plt.tight_layout()
  
@@ -1264,7 +1529,7 @@ index fb77860..96666c2 100644
          return _save_figure(fig, save_path, plot_config, log_saved=True)
  
      except Exception as e:
-@@ -531,7 +546,8 @@
+@@ -531,7 +546,8 @@ def create_3d_plot(
      output_path: Optional[Union[str, Path]] = None,
      interactive: bool = False,
      fit_info: Optional[Dict[str, Any]] = None,
@@ -1274,7 +1539,7 @@ index fb77860..96666c2 100644
      """
      Create a 3D plot for fitting with two independent variables.
  
-@@ -549,6 +565,7 @@
+@@ -549,6 +565,7 @@ def create_3d_plot(
          plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
          font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
          output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
@@ -1282,7 +1547,7 @@ index fb77860..96666c2 100644
          interactive: If True, return (save_path, figure) for embedding in a window (rotatable with mouse).
          fit_info: Optional dict with 'fit_func' and 'params' to evaluate the surface on a linspace
              grid for a smooth plot. If None, interpolates z_fitted onto the grid.
-@@ -556,8 +573,11 @@
+@@ -556,8 +573,11 @@ def create_3d_plot(
      Returns:
          If interactive=False: path to the saved plot file (str).
          If interactive=True: tuple (save_path, figure) for embedding.
@@ -1295,7 +1560,7 @@ index fb77860..96666c2 100644
          output_path = Path(output_path)
          output_path.parent.mkdir(parents=True, exist_ok=True)
          save_path = str(output_path)
-@@ -686,6 +706,9 @@
+@@ -686,6 +706,9 @@ def create_3d_plot(
          ax.legend()
  
          plt.tight_layout()
@@ -1306,10 +1571,10 @@ index fb77860..96666c2 100644
              logger.info(
                  "3D plot prepared: %s (interactive, will save on close)", save_path
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 3681a15..6a6f44a 100644
+index 3681a15a795fe3b1add0ec2edf773f2a70837298..6a6f44ad1deda07aa76e4b9e775ba7962528af97 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
-@@ -7,6 +7,7 @@
+@@ -7,6 +7,7 @@ It supports both file and console logging with customizable log levels.
  
  # Standard library
  import logging
@@ -1317,7 +1582,7 @@ index 3681a15..6a6f44a 100644
  from pathlib import Path
  from typing import Optional
  
-@@ -22,6 +23,7 @@
+@@ -22,6 +23,7 @@ except ImportError:
  
  # Local imports
  from config import DEFAULT_LOG_FILE, DEFAULT_LOG_LEVEL, get_env
@@ -1325,7 +1590,7 @@ index 3681a15..6a6f44a 100644
  from i18n import t
  
  # Format defaults
-@@ -135,8 +137,8 @@
+@@ -135,8 +137,8 @@ def setup_logging(
      """
      Configure application-wide logging.
  
@@ -1336,7 +1601,7 @@ index 3681a15..6a6f44a 100644
  
      Args:
          log_file: Path to log file. If None, uses LOG_FILE env var or default
-@@ -159,10 +161,8 @@
+@@ -159,10 +161,8 @@ def setup_logging(
      if console is None:
          console = _should_log_to_console()
  
@@ -1348,16 +1613,12 @@ index 3681a15..6a6f44a 100644
  
      # Create formatters
      # Use standard formatter for file (no colors)
-@@ -175,24 +175,31 @@
+@@ -175,24 +175,31 @@ def setup_logging(
      root_logger.setLevel(level)
  
      # Remove existing handlers to avoid duplicates
 -    root_logger.handlers.clear()
-+    for handler in list(root_logger.handlers):
-+        root_logger.removeHandler(handler)
-+        if isinstance(handler, logging.FileHandler):
-+            handler.close()
- 
+-
 -    # Add file handler
 -    try:
 -        file_handler = logging.FileHandler(log_file, encoding="utf-8")
@@ -1366,6 +1627,11 @@ index 3681a15..6a6f44a 100644
 -        root_logger.addHandler(file_handler)
 -    except Exception as e:
 -        print(t("warning.log_file_warning", log_file=log_file, error=str(e)))
++    for handler in list(root_logger.handlers):
++        root_logger.removeHandler(handler)
++        if isinstance(handler, logging.FileHandler):
++            handler.close()
++
 +    if not is_frozen():
 +        try:
 +            log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1391,7 +1657,7 @@ index 3681a15..6a6f44a 100644
      root_logger.info(t("log.logging_initialized"))
      root_logger.debug(t("log.log_file", file=log_file))
 diff --git a/src/utils/update_checker.py b/src/utils/update_checker.py
-index 43267ae..98f6d75 100644
+index 43267ae8d9d5b6533de8ce9ef162dd8ebc23c71d..98f6d75384aa60c9b2e1e29903d8b870e22ed288 100644
 --- a/src/utils/update_checker.py
 +++ b/src/utils/update_checker.py
 @@ -8,6 +8,7 @@ without overwriting user data (input/, output/, .env, etc.).
@@ -1435,12 +1701,14 @@ index 43267ae..98f6d75 100644
      if not git_dir.exists() or not git_dir.is_dir():
 diff --git a/tests/test_frozen_paths.py b/tests/test_frozen_paths.py
 new file mode 100644
-index 0000000..9262aae
+index 0000000000000000000000000000000000000000..8438125f3d463051a9756da0db16995d5f43fa1e
 --- /dev/null
 +++ b/tests/test_frozen_paths.py
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,85 @@
 +"""Check that packaged RegressionLab separates data from bundled resources."""
 +
++import os
++import subprocess
 +import sys
 +from pathlib import Path
 +
@@ -1448,6 +1716,11 @@ index 0000000..9262aae
 +
 +from config import ensure_output_directory, get_project_root, write_env_file
 +from config.equation_registry import _registry_paths
++from config.protected_settings import (
++    ProtectedSettingsError,
++    protected_path,
++    read_protected_text,
++)
 +from config.runtime_paths import get_data_root, get_resource_root
 +
 +
@@ -1471,12 +1744,55 @@ index 0000000..9262aae
 +    assert (expected / "output").is_dir()
 +    _, user_yaml = _registry_paths()
 +    assert user_yaml == expected / "equations.user.yaml"
-+    write_env_file(expected / ".env", {"LANGUAGE": "en"})
-+    assert (expected / ".env").is_file()
++    settings = expected / ".env"
++    if sys.platform == "win32":
++        write_env_file(settings, {"LANGUAGE": "en"})
++        assert protected_path(settings).is_file()
++        assert read_protected_text(settings) is not None
++    else:
++        with pytest.raises(ProtectedSettingsError):
++            write_env_file(settings, {"LANGUAGE": "en"})
++    assert not settings.exists()
 +    assert not resources.exists()
++
++
++@pytest.mark.skipif(sys.platform != "win32", reason="Windows DPAPI required")
++def test_frozen_settings_survive_fresh_app_import(tmp_path: Path) -> None:
++    project = Path(__file__).resolve().parents[1]
++    local = tmp_path / "local"
++    settings = local / "RegressionLab" / ".env"
++    key = "FILE_INPUT_DIR"
++    value = str(tmp_path / "new folder" / "datos-ñ")
++    env = dict(os.environ, LOCALAPPDATA=str(local))
++    env.pop("PYTHON_DOTENV_DISABLED", None)
++    env.pop(key, None)
++    # Simulate frozen resource/data-root selection in two fresh Python processes.
++    # This supplements, but does not replace, actual installed-package testing.
++    bootstrap = (
++        "import os, pathlib, sys; "
++        "sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / 'src')); "
++        "sys.frozen = True; sys._MEIPASS = sys.argv[1]; "
++        "import config; "
++    )
++    first = bootstrap + (
++        "config.write_env_file(config.get_project_root() / '.env', "
++        "{sys.argv[2]: sys.argv[3]})"
++    )
++    second = bootstrap + "assert os.environ[sys.argv[2]] == sys.argv[3]"
++    for code in (first, second):
++        subprocess.run(
++            [sys.executable, "-c", code, str(project), key, value],
++            cwd=project,
++            env=env,
++            check=True,
++            timeout=60,
++        )
++    assert not settings.exists()
++    assert protected_path(settings).is_file()
++    assert "datos-ñ".encode("utf-8") not in protected_path(settings).read_bytes()
 diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
 new file mode 100644
-index 0000000..c1c9b97
+index 0000000000000000000000000000000000000000..c1c9b97174cde7c044a04a74b6a184494f5b403e
 --- /dev/null
 +++ b/tests/test_frozen_restart.py
 @@ -0,0 +1,32 @@
@@ -1514,7 +1830,7 @@ index 0000000..c1c9b97
 +    )
 diff --git a/tests/test_frozen_updates.py b/tests/test_frozen_updates.py
 new file mode 100644
-index 0000000..7b5160d
+index 0000000000000000000000000000000000000000..7b5160dd2647e5673ba68a818a088ffdec3e3ac9
 --- /dev/null
 +++ b/tests/test_frozen_updates.py
 @@ -0,0 +1,25 @@
@@ -1544,10 +1860,10 @@ index 0000000..7b5160d
 +    success, _ = update_checker.perform_git_pull()
 +    assert success is False
 diff --git a/tests/test_logger.py b/tests/test_logger.py
-index 5232aac..95d942c 100644
+index 5232aac3f96dd44a2cd59bacbddc9374fc8dc767..95d942cab31515a4150d04102b8997c961fbbac9 100644
 --- a/tests/test_logger.py
 +++ b/tests/test_logger.py
-@@ -3,6 +3,7 @@
+@@ -3,6 +3,7 @@ Tests for logger module.
  """
  
  import os
@@ -1555,7 +1871,7 @@ index 5232aac..95d942c 100644
  import logging
  import pytest
  import tempfile
-@@ -171,6 +172,18 @@
+@@ -171,6 +172,18 @@ class TestSetupLogging:
          assert Path(temp_log_file).exists()
  
  
@@ -1575,7 +1891,7 @@ index 5232aac..95d942c 100644
      """Tests for get_logger function."""
  
 diff --git a/tests/test_plot_utils.py b/tests/test_plot_utils.py
-index db8de65..1f03694 100644
+index db8de650cc1ecb851470157387fa3b15f3aad80b..1f036945a0c3fd0e260cdb87c55f1c5f63daf350 100644
 --- a/tests/test_plot_utils.py
 +++ b/tests/test_plot_utils.py
 @@ -1,10 +1,12 @@
@@ -1591,7 +1907,7 @@ index db8de65..1f03694 100644
  
  matplotlib.use("Agg")
  
-@@ -12,7 +14,12 @@
+@@ -12,7 +14,12 @@ import matplotlib.pyplot as plt
  
  from config import PLOT_CONFIG
  from loaders import excel_reader, get_variable_names
@@ -1605,7 +1921,7 @@ index db8de65..1f03694 100644
  
  
  def test_pair_plots_preserve_dollar_delimited_column_names_as_mathtext() -> None:
-@@ -109,3 +116,57 @@
+@@ -109,3 +116,57 @@ def test_fit_plot_falls_back_to_plain_title_when_mathtext_is_invalid(
  
      assert result == str(output_path)
      assert output_path.exists()
@@ -1663,9 +1979,217 @@ index db8de65..1f03694 100644
 +        assert list(tmp_path.iterdir()) == [destination]
 +    finally:
 +        plt.close(figure)
+diff --git a/tests/test_protected_settings.py b/tests/test_protected_settings.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..035a1d8e39f464a2b1ec2f1bd4c7a9f5a2ceab48
+--- /dev/null
++++ b/tests/test_protected_settings.py
+@@ -0,0 +1,202 @@
++"""Storage-control tests plus real Windows current-user DPAPI tests."""
++
++from __future__ import annotations
++
++import hashlib
++import io
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++from dotenv import dotenv_values
++
++# This module is imported from config in the actual application tests.
++from config import protected_settings as storage
++
++_SAMPLE = "PATH='C:\\Users\\Synthetic Test\\datos-ñ'\nLABEL='Álgebra'\n"
++
++
++@pytest.fixture
++def fake_dpapi(monkeypatch: pytest.MonkeyPatch) -> None:
++    """In-memory transport double: exercises filesystem logic, not encryption."""
++    payloads: dict[bytes, bytes] = {}
++
++    def transform(data: bytes, *, decrypt: bool) -> bytes:
++        if decrypt:
++            if data not in payloads:
++                raise storage.ProtectedSettingsError("Synthetic DPAPI rejection.")
++            return payloads[data]
++        token = hashlib.sha256(data).digest()
++        payloads[token] = data
++        return token
++
++    monkeypatch.setattr(storage, "_dpapi", transform)
++
++
++def test_absent_settings_do_not_create_files(tmp_path: Path) -> None:
++    path = tmp_path / "not-created" / ".env"
++    assert storage.read_protected_text(path) is None
++    assert not path.parent.exists()
++
++
++def test_write_and_replace(tmp_path: Path, fake_dpapi: None) -> None:
++    path = tmp_path / ".env"
++    storage.write_protected_text(path, _SAMPLE)
++    protected = storage.protected_path(path)
++    assert not path.exists()
++    assert b"Synthetic Test" not in protected.read_bytes()
++    assert storage.read_protected_text(path) == _SAMPLE
++    storage.write_protected_text(path, "LANGUAGE=es\n")
++    assert storage.read_protected_text(path) == "LANGUAGE=es\n"
++    assert list(tmp_path.iterdir()) == [protected]
++
++
++def test_migrate_preserves_utf8_and_crlf(tmp_path: Path, fake_dpapi: None) -> None:
++    path = tmp_path / ".env"
++    text = _SAMPLE.replace("\n", "\r\n")
++    path.write_bytes(text.encode("utf-8"))
++    assert storage.read_protected_text(path) == text
++    assert not path.exists()
++    assert storage.read_protected_text(path) == text
++
++
++def test_interrupted_migration_resumes(tmp_path: Path, fake_dpapi: None) -> None:
++    path = tmp_path / ".env"
++    storage.write_protected_text(path, _SAMPLE)
++    path.write_bytes(_SAMPLE.encode("utf-8"))
++    assert storage.read_protected_text(path) == _SAMPLE
++    assert not path.exists()
++
++
++def test_conflicting_legacy_is_not_deleted(tmp_path: Path, fake_dpapi: None) -> None:
++    path = tmp_path / ".env"
++    storage.write_protected_text(path, _SAMPLE)
++    protected = storage.protected_path(path)
++    prior = protected.read_bytes()
++    path.write_text("LANGUAGE=de\n", encoding="utf-8")
++    with pytest.raises(storage.ProtectedSettingsError, match="differ"):
++        storage.write_protected_text(path, "LANGUAGE=es\n")
++    assert path.read_text(encoding="utf-8") == "LANGUAGE=de\n"
++    assert protected.read_bytes() == prior
++
++
++@pytest.mark.parametrize("bad", [b"", b"broken", storage._MAGIC + b"bad"])
++def test_corrupt_file_never_falls_back(
++    tmp_path: Path, fake_dpapi: None, bad: bytes
++) -> None:
++    path = tmp_path / ".env"
++    path.write_bytes(_SAMPLE.encode("utf-8"))
++    protected = storage.protected_path(path)
++    protected.write_bytes(bad)
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.read_protected_text(path)
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.write_protected_text(path, "LANGUAGE=es\n")
++    assert protected.read_bytes() == bad
++    assert path.read_bytes() == _SAMPLE.encode("utf-8")
++
++
++def test_migration_protection_failure_preserves_legacy(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    path = tmp_path / ".env"
++    path.write_bytes(_SAMPLE.encode("utf-8"))
++
++    def fail(data: bytes, *, decrypt: bool) -> bytes:
++        raise storage.ProtectedSettingsError("Synthetic protection failure.")
++
++    monkeypatch.setattr(storage, "_dpapi", fail)
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.read_protected_text(path)
++    assert path.read_bytes() == _SAMPLE.encode("utf-8")
++    assert not storage.protected_path(path).exists()
++
++
++def test_replace_failure_preserves_ciphertext(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dpapi: None
++) -> None:
++    path = tmp_path / ".env"
++    storage.write_protected_text(path, _SAMPLE)
++    protected = storage.protected_path(path)
++    before = protected.read_bytes()
++
++    def fail(source: Path, destination: Path) -> None:
++        raise PermissionError("Synthetic replacement failure.")
++
++    monkeypatch.setattr(storage.os, "replace", fail)
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.write_protected_text(path, "LANGUAGE=es\n")
++    assert protected.read_bytes() == before
++    assert list(tmp_path.iterdir()) == [protected]
++
++
++def test_migration_unlink_failure_is_recoverable(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dpapi: None
++) -> None:
++    path = tmp_path / ".env"
++    path.write_bytes(_SAMPLE.encode("utf-8"))
++    original_unlink = Path.unlink
++
++    def fail_legacy(self: Path, missing_ok: bool = False) -> None:
++        if self == path:
++            raise PermissionError("Synthetic deletion failure.")
++        original_unlink(self, missing_ok=missing_ok)
++
++    with monkeypatch.context() as scoped:
++        scoped.setattr(Path, "unlink", fail_legacy)
++        with pytest.raises(storage.ProtectedSettingsError, match="plaintext"):
++            storage.read_protected_text(path)
++    assert path.read_bytes() == _SAMPLE.encode("utf-8")
++    assert storage.protected_path(path).exists()
++    assert storage.read_protected_text(path) == _SAMPLE
++    assert not path.exists()
++
++
++@pytest.mark.parametrize(
++    "value", [r"C:\new folder\datos-ñ", "a'b", 'quoted "value"', "line1\nline2", "#"]
++)
++def test_dotenv_quoting(value: str) -> None:
++    text = "SYNTHETIC=" + storage.quote_dotenv_value(value) + "\n"
++    assert dotenv_values(stream=io.StringIO(text))["SYNTHETIC"] == value
++
++
++@pytest.mark.skipif(sys.platform != "win32", reason="Windows DPAPI required")
++def test_real_dpapi_round_trip_restart_and_corruption(tmp_path: Path) -> None:
++    path = tmp_path / ".env"
++    path.write_bytes(_SAMPLE.encode("utf-8"))
++    assert storage.read_protected_text(path) == _SAMPLE
++    protected = storage.protected_path(path)
++    original = protected.read_bytes()
++    assert not path.exists()
++    assert b"Synthetic Test" not in original
++    assert "Álgebra".encode("utf-8") not in original
++    # Fresh Python process under the same Windows account; no mock transport.
++    script = (
++        "import importlib.util, pathlib, sys; "
++        "s = importlib.util.spec_from_file_location('protected_settings', sys.argv[1]); "
++        "m = importlib.util.module_from_spec(s); s.loader.exec_module(m); "
++        "print(m.read_protected_text(pathlib.Path(sys.argv[2])) == sys.argv[3])"
++    )
++    result = subprocess.run(
++        [
++            sys.executable,
++            "-c",
++            script,
++            str(Path(storage.__file__).resolve()),
++            str(path),
++            _SAMPLE,
++        ],
++        capture_output=True,
++        text=True,
++        check=True,
++        timeout=30,
++    )
++    assert result.stdout.strip() == "True"
++    protected.write_bytes(original[: len(original) // 2])
++    bad = protected.read_bytes()
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.read_protected_text(path)
++    with pytest.raises(storage.ProtectedSettingsError):
++        storage.write_protected_text(path, "LANGUAGE=de\n")
++    assert protected.read_bytes() == bad
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
-index 0000000..fee7404
+index 0000000000000000000000000000000000000000..fee7404c169ca21c9d2edb7ed72b415802f9c8ed
 --- /dev/null
 +++ b/tests/test_store_manifest.py
 @@ -0,0 +1,161 @@
