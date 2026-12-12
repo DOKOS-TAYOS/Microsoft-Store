@@ -1791,3 +1791,71 @@ index f584428e841b2d5d61129c9e6a6962c0342516f9..d68c3bb86c3616cf05ef474772f106b8
 +    assert not destination.parent.exists()
 +    assert not any(isinstance(h, logging.FileHandler) for h in root.handlers)
 +    assert any(isinstance(handler, logging.NullHandler) for handler in root.handlers)
+diff --git a/CITATION.cff b/CITATION.cff
+index 28119d55a15d37c4f107dd5a2a1e4fc5145c229c..cfe55abe28c06d93990edb5b320b7d7da01f9478 100644
+--- a/CITATION.cff
++++ b/CITATION.cff
+@@ -1,26 +1,37 @@
+-cff-version: 1.2.0
+-message: If you use this software, please cite it using these metadata.
+-title: DifferentialLab
+-type: software
+-authors:
+-  - family-names: Mata Ali
+-    given-names: Alejandro
+-    email: alejandro.mata.ali@gmail.com
+-license: MIT
+-version: 1.0.1
+-date-released: "2026-09-25"
+-repository-code: https://github.com/DOKOS-TAYOS/DifferentialLab
+-url: https://differentiallab.readthedocs.io/en/latest/
+-abstract: >-
+-  Numerical solver for ODEs, difference equations, and PDEs with a Python GUI.
+-  Includes SciPy integrators (RK45, Radau, BDF, and others), vector systems,
+-  function transforms (Fourier, Laplace, and related), complex-problem plugins,
+-  and CSV/PNG/MP4 export.
+-keywords:
+-  - differential-equations
+-  - ODE
+-  - PDE
+-  - numerical-methods
+-  - scientific-computing
+-  - scipy
+-  - tkinter
++cff-version: 1.2.0
++message: Cite the canonical scientific software using the preferred citation below.
++title: DifferentialLab (Microsoft Store edition)
++type: software
++authors:
++  - family-names: Mata Ali
++    given-names: Alejandro
++    email: alejandro.mata.ali@gmail.com
++license: MIT
++version: 1.0.2
++repository-code: https://github.com/DOKOS-TAYOS/Microsoft-Store
++url: https://differentiallab.readthedocs.io/en/latest/
++abstract: >-
++  Numerical solver for ODEs, difference equations, and PDEs with a Python GUI.
++  Includes SciPy integrators (RK45, Radau, BDF, and others), vector systems,
++  function transforms (Fourier, Laplace, and related), complex-problem plugins,
++  and CSV/PNG/MP4 export.
++keywords:
++  - differential-equations
++  - ODE
++  - PDE
++  - numerical-methods
++  - scientific-computing
++  - scipy
++  - tkinter
++preferred-citation:
++  title: DifferentialLab
++  type: software
++  authors:
++    - family-names: Mata Ali
++      given-names: Alejandro
++      email: alejandro.mata.ali@gmail.com
++  license: MIT
++  version: 1.0.1
++  date-released: "2026-09-25"
++  repository-code: https://github.com/DOKOS-TAYOS/DifferentialLab
++  url: https://differentiallab.readthedocs.io/en/latest/

@@ -3,6 +3,7 @@
   "commit": "7fdbe76883232a09e786b662d0f2e3d077c0b125",
   "expected_blobs": {
     "CHANGELOG.md": "1b202acb899d082fef79e90c1f712045af65b54d",
+    "CITATION.cff": "cfe55abe28c06d93990edb5b320b7d7da01f9478",
     "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
     "pyproject.toml": "9da1ffc3416c2fb68727ee49c3089c1f9ab4cf0f",
     "scripts/build_store.py": "871dfa59b5f3510fd9d491d13a9739ebaaa523ca",
