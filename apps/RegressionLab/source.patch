@@ -1,11 +1,21 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 4a435b450ef8e86f3b8643ca6689e117f9822161..95ffebd98ab7690046bac874750dbb1c8a0a6bff 100644
+index 4a435b450ef8e86f3b8643ca6689e117f9822161..6bc831569fa98943fe0cd2faf8768d6694c0afea 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -8,6 +8,21 @@
  
  ## [Unreleased]
  
++## [1.1.5] - 2026-12-12 (Microsoft Store candidate)
++
++### Fixed
++
++- Request a restart through the registered Windows application identity after saving preferences; if activation fails, show a manual-reopen message and close cleanly. Windows consumer acceptance is pending.
++
++### Build
++
++- Store-only version increment. The archived canonical scientific source and previously adapted runtime dependencies remain unchanged. The following build-security notes are carried forward from the earlier Store recipe, not newly claimed runtime fixes.
++
 +### Security
 +
 +- Raise the optional development Black floor to 26.10.1 to exclude affected releases for CVE-2024-21503 and CVE-2026-32274 and the scanner-reported bundled Action advisory CVE-2026-114134. No formatter-driven source changes or runtime dependency changes.
@@ -34,17 +44,23 @@ index 0000000000000000000000000000000000000000..b246aeddaa2b3f619f95d6ce04e0613e
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
-index 4bb535f0d9b20e6d7687b73cbc7444b3545c42c4..ce96a9a5cf1ce907f18df3ddecf2c73b4e97d420 100644
+index 4bb535f0d9b20e6d7687b73cbc7444b3545c42c4..bc9740ecd58182d1da2a7b579b4b21b8812a8c1b 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -1,5 +1,5 @@
+@@ -1,10 +1,10 @@
  [build-system]
 -requires = ["setuptools>=61.0", "wheel"]
 +requires = ["setuptools>=84.1.0", "wheel>=0.46.2"]
  build-backend = "setuptools.build_meta"
  
  [project]
-@@ -37,9 +37,9 @@ dependencies = [
+ name = "regressionlab"
+-version = "1.1.4"
++version = "1.1.5"
+ description = "Scientific curve fitting application with GUI"
+ readme = "README.md"
+ requires-python = ">=3.12"
+@@ -37,9 +37,9 @@
  
  [project.optional-dependencies]
  dev = [
@@ -2578,3 +2594,29 @@ index 0000000000000000000000000000000000000000..fee7404c169ca21c9d2edb7ed72b4158
 +        )
 +    notices = build_store.collect_tcltk_notices(tcl_root, None, (3, 12, 11))
 +    assert all(source.is_relative_to(tcl_root) for _, source, _ in notices)
+diff --git a/README.md b/README.md
+index ecc5e47f6651b394a1a6e816b2ed474b88f57e72..6ceaddafabd2242fc49270093e44d76c2dafea3a 100644
+--- a/README.md
++++ b/README.md
+@@ -212,7 +212,7 @@
+ 
+ <div align="center">
+ 
+-**Version**: 1.1.4 • **Last Updated**: August 2026
++**Canonical source version**: 1.1.4 • **Store build candidate**: 1.1.5 • **Last Updated (canonical source)**: August 2026
+ 
+ Made with ❤️ by [Alejandro Mata Ali](https://github.com/DOKOS-TAYOS)
+ 
+diff --git a/src/config/constants.py b/src/config/constants.py
+index 000d1ab51a9bbabb9bd5f5796f08728b42dcb188..fc1b3ec41318b3bf701e3e6f96cf5fa0b1e99195 100644
+--- a/src/config/constants.py
++++ b/src/config/constants.py
+@@ -7,7 +7,7 @@
+ from config.equation_registry import get_equation_registry
+ 
+ # Application version number
+-__version__ = "1.1.4"
++__version__ = "1.1.5"
+ 
+ # Application metadata
+ __author__ = "Alejandro Mata Ali"

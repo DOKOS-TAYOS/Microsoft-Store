@@ -1,11 +1,22 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 4255d243e3ac3dc8e05d6a03f9aa412e7c1f12c2..c2a91db7b38b2ae800353881307bb707b13bc7de 100644
+index 4255d243e3ac3dc8e05d6a03f9aa412e7c1f12c2..1b202acb899d082fef79e90c1f712045af65b54d 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -7,6 +7,21 @@
  
  ## [Unreleased]
  
++## [1.0.2] - 2026-12-12 (Microsoft Store candidate)
++
++### Fixed
++
++- Request a restart through the registered Windows application identity after saving preferences; if activation fails, show a manual-reopen message and close cleanly. Windows consumer acceptance is pending.
++- Correct the preference-dialog storage description for the Store edition.
++
++### Build
++
++- Store-only version increment. The archived canonical scientific source and previously adapted runtime dependencies remain unchanged. The following build-security notes are carried forward from the earlier Store recipe, not newly claimed runtime fixes.
++
 +### Security
 +
 +- Raise isolated build requirements to setuptools 84.1.0+ and wheel 0.46.2+, and the development pytest floor to 9.0.3+; preserve the existing runtime dependencies and pytest upper bound.
@@ -31,17 +42,23 @@ index 0000000000000000000000000000000000000000..a31de9c26f5beb0bf4276a2b4798dbf2
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
-index 39419d3368646d5e7316fb215715211dc696760c..16cf59871c1e0f11d9330e83d1f8f941f7ee30fd 100644
+index 39419d3368646d5e7316fb215715211dc696760c..9da1ffc3416c2fb68727ee49c3089c1f9ab4cf0f 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -1,5 +1,5 @@
+@@ -1,10 +1,10 @@
  [build-system]
 -requires = ["setuptools>=77.0", "wheel"]
 +requires = ["setuptools>=84.1.0", "wheel>=0.46.2"]
  build-backend = "setuptools.build_meta"
  
  [project]
-@@ -32,7 +32,7 @@ dependencies = [
+ name = "differential-lab"
+-version = "1.0.1"
++version = "1.0.2"
+ description = "Scientific numerical workflows for ODEs, boundary-value problems, difference equations, and scalar/vector PDEs, with a GUI."
+ readme = "README.md"
+ requires-python = ">=3.12"
+@@ -32,7 +32,7 @@
  
  [project.optional-dependencies]
  dev = [

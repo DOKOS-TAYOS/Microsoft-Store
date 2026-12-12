@@ -2,9 +2,9 @@
   "repository": "https://github.com/DOKOS-TAYOS/DifferentialLab.git",
   "commit": "7fdbe76883232a09e786b662d0f2e3d077c0b125",
   "expected_blobs": {
-    "CHANGELOG.md": "c2a91db7b38b2ae800353881307bb707b13bc7de",
+    "CHANGELOG.md": "1b202acb899d082fef79e90c1f712045af65b54d",
     "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
-    "pyproject.toml": "16cf59871c1e0f11d9330e83d1f8f941f7ee30fd",
+    "pyproject.toml": "9da1ffc3416c2fb68727ee49c3089c1f9ab4cf0f",
     "scripts/build_store.py": "871dfa59b5f3510fd9d491d13a9739ebaaa523ca",
     "src/config/env.py": "d20ea7ae18a7fa8b14a6c36056dbc979e1bc2c23",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
