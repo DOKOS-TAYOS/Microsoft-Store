@@ -853,15 +853,158 @@ index 0000000000000000000000000000000000000000..6a7ab822cf9b3911ff7e4363de55ca9e
 +    if not local.is_absolute():
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "DifferentialLab"
+diff --git a/src/config/store_activation.py b/src/config/store_activation.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b36fd3196c6b280ad1fe5638a66c296dade2dbf2
+--- /dev/null
++++ b/src/config/store_activation.py
+@@ -0,0 +1,119 @@
++"""Restart a Store edition through its registered Windows identity."""
++
++from __future__ import annotations
++
++import ctypes
++import logging
++import os
++import subprocess
++import sys
++from uuid import UUID
++
++_logger = logging.getLogger(__name__)
++
++
++class _Guid(ctypes.Structure):
++    _fields_ = [
++        ("data1", ctypes.c_uint32),
++        ("data2", ctypes.c_uint16),
++        ("data3", ctypes.c_uint16),
++        ("data4", ctypes.c_ubyte * 8),
++    ]
++
++
++def _current_aumid() -> str:
++    kernel = ctypes.WinDLL("kernel32.dll", winmode=0x800)  # type: ignore[attr-defined]
++    query = kernel.GetCurrentApplicationUserModelId
++    query.argtypes = [ctypes.POINTER(ctypes.c_uint32), ctypes.c_wchar_p]
++    query.restype = ctypes.c_int32
++    length = ctypes.c_uint32()
++    status = query(ctypes.byref(length), None)
++    if status != 122 or not length.value:
++        raise OSError(f"GetCurrentApplicationUserModelId: {status}")
++    buffer = ctypes.create_unicode_buffer(length.value)
++    status = query(ctypes.byref(length), buffer)
++    if status != 0 or not buffer.value:
++        raise OSError(f"GetCurrentApplicationUserModelId: {status}")
++    return buffer.value
++
++
++def _check_hresult(result: int, operation: str) -> None:
++    if result < 0:
++        raise OSError(f"{operation}: 0x{result & 0xFFFFFFFF:08X}")
++
++
++def _activate(aumid: str, arguments: str) -> int:
++    """Request a registered launch through the out-of-process COM broker."""
++    ole = ctypes.WinDLL("ole32.dll", winmode=0x800)  # type: ignore[attr-defined]
++    initialize = ole.CoInitializeEx
++    initialize.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
++    initialize.restype = ctypes.c_int32
++    ole.CoUninitialize.argtypes = []
++    ole.CoUninitialize.restype = None
++    create = ole.CoCreateInstance
++    create.argtypes = [
++        ctypes.POINTER(_Guid),
++        ctypes.c_void_p,
++        ctypes.c_uint32,
++        ctypes.POINTER(_Guid),
++        ctypes.POINTER(ctypes.c_void_p),
++    ]
++    create.restype = ctypes.c_int32
++    # An existing COM apartment is valid; balance only our successful init.
++    initialized = initialize(None, 2)
++    if initialized != -2147417850:  # RPC_E_CHANGED_MODE
++        _check_hresult(initialized, "CoInitializeEx")
++    try:
++        clsid = _Guid.from_buffer_copy(UUID("45BA127D-10A8-46EA-8AB7-56EA9078943C").bytes_le)
++        iid = _Guid.from_buffer_copy(UUID("2E941141-7F97-4756-BA1D-9DECDE894A3D").bytes_le)
++        manager = ctypes.c_void_p()
++        # CLSCTX_LOCAL_SERVER lets the broker outlive this closing process.
++        _check_hresult(
++            create(ctypes.byref(clsid), None, 4, ctypes.byref(iid), ctypes.byref(manager)),
++            "CoCreateInstance",
++        )
++        if not manager.value:
++            raise OSError("CoCreateInstance returned a null manager")
++        vtable = ctypes.cast(manager, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
++        # IUnknown slots 0-2; ActivateApplication is the first interface method.
++        release = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
++            ctypes.c_uint32, ctypes.c_void_p
++        )(vtable[2])
++        try:
++            activate = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
++                ctypes.c_int32,
++                ctypes.c_void_p,
++                ctypes.c_wchar_p,
++                ctypes.c_wchar_p,
++                ctypes.c_uint32,
++                ctypes.POINTER(ctypes.c_uint32),
++            )(vtable[3])
++            pid = ctypes.c_uint32()
++            # AO_NOERRORUI: report an activation failure in our own UI.
++            _check_hresult(
++                activate(manager, aumid, arguments, 2, ctypes.byref(pid)),
++                "ActivateApplication",
++            )
++            return pid.value
++        finally:
++            release(manager)
++    finally:
++        if initialized >= 0:
++            ole.CoUninitialize()
++
++
++def request_store_restart() -> bool:
++    """Return whether Windows accepted activation of a different process.
++
++    This is not proof that the new application reached its main window. On a
++    rejected activation or redirection to this process, the UI must offer a
++    clean exit with manual reopening. Never start the frozen EXE directly.
++    """
++    if sys.platform != "win32":
++        return False
++    try:
++        pid = _activate(_current_aumid(), subprocess.list2cmdline(sys.argv[1:]))
++    except (OSError, AttributeError, ctypes.ArgumentError) as exc:
++        _logger.warning("Store activation unavailable: %s", exc)
++        return False
++    return pid > 0 and pid != os.getpid()
+diff --git a/src/frontend/ui_dialogs/config_dialog.py b/src/frontend/ui_dialogs/config_dialog.py
+index 0670a0e6b144225a7fbff70c43a30182b63eab79..cb0920d5f91509a00f44a18369bf443fc5426018 100644
+--- a/src/frontend/ui_dialogs/config_dialog.py
++++ b/src/frontend/ui_dialogs/config_dialog.py
+@@ -420,7 +420,7 @@
+         intro.pack(anchor=tk.W, fill=tk.X, pady=(pad // 2, 0))
+         restart_note = ttk.Label(
+             header,
+-            text="Changes are saved to .env and applied after DifferentialLab restarts.",
++            text="Settings are saved locally and applied after DifferentialLab restarts.",
+             style="Small.TLabel",
+             justify=tk.LEFT,
+         )
+@@ -732,7 +732,7 @@
+ 
+         try:
+             write_env_file(get_env_path(), values)
+-            logger.info("Settings saved to .env")
++            logger.info("Settings saved")
+             self.accepted = True
+             self.win.destroy()
+         except Exception as exc:
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
-index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..fb3aa7109577443a797d6431abf4ea3c72e3db6b 100644
+index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..15b681463e607a7e73e53f565796b7b76cb20be4 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -2,14 +2,17 @@
- 
- from __future__ import annotations
- 
-+import os
+@@ -5,11 +5,14 @@
  import subprocess
  import sys
  import tkinter as tk
@@ -872,42 +1015,26 @@ index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..fb3aa7109577443a797d6431abf4ea3c
  
  from config import APP_NAME, APP_VERSION, get_env_from_schema
 +from config.runtime_paths import get_resource_root, is_frozen
++from config.store_activation import request_store_restart
  from frontend.theme import configure_ttk_styles
  from frontend.ui_dialogs import ToolTip, setup_arrow_enter_navigation
  from frontend.window_utils import bind_wraplength, fit_and_center
-@@ -17,9 +20,18 @@ from utils import get_logger
+@@ -17,7 +20,14 @@
  
  logger = get_logger(__name__)
  
 +_PRIVACY_URL = "https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/DifferentialLab.md"
-+
+ 
 +
 +def _open_privacy_policy() -> None:
 +    """Open the published privacy notice only on explicit user action."""
 +    webbrowser.open(_PRIVACY_URL)
 +
- 
++
  def _build_restart_command() -> list[str]:
      """Build the command used to restart the application."""
-+    if getattr(sys, "frozen", False):
-+        return [sys.executable, *sys.argv[1:]]
      if Path(sys.argv[0]).suffix.casefold() == ".py":
-         return [sys.executable, sys.argv[0], *sys.argv[1:]]
- 
-@@ -28,7 +40,11 @@ def _build_restart_command() -> list[str]:
- 
- def _restart_application() -> None:
-     """Start a fresh DifferentialLab process."""
--    subprocess.Popen(_build_restart_command(), shell=False)
-+    if getattr(sys, "frozen", False):
-+        env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
-+        subprocess.Popen(_build_restart_command(), shell=False, env=env)
-+    else:
-+        subprocess.Popen(_build_restart_command(), shell=False)
- 
- 
- class MainMenu:
-@@ -65,7 +81,7 @@ class MainMenu:
+@@ -65,7 +75,7 @@
          main_frame.pack(fill=tk.BOTH, expand=True)
  
          # Logo
@@ -916,7 +1043,7 @@ index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..fb3aa7109577443a797d6431abf4ea3c
          logo_path = base_dir / "images" / "DifferentialLab_logo.png"
          if logo_path.exists():
              # The source asset already includes the DifferentialLab wordmark.
-@@ -98,6 +114,25 @@ class MainMenu:
+@@ -98,6 +108,25 @@
          primary_frame = ttk.Frame(main_frame)
          primary_frame.pack(fill=tk.X, expand=True, pady=(padding, 0))
  
@@ -942,7 +1069,7 @@ index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..fb3aa7109577443a797d6431abf4ea3c
          btn_width: int = get_env_from_schema("UI_BUTTON_WIDTH")
  
          self.btn_solve = ttk.Button(
-@@ -175,6 +210,7 @@ class MainMenu:
+@@ -175,6 +204,7 @@
  
          setup_arrow_enter_navigation(
              [
@@ -950,6 +1077,24 @@ index 77cb9d1ee20df968165a7a428bfc2d0c14b7070a..fb3aa7109577443a797d6431abf4ea3c
                  [self.btn_solve],
                  [self.btn_transforms],
                  [self.btn_complex],
+@@ -247,6 +277,17 @@
+ 
+         if dlg.accepted:
+             logger.info("Settings saved - restarting application")
++            if is_frozen():
++                if not request_store_restart():
++                    messagebox.showinfo(
++                        "Settings saved",
++                        "The settings have been saved. Reopen DifferentialLab "
++                        "from the Start menu to apply them.",
++                        parent=self.root,
++                    )
++                self.root.destroy()
++                return
++
+             try:
+                 _restart_application()
+             except OSError as exc:
 diff --git a/src/utils/logger.py b/src/utils/logger.py
 index 6cc00c36c545881a3044de84e1ee20388c5ecb42..7bf232ef5874c47a1f42c7542c38968fd24e23f1 100644
 --- a/src/utils/logger.py
@@ -1032,28 +1177,46 @@ index 055063b7d478f8e9a60e585d1b587a408b875c67..8ae7de5c164d6d42bd72af91d14d8d3a
      git_dir = root / ".git"
      if not git_dir.exists() or not git_dir.is_dir():
 diff --git a/tests/frontend/test_main_menu.py b/tests/frontend/test_main_menu.py
-index 77eb8c4e2204e99897a12c4ea50e64bf76f73ae9..69dead307f836d1fcb88699b7f291ae9840b2700 100644
+index 77eb8c4e2204e99897a12c4ea50e64bf76f73ae9..ef810696be82cc129a2176fab69189ecc1bd866e 100644
 --- a/tests/frontend/test_main_menu.py
 +++ b/tests/frontend/test_main_menu.py
-@@ -87,3 +87,27 @@ def test_config_destroys_window_after_restart_starts() -> None:
+@@ -87,3 +87,45 @@
      restart.assert_called_once_with()
      menu.root.destroy.assert_called_once_with()
      assert events == ["restart", "destroy"]
 +
 +
-+def test_frozen_restart_resets_bootloader(monkeypatch: pytest.MonkeyPatch) -> None:
-+    """A frozen app starts a fresh executable with the original user arguments."""
-+    executable = r"C:\Program Files\DifferentialLab\DifferentialLab.exe"
-+    monkeypatch.setattr(ui_main_menu.sys, "frozen", True, raising=False)
-+    monkeypatch.setattr(ui_main_menu.sys, "executable", executable)
-+    monkeypatch.setattr(ui_main_menu.sys, "argv", [executable, "--example"])
++@pytest.mark.parametrize("activated", [True, False])
++def test_store_settings_restart_uses_registered_activation(activated: bool) -> None:
++    menu = ui_main_menu.MainMenu.__new__(ui_main_menu.MainMenu)
++    menu.root = Mock()
++    with (
++        patch("frontend.ui_dialogs.ConfigDialog") as config_dialog,
++        patch.object(ui_main_menu, "is_frozen", return_value=True),
++        patch.object(ui_main_menu, "request_store_restart", return_value=activated) as restart,
++        patch.object(ui_main_menu.messagebox, "showinfo") as info,
++        patch.object(ui_main_menu.subprocess, "Popen") as popen,
++    ):
++        config_dialog.return_value.accepted = True
++        menu._on_config()
++    restart.assert_called_once_with()
++    menu.root.destroy.assert_called_once_with()
++    assert info.called is (not activated)
++    popen.assert_not_called()
 +
-+    with patch.object(ui_main_menu.subprocess, "Popen") as popen:
-+        ui_main_menu._restart_application()
 +
-+    assert popen.call_args.args == ([executable, "--example"],)
-+    assert popen.call_args.kwargs["shell"] is False
-+    assert popen.call_args.kwargs["env"]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
++def test_cancelled_store_settings_does_not_restart() -> None:
++    menu = ui_main_menu.MainMenu.__new__(ui_main_menu.MainMenu)
++    menu.root = Mock()
++    with (
++        patch("frontend.ui_dialogs.ConfigDialog") as config_dialog,
++        patch.object(ui_main_menu, "is_frozen", return_value=True),
++        patch.object(ui_main_menu, "request_store_restart") as restart,
++    ):
++        config_dialog.return_value.accepted = False
++        menu._on_config()
++    restart.assert_not_called()
++    menu.root.destroy.assert_not_called()
 +
 +
 +def test_privacy_policy_opens_only_on_request() -> None:
@@ -1381,6 +1544,61 @@ index 0000000000000000000000000000000000000000..2e5900eda12318950849eac269b2a473
 +    with pytest.raises(storage.ProtectedSettingsError):
 +        storage.write_protected_text(path, "LANGUAGE=de\n")
 +    assert protected.read_bytes() == bad
+diff --git a/tests/test_store_activation.py b/tests/test_store_activation.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190
+--- /dev/null
++++ b/tests/test_store_activation.py
+@@ -0,0 +1,49 @@
++"""Test activation decisions without requiring an installed package."""
++
++from unittest.mock import Mock
++
++import pytest
++
++import config.store_activation as activation
++
++
++@pytest.mark.parametrize(("pid", "expected"), [(123, False), (0, False), (456, True)])
++def test_activation_result(monkeypatch: pytest.MonkeyPatch, pid: int, expected: bool) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation.sys, "argv", ["app.exe", "--profile", "test profile"])
++    monkeypatch.setattr(activation.os, "getpid", lambda: 123)
++    monkeypatch.setattr(activation, "_current_aumid", lambda: "family!App")
++    activate = Mock(return_value=pid)
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert activation.request_store_restart() is expected
++    activate.assert_called_once_with("family!App", '--profile "test profile"')
++
++
++def test_activation_failure(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation, "_current_aumid", lambda: "family!App")
++    monkeypatch.setattr(activation, "_activate", Mock(side_effect=OSError("denied")))
++    assert not activation.request_store_restart()
++
++
++def test_no_identity(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation, "_current_aumid", Mock(side_effect=OSError("no app")))
++    activate = Mock()
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert not activation.request_store_restart()
++    activate.assert_not_called()
++
++
++def test_non_windows(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "linux")
++    activate = Mock()
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert not activation.request_store_restart()
++    activate.assert_not_called()
++
++
++def test_hresult_failure() -> None:
++    with pytest.raises(OSError, match="0x80070005"):
++        activation._check_hresult(-2147024891, "activation")
++    activation._check_hresult(0, "activation")
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..471718fed607551de5becc5236e7637e5f5190d3

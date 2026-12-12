@@ -926,6 +926,131 @@ index 0000000000000000000000000000000000000000..5e74e9708392ce42b9e951c66ac1c2c4
 +    if not local.is_absolute():
 +        local = Path.home() / "AppData" / "Local"
 +    return local / "RegressionLab"
+diff --git a/src/config/store_activation.py b/src/config/store_activation.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b36fd3196c6b280ad1fe5638a66c296dade2dbf2
+--- /dev/null
++++ b/src/config/store_activation.py
+@@ -0,0 +1,119 @@
++"""Restart a Store edition through its registered Windows identity."""
++
++from __future__ import annotations
++
++import ctypes
++import logging
++import os
++import subprocess
++import sys
++from uuid import UUID
++
++_logger = logging.getLogger(__name__)
++
++
++class _Guid(ctypes.Structure):
++    _fields_ = [
++        ("data1", ctypes.c_uint32),
++        ("data2", ctypes.c_uint16),
++        ("data3", ctypes.c_uint16),
++        ("data4", ctypes.c_ubyte * 8),
++    ]
++
++
++def _current_aumid() -> str:
++    kernel = ctypes.WinDLL("kernel32.dll", winmode=0x800)  # type: ignore[attr-defined]
++    query = kernel.GetCurrentApplicationUserModelId
++    query.argtypes = [ctypes.POINTER(ctypes.c_uint32), ctypes.c_wchar_p]
++    query.restype = ctypes.c_int32
++    length = ctypes.c_uint32()
++    status = query(ctypes.byref(length), None)
++    if status != 122 or not length.value:
++        raise OSError(f"GetCurrentApplicationUserModelId: {status}")
++    buffer = ctypes.create_unicode_buffer(length.value)
++    status = query(ctypes.byref(length), buffer)
++    if status != 0 or not buffer.value:
++        raise OSError(f"GetCurrentApplicationUserModelId: {status}")
++    return buffer.value
++
++
++def _check_hresult(result: int, operation: str) -> None:
++    if result < 0:
++        raise OSError(f"{operation}: 0x{result & 0xFFFFFFFF:08X}")
++
++
++def _activate(aumid: str, arguments: str) -> int:
++    """Request a registered launch through the out-of-process COM broker."""
++    ole = ctypes.WinDLL("ole32.dll", winmode=0x800)  # type: ignore[attr-defined]
++    initialize = ole.CoInitializeEx
++    initialize.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
++    initialize.restype = ctypes.c_int32
++    ole.CoUninitialize.argtypes = []
++    ole.CoUninitialize.restype = None
++    create = ole.CoCreateInstance
++    create.argtypes = [
++        ctypes.POINTER(_Guid),
++        ctypes.c_void_p,
++        ctypes.c_uint32,
++        ctypes.POINTER(_Guid),
++        ctypes.POINTER(ctypes.c_void_p),
++    ]
++    create.restype = ctypes.c_int32
++    # An existing COM apartment is valid; balance only our successful init.
++    initialized = initialize(None, 2)
++    if initialized != -2147417850:  # RPC_E_CHANGED_MODE
++        _check_hresult(initialized, "CoInitializeEx")
++    try:
++        clsid = _Guid.from_buffer_copy(UUID("45BA127D-10A8-46EA-8AB7-56EA9078943C").bytes_le)
++        iid = _Guid.from_buffer_copy(UUID("2E941141-7F97-4756-BA1D-9DECDE894A3D").bytes_le)
++        manager = ctypes.c_void_p()
++        # CLSCTX_LOCAL_SERVER lets the broker outlive this closing process.
++        _check_hresult(
++            create(ctypes.byref(clsid), None, 4, ctypes.byref(iid), ctypes.byref(manager)),
++            "CoCreateInstance",
++        )
++        if not manager.value:
++            raise OSError("CoCreateInstance returned a null manager")
++        vtable = ctypes.cast(manager, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
++        # IUnknown slots 0-2; ActivateApplication is the first interface method.
++        release = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
++            ctypes.c_uint32, ctypes.c_void_p
++        )(vtable[2])
++        try:
++            activate = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
++                ctypes.c_int32,
++                ctypes.c_void_p,
++                ctypes.c_wchar_p,
++                ctypes.c_wchar_p,
++                ctypes.c_uint32,
++                ctypes.POINTER(ctypes.c_uint32),
++            )(vtable[3])
++            pid = ctypes.c_uint32()
++            # AO_NOERRORUI: report an activation failure in our own UI.
++            _check_hresult(
++                activate(manager, aumid, arguments, 2, ctypes.byref(pid)),
++                "ActivateApplication",
++            )
++            return pid.value
++        finally:
++            release(manager)
++    finally:
++        if initialized >= 0:
++            ole.CoUninitialize()
++
++
++def request_store_restart() -> bool:
++    """Return whether Windows accepted activation of a different process.
++
++    This is not proof that the new application reached its main window. On a
++    rejected activation or redirection to this process, the UI must offer a
++    clean exit with manual reopening. Never start the frozen EXE directly.
++    """
++    if sys.platform != "win32":
++        return False
++    try:
++        pid = _activate(_current_aumid(), subprocess.list2cmdline(sys.argv[1:]))
++    except (OSError, AttributeError, ctypes.ArgumentError) as exc:
++        _logger.warning("Store activation unavailable: %s", exc)
++        return False
++    return pid > 0 and pid != os.getpid()
 diff --git a/src/frontend/image_utils.py b/src/frontend/image_utils.py
 index 196bb5cb351ffc22ff02fca83a121587c1c67867..add1d92162c77fef10c6d3f39e1993d77c628a72 100644
 --- a/src/frontend/image_utils.py
@@ -1262,23 +1387,27 @@ index f3b85b4d2154ca27b1e2dd1f7069b4c3683f411a..8c60e757e656af2b5bc84de1baf23fe0
          plot_level.prediction_button = ttk.Button(
              button_frame,
 diff --git a/src/frontend/ui_main_menu.py b/src/frontend/ui_main_menu.py
-index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3f0a3e110 100644
+index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..2c61af29ad4ac3c1b27875e8fca1c730ec4077dd 100644
 --- a/src/frontend/ui_main_menu.py
 +++ b/src/frontend/ui_main_menu.py
-@@ -6,7 +6,7 @@ Contains the main application window and exit confirmation dialog.
+@@ -6,9 +6,9 @@
  # Standard library
  import os
  import sys
 -from pathlib import Path
 +import webbrowser
  from tkinter import Tk, Toplevel, TOP, LEFT, RIGHT
- from tkinter import ttk
+-from tkinter import ttk
++from tkinter import messagebox, ttk
  from typing import Callable
-@@ -20,12 +20,23 @@ from config import (
+ 
+ # Third-party
+@@ -20,12 +20,24 @@
      __version__,
      configure_ttk_styles,
  )
 +from config.runtime_paths import get_resource_root, is_frozen
++from config.store_activation import request_store_restart
  from frontend.keyboard_nav import setup_arrow_enter_navigation
  from frontend.ui_dialogs.tooltip import bind_tooltip
  from frontend.window_utils import place_window_centered
@@ -1298,7 +1427,7 @@ index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3
  def create_main_menu(
      normal_fitting_callback: Callable,
      single_fit_multiple_datasets_callback: Callable,
-@@ -63,7 +74,7 @@ def create_main_menu(
+@@ -63,7 +75,7 @@
  
      # Load and display logo (PNG with possible transparency; scale by width, keep aspect ratio)
      logo_label = None
@@ -1307,7 +1436,7 @@ index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3
      logo_path = project_root / "images" / "RegressionLab_logo_app.png"
      if logo_path.exists():
          try:
-@@ -174,6 +185,25 @@ def create_main_menu(
+@@ -174,6 +186,25 @@
      current_row += 1
      version_label.grid(column=0, row=current_row, columnspan=2, padx=_pad, pady=(0, 6))
      current_row += 1
@@ -1333,7 +1462,7 @@ index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3
      normal_fitting_button.grid(column=0, row=current_row, padx=_pad, pady=_pad)
      multiple_datasets_button.grid(column=1, row=current_row, padx=_pad, pady=_pad)
      current_row += 1
-@@ -188,6 +218,7 @@ def create_main_menu(
+@@ -188,6 +219,7 @@
  
      setup_arrow_enter_navigation(
          [
@@ -1341,50 +1470,60 @@ index a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f..a1c5cd19e361b6d4ce043143e6e7aea3
              [normal_fitting_button, multiple_datasets_button],
              [multiple_fits_button, all_fits_button],
              [help_button, view_data_button],
-@@ -213,7 +244,11 @@ def _handle_config(menu: Tk) -> None:
+@@ -212,6 +244,16 @@
+     from frontend.ui_dialogs import show_config_dialog
  
      if show_config_dialog(menu):
++        if is_frozen():
++            if not request_store_restart():
++                messagebox.showinfo(
++                    t("menu.store_restart_title"),
++                    t("menu.store_restart_message"),
++                    parent=menu,
++                )
++            menu.destroy()
++            return
++
          menu.destroy()
--        os.execv(sys.executable, [sys.executable] + sys.argv)
-+        if getattr(sys, "frozen", False):
-+            env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
-+            os.execve(sys.executable, [sys.executable, *sys.argv[1:]], env)
-+        else:
-+            os.execv(sys.executable, [sys.executable] + sys.argv)
+         os.execv(sys.executable, [sys.executable] + sys.argv)
  
- 
- def show_exit_confirmation(parent_menu: Tk) -> None:
 diff --git a/src/locales/de.json b/src/locales/de.json
-index e3ce0f81359867ffee41d3b275ba8884c51d1e72..0c7ac0f8be31c86be2f8e13eaf8cd59dd3bb9bd1 100644
+index e3ce0f81359867ffee41d3b275ba8884c51d1e72..2fdadfec1ef741d21eeb27d0403d1e123348aff8 100644
 --- a/src/locales/de.json
 +++ b/src/locales/de.json
-@@ -1,5 +1,7 @@
+@@ -1,5 +1,9 @@
  {
    "menu": {
++    "store_restart_title": "Einstellungen gespeichert",
++    "store_restart_message": "Die Einstellungen wurden gespeichert. Öffnen Sie RegressionLab erneut über das Startmenü, um sie anzuwenden.",
 +    "store_privacy_policy": "Datenschutzerklärung",
 +    "store_privacy_notice": "Verwenden Sie nicht personenbezogene wissenschaftliche Daten. Geben Sie keine sensiblen personenbezogenen Daten ein.",
      "title": "RegressionLab",
      "welcome": "Willkommen, Wissenschaftler. Was möchten Sie tun?",
      "normal_fitting": "Normale Anpassung",
 diff --git a/src/locales/en.json b/src/locales/en.json
-index 9bb47b29ce7a7fff54c90882d071598f282c2799..99c055b68393fb4c85f1f0c9053aecb643d305fd 100644
+index 9bb47b29ce7a7fff54c90882d071598f282c2799..8e6946230720c831b24e7741d461edf81a570450 100644
 --- a/src/locales/en.json
 +++ b/src/locales/en.json
-@@ -1,5 +1,7 @@
+@@ -1,5 +1,9 @@
  {
    "menu": {
++    "store_restart_title": "Settings saved",
++    "store_restart_message": "The settings have been saved. Reopen RegressionLab from the Start menu to apply them.",
 +    "store_privacy_policy": "Privacy policy",
 +    "store_privacy_notice": "Use non-identifying scientific data. Do not enter sensitive personal data.",
      "title": "RegressionLab",
      "welcome": "Welcome, scientist. What would you like to do?",
      "normal_fitting": "Normal fitting",
 diff --git a/src/locales/es.json b/src/locales/es.json
-index 32601a9eb67fbb391d5a7fa2f53e3819bc46d0aa..00ae5899d9305c236b48be3e3f439cd0c78724e1 100644
+index 32601a9eb67fbb391d5a7fa2f53e3819bc46d0aa..9bb3da3ba20bb8d44df4db6206a346936a0341a6 100644
 --- a/src/locales/es.json
 +++ b/src/locales/es.json
-@@ -1,5 +1,7 @@
+@@ -1,5 +1,9 @@
  {
    "menu": {
++    "store_restart_title": "Preferencias guardadas",
++    "store_restart_message": "Las preferencias se han guardado. Vuelve a abrir RegressionLab desde el menú Inicio para aplicarlas.",
 +    "store_privacy_policy": "Política de privacidad",
 +    "store_privacy_notice": "Utiliza datos científicos no identificativos. No introduzcas datos personales sensibles.",
      "title": "RegressionLab",
@@ -1792,33 +1931,47 @@ index 0000000000000000000000000000000000000000..8438125f3d463051a9756da0db16995d
 +    assert "datos-ñ".encode("utf-8") not in protected_path(settings).read_bytes()
 diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..c1c9b97174cde7c044a04a74b6a184494f5b403e
+index 0000000000000000000000000000000000000000..dfcc20a42c5a4f03625241352e9e85bee8e8df69
 --- /dev/null
 +++ b/tests/test_frozen_restart.py
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,46 @@
 +"""Regression test for restarting a frozen application after saving settings."""
 +
-+import sys
 +from unittest.mock import Mock, patch
++
++import pytest
 +
 +import frontend.ui_main_menu as ui_main_menu
 +
 +
-+def test_frozen_restart_preserves_arguments_and_resets_bootloader() -> None:
++@pytest.mark.parametrize("activated", [True, False])
++def test_store_settings_restart_uses_registered_activation(activated: bool) -> None:
 +    menu = Mock()
-+    executable = r"C:\Program Files\RegressionLab\RegressionLab.exe"
 +    with (
-+        patch.object(sys, "frozen", True, create=True),
-+        patch.object(sys, "executable", executable),
-+        patch.object(sys, "argv", [executable, "--example"]),
++        patch.object(ui_main_menu, "is_frozen", return_value=True),
 +        patch("frontend.ui_dialogs.show_config_dialog", return_value=True),
++        patch.object(ui_main_menu, "request_store_restart", return_value=activated) as restart,
++        patch.object(ui_main_menu.messagebox, "showinfo") as info,
++        patch.object(ui_main_menu.os, "execv") as execv,
 +        patch.object(ui_main_menu.os, "execve") as execve,
 +    ):
 +        ui_main_menu._handle_config(menu)
++    restart.assert_called_once_with()
 +    menu.destroy.assert_called_once_with()
-+    args = execve.call_args.args
-+    assert args[:2] == (executable, [executable, "--example"])
-+    assert args[2]["PYINSTALLER_RESET_ENVIRONMENT"] == "1"
++    assert info.called is (not activated)
++    execv.assert_not_called()
++    execve.assert_not_called()
++
++
++def test_cancelled_settings_does_not_restart() -> None:
++    menu = Mock()
++    with (
++        patch("frontend.ui_dialogs.show_config_dialog", return_value=False),
++        patch.object(ui_main_menu, "request_store_restart") as restart,
++    ):
++        ui_main_menu._handle_config(menu)
++    restart.assert_not_called()
++    menu.destroy.assert_not_called()
 +
 +
 +def test_privacy_policy_opens_only_on_request() -> None:
@@ -2187,6 +2340,61 @@ index 0000000000000000000000000000000000000000..035a1d8e39f464a2b1ec2f1bd4c7a9f5
 +    with pytest.raises(storage.ProtectedSettingsError):
 +        storage.write_protected_text(path, "LANGUAGE=de\n")
 +    assert protected.read_bytes() == bad
+diff --git a/tests/test_store_activation.py b/tests/test_store_activation.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190
+--- /dev/null
++++ b/tests/test_store_activation.py
+@@ -0,0 +1,49 @@
++"""Test activation decisions without requiring an installed package."""
++
++from unittest.mock import Mock
++
++import pytest
++
++import config.store_activation as activation
++
++
++@pytest.mark.parametrize(("pid", "expected"), [(123, False), (0, False), (456, True)])
++def test_activation_result(monkeypatch: pytest.MonkeyPatch, pid: int, expected: bool) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation.sys, "argv", ["app.exe", "--profile", "test profile"])
++    monkeypatch.setattr(activation.os, "getpid", lambda: 123)
++    monkeypatch.setattr(activation, "_current_aumid", lambda: "family!App")
++    activate = Mock(return_value=pid)
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert activation.request_store_restart() is expected
++    activate.assert_called_once_with("family!App", '--profile "test profile"')
++
++
++def test_activation_failure(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation, "_current_aumid", lambda: "family!App")
++    monkeypatch.setattr(activation, "_activate", Mock(side_effect=OSError("denied")))
++    assert not activation.request_store_restart()
++
++
++def test_no_identity(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "win32")
++    monkeypatch.setattr(activation, "_current_aumid", Mock(side_effect=OSError("no app")))
++    activate = Mock()
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert not activation.request_store_restart()
++    activate.assert_not_called()
++
++
++def test_non_windows(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(activation.sys, "platform", "linux")
++    activate = Mock()
++    monkeypatch.setattr(activation, "_activate", activate)
++    assert not activation.request_store_restart()
++    activate.assert_not_called()
++
++
++def test_hresult_failure() -> None:
++    with pytest.raises(OSError, match="0x80070005"):
++        activation._check_hresult(-2147024891, "activation")
++    activation._check_hresult(0, "activation")
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..fee7404c169ca21c9d2edb7ed72b415802f9c8ed
