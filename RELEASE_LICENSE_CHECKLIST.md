@@ -9,6 +9,14 @@ Apply this checklist locally before publishing or updating any Microsoft Store a
 - [ ] Review external service terms, attribution, usage limits and commercial-use rules independently of the application license.
 - [ ] Inspect and test the final package, record the results and any unresolved issues, and block publication when compliance cannot be established.
 
+## Win32 app-local CRT review
+
+- [ ] Verify the actual redistribution entitlement under the developer's applicable Visual Studio license. The runner's installation and successful Authenticode validation do not establish this right. Review [Visual Studio 2026 REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution) and its referenced license terms; no debug or preview binaries may be distributed.
+- [ ] Resolve the applicability of the [Desktop Bridge framework requirement](https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c-runtime-packages-desktop-bridge) to the explicit [Win32 application model](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes). A successful WACK result alone does not establish an exception.
+- [ ] Review the unmodified REDIST signatures and hashes, actual manifest, and the notice of modified third-party binaries (including Apache-2.0 obligations for PyArrow). Check the original upstream notices remain present, and review exact native dependency provenance and source obligations.
+- [ ] Verify the actual final inventory excludes the redundant UCRT/API-set copies and the supported Windows baseline supplies the required system symbols; retain the build-host resolution report and check an actual clean consumer device.
+- [ ] Validate the installed numerical workflows, actual runtime loading and writable data locations; review the final WACK report, warnings and optional findings. Do not use any experimental fingerprint as an approval.
+
 ## Application-specific checks
 
 | Application | Additional checks |
