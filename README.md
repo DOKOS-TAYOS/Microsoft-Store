@@ -6,16 +6,16 @@ A shared catalogue and support hub for free scientific Windows applications by [
 
 | Application | Description | Public source code | Microsoft Store |
 | --- | --- | --- | --- |
-| RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | Release pending |
-| DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | Release pending |
+| RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | Submitted for certification; not released |
+| DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | Submitted for certification; not released |
 
 The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information, support and reproducible Store build adaptations. The full scientific source remains in the original projects.
 
 ## Build infrastructure
 
-See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Store publication remains pending.
+See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Both first submissions were sent on 2026-12-12; certification results and publication remain pending.
 
-For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store release playbook](docs/STORE_RELEASE_PLAYBOOK.md), the [current release checkpoint](docs/RELEASE_STATUS.md), and the [installed-package acceptance guide](docs/FUNCTIONAL_ACCEPTANCE.md). These document reusable decisions, actual evidence, open questions and next steps; a checkpoint may describe work on an unmerged PR.
+For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store release playbook](docs/STORE_RELEASE_PLAYBOOK.md), the [new-application and Partner Center guide](docs/PARTNER_CENTER_GUIDE.md), the [current release checkpoint](docs/RELEASE_STATUS.md), and the [installed-package acceptance guide](docs/FUNCTIONAL_ACCEPTANCE.md). These document reusable decisions, actual evidence, open questions and next steps; a checkpoint may describe work on an unmerged PR.
 
 ## Release compliance
 
