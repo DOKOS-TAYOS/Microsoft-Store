@@ -19,3 +19,7 @@ For questions or feature suggestions, use the general feedback form. Support is 
 For original source code and scientific documentation, visit the links in the [application catalogue](README.md). Those source repositories are archived; use this support repository for Store-specific reports.
 
 GitHub is a third-party service: [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+## Private correspondence and privacy requests
+
+For privacy requests or private correspondence, use the contact address in the relevant application's privacy policy. Do not send sensitive datasets, passwords, private logs, or unnecessary identifying information. Prefer synthetic examples. Identifiable private support correspondence and associated copies under the developer's control are ordinarily deleted within 90 days after the issue is resolved, except for necessary documented follow-up, legal obligations or claims. Public GitHub issues and third-party copies are not subject to a promise of deletion from all systems. See the [privacy policies](privacy/README.md) for details.

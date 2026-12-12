@@ -7,4 +7,4 @@ These privacy policies apply to the Microsoft Store desktop editions, not the Re
 | RegressionLab | [RegressionLab for Windows](RegressionLab.md) |
 | DifferentialLab | [DifferentialLab for Windows](DifferentialLab.md) |
 
-Effective date: December 9, 2026. Publication of a privacy notice does not indicate that the corresponding application has been certified or released.
+Effective date: December 12, 2026. Publication of a privacy notice does not indicate that the corresponding application has been certified or released.
