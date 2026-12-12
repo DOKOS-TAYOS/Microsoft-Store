@@ -928,10 +928,10 @@ index 0000000000000000000000000000000000000000..5e74e9708392ce42b9e951c66ac1c2c4
 +    return local / "RegressionLab"
 diff --git a/src/config/store_activation.py b/src/config/store_activation.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..b36fd3196c6b280ad1fe5638a66c296dade2dbf2
+index 0000000000000000000000000000000000000000..64209f170585dedaeb39508444e3d32891a91654
 --- /dev/null
 +++ b/src/config/store_activation.py
-@@ -0,0 +1,119 @@
+@@ -0,0 +1,127 @@
 +"""Restart a Store edition through its registered Windows identity."""
 +
 +from __future__ import annotations
@@ -998,17 +998,25 @@ index 0000000000000000000000000000000000000000..b36fd3196c6b280ad1fe5638a66c296d
 +    if initialized != -2147417850:  # RPC_E_CHANGED_MODE
 +        _check_hresult(initialized, "CoInitializeEx")
 +    try:
-+        clsid = _Guid.from_buffer_copy(UUID("45BA127D-10A8-46EA-8AB7-56EA9078943C").bytes_le)
-+        iid = _Guid.from_buffer_copy(UUID("2E941141-7F97-4756-BA1D-9DECDE894A3D").bytes_le)
++        clsid = _Guid.from_buffer_copy(
++            UUID("45BA127D-10A8-46EA-8AB7-56EA9078943C").bytes_le
++        )
++        iid = _Guid.from_buffer_copy(
++            UUID("2E941141-7F97-4756-BA1D-9DECDE894A3D").bytes_le
++        )
 +        manager = ctypes.c_void_p()
 +        # CLSCTX_LOCAL_SERVER lets the broker outlive this closing process.
 +        _check_hresult(
-+            create(ctypes.byref(clsid), None, 4, ctypes.byref(iid), ctypes.byref(manager)),
++            create(
++                ctypes.byref(clsid), None, 4, ctypes.byref(iid), ctypes.byref(manager)
++            ),
 +            "CoCreateInstance",
 +        )
 +        if not manager.value:
 +            raise OSError("CoCreateInstance returned a null manager")
-+        vtable = ctypes.cast(manager, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
++        vtable = ctypes.cast(
++            manager, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))
++        ).contents
 +        # IUnknown slots 0-2; ActivateApplication is the first interface method.
 +        release = ctypes.WINFUNCTYPE(  # type: ignore[attr-defined]
 +            ctypes.c_uint32, ctypes.c_void_p
@@ -1931,10 +1939,10 @@ index 0000000000000000000000000000000000000000..8438125f3d463051a9756da0db16995d
 +    assert "datos-ñ".encode("utf-8") not in protected_path(settings).read_bytes()
 diff --git a/tests/test_frozen_restart.py b/tests/test_frozen_restart.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..dfcc20a42c5a4f03625241352e9e85bee8e8df69
+index 0000000000000000000000000000000000000000..25226d94941657925544687fef617ea7630b03da
 --- /dev/null
 +++ b/tests/test_frozen_restart.py
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,48 @@
 +"""Regression test for restarting a frozen application after saving settings."""
 +
 +from unittest.mock import Mock, patch
@@ -1950,7 +1958,9 @@ index 0000000000000000000000000000000000000000..dfcc20a42c5a4f03625241352e9e85be
 +    with (
 +        patch.object(ui_main_menu, "is_frozen", return_value=True),
 +        patch("frontend.ui_dialogs.show_config_dialog", return_value=True),
-+        patch.object(ui_main_menu, "request_store_restart", return_value=activated) as restart,
++        patch.object(
++            ui_main_menu, "request_store_restart", return_value=activated
++        ) as restart,
 +        patch.object(ui_main_menu.messagebox, "showinfo") as info,
 +        patch.object(ui_main_menu.os, "execv") as execv,
 +        patch.object(ui_main_menu.os, "execve") as execve,
@@ -2342,10 +2352,10 @@ index 0000000000000000000000000000000000000000..035a1d8e39f464a2b1ec2f1bd4c7a9f5
 +    assert protected.read_bytes() == bad
 diff --git a/tests/test_store_activation.py b/tests/test_store_activation.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190
+index 0000000000000000000000000000000000000000..9f4a17a495caaf003d3f77382c5dc238ec5bd6f2
 --- /dev/null
 +++ b/tests/test_store_activation.py
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,55 @@
 +"""Test activation decisions without requiring an installed package."""
 +
 +from unittest.mock import Mock
@@ -2356,9 +2366,13 @@ index 0000000000000000000000000000000000000000..73d5f37b2e4eae7cc036a3caf9da8d9b
 +
 +
 +@pytest.mark.parametrize(("pid", "expected"), [(123, False), (0, False), (456, True)])
-+def test_activation_result(monkeypatch: pytest.MonkeyPatch, pid: int, expected: bool) -> None:
++def test_activation_result(
++    monkeypatch: pytest.MonkeyPatch, pid: int, expected: bool
++) -> None:
 +    monkeypatch.setattr(activation.sys, "platform", "win32")
-+    monkeypatch.setattr(activation.sys, "argv", ["app.exe", "--profile", "test profile"])
++    monkeypatch.setattr(
++        activation.sys, "argv", ["app.exe", "--profile", "test profile"]
++    )
 +    monkeypatch.setattr(activation.os, "getpid", lambda: 123)
 +    monkeypatch.setattr(activation, "_current_aumid", lambda: "family!App")
 +    activate = Mock(return_value=pid)
@@ -2376,7 +2390,9 @@ index 0000000000000000000000000000000000000000..73d5f37b2e4eae7cc036a3caf9da8d9b
 +
 +def test_no_identity(monkeypatch: pytest.MonkeyPatch) -> None:
 +    monkeypatch.setattr(activation.sys, "platform", "win32")
-+    monkeypatch.setattr(activation, "_current_aumid", Mock(side_effect=OSError("no app")))
++    monkeypatch.setattr(
++        activation, "_current_aumid", Mock(side_effect=OSError("no app"))
++    )
 +    activate = Mock()
 +    monkeypatch.setattr(activation, "_activate", activate)
 +    assert not activation.request_store_restart()

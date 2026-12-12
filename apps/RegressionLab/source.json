@@ -12,7 +12,7 @@
     "src/config/paths.py": "cbe69383858f5777ce8fb465d36bebcca17bd356",
     "src/config/protected_settings.py": "a096dc3436ffe71dbcc69466cc08359466febb48",
     "src/config/runtime_paths.py": "5e74e9708392ce42b9e951c66ac1c2c4faf7acd8",
-    "src/config/store_activation.py": "b36fd3196c6b280ad1fe5638a66c296dade2dbf2",
+    "src/config/store_activation.py": "64209f170585dedaeb39508444e3d32891a91654",
     "src/frontend/image_utils.py": "add1d92162c77fef10c6d3f39e1993d77c628a72",
     "src/frontend/ui_dialogs/data_selection.py": "352150adcb3bd09554397c5c8ce8a517c25b3963",
     "src/frontend/ui_dialogs/result.py": "8c60e757e656af2b5bc84de1baf23fe04b518436",
@@ -25,12 +25,12 @@
     "src/utils/logger.py": "6a6f44ad1deda07aa76e4b9e775ba7962528af97",
     "src/utils/update_checker.py": "98f6d75384aa60c9b2e1e29903d8b870e22ed288",
     "tests/test_frozen_paths.py": "8438125f3d463051a9756da0db16995d5f43fa1e",
-    "tests/test_frozen_restart.py": "dfcc20a42c5a4f03625241352e9e85bee8e8df69",
+    "tests/test_frozen_restart.py": "25226d94941657925544687fef617ea7630b03da",
     "tests/test_frozen_updates.py": "7b5160dd2647e5673ba68a818a088ffdec3e3ac9",
     "tests/test_logger.py": "95d942cab31515a4150d04102b8997c961fbbac9",
     "tests/test_plot_utils.py": "1f036945a0c3fd0e260cdb87c55f1c5f63daf350",
     "tests/test_protected_settings.py": "035a1d8e39f464a2b1ec2f1bd4c7a9f5a2ceab48",
-    "tests/test_store_activation.py": "73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190",
+    "tests/test_store_activation.py": "9f4a17a495caaf003d3f77382c5dc238ec5bd6f2",
     "tests/test_store_manifest.py": "fee7404c169ca21c9d2edb7ed72b415802f9c8ed"
   }
 }
