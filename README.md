@@ -13,7 +13,7 @@ The Microsoft Store editions are intended to be free, without paid features or s
 
 ## Build infrastructure
 
-See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Both first submissions were certified and privately released on 2026-12-12. Installed-package acceptance is in progress; public availability has not been authorized.
+See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Both first submissions were certified and privately released on 2026-12-12. The publisher reports updated private Store versions RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0, installed on 2026-12-13. Representative numerical, restart, preference-protection and main-menu scaling checks passed within the documented scope. The validated source recipes are integrated into main; outstanding distribution decisions and test limitations are recorded in the current checkpoint. Public availability has not been authorized.
 
 For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store release playbook](docs/STORE_RELEASE_PLAYBOOK.md), the [new-application and Partner Center guide](docs/PARTNER_CENTER_GUIDE.md), the [current release checkpoint](docs/RELEASE_STATUS.md), and the [installed-package acceptance guide](docs/FUNCTIONAL_ACCEPTANCE.md). These document reusable decisions, actual evidence, open questions and next steps; a checkpoint may describe work on an unmerged PR.
 

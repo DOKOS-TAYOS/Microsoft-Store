@@ -9,6 +9,10 @@ Apply this checklist locally before publishing or updating any Microsoft Store a
 - [ ] Review external service terms, attribution, usage limits and commercial-use rules independently of the application license.
 - [ ] Inspect and test the final package, record the results and any unresolved issues, and block publication when compliance cannot be established.
 
+## Reuse and scope of prior reviews
+
+Read the current checkpoint and exact evidence before reopening a settled item. Record version-specific conclusions and their sources; reassess changed dependencies/native bytes, release terms, account/trader context, applicable law or new distribution scope, not unchanged facts on every handoff. A publisher-confirmed license acceptance remains evidence of that confirmation (not a substitute for the applicable contract or proof of entitlement for other products). Distinguish source integration, private test distribution and public release. The current app-local CRT review has a favorable conditional REDIST basis but unresolved applicability of the specific Desktop Bridge guidance and downstream acceptance; do not represent it as a blanket clearance or perform speculative migration. Reopen only on material new information or a concrete release decision. Preserve the actual accepted terms and private records rather than exposing contracts or personal data in this repository.
+
 ## Win32 app-local CRT review
 
 - [ ] Verify the actual redistribution entitlement under the developer's applicable Visual Studio license. The runner's installation and successful Authenticode validation do not establish this right. Review [Visual Studio 2026 REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution) and its referenced license terms; no debug or preview binaries may be distributed.
