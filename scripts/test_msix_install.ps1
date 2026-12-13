@@ -26,6 +26,7 @@ $Evidence = [ordered]@{
     installation = 'not-run'
     launch = 'not-run'
     responsive_window = $null
+    functional_workflow = [ordered]@{ status = 'not-run'; reason = 'Interactive installed workflow not yet verified.' }
     screenshot = $null
     uninstallation = 'not-run'
     wack = [ordered]@{ status = 'not-run'; report = $null; reason = $null }
@@ -160,6 +161,22 @@ try {
                 throw 'The launched application did not provide a responsive main window.'
             }
             $Evidence.status = 'passed'
+            if ($windowEvidence.interactive_desktop -and $windowEvidence.responsive) {
+                $functionalReport = Join-Path $EvidenceDirectory 'installed-workflow.json'
+                try {
+                    & $Python (Join-Path $PSScriptRoot 'installed_workflow.py') `
+                        --app $App --pid $appProcessId --install-location $installedPackage.InstallLocation `
+                        --family $packageFamily --output $EvidenceDirectory
+                }
+                finally {
+                    if (Test-Path -LiteralPath $functionalReport) {
+                        $Evidence.functional_workflow = Get-Content -LiteralPath $functionalReport -Raw | ConvertFrom-Json
+                    }
+                }
+                if (-not (Test-Path -LiteralPath $functionalReport) -or $Evidence.functional_workflow.status -eq 'failed') {
+                    throw 'Installed scientific workflow failed or produced no evidence.'
+                }
+            }
 
             Get-Process -Name $appProcessName -ErrorAction SilentlyContinue |
                 Stop-Process -Force -ErrorAction SilentlyContinue

@@ -19,6 +19,8 @@ from typing import Any
 
 import tomllib
 
+from runtime_review import runtime_scope
+
 APPS = ("RegressionLab", "DifferentialLab")
 APP_DISTRIBUTIONS = {
     "RegressionLab": "regressionlab",
@@ -414,6 +416,7 @@ def retain_license_review(
         ),
         "license_files": [packaged[path] for path in notice_paths],
         "native_files": [packaged[path] for path in native_paths],
+        "runtime_review": runtime_scope(package, output, ROOT),
     }
     fingerprint = hashlib.sha256(
         json.dumps(scope, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -632,55 +635,65 @@ def smoke_test(app: str, distribution: Path, output: Path) -> dict[str, Any]:
 
 
 def inspect_outputs(app: str, smoke_root: Path) -> dict[str, Any]:
-    """Summarize created writable data, inspect logs, and reject logged errors."""
+    """Record optional data and reject automatic persistent logs or plots."""
     data_root = smoke_root / "LocalAppData" / app
     data_files = []
+    data_writable = None
     if data_root.exists():
+        if not data_root.is_dir():
+            raise RuntimeError(f"Application data root is not a directory: {data_root}")
         data_files = sorted(
             path.relative_to(data_root).as_posix()
             for path in data_root.rglob("*")
             if path.is_file()
         )
-    data_writable = False
-    if data_root.exists():
         probe = data_root / ".release-evidence-write-check"
         try:
-            probe.write_text("write check\n", encoding="utf-8")
-            data_writable = True
-        finally:
-            probe.unlink(missing_ok=True)
-    if not data_root.is_dir() or not data_writable:
-        raise RuntimeError(
-            f"Application data directory was not created or writable: {data_root.resolve()}"
-        )
-    log_path = (data_root / f"{app}.log").resolve()
-    log_info: dict[str, Any] = {"exists": log_path.is_file(), "error_lines": []}
-    if log_path.is_file():
-        content = log_path.read_text(encoding="utf-8", errors="replace")
-        error_lines = [
-            line[:300]
-            for line in content.splitlines()
-            if re.search(r"\b(ERROR|CRITICAL|Traceback)\b", line, re.IGNORECASE)
-        ]
-        log_info.update(
-            {
-                "size": log_path.stat().st_size,
-                "line_count": len(content.splitlines()),
-                "error_lines": error_lines,
-            }
-        )
-        if error_lines:
+            with probe.open("x", encoding="utf-8") as stream:
+                stream.write("write check\n")
+        except OSError as error:
             raise RuntimeError(
-                f"Application log contains error output: {error_lines[0]}"
-            )
-    else:
-        raise RuntimeError(f"Application did not create its log file: {log_path}")
+                f"Application data directory is not writable: {data_root}"
+            ) from error
+        else:
+            probe.unlink()
+            data_writable = True
+
+    # smoke_test deliberately configures LOG_FILE; frozen builds must ignore it.
+    # Also check the standard names, including rotated logs.
+    log_path = (data_root / f"{app}.log").resolve()
+    log_names = {"regressionlab.log", "differentiallab.log", "differential_lab.log"}
+    logs = [
+        name for name in data_files
+        if any(
+            Path(name).name.casefold() == base
+            or Path(name).name.casefold().startswith(base + ".")
+            for base in log_names
+        )
+        or Path(name).suffix.casefold() == ".log"
+    ]
+    if logs:
+        raise RuntimeError(f"Application created persistent logs: {logs}")
+    plots = [
+        name for name in data_files
+        if Path(name).parts[0].casefold() == "output"
+        and Path(name).suffix.casefold() in {".png", ".jpg", ".jpeg", ".pdf"}
+    ]
+    if plots:
+        raise RuntimeError(f"Application created automatic plot files: {plots}")
+
     return {
         "writable_data_root_exists": data_root.is_dir(),
         "writable_data_root": str(data_root.resolve()),
         "writable_data_root_write_check": data_writable,
         "writable_data_files": data_files,
-        "log": {"path": str(log_path), **log_info},
+        "log": {
+            "path": str(log_path),
+            "exists": False,
+            "error_lines": [],
+            "expected_absent": True,
+        },
+        "automatic_plot_files": plots,
     }
 
 
@@ -854,7 +867,12 @@ def create_release_report(
         "runner_capabilities": runner_capabilities(msix_test),
         "limitations": [
             "Startup evidence does not establish application feature correctness.",
-            "No synthetic-data numerical GUI workflow is automated; only startup and main-window responsiveness are checked.",
+            *(
+                ["Installed numerical GUI acceptance did not complete; review installed-workflow.json and perform the remaining manual tests."]
+                if not msix_test or msix_test.get("functional_workflow", {}).get("status") != "passed"
+                else ["Installed synthetic numerical smoke passed; clean consumer-device and remaining GUI workflows still need acceptance."]
+            ),
+            "Process network snapshots do not establish absence of network transmission.",
             "An unavailable interactive desktop prevents main-window responsiveness and screenshot checks.",
             *(
                 ["MSIX installation was unsupported on this runner."]

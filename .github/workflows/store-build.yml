@@ -92,6 +92,13 @@ jobs:
             & $py -m pytest
           }
 
+      - name: Validate central runtime and numerical oracles
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = Join-Path $env:GITHUB_WORKSPACE '.work/${{ matrix.app }}/.venv/Scripts/python.exe'
+          & $py -m pytest -q scripts/tests/test_runtime_and_workflow.py
+
       - name: Build unsigned candidate in clean environment
         working-directory: .work/${{ matrix.app }}
         run: |
@@ -117,6 +124,53 @@ jobs:
           $env:STORE_CPYTHON_NOTICE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-3.12.10'
           & $py scripts/build_store.py
           & $py scripts/build_store.py --listing-assets-only
+
+      - name: Inspect native runtime compatibility with Microsoft VCLibs
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\inspect_vclibs.py') `
+            --package $package[0].FullName `
+            --output dist/store/release-evidence/vclibs-assessment.json
+
+      - name: Normalize Win32 package with official app-local CRT
+        working-directory: .work/${{ matrix.app }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
+          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          $evidence = (Resolve-Path dist/store/release-evidence).Path
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -property installationPath
+          if (-not $vs) { throw 'Visual Studio installation not found' }
+          $crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC') -Directory |
+            Where-Object { $_.Name -match '^\d+(\.\d+){2,3}$' } |
+            Sort-Object { [version]$_.Name } -Descending |
+            ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'x64') -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue } |
+            Select-Object -First 1
+          if (-not $crt) { throw 'Official x64 CRT REDIST directory not found' }
+          $signatures = @(Get-ChildItem -LiteralPath $crt.FullName -Filter *.dll -File | ForEach-Object {
+            $sig = Get-AuthenticodeSignature -LiteralPath $_.FullName
+            [ordered]@{ name = $_.Name; status = [string]$sig.Status; signer = $sig.SignerCertificate.Subject; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
+          })
+          $signatures | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'redist-signatures.json') -Encoding utf8
+          if (-not $signatures.Count -or @($signatures | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch '^CN=Microsoft (Corporation|Windows|Windows Software Compatibility Publisher)(,|$)' -or $_.signer -notmatch '(?:^|, )O=Microsoft Corporation(?:,|$)' }).Count) { throw 'REDIST signature verification failed' }
+          $makeappx = (Get-Command makeappx.exe -ErrorAction SilentlyContinue).Source
+          if (-not $makeappx) {
+            $makeappx = Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin') -Filter makeappx.exe -Recurse |
+              Where-Object { $_.FullName -match '\\x64\\makeappx\.exe$' -and $_.Directory.Parent.Name -match '^\d+(\.\d+){3}$' } |
+              Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $makeappx) { throw 'MakeAppx not found' }
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\probe_win32_runtime.py') `
+            --package $package[0].FullName --app '${{ matrix.app }}' --redist $crt.FullName `
+            --makeappx $makeappx --output (Join-Path $evidence 'win32-runtime-probe.json')
 
       - name: Record candidate digest
         working-directory: .work/${{ matrix.app }}
@@ -178,6 +232,9 @@ jobs:
           if ($report.msix_test.status -ne 'passed' -or $report.msix_test.responsive_window.responsive -ne $true -or $report.msix_test.wack.status -ne 'report-generated') {
             throw 'Candidate delivery requires successful installation, a responsive main window and a WACK report.'
           }
+          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
+          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\runtime_review.py') --wack 'dist/store/release-evidence/${{ matrix.app }}-wack-report.xml'
+          if ($LASTEXITCODE -ne 0) { throw 'Mandatory WACK gate failed' }
           $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
           if ($package.Count -ne 1 -or (Get-FileHash -Algorithm SHA256 $package[0].FullName).Hash -ne $report.package.sha256) {
             throw 'The unsigned candidate differs from the release evidence.'
