@@ -1,15 +1,15 @@
 # Current release checkpoint
 
-Last updated: 2026-12-13 (r68). Read [AGENTS.md](../AGENTS.md), [Store release playbook](STORE_RELEASE_PLAYBOOK.md), [Partner Center guide](PARTNER_CENTER_GUIDE.md), [BUILD.md](../BUILD.md), and [functional acceptance](FUNCTIONAL_ACCEPTANCE.md). Earlier packaging, certification and compliance evidence remains in the [r59 checkpoint](https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/c256a9e6adf3bf9d677c0e10c44fbb1f26d4adf8/docs/RELEASE_STATUS.md) and private handoffs.
+Last updated: 2026-12-13 (r69). Read [AGENTS.md](../AGENTS.md), [Store release playbook](STORE_RELEASE_PLAYBOOK.md), [Partner Center guide](PARTNER_CENTER_GUIDE.md), [BUILD.md](../BUILD.md), and [functional acceptance](FUNCTIONAL_ACCEPTANCE.md). Earlier packaging, certification and compliance evidence remains in the [r59 checkpoint](https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/c256a9e6adf3bf9d677c0e10c44fbb1f26d4adf8/docs/RELEASE_STATUS.md) and private handoffs.
 
 ## Current installed releases
 
 | Application | Version (x64) | State |
 | --- | --- | --- |
-| RegressionLab | 1.1.4.0 | Certified, privately released and installed |
-| DifferentialLab | 1.0.1.0 | Certified, privately released and installed |
+| RegressionLab | 1.1.5.0 | Publisher-confirmed private release; Store-installed acceptance partially passed |
+| DifferentialLab | 1.0.2.0 | Publisher-confirmed private release; Store-installed acceptance partially passed |
 
-Certification and private publication were confirmed by the publisher on 2026-12-12. The intended audience remains the single-owner private test group; no public transition authorized. A fresh private browser session resolved the earlier disabled submission-control symptom; the underlying cause remains unknown.
+Certification and private publication of the previous versions were confirmed by the publisher on 2026-12-12; the updated versions were reported published and installed on 2026-12-13, with installed-version evidence reviewed in r69 below. The intended audience remains the single-owner private test group; no public transition authorized. A fresh private browser session resolved the earlier disabled submission-control symptom; the underlying cause remains unknown.
 
 ## r60 consumer Windows observations
 
@@ -65,9 +65,15 @@ Initial run [49010035482](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions
 - Publisher-provided portal report confirms both reviewed updates (RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0) were submitted for certification and are in Preprocessing. Both packages were validated before submission; age ratings are complete, privacy remains configured, and the existing private audience is retained. The `runFullTrust` justification is saved for both submissions; Microsoft approval is pending. The portal requires an explicit Publish now action. Neither update has been published. The report states that no contracts were accepted by the assisting agent. Portal status is reported by the publisher, not independently verified through an authenticated session here. Certification is not evidence that redistribution obligations or installed restart acceptance are satisfied.
 - Preserve the exact r65b candidates and prior private installations. Do not cancel, reupload, rebuild or duplicate the submissions merely because preprocessing continues. PR #6 remains draft and unmerged at `719d20d`.
 
+## r69 installed update acceptance (2026-12-13)
+
+- The publisher reports both updates privately published and installed. The supplied functional-acceptance archive passes ZIP integrity and all eight SHA-256 manifest entries. The report records Windows 11 Home x64 build 26300, RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0 with Store signature kind and package status `Ok`. Portal certification reports and live audience settings were not independently inspected here.
+- Both apps passed two settings-triggered automatic restart cycles (RegressionLab language; DifferentialLab font size), with different process IDs, observed single instances, applied changes, restored original preferences and normal close. This resolves the original restart defect in the tested scenarios; cancellation and failure/fallback paths remain untested. Restart observations are from the supplied local test report, not a second Windows execution.
+- RegressionLab linear fit: slope 2, intercept 3, R² 1 and prediction 19 at x=8; explicit PNG export. DifferentialLab: 101-point exponential decay, RK45, CSV/JSON exported; independently recomputed maximum absolute errors of solution and derivative from the CSV are both approximately 2.2854e-9, below the 0.002 acceptance tolerance. Privacy links and basic Tab/focus checks passed. The report found no matching Application errors in a 30-minute window and zero established TCP connections at sampling time; neither is exhaustive.
+- Remaining acceptance: live DPAPI storage/encryption and safe migration/failure on disposable data; DPI at 100/150/200%; screen reader; export reopening/cancellation where supported; actual loaded runtime modules; broader diagnostic/network observations and uninstall on a disposable environment. No complete pre-update preference baseline exists for this run, so general upgrade preservation cannot be retrospectively claimed. Do not roll back or uninstall the owner's current installations just to recreate that baseline. Keep raw screenshots, fixtures and private evidence off the public repository. No new build, gallery iteration, public-release authorization or legal clearance follows from these results.
+
 ## Next steps
 
-1. Check both existing submissions for actual certification results. If rejected, inspect the precise report before changing anything. If certified, retain manual publication hold and verify the private audience. No additional build or gallery work required at this stage.
-2. Confirm any remaining applicable redistribution entitlement, downstream acceptance, VCLibs interpretation and support-data/contractual conditions. Obtain separate explicit authorization before private availability; no public binary artifacts, weakened security or automatic audience expansion.
-3. Following authorized private publication, update through Microsoft Store without uninstalling the previous versions. Verify actual installed versions and preference retention, automatic restart and replacement process, cancellation/fallback, absence of duplicate processes, and remaining functional/privacy acceptance cases. Galleries are not a blocking task.
-4. Review PR #6 against current main and integrate only with authorization and satisfied gates. Preserve the archived upstream sources. Public availability requires separate explicit approval and resolution of applicable redistribution/privacy obligations.
+1. Retain the current Store-signed installations and r69 evidence. Prioritize live DPAPI persistence and the remaining DPI/accessibility checks; verify loaded runtime modules, export/cancel behavior and restart cancellation/fallback where feasible without risking real data. Record untested cases explicitly. Use a disposable environment for migration/failure and uninstall/upgrade comparisons if needed; do not repeat already passed numerical or ordinary restart scenarios without a material reason.
+2. Reconcile remaining applicable redistribution entitlement, downstream acceptance, VCLibs interpretation and support-data/contractual conditions. Certification and functional acceptance are distinct from these obligations.
+3. Review PR #6 against current main and integrate only with authorization and satisfied gates. Preserve the archived upstream sources. Public availability requires separate explicit approval and resolution of applicable redistribution/privacy obligations.
