@@ -6,10 +6,10 @@ A shared catalogue and support hub for free scientific Windows applications by [
 
 | Application | Description | Public source code | Microsoft Store |
 | --- | --- | --- | --- |
-| RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | Certified; private availability recorded, public transition pending confirmation |
-| DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | Certified; private availability recorded, public transition pending confirmation |
+| RegressionLab | Curve fitting, experimental data analysis and plotting. | [RegressionLab](https://github.com/DOKOS-TAYOS/RegressionLab) | [Microsoft Store](https://apps.microsoft.com/detail/9MWSB69HRS4R?gl=ES&hl=es-ES) |
+| DifferentialLab | Numerical differential equation solving and visualization. | [DifferentialLab](https://github.com/DOKOS-TAYOS/DifferentialLab) | [Microsoft Store](https://apps.microsoft.com/detail/9NMFN3JQW7N9?gl=ES&hl=es-ES) |
 
-The Microsoft Store editions are intended to be free, without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information, support and reproducible Store build adaptations. The full scientific source remains in the original projects.
+Both Microsoft Store editions were publicly released in Spain on 2026-12-15, free of charge and without paid features or subscriptions. The public source projects remain available under their respective licenses. This repository provides distribution information, support and reproducible Store build adaptations. The full scientific source remains in the original projects.
 
 ## Choose your workflow
 
@@ -22,10 +22,10 @@ Source installation and Store installation are different distribution paths.
 
 ### Store users and authorized private testers
 
-Check the current distribution state in the application catalogue and release
-checkpoint. For private testing, use the publisher's authorized distribution
-instructions and test account. Authorization to publish a certified update is
-not proof that it is already publicly discoverable.
+Use the Microsoft Store links in the application catalogue for the reported
+public releases in Spain. Check the release checkpoint for availability and
+remaining verification limits. For private testing, use the publisher's
+authorized distribution instructions and test account.
 
 The last publisher-reported installed private versions, on 2026-12-13, were
 RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0. These are historical
@@ -42,7 +42,7 @@ separate states. Do not rebuild or publish solely because this README changes.
 
 ## Build infrastructure
 
-See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Both first submissions were certified and privately released on 2026-12-12. The publisher reports updated private Store versions RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0, installed on 2026-12-13. Representative numerical, restart, preference-protection and main-menu scaling checks passed within the documented scope. The validated source recipes are integrated into main; outstanding distribution decisions and test limitations are recorded in the current checkpoint. The 2026-12-15 release checkpoint records authorization to publish the certified updates in Spain; actual public availability has not yet been confirmed. See the [current release checkpoint](docs/RELEASE_STATUS.md) for the latest recorded state.
+See [BUILD.md](BUILD.md) for pinned source reconstruction, shared Windows build orchestration and outstanding release gates. Both first submissions were certified and privately released on 2026-12-12. The publisher reports updated private Store versions RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0, installed on 2026-12-13. Representative numerical, restart, preference-protection and main-menu scaling checks passed within the documented scope. The validated source recipes are integrated into main. Both public-availability updates passed certification and are reported live in Submission 3 as of 2026-12-15. RegressionLab 1.1.5.0 x64 was confirmed in the published submission; DifferentialLab retains the certified 1.0.2.0 x64 candidate, although its live package detail was not rechecked. Public listing access without sign-in was verified in the publisher's report; search indexing and acquisition by an account outside the private test group remain unverified. See the current checkpoint for evidence, licensing considerations and test limitations.
 
 For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store release playbook](docs/STORE_RELEASE_PLAYBOOK.md), the [new-application and Partner Center guide](docs/PARTNER_CENTER_GUIDE.md), the [current release checkpoint](docs/RELEASE_STATUS.md), and the [installed-package acceptance guide](docs/FUNCTIONAL_ACCEPTANCE.md). These document reusable decisions, actual evidence, open questions and next steps; a checkpoint may describe work on an unmerged PR.
 
