@@ -40,6 +40,16 @@ def text_notice(source: Path, target: Path) -> bool:
     return True
 
 
+def verify_git_text(path: Path, expected_blob: str) -> None:
+    """Check exact Git text, allowing only Git for Windows CRLF checkout conversion."""
+    data = path.read_bytes()
+    for candidate in (data, data.replace(b"\r\n", b"\n")):
+        blob = hashlib.sha1(f"blob {len(candidate)}\0".encode("ascii") + candidate).hexdigest()
+        if blob == expected_blob:
+            return
+    raise RuntimeError(f"Unmatched upstream text: {path.name}")
+
+
 def capture_runtime(report: Path, output: Path) -> None:
     """Use pip's exact clean-venv installation report; omit URLs and local paths."""
     items = json.loads(report.read_text(encoding="utf-8"))["install"]
@@ -53,6 +63,27 @@ def capture_runtime(report: Path, output: Path) -> None:
         dist = md.distribution(name)
         if dist.version != metadata["version"]:
             raise RuntimeError(f"Installed distribution differs from report: {name}")
+        archive_hash = (
+            item.get("download_info", {}).get("archive_info", {}).get("hashes", {}).get("sha256")
+        )
+        source_notices = []
+        if name == "proxy-tools":
+            if dist.version != "0.1.0" or archive_hash != (
+                "ccb3751f529c047e2d8a58440d86b205303cf0fe8146f784d1cbcd94f0a28010"
+            ):
+                raise RuntimeError("proxy-tools source archive is not the reviewed PyPI release.")
+            verify_git_text(
+                Path(dist.locate_file("proxy_tools/__init__.py")),
+                "ea266c8f49da949ec6199a616609637c9aab3fb8",
+            )
+            source_dir = Path(__file__).with_name("licenses") / "proxy-tools-0.1.0"
+            notice = source_dir / "LICENSE.txt"
+            verify_git_text(notice, "078411c7399fbc0454f36cbe8c8cdbaaba7ebc95")
+            for filename in ("LICENSE.txt", "README.md"):
+                rel = "source-review/" + filename
+                if not text_notice(source_dir / filename, report_dir / name / rel):
+                    raise RuntimeError(f"Missing proxy-tools source review input: {filename}")
+                source_notices.append(rel)
         licenses = []
         for record in dist.files or []:
             relative = PurePosixPath(record.as_posix())
@@ -76,6 +107,8 @@ def capture_runtime(report: Path, output: Path) -> None:
                 x for x in dist.metadata.get_all("Classifier", []) if x.startswith("License ::")
             ],
             "notice_files": sorted(licenses),
+            "source_review_notice_files": source_notices,
+            "archive_sha256": archive_hash,
         }
     if "tensor-network-editor" not in releases or "pywebview" not in releases:
         raise RuntimeError("Runtime install report lacks required distributions.")
@@ -92,6 +125,10 @@ def capture_runtime(report: Path, output: Path) -> None:
     print("::notice title=Resolved runtime versions::" + "; ".join(pinned))
     missing = [name for name, entry in releases.items() if not entry["notice_files"]]
     print("::notice title=Wheel notice gaps::" + (", ".join(missing) or "None detected"))
+    unresolved = [name for name in missing if not releases[name]["source_review_notice_files"]]
+    print("::notice title=Missing wheel and source notice texts::" + (
+        ", ".join(unresolved) or "None detected; substantive license review still required."
+    ))
 
 
 def finish(root: Path, output: Path, source: Path, hub: Path) -> None:
@@ -120,10 +157,16 @@ def finish(root: Path, output: Path, source: Path, hub: Path) -> None:
     if not text_notice(Path(sys.base_prefix) / "LICENSE.txt", licenses / "runtime" / "CPython.txt"):
         raise RuntimeError("Missing Windows CPython license.")
     extra = hub / "licenses" / "runtime" / "cpython-3.12.10"
-    for path in extra.iterdir():
-        if path.is_file() and path.name != "README.md":
-            if not text_notice(path, licenses / "runtime" / path.name):
-                raise RuntimeError(f"Missing runtime notice: {path.name}")
+    required_extra = {
+        "OpenSSL/LICENSE.txt": "3e705150955c622ca1e9d2c71a9c3dfe2c830fcb",
+        "Expat/LICENSE.txt": "ce9e5939291e45f9633f540efc6ae58a26c041ef",
+        "zlib/LICENSE.txt": "ab8ee6f71428c3e4646b12b64ad387cde33462e5",
+    }
+    for relative, blob in required_extra.items():
+        path = extra / relative
+        verify_git_text(path, blob)
+        if not text_notice(path, licenses / "runtime" / relative):
+            raise RuntimeError(f"Missing runtime notice: {relative}")
     # PyInstaller bootloader is actually distributed; include its license text.
     pyinstaller = md.distribution("pyinstaller")
     if pyinstaller.version != "6.22.3":
