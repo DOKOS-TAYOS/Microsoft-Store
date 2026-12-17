@@ -1,0 +1,40 @@
+# Recipe-only: no real identity, freeze, package, signing or executable artifact.
+name: TNE MSIX recipe preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TensorNetworkEditorMSIX/**'
+      - '.github/workflows/tne-msix-recipe-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tne-msix-recipe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recipe:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/Tensor-Network-Editor
+          ref: bf42778b909861884142192a69e7a278b016a773
+          path: .work/tne-artwork-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Check identity, inventory, manifest and original-artwork derivation
+        run: |
+          python -m pip install 'pillow==13.0.0'
+          $env:TNE_CANONICAL_ICON = (Resolve-Path .work/tne-artwork-source/src/tensor_network_editor/app/static/favicon.ico).Path
+          python -m unittest discover -s preflight/TensorNetworkEditorMSIX -p 'test_*.py' -v
