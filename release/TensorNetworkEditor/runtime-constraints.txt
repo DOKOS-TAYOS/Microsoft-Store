@@ -1,0 +1,22 @@
+# Windows x64 CPython 3.12.10, observed CI 50001183353.
+# Source package is separately pinned by upstream Git commit.
+bottle==0.13.5
+cffi==2.1.1
+clr-loader==0.3.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+opt-einsum==3.4.0
+packaging==26.4
+pillow==13.0.0
+proxy-tools==0.1.0
+pycparser==3.12
+pyparsing==3.3.4
+python-dateutil==4.0.0
+pythonnet==3.2.1
+pywebview==6.2.1
+typing-extensions==4.16.0
+tzdata==2026.6
