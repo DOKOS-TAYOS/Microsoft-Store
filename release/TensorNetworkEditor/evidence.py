@@ -130,7 +130,7 @@ def finish(root: Path, output: Path, source: Path, hub: Path) -> None:
         raise RuntimeError("PyInstaller notices only reviewed for 6.22.3.")
     # Upstream COPYING.txt contains the actual bootloader exception, GPL,
     # Apache and MIT terms. Some wheel versions use COPYING rather than LICENSE.
-    canonical_notice = hub / "licenses" / "runtime" / "pyinstaller-6.22.3" / "COPYING.txt"
+    canonical_notice = Path(__file__).with_name("licenses") / "pyinstaller-6.22.3" / "COPYING.txt"
     if not text_notice(canonical_notice, licenses / "bootloader" / "COPYING.txt"):
         raise RuntimeError("Missing canonical PyInstaller license/exception input.")
     if "Bootloader Exception" not in canonical_notice.read_text(encoding="utf-8"):
