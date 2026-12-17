@@ -92,10 +92,16 @@ jobs:
           $root = (Resolve-Path .work/tne-release/dist/TensorNetworkEditor).Path
           $files = Get-Content .work/tne-release-evidence/native-inventory.json -Raw | ConvertFrom-Json
           $result = foreach ($file in $files) {
-            $signature = Get-AuthenticodeSignature -FilePath (Join-Path $root $file.path)
+            $nativePath = Join-Path $root $file.path
+            $signature = Get-AuthenticodeSignature -FilePath $nativePath
+            $version = (Get-Item -LiteralPath $nativePath).VersionInfo
             [ordered]@{
               path = $file.path
               sha256 = $file.sha256
+              file_version = $version.FileVersion
+              product_version = $version.ProductVersion
+              company = $version.CompanyName
+              original_filename = $version.OriginalFilename
               status = "$($signature.Status)"
               signer = if ($signature.SignerCertificate) { $signature.SignerCertificate.Subject } else { $null }
             }
