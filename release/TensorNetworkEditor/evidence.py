@@ -126,18 +126,25 @@ def finish(root: Path, output: Path, source: Path, hub: Path) -> None:
                 raise RuntimeError(f"Missing runtime notice: {path.name}")
     # PyInstaller bootloader is actually distributed; include its license text.
     pyinstaller = md.distribution("pyinstaller")
-    copied = False
+    if pyinstaller.version != "6.22.3":
+        raise RuntimeError("PyInstaller notices only reviewed for 6.22.3.")
+    # Upstream COPYING.txt contains the actual bootloader exception, GPL,
+    # Apache and MIT terms. Some wheel versions use COPYING rather than LICENSE.
+    canonical_notice = hub / "licenses" / "runtime" / "pyinstaller-6.22.3" / "COPYING.txt"
+    if not text_notice(canonical_notice, licenses / "bootloader" / "COPYING.txt"):
+        raise RuntimeError("Missing canonical PyInstaller license/exception input.")
+    if "Bootloader Exception" not in canonical_notice.read_text(encoding="utf-8"):
+        raise RuntimeError("PyInstaller notice lacks the bootloader exception.")
     for entry in pyinstaller.files or []:
         relative = PurePosixPath(entry.as_posix())
         if relative.is_absolute() or ".." in relative.parts:
             continue
-        if "license" in relative.name.lower() and relative.suffix.lower() in {"", ".txt", ".md"}:
-            copied = text_notice(
-                Path(pyinstaller.locate_file(entry)),
-                licenses / "bootloader" / Path(*relative.parts),
-            ) or copied
-    if not copied:
-        raise RuntimeError("Missing PyInstaller license/exception input.")
+        if any(word in relative.name.lower() for word in ("license", "copying", "notice", "exception")):
+            if relative.suffix.lower() in {"", ".txt", ".md", ".rst"}:
+                text_notice(
+                    Path(pyinstaller.locate_file(entry)),
+                    licenses / "bootloader" / "wheel" / Path(*relative.parts),
+                )
     # Copy only the text notices actually captured in this run.
     shutil.copytree(licenses, root / "licenses")
     inventory = []
