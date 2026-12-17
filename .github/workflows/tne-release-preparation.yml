@@ -1,0 +1,100 @@
+# Undistributed production-style executable; evidence only, no MSIX or binaries upload.
+name: TNE release preparation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'release/TensorNetworkEditor/**'
+      - '.github/workflows/tne-release-preparation.yml'
+      - 'preflight/TensorNetworkEditor/launch_editor.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tne-release-preparation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/Tensor-Network-Editor
+          ref: bf42778b909861884142192a69e7a278b016a773
+          path: .work/tne-release-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Resolve runtime and capture wheel notices
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git -C .work/tne-release-source rev-parse HEAD) -ne 'bf42778b909861884142192a69e7a278b016a773') {
+            throw 'Unexpected upstream commit'
+          }
+          python -m venv .work/tne-release-venv
+          $py = '.work/tne-release-venv/Scripts/python.exe'
+          New-Item -ItemType Directory -Path .work/tne-release-evidence | Out-Null
+          & $py -m pip install --report .work/tne-runtime-report.json ".work/tne-release-source[desktop]"
+          & $py -m pip check
+          & $py release/TensorNetworkEditor/evidence.py runtime .work/tne-runtime-report.json .work/tne-release-evidence
+      - name: Freeze normal windowed application
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = '.work/tne-release-venv/Scripts/python.exe'
+          & $py -m pip install 'pyinstaller==6.22.3' -c .work/tne-release-evidence/runtime-constraints.txt
+          & $py -m pip check
+          $env:MPLBACKEND = 'Agg'
+          & $py -m PyInstaller --noconfirm --clean --onedir --windowed `
+            --name TensorNetworkEditor --distpath .work/tne-release/dist `
+            --workpath .work/tne-release/build --specpath .work/tne-release `
+            --icon .work/tne-release-source/src/tensor_network_editor/app/static/favicon.ico `
+            --paths preflight/TensorNetworkEditor `
+            --collect-all tensor_network_editor --collect-all opt_einsum `
+            --collect-data webview --collect-binaries webview --collect-submodules webview `
+            --recursive-copy-metadata tensor-network-editor --copy-metadata pywebview --hidden-import clr `
+            --exclude-module torch --exclude-module tensorflow --exclude-module tensornetwork `
+            --exclude-module quimb --exclude-module tensorkrowch --exclude-module cefpython3 `
+            --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 `
+            --exclude-module PySide6 --exclude-module gi --exclude-module tkinter `
+            --exclude-module webview.platforms.mshtml `
+            release/TensorNetworkEditor/main.py
+          & $py release/TensorNetworkEditor/evidence.py finish .work/tne-release/dist/TensorNetworkEditor .work/tne-release-evidence .work/tne-release-source .
+      - name: Verify the production executable from outside the source
+        run: |
+          & ./release/TensorNetworkEditor/smoke.ps1 -Executable .work/tne-release/dist/TensorNetworkEditor/TensorNetworkEditor.exe -Output .work/tne-release-evidence/native-startup.json
+      - name: Record native signature observations
+        run: |
+          $root = (Resolve-Path .work/tne-release/dist/TensorNetworkEditor).Path
+          $files = Get-Content .work/tne-release-evidence/native-inventory.json -Raw | ConvertFrom-Json
+          $result = foreach ($file in $files) {
+            $signature = Get-AuthenticodeSignature -FilePath (Join-Path $root $file.path)
+            [ordered]@{
+              path = $file.path
+              sha256 = $file.sha256
+              status = "$($signature.Status)"
+              signer = if ($signature.SignerCertificate) { $signature.SignerCertificate.Subject } else { $null }
+            }
+          }
+          $result | ConvertTo-Json -Depth 4 | Set-Content .work/tne-release-evidence/native-signatures.json -Encoding utf8
+      - name: Retain text-only review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: tne-release-review-evidence
+          path: .work/tne-release-evidence/
+          retention-days: 7
+          if-no-files-found: error
