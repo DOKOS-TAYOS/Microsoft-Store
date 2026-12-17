@@ -59,11 +59,12 @@ jobs:
           & $py -m pip install 'pyinstaller==6.22.3' -c .work/tne-release-evidence/runtime-constraints.txt
           & $py -m pip check
           $env:MPLBACKEND = 'Agg'
+          $icon = (Resolve-Path .work/tne-release-source/src/tensor_network_editor/app/static/favicon.ico).Path
           $PSNativeCommandUseErrorActionPreference = $false
           $lines = @(& $py -m PyInstaller --noconfirm --clean --onedir --windowed `
             --name TensorNetworkEditor --distpath .work/tne-release/dist `
             --workpath .work/tne-release/build --specpath .work/tne-release `
-            --icon .work/tne-release-source/src/tensor_network_editor/app/static/favicon.ico `
+            --icon $icon `
             --paths preflight/TensorNetworkEditor `
             --collect-all tensor_network_editor --collect-all opt_einsum `
             --collect-data webview --collect-binaries webview --collect-submodules webview `
