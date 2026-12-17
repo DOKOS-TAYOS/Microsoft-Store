@@ -82,6 +82,12 @@ def capture_runtime(report: Path, output: Path) -> None:
     write_json(output / "runtime-distributions.json", releases)
     pinned = [f"{name}=={entry['version']}" for name, entry in sorted(releases.items())
               if name != "tensor-network-editor"]
+    expected = Path(__file__).with_name("runtime-constraints.txt")
+    if expected.exists():
+        reviewed = [line.strip() for line in expected.read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.startswith("#")]
+        if sorted(pinned) != sorted(reviewed):
+            raise RuntimeError("Resolved runtime closure differs from the committed constraints.")
     (output / "runtime-constraints.txt").write_text("\n".join(pinned) + "\n", encoding="utf-8")
     print("::notice title=Resolved runtime versions::" + "; ".join(pinned))
     missing = [name for name, entry in releases.items() if not entry["notice_files"]]
