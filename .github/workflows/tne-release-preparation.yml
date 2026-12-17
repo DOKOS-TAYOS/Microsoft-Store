@@ -101,6 +101,27 @@ jobs:
           }
           & $py release/TensorNetworkEditor/openblas_crt_review.py .work/tne-release/dist/TensorNetworkEditor $wheel .work/tne-release-evidence $redist
           Remove-Item -LiteralPath .work/tne-reference -Recurse -Force
+          if (-not $redist) { throw 'Visual Studio REDIST root not found' }
+          $crt = Join-Path $redist '14.44.35112\x64\Microsoft.VC143.CRT'
+          $signatureRows = @(@('msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll') | ForEach-Object {
+            $dll = Join-Path $crt $_
+            $sig = Get-AuthenticodeSignature -LiteralPath $dll
+            [ordered]@{
+              name = $_; status = [string]$sig.Status; signer = $sig.SignerCertificate.Subject
+              sha256 = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+          })
+          if (@($signatureRows | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch '^CN=Microsoft (Corporation|Windows|Windows Software Compatibility Publisher)(,|$)' -or $_.signer -notmatch '(?:^|, )O=Microsoft Corporation(?:,|$)' }).Count) {
+            throw 'Stable REDIST signature verification failed'
+          }
+          $signatureRows | ConvertTo-Json -Depth 4 | Set-Content .work/tne-release-evidence/redist-signatures.json -Encoding utf8
+          $frozen = '.work/tne-release/dist/TensorNetworkEditor'
+          foreach ($relative in @('_internal/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd','_internal/numpy/fft/_pocketfft_umath.cp312-win_amd64.pyd')) {
+            if ((Get-AuthenticodeSignature -LiteralPath (Join-Path $frozen $relative)).Status -ne 'NotSigned') {
+              throw "Refusing to edit a signed or unrecognized consumer: $relative"
+            }
+          }
+          & $py release/TensorNetworkEditor/normalize_crt.py $frozen $crt .work/tne-release-evidence .
           & $py release/TensorNetworkEditor/evidence.py finish .work/tne-release/dist/TensorNetworkEditor .work/tne-release-evidence .work/tne-release-source .
       - name: Verify the production executable from outside the source
         run: |
@@ -125,6 +146,13 @@ jobs:
             }
           }
           $result | ConvertTo-Json -Depth 4 | Set-Content .work/tne-release-evidence/native-signatures.json -Encoding utf8
+          $expected = Get-Content .work/tne-release-evidence/redist-signatures.json -Raw | ConvertFrom-Json
+          foreach ($dll in $expected) {
+            $final = @($result | Where-Object { $_.path -eq "_internal/$($dll.name)" })
+            if ($final.Count -ne 1 -or $final[0].sha256 -ne $dll.sha256 -or $final[0].status -ne 'Valid' -or $final[0].signer -ne $dll.signer) {
+              throw "Final REDIST signature or inventory mismatch: $($dll.name)"
+            }
+          }
       - name: Retain text-only review evidence
         uses: actions/upload-artifact@v4
         with:
