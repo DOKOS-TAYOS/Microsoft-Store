@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import importlib.metadata
 import json
 import socket
@@ -16,6 +17,7 @@ import tensor_network_editor as tne
 import webview
 from tensor_network_editor.app.server import EditorServer
 from tensor_network_editor.app.session import EditorSession
+from tensor_network_editor.cli import main as cli_main
 
 import launch_editor
 
@@ -39,6 +41,32 @@ def expect_forbidden(opener, request: Request) -> None:
     except HTTPError as exc:
         if exc.code != 403:
             raise
+
+
+def check_scientific_workflows(root: Path) -> None:
+    """Check headless editor features without executing any generated backend code."""
+    spec = tne.build_template_spec("mps")
+    assert len(spec.tensors) >= 2
+    path = root / "synthetic_mps.json"
+    tne.save_spec(spec, path=path)
+    reopened = tne.load_spec(path)
+    assert len(reopened.tensors) == len(spec.tensors)
+    assert len(reopened.edges) == len(spec.edges)
+    for engine in tne.EngineName:
+        generated = tne.generate_code(reopened, engine=engine)
+        assert generated.code.strip(), engine
+        compile(generated.code, f"{engine.value}.py", "exec")
+    automatic = tne.analyze_contraction(reopened).automatic_full
+    assert automatic.steps and automatic.summary.total_estimated_flops > 0
+    csv_path = root / "benchmark.csv"
+    assert cli_main(["benchmark", str(path), "--dtype", "float32",
+                     "--format", "csv", "--output", str(csv_path)]) == 0
+    with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.reader(stream))
+    assert len(rows) >= 2 and len(rows[0]) >= 2
+    print(f"MPS JSON roundtrip, {len(tne.EngineName)} code targets (syntax only), "
+          f"automatic planner ({automatic.summary.total_estimated_flops} estimated FLOPs) "
+          f"and benchmark CSV ({len(rows) - 1} rows) passed.")
 
 
 def main() -> None:
@@ -90,6 +118,7 @@ def main() -> None:
         with socket.socket() as connection:
             connection.settimeout(3)
             assert connection.connect_ex(("127.0.0.1", address.port)) != 0
+        check_scientific_workflows(root)
     print("Source wheel: desktop import, dependency exclusion, launcher API, static assets, token/origin rejection and server shutdown passed.")
 
 
