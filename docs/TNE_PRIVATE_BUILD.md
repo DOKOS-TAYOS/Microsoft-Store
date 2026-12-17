@@ -1,4 +1,4 @@
-# Tensor Network Editor: private Windows candidate handoff (r108)
+# Tensor Network Editor: private Windows candidate handoff (r109)
 
 Scope: first unsigned x64 MSIX with the actual publisher-confirmed distinct product identity from [store_identity.json](../preflight/TensorNetworkEditorMSIX/store_identity.json). Source pin `bf42778b909861884142192a69e7a278b016a773` (1.1.1); initial Store version 1.1.1.0, Windows.Desktop provisional 19041, ordinary win32App/mediumIL/runFullTrust. No package has yet been created. Do not sign, publish, submit, or enable the existing app matrix. Keep RegressionLab, DifferentialLab and TransTools separate.
 
@@ -58,6 +58,28 @@ The helper verifies the full original tree, exact inventory/pins and expected si
 Expected result: 583 files (582 original rows exact, one absent direct_url.json, one modified TNE RECORD from 508 to 507 rows); all 45 native files, all ten static pins and all other original file hashes unchanged. The actual byte count and new digest are to be measured, not guessed. The new pack/stage gate rejects any direct_url.json rather than permitting an old digest with private install provenance. The old hosted r101 attempt does not authorize an unsanitized freeze even if a future run reproduced that digest. No equivalent hosted rebuild is needed.
 
 Report only the two new text files, no raw origin, original local path, executable or binary archive. Also confirm there is no explicit application-runtime use of direct_url.json in the pinned app/launcher source (report only presence/absence). No smoke pass is inferred from unchanged native hashes. Stop at new inventory review before Phase B. Exact-candidate smoke remains pending due to existing Windows protection, and any staged test/private MSIX decision is separate.
+
+## Phase A derived-inventory review (r109): selected for private unsigned pack only
+
+Sanitization [PR #37](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/37) merged as `3d913d7dc3176e16e9468a7b0aebe67a623f2d91` after [Windows recipe CI 50104884205](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/50104884205) passed all 16 tests (synthetic derivation, exact byte preservation, invalid input refusal, stage/pack privacy gate, actual pinned icon and genuine identity). Publisher reports successful private use of that exact helper with original closed freeze/venv intact; no rebuild, MSIX, signing or policy changes.
+
+Independently checked the two supplied text files against the preserved original inventory and exact current parser: original SHA-256 `c17b53049c8fef50ec47634910649f59276e2daa27b883afc39a1120e956567b`, new canonical LF inventory SHA-256 `02ce7bb435faa139181012f1fa05460e2a046c45f2ac911673a84d024866d63f`, 583 files, 59,619,926 bytes. Exactly 582 file rows unchanged, no added paths, removed 107-byte sole direct_url.json, only TNE RECORD changed from 53,696 to 53,586 bytes (exact 110-byte standard CRLF origin row calculated from original origin hash and size; builder reported 508 to 507 CSV rows). The before/after hashes and byte counts in sanitization.json match both inventories. All 45 original native rows (including the EXE) and all ten exact stage pins match, and the new origin gate passes. The report states both physical trees verified locally; this separate review verifies the text evidence, not the physical trees directly. The pinned upstream [optional CLI logging diagnostic](https://github.com/DOKOS-TAYOS/Tensor-Network-Editor/blob/bf42778b909861884142192a69e7a278b016a773/src/tensor_network_editor/internal/cli/_logging.py) returns None both when direct_url.json is absent and when the installation is not editable. The normal Windows [launcher](../release/TensorNetworkEditor/main.py) does not call that CLI diagnostic. No functionality claim without execution.
+
+**Reviewer selects only the derived digest above for Phase B private unsigned static packing.** The original digest remains prohibited. This is a staged acceptance plan: startup remains NOT TESTED for the derived candidate (original attempt blocked by Windows App Control; no protection changes). Do not sign, install, upload, submit, distribute or declare legal/consumer acceptance based on this decision.
+
+Use the same closed `frozen/` and `derived-inventory.json` in the private derivation workspace, the original venv Python and reviewed actual SDK x64 MakeAppx. Use the current helper checkout at `3d913d7` or later unchanged pack recipe, and the recorded exact identity file, not a substitute. Choose an absent work directory and a separate absent text evidence destination outside that binary workspace:
+
+```powershell
+$ReviewedDerivedDigest = '02ce7bb435faa139181012f1fa05460e2a046c45f2ac911673a84d024866d63f'
+& $OriginalVenvPython preflight/TensorNetworkEditorMSIX/pack_private.py `
+  --frozen $DerivedFrozen --inventory $DerivedInventory `
+  --inventory-sha256 $ReviewedDerivedDigest `
+  --identity preflight/TensorNetworkEditorMSIX/store_identity.json `
+  --work $AbsentPackWork --makeappx $ActualX64MakeAppx `
+  --evidence $AbsentPackEvidence --confirm-partner-center-identity
+```
+
+Expect 590 staged/packaged payload entries (583 reviewed freeze files, six original-artwork logos and one manifest), plus only the SDK-generated blockmap and content types. Report actual unsigned MSIX hash/size, pack result text JSON and exact manifest XML only; keep binary privately. Stop on any failure, unexpected entries or mismatched hash. Independently review package evidence before any next action. Signing/installed test routes in Phase B below and the [Partner Center guide](PARTNER_CENTER_GUIDE.md) still require separate applicable approvals and rights/servicing review. No equivalence to historical hosted smoke.
 
 ## Phase B: pack the reviewed exact private tree
 
