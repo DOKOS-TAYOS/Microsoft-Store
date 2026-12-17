@@ -1,0 +1,114 @@
+# Diagnostic Windows freeze only. No package identity, signing, MSIX, or binary artifacts.
+name: TNE frozen preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TensorNetworkEditorFrozen/**'
+      - '.github/workflows/tne-frozen-preflight.yml'
+      - 'preflight/TensorNetworkEditor/launch_editor.py'
+      - 'preflight/TensorNetworkEditor/smoke_source.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tne-frozen-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  freeze:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/Tensor-Network-Editor
+          ref: bf42778b909861884142192a69e7a278b016a773
+          path: .work/tne-preflight
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Freeze isolated desktop prototype
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git -C .work/tne-preflight rev-parse HEAD) -ne 'bf42778b909861884142192a69e7a278b016a773') {
+            throw 'Unexpected upstream commit'
+          }
+          python -m venv .work/tne-frozen-venv
+          $py = '.work/tne-frozen-venv/Scripts/python.exe'
+          & $py -m pip install ".work/tne-preflight[desktop]"
+          & $py -m pip check
+          & $py -m pip list --format=json
+          & $py -m pip install "pyinstaller==6.22.3"
+          & $py -m pip check
+          $env:MPLBACKEND = 'Agg'
+          & $py -m PyInstaller --noconfirm --clean --onedir --console `
+            --name TensorNetworkEditorProbe --distpath .work/tne-frozen/dist `
+            --workpath .work/tne-frozen/build --specpath .work/tne-frozen `
+            --paths preflight/TensorNetworkEditor `
+            --collect-all tensor_network_editor --collect-all webview --collect-all opt_einsum `
+            --recursive-copy-metadata tensor-network-editor --hidden-import clr `
+            --exclude-module torch --exclude-module tensorflow --exclude-module tensornetwork `
+            --exclude-module quimb --exclude-module tensorkrowch --exclude-module cefpython3 `
+            --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 `
+            --exclude-module PySide6 --exclude-module gi --exclude-module tkinter `
+            preflight/TensorNetworkEditorFrozen/probe.py
+          & $py preflight/TensorNetworkEditorFrozen/inventory.py .work/tne-frozen/dist/TensorNetworkEditorProbe
+      - name: Frozen headless functions and protected server
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path '.work/tne-frozen/dist/TensorNetworkEditorProbe/TensorNetworkEditorProbe.exe').Path
+          Push-Location $env:RUNNER_TEMP
+          try {
+            # Preserve the diagnostic output even when the process exits nonzero.
+            $PSNativeCommandUseErrorActionPreference = $false
+            $lines = @(& $exe --headless-smoke 2>&1 | ForEach-Object { "$_" })
+            $code = $LASTEXITCODE
+            $lines | Write-Host
+            if ($code -ne 0) {
+              $message = (($lines | Select-Object -Last 20) -join "`n").Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=Frozen headless probe failed::$message"
+              throw "Frozen headless probe failed with exit code $code"
+            }
+          } finally { Pop-Location }
+      - name: Verify native window on an interactive desktop
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if (-not [Environment]::UserInteractive) {
+            throw 'Native WebView2 probe not verified: runner has no interactive desktop.'
+          }
+          $exe = (Resolve-Path '.work/tne-frozen/dist/TensorNetworkEditorProbe/TensorNetworkEditorProbe.exe').Path
+          $stdout = Join-Path $env:RUNNER_TEMP 'tne-native-stdout.txt'
+          $stderr = Join-Path $env:RUNNER_TEMP 'tne-native-stderr.txt'
+          $proc = Start-Process -FilePath $exe -ArgumentList '--native-smoke' -WorkingDirectory $env:RUNNER_TEMP -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+          $timedOut = -not $proc.WaitForExit(110000)
+          if ($timedOut) {
+            $PSNativeCommandUseErrorActionPreference = $false
+            & taskkill.exe /PID $proc.Id /T /F
+          }
+          $lines = @(Get-Content $stdout; Get-Content $stderr)
+          $lines | Write-Host
+          if ($timedOut -or $proc.ExitCode -ne 0) {
+            $message = (($lines | Select-Object -Last 25) -join "`n").Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error title=Native WebView2 probe failed::$message"
+            if ($timedOut) { throw 'Native WebView2 probe timed out' }
+            throw "Native WebView2 probe failed: $($proc.ExitCode)"
+          }
+          $success = $lines | Where-Object { $_ -like 'Native WebView2 bridge and editor bootstrap passed:*' }
+          $closed = $lines | Where-Object { $_ -eq 'Native window closed through the actual editor lifecycle.' }
+          if (-not $success -or -not $closed) { throw 'Native probe success evidence is missing.' }
+          Write-Host "::notice title=Native WebView2 verified::$success; $closed"
