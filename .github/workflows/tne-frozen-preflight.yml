@@ -72,7 +72,18 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $exe = (Resolve-Path '.work/tne-frozen/dist/TensorNetworkEditorProbe/TensorNetworkEditorProbe.exe').Path
           Push-Location $env:RUNNER_TEMP
-          try { & $exe --headless-smoke } finally { Pop-Location }
+          try {
+            # Preserve the diagnostic output even when the process exits nonzero.
+            $PSNativeCommandUseErrorActionPreference = $false
+            $lines = @(& $exe --headless-smoke 2>&1 | ForEach-Object { "$_" })
+            $code = $LASTEXITCODE
+            $lines | Write-Host
+            if ($code -ne 0) {
+              $message = (($lines | Select-Object -Last 20) -join "`n").Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=Frozen headless probe failed::$message"
+              throw "Frozen headless probe failed with exit code $code"
+            }
+          } finally { Pop-Location }
       - name: Verify native window when an interactive desktop is available
         run: |
           $ErrorActionPreference = 'Stop'
