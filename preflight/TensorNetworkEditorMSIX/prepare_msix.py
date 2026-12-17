@@ -209,6 +209,12 @@ def read_reviewed_inventory(path: Path, expected_digest: str) -> dict[str, dict[
     return result
 
 
+def require_no_install_origin(expected: dict[str, dict[str, Any]]) -> None:
+    """Frozen Store payloads must not carry installer-local direct URL provenance."""
+    if any(name.rsplit("/", 1)[-1].casefold() == "direct_url.json" for name in expected):
+        raise ValueError("Installer origin metadata must be reviewed and excluded before staging.")
+
+
 def verify_tree(root: Path, expected: dict[str, dict[str, Any]]) -> None:
     if root.is_symlink() or root.is_junction() or not root.is_dir():
         raise ValueError("Unsafe frozen/staging directory.")
@@ -258,6 +264,7 @@ def stage(
         raise ValueError("Publisher must confirm the actual distinct Partner Center identity.")
     identity = load_confirmed_identity(identity_file)
     expected = read_reviewed_inventory(inventory, inventory_digest)
+    require_no_install_origin(expected)
     if frozen.is_symlink() or frozen.is_junction() or not frozen.is_dir():
         raise ValueError("Unsafe frozen input.")
     frozen = frozen.resolve(strict=True)
