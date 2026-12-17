@@ -1,7 +1,7 @@
 """Stage a private TNE x64 MSIX payload from a separately reviewed freeze.
 
-No default identity, package signing, submission, or distribution. Do not
-invoke this on a published-app identity or upload the output to public CI.
+Explicit publisher-confirmed distinct identity; no package signing, submission or
+distribution. Never substitute another product or upload the output to public CI.
 """
 from __future__ import annotations
 
@@ -48,8 +48,11 @@ REVIEWED = {
 IDENTITY_KEYS = {
     "name", "publisher", "publisher_display_name", "store_id", "display_name", "version",
 }
-EXISTING_NAMES = {"alejandro-mata-ali.regressionlab", "alejandro-mata-ali.differentiallab"}
-EXISTING_IDS = {"9MWSB69HRS4R", "9NMFN3JQW7N9"}
+OTHER_PRODUCT_NAMES = {
+    "alejandro-mata-ali.regressionlab", "alejandro-mata-ali.differentiallab",
+    "alejandro-mata-ali.transtools",
+}
+OTHER_PRODUCT_IDS = {"9MWSB69HRS4R", "9NMFN3JQW7N9", "9NZBTTF6K2WZ"}
 ASSETS = {"StoreLogo": 50, "Square44x44Logo": 44, "Square150x150Logo": 150}
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 UNSAFE_NAME = re.compile(r'[<>:"\\|?*\x00-\x1f]')
@@ -77,10 +80,10 @@ def validate_identity(value: Any) -> dict[str, str]:
         raise ValueError("Supply the exact Partner Center publisher distinguished name.")
     if not re.fullmatch(r"[A-Z0-9]{12}", value["store_id"]):
         raise ValueError("Supply the actual Store product ID.")
-    if (value["name"].casefold() in EXISTING_NAMES
-            or value["store_id"] in EXISTING_IDS
-            or value["display_name"].casefold() in {"regressionlab", "differentiallab"}):
-        raise ValueError("Cannot reuse either published application's identity.")
+    if (value["name"].casefold() in OTHER_PRODUCT_NAMES
+            or value["store_id"] in OTHER_PRODUCT_IDS
+            or value["display_name"].casefold() in {"regressionlab", "differentiallab", "transtools"}):
+        raise ValueError("Cannot reuse another application's identity.")
     version = value["version"]
     if not re.fullmatch(r"[0-9]{1,5}(?:\.[0-9]{1,5}){3}", version):
         raise ValueError("Supply a four-component Store package version.")
@@ -92,6 +95,20 @@ def validate_identity(value: Any) -> dict[str, str]:
     if any(len(value[key]) > 256 for key in ("display_name", "publisher_display_name")):
         raise ValueError("Manifest display names are too long.")
     return dict(value)
+
+
+def load_confirmed_identity(path: Path) -> dict[str, str]:
+    """Require the exact owner-confirmed TNE reservation and selected version."""
+    identity = validate_identity(json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json
+    ))
+    recorded = validate_identity(json.loads(
+        Path(__file__).with_name("store_identity.json").read_text(encoding="utf-8"),
+        object_pairs_hook=_unique_json,
+    ))
+    if identity != recorded:
+        raise ValueError("Identity differs from the recorded TNE Partner Center reservation.")
+    return identity
 
 
 def make_manifest(identity: dict[str, str]) -> bytes:
@@ -239,9 +256,7 @@ def stage(
     """Copy the exact verified freeze and add only manifest/derived original artwork."""
     if not confirmed_identity:
         raise ValueError("Publisher must confirm the actual distinct Partner Center identity.")
-    identity = validate_identity(json.loads(
-        identity_file.read_text(encoding="utf-8"), object_pairs_hook=_unique_json
-    ))
+    identity = load_confirmed_identity(identity_file)
     expected = read_reviewed_inventory(inventory, inventory_digest)
     if frozen.is_symlink() or frozen.is_junction() or not frozen.is_dir():
         raise ValueError("Unsafe frozen input.")

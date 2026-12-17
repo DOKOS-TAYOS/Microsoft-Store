@@ -7,13 +7,15 @@ import os
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from pack_private import inspect_unsigned_msix
 from prepare_msix import (
     ASSETS, EXECUTABLE, FOUNDATION, ICON, MIN_WINDOWS, RESCAP, REVIEWED, UAP, UAP10,
-    create_assets, make_manifest, read_reviewed_inventory, stage,
+    create_assets, load_confirmed_identity, make_manifest, read_reviewed_inventory, stage,
     validate_identity, verify_tree,
 )
 
@@ -63,6 +65,9 @@ class IdentityTests(unittest.TestCase):
             ("name", "Alejandro-Mata-Ali.RegressionLab"),
             ("store_id", "9NMFN3JQW7N9"),
             ("display_name", "DifferentialLab"),
+            ("name", "Alejandro-Mata-Ali.TransTools"),
+            ("store_id", "9NZBTTF6K2WZ"),
+            ("display_name", "TransTools"),
             ("version", "1.2.3.4"),
             ("version", "0.1.0.0"),
             ("version", "1.65536.0.0"),
@@ -74,6 +79,33 @@ class IdentityTests(unittest.TestCase):
                     validate_identity({**synthetic_identity(), key: value})
         with self.assertRaises(ValueError):
             validate_identity({"name": "Synthetic.RecipeTest"})
+
+    def test_owner_confirmed_distinct_identity(self) -> None:
+        directory = Path(__file__).resolve().parent
+        actual = load_confirmed_identity(directory / "store_identity.json")
+        self.assertEqual(actual["name"], "Alejandro-Mata-Ali.TensorNetworkEditor")
+        self.assertEqual(actual["publisher"], "CN=C9F72B23-F122-4038-8C0F-6C4448ADE087")
+        self.assertEqual(actual["publisher_display_name"], "Alejandro-Mata-Ali")
+        self.assertEqual(actual["store_id"], "9NT9T20F509K")
+        self.assertEqual(actual["display_name"], "Tensor Network Editor")
+        self.assertEqual(actual["version"], "1.1.1.0")
+        root = ET.fromstring(make_manifest(actual))
+        ns = {"f": FOUNDATION}
+        self.assertEqual(root.find("f:Identity", ns).attrib, {
+            "Name": actual["name"], "Publisher": actual["publisher"],
+            "Version": actual["version"], "ProcessorArchitecture": "x64",
+        })
+        other = directory.parent / "TransToolsMSIX" / "store_identity.json"
+        with self.assertRaises(ValueError):
+            load_confirmed_identity(other)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "identity.json"
+            path.write_text(json.dumps({**actual, "store_id": "000000000000"}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_confirmed_identity(path)
+            path.write_text(json.dumps({**actual, "version": "1.1.2.0"}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_confirmed_identity(path)
 
     def test_no_confirmation_no_stage(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -165,6 +197,41 @@ class ArtworkTests(unittest.TestCase):
                         self.assertIsNotNone(actual.getbbox())
                         alpha = actual.getchannel("A")
                         self.assertLess(alpha.getbbox()[3]-alpha.getbbox()[1], base*scale)
+
+
+class UnsignedPackageInspectionTests(unittest.TestCase):
+    def test_exact_payload_and_metadata(self) -> None:
+        # A ZIP fixture exercises only inspection, never MakeAppx or a real MSIX.
+        staged = {"AppxManifest.xml": b"synthetic manifest", "Assets/test.png": b"fixture"}
+        expected = {
+            name: {"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            for name, data in staged.items()
+        }
+        metadata = {"AppxBlockMap.xml": b"fixture", "[Content_Types].xml": b"fixture"}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "fixture.zip"
+
+            def write(contents: dict[str, bytes]) -> None:
+                with zipfile.ZipFile(path, "w") as archive:
+                    for name, data in contents.items():
+                        archive.writestr(name, data)
+
+            write({**staged, **metadata})
+            report = inspect_unsigned_msix(path, expected)
+            self.assertEqual(report["payload_files"], 2)
+            self.assertEqual(report["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+            for content in (
+                {**staged, **metadata, "AppxSignature.p7x": b"unexpected"},
+                {**staged, **metadata, "unexpected.txt": b"extra"},
+                {**staged, **metadata, "assets/Test.png": b"duplicate"},
+                {**staged, **metadata, "AppxManifest.xml": b"altered"},
+                {"AppxManifest.xml": staged["AppxManifest.xml"], **metadata},
+                {**staged, "AppxBlockMap.xml": b"fixture"},
+            ):
+                with self.subTest(entries=list(content)):
+                    write(content)
+                    with self.assertRaises(ValueError):
+                        inspect_unsigned_msix(path, expected)
 
 
 if __name__ == "__main__":

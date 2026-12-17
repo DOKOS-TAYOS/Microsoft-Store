@@ -1,4 +1,4 @@
-# Undistributed production-style executable; evidence only, no MSIX or binaries upload.
+# Undistributed production-style executable; exact reviewed MSIX attempt; text evidence only.
 name: TNE release preparation
 
 on:
@@ -153,10 +153,43 @@ jobs:
               throw "Final REDIST signature or inventory mismatch: $($dll.name)"
             }
           }
+      - name: Attempt actual identity MSIX only if complete r101 inventory is reproduced
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $inventory = '.work/tne-release-evidence/frozen-inventory.json'
+          $reviewed = 'afc3ff80b3dd6559cf186bb2cc8bb6db98ae7e0474ee389db1d8d6a77285b1f5'
+          $actual = (Get-FileHash -LiteralPath $inventory -Algorithm SHA256).Hash.ToLowerInvariant()
+          $identity = 'preflight/TensorNetworkEditorMSIX/store_identity.json'
+          $result = '.work/tne-release-evidence/msix-attempt.json'
+          if ($actual -ne $reviewed) {
+            [ordered]@{
+              status = 'blocked-inventory-review-required'
+              reviewed_inventory_sha256 = $reviewed
+              actual_inventory_sha256 = $actual
+              package_created = $false
+            } | ConvertTo-Json | Set-Content -LiteralPath $result -Encoding utf8
+            Write-Host '::warning title=MSIX not created::Fresh freeze differs from the independently reviewed r101 inventory; review the new exact inputs on a private builder.'
+            return
+          }
+          $sdkRoot = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $makeappx = Get-ChildItem -LiteralPath $sdkRoot -Recurse -Filter MakeAppx.exe -File |
+            Where-Object { $_.Directory.Name -eq 'x64' -and $_.Directory.Parent.Name -match '^10\.0\.\d+\.\d+$' } |
+            Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+          if (-not $makeappx) { throw 'Windows SDK x64 MakeAppx.exe unavailable' }
+          $py = '.work/tne-release-venv/Scripts/python.exe'
+          & $py preflight/TensorNetworkEditorMSIX/pack_private.py `
+            --frozen .work/tne-release/dist/TensorNetworkEditor `
+            --inventory $inventory --inventory-sha256 $reviewed `
+            --identity $identity --work .work/tne-private-msix `
+            --makeappx $makeappx.FullName --evidence $result `
+            --confirm-partner-center-identity
+          if ($LASTEXITCODE -ne 0) { throw 'Exact reviewed MSIX pack/verification failed' }
       - name: Retain text-only review evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: tne-release-review-evidence
           path: .work/tne-release-evidence/
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn

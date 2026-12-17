@@ -1,4 +1,4 @@
-# Recipe-only: no real identity, freeze, package, signing or executable artifact.
+# Recipe and confirmed identity checks only; no freeze, package, signing or binary artifact.
 name: TNE MSIX recipe preflight
 
 on:
@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TensorNetworkEditorMSIX/**'
+      - 'preflight/TransToolsMSIX/store_identity.json'
       - '.github/workflows/tne-msix-recipe-preflight.yml'
 
 permissions:
