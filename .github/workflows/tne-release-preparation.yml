@@ -90,6 +90,17 @@ jobs:
           } finally {
             Remove-Item -LiteralPath $sdk -Force
           }
+          New-Item -ItemType Directory -Path .work/tne-reference | Out-Null
+          & $py -m pip download --only-binary=:all: --no-deps --dest .work/tne-reference 'scipy-openblas64==0.3.34.237.2'
+          $wheel = '.work/tne-reference/scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $redist = ''
+          if (Test-Path -LiteralPath $vswhere) {
+            $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+            if ($vs) { $redist = Join-Path $vs 'VC\Redist\MSVC' }
+          }
+          & $py release/TensorNetworkEditor/openblas_crt_review.py .work/tne-release/dist/TensorNetworkEditor $wheel .work/tne-release-evidence $redist
+          Remove-Item -LiteralPath .work/tne-reference -Recurse -Force
           & $py release/TensorNetworkEditor/evidence.py finish .work/tne-release/dist/TensorNetworkEditor .work/tne-release-evidence .work/tne-release-source .
       - name: Verify the production executable from outside the source
         run: |
