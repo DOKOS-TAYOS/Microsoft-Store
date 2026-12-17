@@ -96,10 +96,16 @@ jobs:
           $stdout = Join-Path $env:RUNNER_TEMP 'tne-native-stdout.txt'
           $stderr = Join-Path $env:RUNNER_TEMP 'tne-native-stderr.txt'
           $proc = Start-Process -FilePath $exe -ArgumentList '--native-smoke' -WorkingDirectory $env:RUNNER_TEMP -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
-          if (-not $proc.WaitForExit(110000)) {
+          $timedOut = -not $proc.WaitForExit(110000)
+          if ($timedOut) {
+            $PSNativeCommandUseErrorActionPreference = $false
             & taskkill.exe /PID $proc.Id /T /F
-            throw 'Native WebView2 probe timed out'
           }
-          Get-Content $stdout
-          Get-Content $stderr
-          if ($proc.ExitCode -ne 0) { throw "Native WebView2 probe failed: $($proc.ExitCode)" }
+          $lines = @(Get-Content $stdout; Get-Content $stderr)
+          $lines | Write-Host
+          if ($timedOut -or $proc.ExitCode -ne 0) {
+            $message = (($lines | Select-Object -Last 25) -join "`n").Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error title=Native WebView2 probe failed::$message"
+            if ($timedOut) { throw 'Native WebView2 probe timed out' }
+            throw "Native WebView2 probe failed: $($proc.ExitCode)"
+          }

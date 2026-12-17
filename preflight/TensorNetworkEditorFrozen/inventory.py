@@ -45,6 +45,8 @@ def main() -> None:
                           json.dumps(inventory, sort_keys=True).encode()
                       ).hexdigest(),
                       "native_files": native, "notice_files": notices}, indent=2))
+    print(f"::notice title=Frozen inventory::{len(inventory)} files; {total} bytes; "
+          f"{len(native)} native files; {len(notices)} notice files")
     print("Inventory is diagnostic; no distribution or license clearance inferred.")
 
 
