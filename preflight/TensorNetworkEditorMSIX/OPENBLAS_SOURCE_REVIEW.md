@@ -1,4 +1,4 @@
-# OpenBLAS Windows x64 exact-source review (r102; toolchain follow-up r115)
+# OpenBLAS Windows x64 exact-source review (r102; toolchain follow-up r116)
 
 Scope: the reviewed r101 NumPy 2.5.5 frozen payload and byte-identical DLL from the pinned scipy-openblas64 wheel only. Not a legal opinion, build reproducibility guarantee or permission to redistribute other libraries.
 
@@ -59,6 +59,21 @@ This verifies the candidate recipe source files available from GitHub, not that 
 - The [OpenBLAS build script](https://github.com/MacPython/openblas-libs/blob/596ed7c42625e6a85b03cd1112b019d2e4c4b350/tools/build_steps_windows.sh#L116-L140) requires the linker map to exist and fails if it contains the `libquadmath.a(` member pattern or the search errors. The recorded successful job, `USE_OPENMP=0`, pinned UCRT64 GCC pipeline and static libgcc flags support the combined-target exception assessment rather than separate runtime redistribution. `libquadmath` needs separate treatment if linked; its [source header](https://github.com/gcc-mirror/gcc/blob/f00b5710a30f22efc3171c393e56aeb335c3cd39/libquadmath/quadmath.h) has separate LGPL-family terms. A successful map check supports, but is not direct inspection of, the exact map. A new attempt to retrieve the original job log failed at the connector transport; do not keep repeating equivalent retrieval without a different accessible evidence source.
 
 The original historical archive package identity is now established in the publisher's evidence; the reviewer independently confirmed the matching release metadata, candidate recipe provenance and patch hashes. This is strong evidence for the GCC version/revision, not exact original EXE content or a complete link map. The remaining bounded follow-up is to check target UCRT64 notices, privately retain the exact upstream source tarball/signature and pinned patches if available, verify the actual retained wheel/NumPy notice bytes (reuse prior verified evidence), and record the scoped exception/redistribution decision together with the separate CRT sourcing/servicing review. Do not require another download of the same historical 7z or recompile TNE solely to repeat these checks.
+
+## Target runtime notices and signed source retention (r116)
+
+Publisher-reported inspection of the retained historical 7z (same r115 archive) found GPL/LGPL/FDL/custom declarations for both UCRT64 GCC/Fortran 10.3.0-9804, but neither installed-package file list includes a license/exception notice under share/licenses or a COPYING/LICENSE/RUNTIME.LIBRARY.EXCEPTION file. The sole archive exception notice belongs to the separate MSYS gcc-libs 11.2.0-3 package; do not infer target notice coverage from it.
+
+The publisher privately retained the following [GNU release files](https://ftp.gnu.org/gnu/gcc/gcc-10.3.0/) and reported detached signature verification in an isolated GPG keyring:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| gcc-10.3.0.tar.xz | 76,692,288 | `64f404c1a650f27fc33da242e1f2df54952e3963a49e06e73f6940f3223ac344` |
+| gcc-10.3.0.tar.xz.sig | 310 | `38b618d5e3de8c1bde92547bfb19fd1e7c41c9b7ad715e3a968a516a951fbec2` |
+
+The tarball matches the pinned PKGBUILD checksum. GPG reports signature by subkey `7F74F97C103468EE5D750B583AB00996FC26A641` of primary `13975A70E63C361C73AE69EF6EEB81F8981C74C7`, matching the recipe and [GCC release keys](https://gcc.gnu.org/mirrors.html). The source contains COPYING.RUNTIME 3.1 and the inspected Fortran runtime header names GPLv3 with that exception. Source hash/signature and archive notice observations are publisher-reported, not a second local archive verification by the reviewer. The recipe patches were independently hash-checked in r115. The initial GPG inspection created a default user configuration whose cleanup was blocked; the final verification isolated its keyring. Do not change unrelated user configuration.
+
+This narrows the source/notice gap: an exact signed upstream release is retained; actual target installed-package notices were absent, not proved by the unrelated MSYS notice. The source exception and standard upstream successful link-map gate support a conditional combined-target assessment, but no original linker map, complete object list or build attestation was recovered. Do not claim every linked runtime is covered or that applicable source/notice obligations and publisher authorization are closed. Preserve the prior wheel/NumPy notice bytes and the exact recipe/patch/source references; do not repeat the same download, compilation or MSIX generation.
 
 ## Remaining release decision
 
