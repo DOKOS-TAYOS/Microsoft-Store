@@ -1,0 +1,50 @@
+# Targeted source preflight; never builds or uploads a Store candidate.
+name: TNE source preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TensorNetworkEditor/**'
+      - '.github/workflows/tne-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/Tensor-Network-Editor
+          ref: bf42778b909861884142192a69e7a278b016a773
+          path: .work/tne-preflight
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Validate source and actual desktop dependency closure
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $head = git -C .work/tne-preflight rev-parse HEAD
+          if ($head -ne 'bf42778b909861884142192a69e7a278b016a773') {
+            throw 'Unexpected upstream commit'
+          }
+          python -m venv .work/tne-preflight-venv
+          $py = '.work/tne-preflight-venv/Scripts/python.exe'
+          & $py -m pip install ".work/tne-preflight[desktop]"
+          & $py -m pip check
+          & $py -m pip list --format=json
+          & $py -m unittest discover -s preflight/TensorNetworkEditor -v
+          & $py preflight/TensorNetworkEditor/smoke_source.py
