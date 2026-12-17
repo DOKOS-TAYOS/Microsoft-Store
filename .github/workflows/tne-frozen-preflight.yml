@@ -58,7 +58,7 @@ jobs:
             --name TensorNetworkEditorProbe --distpath .work/tne-frozen/dist `
             --workpath .work/tne-frozen/build --specpath .work/tne-frozen `
             --paths preflight/TensorNetworkEditor `
-            --collect-all tensor_network_editor --collect-all webview `
+            --collect-all tensor_network_editor --collect-all webview --collect-all opt_einsum `
             --recursive-copy-metadata tensor-network-editor --hidden-import clr `
             --exclude-module torch --exclude-module tensorflow --exclude-module tensornetwork `
             --exclude-module quimb --exclude-module tensorkrowch --exclude-module cefpython3 `
