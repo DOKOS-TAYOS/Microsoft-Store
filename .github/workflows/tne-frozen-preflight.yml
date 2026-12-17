@@ -84,13 +84,12 @@ jobs:
               throw "Frozen headless probe failed with exit code $code"
             }
           } finally { Pop-Location }
-      - name: Verify native window when an interactive desktop is available
+      - name: Verify native window on an interactive desktop
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           if (-not [Environment]::UserInteractive) {
-            Write-Host 'Native WebView2 probe: NOT VERIFIED (runner has no interactive desktop).'
-            exit 0
+            throw 'Native WebView2 probe not verified: runner has no interactive desktop.'
           }
           $exe = (Resolve-Path '.work/tne-frozen/dist/TensorNetworkEditorProbe/TensorNetworkEditorProbe.exe').Path
           $stdout = Join-Path $env:RUNNER_TEMP 'tne-native-stdout.txt'
@@ -109,3 +108,7 @@ jobs:
             if ($timedOut) { throw 'Native WebView2 probe timed out' }
             throw "Native WebView2 probe failed: $($proc.ExitCode)"
           }
+          $success = $lines | Where-Object { $_ -like 'Native WebView2 bridge and editor bootstrap passed:*' }
+          $closed = $lines | Where-Object { $_ -eq 'Native window closed through the actual editor lifecycle.' }
+          if (-not $success -or -not $closed) { throw 'Native probe success evidence is missing.' }
+          Write-Host "::notice title=Native WebView2 verified::$success; $closed"
