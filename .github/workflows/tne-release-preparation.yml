@@ -83,6 +83,13 @@ jobs:
             throw "PyInstaller failed with exit code $code"
           }
           $PSNativeCommandUseErrorActionPreference = $true
+          $sdk = '.work/microsoft.web.webview2.1.0.3856.49.nupkg'
+          Invoke-WebRequest -Uri 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg' -OutFile $sdk -TimeoutSec 90
+          try {
+            & $py release/TensorNetworkEditor/native_review.py .work/tne-release/dist/TensorNetworkEditor $sdk .work/tne-release-evidence .
+          } finally {
+            Remove-Item -LiteralPath $sdk -Force
+          }
           & $py release/TensorNetworkEditor/evidence.py finish .work/tne-release/dist/TensorNetworkEditor .work/tne-release-evidence .work/tne-release-source .
       - name: Verify the production executable from outside the source
         run: |
