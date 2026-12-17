@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -29,23 +30,42 @@ def native_smoke() -> None:
             if not window.events.loaded.wait(40):
                 raise RuntimeError("The native WebView never finished loading.")
             deadline = time.monotonic() + 30
+            state = {}
             while time.monotonic() < deadline:
-                # The ready text is emitted only after the actual bootstrap and
-                # graph initialization. Check the real WebView2 bridge as well.
-                ready = window.evaluate_js(
-                    """Boolean(window.chrome && window.chrome.webview &&
-                    window.pywebview && window.pywebview.api &&
-                    typeof window.pywebview.api.save_text_file === 'function' &&
-                    typeof window.cytoscape === 'function' &&
-                    document.title === 'Tensor Network Editor' &&
-                    document.body.innerText.includes('Editor ready.'))"""
+                # The pinned frontend does not contain a visible status message.
+                # Selects are initially empty and populated from authenticated
+                # bootstrap; the Cytoscape canvases are created by initGraph().
+                result = window.evaluate_js(
+                    """JSON.stringify({
+                      edge: Boolean(window.chrome && window.chrome.webview),
+                      bridge: Boolean(window.pywebview && window.pywebview.api &&
+                          typeof window.pywebview.api.save_text_file === 'function'),
+                      cytoscape: typeof window.cytoscape === 'function',
+                      title: document.title,
+                      engine: document.querySelector('#engine-select')?.value || '',
+                      engineCount: document.querySelector('#engine-select')?.options.length || 0,
+                      formatCount: document.querySelector('#collection-format-select')?.options.length || 0,
+                      canvases: document.querySelectorAll('#canvas canvas').length,
+                      dom: document.readyState
+                    })"""
                 )
-                if ready is True:
-                    print("Native WebView2 bridge and editor bootstrap passed.", flush=True)
+                state = json.loads(result) if isinstance(result, str) else result
+                if (
+                    isinstance(state, dict)
+                    and state.get("edge") is True
+                    and state.get("bridge") is True
+                    and state.get("cytoscape") is True
+                    and state.get("title") == "Tensor Network Editor"
+                    and state.get("engine") == "einsum_numpy"
+                    and state.get("engineCount", 0) >= 5
+                    and state.get("formatCount", 0) >= 1
+                    and state.get("canvases", 0) >= 1
+                ):
+                    print(f"Native WebView2 bridge and editor bootstrap passed: {state}", flush=True)
                     break
                 time.sleep(0.5)
             else:
-                raise RuntimeError("The real WebView2 editor did not reach ready state.")
+                raise RuntimeError(f"The real WebView2 editor did not reach ready state: {state}")
         except Exception as exc:
             failures.append(f"{type(exc).__name__}: {exc}")
         finally:
