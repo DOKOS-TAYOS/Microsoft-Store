@@ -55,3 +55,5 @@ python -m unittest -v test_record_wheelhouse.py
 ```
 
 Four synthetic tests passed on the coordinator's Linux Python environment: hash lock/native notices, duplicate normalized distribution refusal, unsafe path refusal and sdist refusal. Windows runtime resolution, actual wheel content/rights review, freezing, packaging and installed acceptance remain pending.
+
+The dedicated [wheel inventory preflight workflow](../../.github/workflows/tt-wheel-inventory-preflight.yml) runs only these synthetic tests on Windows x64 when helper files change, without checking out TransTools, resolving dependencies, freezing, building or uploading artifacts. Its execution does not replace actual runtime preflight.

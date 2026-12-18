@@ -1,0 +1,32 @@
+# Synthetic tests only: no app checkout, dependency resolution, freeze, package or artifact upload.
+name: TransTools wheel inventory preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsMSIX/record_wheelhouse.py'
+      - 'preflight/TransToolsMSIX/test_record_wheelhouse.py'
+      - '.github/workflows/tt-wheel-inventory-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-wheel-inventory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wheel-inventory:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate synthetic wheels without installing them
+        run: python -m unittest discover -s preflight/TransToolsMSIX -p 'test_*.py' -v
