@@ -1,6 +1,6 @@
-# Tensor Network Editor for Windows — privacy notice draft
+# Tensor Network Editor for Windows — proposed privacy notice for final owner review
 
-**NOT YET EFFECTIVE.** For publisher review and completion before a Store submission. Verify the actual installed candidate's data paths, network behavior, user-facing controls and support contact. This is not a live privacy-policy URL or an assertion of legal compliance. Preserve the existing published apps' notices.
+**NOT YET EFFECTIVE (r140).** Proposed reader-facing bilingual text for final owner review before first private submission. The r139 source evidence supports local editor/draft behavior within its observed scope, not installed verification or a comprehensive network audit. This is not a live privacy-policy URL or an assertion of legal compliance. Preserve the existing published apps' notices. The published notice, when explicitly approved, must contain the agreed effective date and actual contact and be re-evaluated against installed acceptance before public release.
 
 ## Español (borrador)
 
@@ -24,13 +24,13 @@ Si contactas voluntariamente con el desarrollador, podrá utilizar tu dirección
 
 El soporte privado utiliza correo personal de Gmail (Google) y los informes públicos usan GitHub. Estos proveedores ofrecen servicios según sus propias condiciones y avisos de privacidad, no se afirma que exista un contrato de encargado con Google; el desarrollador sigue siendo responsable de su gestión del soporte. Los proveedores pueden tratar datos fuera del EEE conforme a los mecanismos descritos en sus avisos. Consulta la [política de privacidad de Google](https://policies.google.com/privacy?hl=es), sus [marcos de transferencia](https://policies.google.com/privacy/frameworks?hl=es) y la [declaración de privacidad de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Compromiso propuesto, pendiente de confirmar para TNE:** la correspondencia privada identificativa y copias bajo el control del desarrollador se eliminan ordinariamente dentro de los 90 días tras resolverse la incidencia, salvo seguimiento documentado necesario, obligaciones legales o reclamaciones. Las excepciones se limitan a información y periodo necesarios. Contenido público y copias bajo control de terceros pueden permanecer fuera del control del desarrollador; se podrá conservar conocimiento técnico no identificativo.
+La correspondencia privada identificativa y copias bajo el control del desarrollador se eliminan ordinariamente dentro de los 90 días tras resolverse la incidencia, salvo seguimiento documentado necesario, obligaciones legales o reclamaciones. Las excepciones se limitan a información y periodo necesarios. Contenido público y copias bajo control de terceros pueden permanecer fuera del control del desarrollador; se podrá conservar conocimiento técnico no identificativo.
 
 ### Derechos y contacto
 
 Cuando corresponda, puedes solicitar acceso, rectificación, supresión, limitación o portabilidad de información personal tratada por el desarrollador, u oponerte al tratamiento. Puedes reclamar ante la autoridad de protección de datos competente; en España, la [AEPD](https://www.aepd.es/). El soporte es voluntario; sin los datos mínimos necesarios, puede no ser posible resolver una consulta. El desarrollador no puede recuperar datos que solo se encuentren en tu equipo.
 
-**Contacto propuesto (mismo contacto público que los avisos existentes, confirmar para TNE):** Alejandro Mata Ali, alejandro.mata.ali@gmail.com. Código fuente: https://github.com/DOKOS-TAYOS/Tensor-Network-Editor.
+**Contacto:** Alejandro Mata Ali, alejandro.mata.ali@gmail.com. Código fuente: https://github.com/DOKOS-TAYOS/Tensor-Network-Editor.
 
 ## English (draft)
 
@@ -54,14 +54,14 @@ If you voluntarily contact the developer, your contact address, messages and nec
 
 Private support uses a personal Gmail account (Google) and public reports use GitHub. These providers deliver services under their own terms and privacy notices; no processor agreement with Google is asserted, and the developer remains responsible for support processing. The providers may process information outside the EEA under mechanisms described in their notices. See [Google privacy policy](https://policies.google.com/privacy), [transfer frameworks](https://policies.google.com/privacy/frameworks) and [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Proposed commitment, pending confirmation for TNE:** identifying private support correspondence and copies under the developer's control are ordinarily deleted within 90 days after resolution except for necessary documented follow-up, legal obligations or claims. Limit exceptions to information and time needed. Public content and third-party copies may remain outside the developer's control; non-identifying technical knowledge may be retained.
+Identifying private support correspondence and copies under the developer's control are ordinarily deleted within 90 days after resolution except for necessary documented follow-up, legal obligations or claims. Limit exceptions to information and time needed. Public content and third-party copies may remain outside the developer's control; non-identifying technical knowledge may be retained.
 
 ### Rights and contact
 
 Where applicable, you may request access, rectification, erasure, restriction or portability of personal information processed by the developer, or object to processing. You may complain to the competent data protection authority; in Spain, [AEPD](https://www.aepd.es/). Support information is voluntary; insufficient details may prevent a response. The developer cannot recover data kept only on your device.
 
-**Proposed contact (the same public contact as existing notices; confirm for TNE):** Alejandro Mata Ali, alejandro.mata.ali@gmail.com. Source: https://github.com/DOKOS-TAYOS/Tensor-Network-Editor.
+**Contact:** Alejandro Mata Ali, alejandro.mata.ali@gmail.com. Source: https://github.com/DOKOS-TAYOS/Tensor-Network-Editor.
 
-## Publication gate
+## Publication gate (internal, omit when approved for publication)
 
-Reconcile this draft with actual source/test evidence, installed network and data behavior, applicable privacy duties and the actual support workflow; confirm contact/retention/provider terms and all locales. Remove draft markers and choose an effective date only after owner review, create the app-specific public notice and verify its accessibility. Do not index or submit this draft as an effective notice. Do not assert no personal-information access solely because no developer cloud service is intended.
+Confirm the owner approves the exact bilingual reader-facing text, existing support address, 90-day retention commitment, provider terms and applicable privacy duties. Source evidence is recorded at r139; do not repeat it solely for publication. Installed behavior is a distinct unresolved gate, to be checked after separately authorized private Store-signed release and installation. If installed observations contradict this notice, correct the notice and app behavior before further distribution. Remove draft markers and choose an effective date only after owner review, create the app-specific public notice and verify its accessibility. Do not index or submit this draft as an effective notice. Do not assert no personal-information access solely because no developer cloud service is intended.
