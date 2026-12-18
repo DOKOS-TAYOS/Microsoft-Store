@@ -56,6 +56,23 @@ Independent calculations: AB+C = 2*3*5 + 2*5*7; BC+A = 3*5*7 + 2*3*7; partial AB
 
 Record each as PASS/FAIL/NOT TESTED with concrete evidence, and separate WACK/local preflight from Partner Center certification and real consumer acceptance. Keep test-only signed or Store-signed artifacts separate from retained unsigned source MSIX. A suitable no-cost test route is described in the [playbook](STORE_RELEASE_PLAYBOOK.md#zero-cost-msix-signing-and-staged-test-route-r119); none has been executed or authorized here.
 
+### Source-only observations (r139, 2026-12-18)
+
+Private publisher Windows report from clean upstream `bf42778b909861884142192a69e7a278b016a773` (1.1.1), existing Python 3.12.10 / pywebview 6.2.1, actual source release/preflight launcher, process-local synthetic LOCALAPPDATA, WebView2. Report and synthetic evidence retained privately; report SHA-256 `fc75b582090c81c4179779989495555c0d9c6a9dc9ac54f087fecbcbafc212d0`. The report contains an earlier NOT TESTED list followed by the matrix-chain continuation, which supersedes those earlier source-only results.
+
+| Observation | Result (source only) |
+| --- | --- |
+| Launch, MPS and automatic/manual plan | PASS observed; four-tensor MPS, manual partial 36 MAC/72 FLOP/peak 12, auto complete 120 MAC/240 FLOP/peak 16, float64 memory 96/128 bytes. Partial vs complete is not an equal-work benchmark. |
+| AB→C | PASS observed; 100 MAC, 200 FLOP, peak 14, complete; 112 bytes float64. |
+| BC→A | PASS observed; 147 MAC, 294 FLOP, peak 21, complete; 168 bytes float64. |
+| Partial AB | PASS observed; 30 MAC, 60 FLOP, peak 10, incomplete; 80 bytes float64. |
+| Benchmark | PASS observed two complete schemes compared, partial excluded from that comparison. Analytical cost/peak estimates, not timed or measured memory. Planned float32 memory (56/84/40 bytes) NOT TESTED: generated tensor initializers float32 but displayed estimates float64. |
+| Roundtrip | PASS observed matrix-chain JSON saved and reopened with assistance, three tensors/two bonds and BC→A complete 147 MAC. JSON SHA-256 `cbd96420d6bdb07c70b59fc699f26a3787c81fc4bc8a4963c47d6b85577e235d`; benchmark collection persistence and MPS GUI reopen NOT TESTED. |
+| NumPy code | PASS preview generated, including partial operands in MPS and complete chain; code not executed, other GUI target/export tests NOT TESTED. |
+| Lifecycle/data | Loopback listener observed, process/port absent after normal close, empty stderr. Isolated TNE data and WebView2 data subfolder observed; OS file-dialog history may persist. Point-in-time TCP snapshot, NOT comprehensive network/privacy assessment. |
+
+Private captures 05-matrix-benchmark.png SHA-256 `d4022e140726af28560971d2164e4947f7d760bc1490f0636ad491f1ba471f0c`; 06-expanded-code.png `c51a766c0fb4680b45e70adfff05d149d65b05de0e7b0b3521080ea686a2245a`. Both 2560×1392, unscaled PNG converted from retained original JPEG; source evidence, not installed or selected Store imagery. All installed tests above remain NOT TESTED, including exact package identity/signature on installed device, all exports, periodic/hyperedge/subnetwork checks, consumer lifecycle and full privacy/network observation. WACK/certification not established. Do not repeat completed source-only observations unless inputs change or a concrete defect requires it; installed acceptance is separate.
+
 ## Shared acceptance and evidence
 
 - Record real exported results, paths and numerical errors; capture genuine screenshots at appropriate desktop resolution (previously observed minimum 1366x768, verify current listing requirements).
