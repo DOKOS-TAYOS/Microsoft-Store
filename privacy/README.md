@@ -6,5 +6,6 @@ These privacy policies apply to the Microsoft Store desktop editions, not the Re
 | --- | --- |
 | RegressionLab | [RegressionLab for Windows](RegressionLab.md) |
 | DifferentialLab | [DifferentialLab for Windows](DifferentialLab.md) |
+| Tensor Network Editor | [Tensor Network Editor for Windows](TensorNetworkEditor.md) |
 
-Effective date: December 12, 2026. Publication of a privacy notice does not indicate that the corresponding application has been certified or released.
+Effective dates: December 12, 2026 (RegressionLab and DifferentialLab); December 18, 2026 (Tensor Network Editor). Publication of a privacy notice does not indicate that the corresponding application has been certified or released.

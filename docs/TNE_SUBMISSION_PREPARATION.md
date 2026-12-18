@@ -2,6 +2,12 @@
 
 **Draft only.** Not a published listing, privacy notice, legal opinion, or authorization to upload, submit, certify, install, sign, or distribute. Use the retained 1.1.1.0 x64 MSIX (26,802,443 bytes, SHA-256 `4fb777b853426e4dabc4ce1cd163b1f453cbb69bd1609b526c69b41830bea133`) and [confirmed product identity](../preflight/TensorNetworkEditorMSIX/store_identity.json). Do not alter the package, enable the matrix or purchase a certificate. Do not copy the existing products' live portal settings without confirming this product's audience, terms and declarations.
 
+## R145 — owner-approved privacy and genuine private-listing assets
+
+2026-12-18. The publisher provided the original two PNG files privately and approved their use in the eventual initial private listing, as well as the exact r140 bilingual privacy/support draft. Independently verified both SHA-256 values in the r140 asset table, PNG format and 2560 × 1392 dimensions; visually inspected both, with no identifiable personal information or personal filesystem paths observed. 05 authentically shows the comparison of complete AB→C and BC→A plans (100/147 MAC, 200/294 FLOP, 14/21 peak elements, 112/168 bytes at the observed float64 cost setting); these are analytical estimates, not measured timings. 06 shows generated NumPy code, not its execution. Both use the current source-tested UI with modal dialogs; retain original bytes privately, use the r140 captions, and add an authentic current editor overview later if useful for the public listing. Do not recapture or upload now, and do not claim installed acceptance.
+
+The approved [effective EN/ES privacy notice](../privacy/TensorNetworkEditor.md) is dated 2026-12-18, and the [support](../SUPPORT.md) channel is prepared without representing the app as released. Confirm that the exact public privacy URL is accessible before entering it in Partner Center. The owner has not yet approved the additional Microsoft-component terms or confirmed residual third-party/source obligations, actual tester group/category/declarations, draft initiation, upload, certification, private publication, installation, or public distribution. R139/r140 below retain their historical decisions and evidence.
+
 ## Candidate decision and remaining release controls
 
 - **Technical CRT reference complete:** see [r120 reference comparison](TNE_PRIVATE_BUILD.md#exact-community-2022-reference-matched-r120). The unmodified original bytes match the current eligible Community 2022 REDIST reference; publisher confirms valid Community 2022 license. Favor the documented conditional route used in earlier Win32 Store applications, not a gratuitous runtime substitution. The edition/use, applicable accepted license, non-preview distribution and equivalent downstream protection obligations continue.
@@ -142,8 +148,9 @@ Win32 desktop application using a local loopback-only server with dynamic port a
 
 - [ ] Reviewer/owner final assessment of license/exception/downstream and servicing, no legal guarantees.
 - [x] Owner accepts initial Spain/free/private/manual launch proposal, no automatic transition (r139; not actual portal configuration).
-- [ ] Owner approves final listing, privacy/support text and effective URL, actual category/ratings/declarations and eligible private group; separately authorizes draft initiation.
-- [ ] Obtain genuine assets; verify metadata saved, privacy URL live, no irrelevant backend claims, and authorization for exact candidate upload.
+- [x] Owner approves exact bilingual privacy/support text and the two genuine source screenshots (r145); effective notice prepared.
+- [ ] Verify actual public privacy URL, final listing, actual category/ratings/declarations and eligible private group; obtain separate draft-initiation authorization.
+- [ ] Verify metadata and approved images saved, no irrelevant backend claims, and separate authorization for exact candidate upload.
 - [ ] Validate portal package, declarations and scope; obtain separate submit authorization.
 - [ ] Certification result; authorize private-only publication, install Store-signed candidate and execute acceptance, retain report.
 - [ ] Resolve actual findings and approve public availability separately. No automatic transition.

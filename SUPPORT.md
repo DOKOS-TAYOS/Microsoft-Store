@@ -1,6 +1,6 @@
 # Support
 
-This repository is the shared public support channel for the Microsoft Store editions of RegressionLab and DifferentialLab.
+This repository is the shared public support channel for the Microsoft Store editions of RegressionLab and DifferentialLab, and for authorized Tensor Network Editor testers when the private edition becomes available. Tensor Network Editor is not yet released.
 
 ## Report a problem
 
