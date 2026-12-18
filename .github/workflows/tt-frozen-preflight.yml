@@ -1,0 +1,135 @@
+# Ephemeral diagnostics, not a production executable, MSIX, installation or distribution.
+name: TransTools frozen preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsFrozen/**'
+      - 'preflight/TransToolsMSIX/freeze_source_pin.json'
+      - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
+      - '.github/workflows/tt-frozen-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-frozen-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frozen-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/TransTools
+          ref: bf741382ab2c4202d33339acede164f1371d7e9f
+          path: .work/tt-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate exact source and reacquire reviewed runtime
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git -C .work/tt-source rev-parse HEAD) -cne 'bf741382ab2c4202d33339acede164f1371d7e9f' -or
+              (git -C .work/tt-source rev-parse 'HEAD^{tree}') -cne '3d07e532fb1b644efd50df9c8ee9725e61236b06') {
+            throw 'Unexpected freeze source.'
+          }
+          python -c "import pathlib,subprocess; pathlib.Path('.work/tt-lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt']))"
+          if ((Get-FileHash .work/tt-source/requirements.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'feca42f4398ad9a628cafe38e8e7c73c996947d88938e6508c71b46ec67e889f' -or
+              (Get-FileHash .work/tt-lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c') {
+            throw 'Unexpected runtime requirements or lock bytes.'
+          }
+          python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
+          New-Item -ItemType Directory -Path .work/tt-wheels, .work/tt-tool-wheels, .work/tt-evidence, .work/empty-cwd | Out-Null
+          python -m venv .work/tt-env
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $env:PIP_CONFIG_FILE = 'NUL'
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-wheels --index-url https://pypi.org/simple -r .work/tt-lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-wheels -r .work/tt-lock.txt
+          & $py -m pip --isolated --disable-pip-version-check check
+          git -C .work/tt-source rev-parse HEAD 'HEAD^{tree}' | Set-Content -Encoding utf8 .work/tt-evidence/source.txt
+      - name: Resolve separate build tool closure with locked runtime constraints
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $env:PIP_CONFIG_FILE = 'NUL'
+          & $py -c "from pathlib import Path; p=Path('.work/tt-lock.txt'); Path('.work/tt-runtime-constraints.txt').write_text(''.join(l.split(' --hash=')[0]+chr(10) for l in p.read_text().splitlines() if l and not l.startswith('#'))); Path('.work/tt-tools.in').write_text('pyinstaller==6.22.3'+chr(10))"
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --only-binary=:all: --dest .work/tt-tool-wheels --index-url https://pypi.org/simple -c .work/tt-runtime-constraints.txt -r .work/tt-tools.in
+          & $py preflight/TransToolsMSIX/record_wheelhouse.py .work/tt-tool-wheels .work/tt-tools.in .work/tt-tool-evidence
+          $env:PYTHONPATH = (Resolve-Path preflight/TransToolsFrozen).Path
+          & $py -c "from pathlib import Path; from inspect_freeze import lock_entries; a=lock_entries(Path('.work/tt-lock.txt')); b=lock_entries(Path('.work/tt-tool-evidence/requirements.lock.txt')); assert all(a[n]==b[n] for n in a.keys() & b.keys()), 'tool/runtime wheel mismatch'"
+          Remove-Item Env:PYTHONPATH
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-tool-wheels -r .work/tt-tool-evidence/requirements.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check check
+          & $py preflight/TransToolsFrozen/inspect_freeze.py environment .work/tt-lock.txt .work/tt-tool-evidence/requirements.lock.txt .work/tt-evidence/environment.json
+      - name: Run source diagnostic with synthetic data only
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $probe = (Resolve-Path preflight/TransToolsFrozen/probe.py).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'source-probe.json'
+          $env:PYTHONPATH = (Resolve-Path .work/tt-source/src).Path
+          Push-Location .work/empty-cwd
+          try { & $py $probe $report } finally { Pop-Location; Remove-Item Env:PYTHONPATH }
+      - name: Build diagnostic and actual Store entry onedir in ephemeral runner
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $src = (Resolve-Path .work/tt-source/src).Path
+          $site = (Resolve-Path .work/tt-env/Lib/site-packages).Path
+          $common = @('--noconfirm', '--clean', '--onedir', '--noupx',
+            '--paths', $src,
+            '--add-data', "${src}/data/contacts.json:data", '--add-data', "${src}/locales:locales",
+            '--hidden-import', 'sounddevice',
+            '--hidden-import', 'matplotlib.backends.backend_tkagg',
+            '--hidden-import', 'matplotlib.backends.backend_agg',
+            '--collect-all', 'librosa', '--collect-data', 'reportlab',
+            '--add-binary', "${site}/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll:_sounddevice_data/portaudio-binaries",
+            '--add-binary', "${site}/_soundfile_data/libsndfile_x64.dll:_soundfile_data")
+          foreach ($item in @(@{name='TransToolsProbe'; entry='preflight/TransToolsFrozen/probe.py'; mode='--console'}, @{name='TransTools'; entry='.work/tt-source/src/store_main.py'; mode='--windowed'})) {
+            & $py -m PyInstaller @common --distpath .work/tt-dist --workpath ".work/tt-build/$($item.name)" --specpath .work/tt-spec $item.mode --name $item.name (Resolve-Path $item.entry).Path
+            $dest = ".work/tt-dist/$($item.name)/images"
+            New-Item -ItemType Directory -Path $dest | Out-Null
+            Copy-Item .work/tt-source/images/TransTools_logo.png $dest
+            & $py preflight/TransToolsFrozen/inspect_freeze.py inventory ".work/tt-dist/$($item.name)" "$($item.name).exe" ".work/tt-evidence/$($item.name)-inventory.json"
+          }
+      - name: Run frozen probe from unrelated directory with no source on path
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-dist/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'frozen-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location }
+      - name: Retain allowlisted text only, not executables, wheels or profiles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-frozen-diagnostic-text
+          path: |
+            .work/tt-evidence/source.txt
+            .work/tt-evidence/environment.json
+            .work/tt-evidence/source-probe.json
+            .work/tt-evidence/frozen-probe.json
+            .work/tt-evidence/TransTools-inventory.json
+            .work/tt-evidence/TransToolsProbe-inventory.json
+            .work/tt-tool-evidence/requirements.lock.txt
+            .work/tt-tool-evidence/wheel-inventory.json
+          retention-days: 7
+          if-no-files-found: warn
