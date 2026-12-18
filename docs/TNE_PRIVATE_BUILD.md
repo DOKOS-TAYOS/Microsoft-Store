@@ -34,7 +34,9 @@ Publisher reports all three PE x64 (0x8664), file and product version 14.44.3521
 
 **Scoped recommendation for the actual candidate, not legal clearance:** the publisher has confirmed individual development and valid Community 2022 licensing; the official [2022 REDIST list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) and [C++ redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) authorize unmodified listed runtime files with the program subject to applicable license terms. The verified official matching REDIST source closes the technical origin/serviced-reference gap; still apply edition/accepted license conditions including downstream terms and non-preview restriction. The [lifecycle FAQ](https://learn.microsoft.com/en-us/lifecycle/faq/visual-c-faq) identifies 14.44.35211 / 17.14 through January 13, 2032, conditional on latest serviced releases; matching this catalog establishes the as-of 2026-12-17 reference, not indefinite security or support. The exact candidate carries app-local copies, so document maintainer monitoring before each submission and on security/servicing announcements, then review changed bytes, select new inventory, repackage and exercise native/installed acceptance if updates become necessary. No speculative CRT migration/rebuild. Keep r79/r87 Win32-vs-Desktop-Bridge interpretation as conditional, not a binding exemption. See [submission preparation](TNE_SUBMISSION_PREPARATION.md) for additional terms, scope and remaining decisions; do not assume MIT covers Microsoft runtime code or that certification proves rights.
 
-### Read-only redistribution and servicing follow-up (historical before r120 match)
+### Read-only redistribution and servicing follow-up
+
+Historical context before the r120 exact binary match; see the r120 record above for the current technical disposition.
 
 The comparison described as pending below is now completed as recorded in r120 above; retain earlier steps as provenance, not instructions to rerun.
 
