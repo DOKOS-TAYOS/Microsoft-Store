@@ -1,0 +1,10 @@
+{
+  "source_sha": "bf741382ab2c4202d33339acede164f1371d7e9f",
+  "source_tree": "3d07e532fb1b644efd50df9c8ee9725e61236b06",
+  "upstream_version": "0.2.2",
+  "runtime_evidence_source_sha": "ad5ccb3e0bac2692bb452bffe64a4151a1b734bf",
+  "runtime_requirements_git_blob": "320776a103980d29672d0dd3c8d113724804eb96",
+  "pyproject_git_blob": "95ac838a5482b19d1e181040efa8f0d4218ea076",
+  "runtime_lock_sha256": "2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c",
+  "scope": "reviewed source freeze for subsequent private Windows preflight; no frozen candidate or MSIX selected"
+}
