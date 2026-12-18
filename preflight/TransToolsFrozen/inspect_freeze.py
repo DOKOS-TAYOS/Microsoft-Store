@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import stat
 import struct
+import subprocess
 from importlib.metadata import distributions
 
 
@@ -49,6 +50,25 @@ def check_tools(runtime, tools, output):
         raise ValueError("Installed runtime/tool versions differ from exact locks")
     output.write_text(json.dumps({"installed": actual, "runtime_count": len(entries),
                                  "tool_count": len(tool_entries)}, indent=2) + "\n", encoding="utf-8")
+
+
+def prepare_resources(root):
+    # Checkout can apply CRLF conversion on Windows. The diagnostic and freeze
+    # consume the exact selected Git blob bytes instead. Reject other changes.
+    from probe import RESOURCE_BLOBS, resource_blob
+    paths = ("src/data/contacts.json", "src/locales/en.json", "src/locales/es.json",
+             "images/TransTools_logo.png")
+    for rel in paths:
+        path = root / rel
+        blob = subprocess.check_output(["git", "-C", str(root), "show", f"HEAD:{rel}"])
+        current = path.read_bytes()
+        if current != blob and (path.suffix != ".json" or current.replace(b"\r\n", b"\n") != blob):
+            raise ValueError(f"Unexpected checkout difference: {rel}")
+        if current != blob:
+            path.write_bytes(blob)
+            print(f"Restored exact Git blob line endings: {rel}")
+        if resource_blob(path) != RESOURCE_BLOBS[path.name]:
+            raise ValueError(f"Unexpected Git blob: {rel}")
 
 
 def machine(path):
@@ -102,8 +122,12 @@ if __name__ == "__main__":
     payload.add_argument("root", type=Path)
     payload.add_argument("entry")
     payload.add_argument("output", type=Path)
+    resources = sub.add_parser("prepare-resources")
+    resources.add_argument("root", type=Path)
     args = parser.parse_args()
     if args.command == "environment":
         check_tools(args.runtime, args.tools, args.output)
-    else:
+    elif args.command == "inventory":
         inventory(args.root, args.entry, args.output)
+    else:
+        prepare_resources(args.root)

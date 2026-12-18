@@ -51,6 +51,7 @@ jobs:
               (Get-FileHash .work/tt-lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c') {
             throw 'Unexpected runtime requirements or lock bytes.'
           }
+          python preflight/TransToolsFrozen/inspect_freeze.py prepare-resources .work/tt-source
           python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
           New-Item -ItemType Directory -Path .work/tt-wheels, .work/tt-tool-wheels, .work/tt-evidence, .work/empty-cwd | Out-Null
           python -m venv .work/tt-env
@@ -60,21 +61,27 @@ jobs:
           & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-wheels -r .work/tt-lock.txt
           & $py -m pip --isolated --disable-pip-version-check check
           git -C .work/tt-source rev-parse HEAD 'HEAD^{tree}' | Set-Content -Encoding utf8 .work/tt-evidence/source.txt
-      - name: Resolve separate build tool closure with locked runtime constraints
+      - name: Reacquire separate exact build tool closure
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
           $env:PIP_CONFIG_FILE = 'NUL'
-          & $py -c "from pathlib import Path; p=Path('.work/tt-lock.txt'); Path('.work/tt-runtime-constraints.txt').write_text(''.join(l.split(' --hash=')[0]+chr(10) for l in p.read_text().splitlines() if l and not l.startswith('#'))); Path('.work/tt-tools.in').write_text('pyinstaller==6.22.3'+chr(10))"
-          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --only-binary=:all: --dest .work/tt-tool-wheels --index-url https://pypi.org/simple -c .work/tt-runtime-constraints.txt -r .work/tt-tools.in
-          & $py preflight/TransToolsMSIX/record_wheelhouse.py .work/tt-tool-wheels .work/tt-tools.in .work/tt-tool-evidence
+          & $py -c "import pathlib,subprocess; pathlib.Path('.work/tt-tools.lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt'])); pathlib.Path('.work/tt-tools.in').write_bytes(b'pyinstaller==6.22.3'+bytes([13,10]))"
+          if ((Get-FileHash .work/tt-tools.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') {
+            throw 'Unexpected build tool lock bytes.'
+          }
           $env:PYTHONPATH = (Resolve-Path preflight/TransToolsFrozen).Path
-          & $py -c "from pathlib import Path; from inspect_freeze import lock_entries; a=lock_entries(Path('.work/tt-lock.txt')); b=lock_entries(Path('.work/tt-tool-evidence/requirements.lock.txt')); assert all(a[n]==b[n] for n in a.keys() & b.keys()), 'tool/runtime wheel mismatch'"
+          & $py -c "from pathlib import Path; from inspect_freeze import lock_entries; a=lock_entries(Path('.work/tt-lock.txt')); b=lock_entries(Path('.work/tt-tools.lock.txt')); assert all(a[n]==b[n] for n in a.keys() & b.keys()), 'tool/runtime wheel mismatch'"
           Remove-Item Env:PYTHONPATH
-          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-tool-wheels -r .work/tt-tool-evidence/requirements.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-tool-wheels --index-url https://pypi.org/simple -r .work/tt-tools.lock.txt
+          & $py preflight/TransToolsMSIX/record_wheelhouse.py .work/tt-tool-wheels .work/tt-tools.in .work/tt-tool-evidence
+          if ((Get-FileHash .work/tt-tool-evidence/requirements.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') {
+            throw 'Reacquired tool wheels did not reproduce exact lock.'
+          }
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-tool-wheels -r .work/tt-tools.lock.txt
           & $py -m pip --isolated --disable-pip-version-check check
-          & $py preflight/TransToolsFrozen/inspect_freeze.py environment .work/tt-lock.txt .work/tt-tool-evidence/requirements.lock.txt .work/tt-evidence/environment.json
+          & $py preflight/TransToolsFrozen/inspect_freeze.py environment .work/tt-lock.txt .work/tt-tools.lock.txt .work/tt-evidence/environment.json
       - name: Run source diagnostic with synthetic data only
         run: |
           $ErrorActionPreference = 'Stop'
