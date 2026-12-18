@@ -1,5 +1,5 @@
-# Synthetic tests only: no app checkout, dependency resolution, freeze, package or artifact upload.
-name: TransTools wheel inventory preflight
+# Synthetic checks and, only with a reviewed source pin, text-only runtime evidence.
+name: TransTools wheel and runtime preflight
 
 on:
   pull_request:
@@ -7,6 +7,9 @@ on:
     paths:
       - 'preflight/TransToolsMSIX/record_wheelhouse.py'
       - 'preflight/TransToolsMSIX/test_record_wheelhouse.py'
+      - 'preflight/TransToolsMSIX/validate_runtime_inputs.py'
+      - 'preflight/TransToolsMSIX/test_validate_runtime_inputs.py'
+      - 'preflight/TransToolsMSIX/runtime_pin.json'
       - '.github/workflows/tt-wheel-inventory-preflight.yml'
 
 permissions:
@@ -20,6 +23,10 @@ jobs:
   wheel-inventory:
     runs-on: windows-2025
     timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.pin.outputs.ready }}
+      source_sha: ${{ steps.pin.outputs.source_sha }}
+      source_tree: ${{ steps.pin.outputs.source_tree }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,3 +37,116 @@ jobs:
           architecture: x64
       - name: Validate synthetic wheels without installing them
         run: python -m unittest discover -s preflight/TransToolsMSIX -p 'test_*.py' -v
+      - name: Read explicit reviewed source pin (optional)
+        id: pin
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $path = 'preflight/TransToolsMSIX/runtime_pin.json'
+          if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            'ready=false' >> $env:GITHUB_OUTPUT
+            'No reviewed runtime source pin yet; skip all resolution.'
+            exit 0
+          }
+          $pin = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+          if ($pin.source_sha -cnotmatch '^[0-9a-f]{40}$' -or $pin.source_tree -cnotmatch '^[0-9a-f]{40}$') {
+            throw 'Invalid source commit/tree pin.'
+          }
+          'ready=true' >> $env:GITHUB_OUTPUT
+          "source_sha=$($pin.source_sha)" >> $env:GITHUB_OUTPUT
+          "source_tree=$($pin.source_tree)" >> $env:GITHUB_OUTPUT
+
+  runtime:
+    needs: wheel-inventory
+    if: needs.wheel-inventory.outputs.ready == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      EXPECTED_SOURCE: ${{ needs.wheel-inventory.outputs.source_sha }}
+      EXPECTED_TREE: ${{ needs.wheel-inventory.outputs.source_tree }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/TransTools
+          ref: ${{ needs.wheel-inventory.outputs.source_sha }}
+          path: .work/tt-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Verify source and resolve production runtime only
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $root = (Resolve-Path .work/tt-source).Path
+          if ((git -C $root rev-parse HEAD) -cne $env:EXPECTED_SOURCE -or
+              (git -C $root rev-parse 'HEAD^{tree}') -cne $env:EXPECTED_TREE -or
+              (git -C $root status --porcelain --untracked-files=all)) {
+            throw 'Unexpected source commit, tree or dirty checkout.'
+          }
+          python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
+          python preflight/TransToolsMSIX/validate_runtime_inputs.py $root
+          python -m venv .work/tt-runtime-venv
+          $py = (Resolve-Path .work/tt-runtime-venv/Scripts/python.exe).Path
+          $req = Join-Path $root 'requirements.txt'
+          # Ignore local pip user configuration and explicitly choose reviewed public index.
+          $env:PIP_CONFIG_FILE = 'NUL'
+          New-Item -ItemType Directory -Path .work/tt-wheels | Out-Null
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --only-binary=:all: --dest .work/tt-wheels --index-url https://pypi.org/simple -r $req
+          & $py preflight/TransToolsMSIX/record_wheelhouse.py .work/tt-wheels $req .work/tt-runtime-evidence
+          Copy-Item preflight/TransToolsMSIX/runtime_pin.json .work/tt-runtime-evidence/source-pin.json
+          # Exact offline hash installation. No source package, app launch, or dev extra.
+          & $py -m pip --isolated --disable-pip-version-check list --format=json | Set-Content -Encoding utf8 .work/tt-runtime-evidence/bootstrap-installed.json
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --find-links .work/tt-wheels --only-binary=:all: --require-hashes -r .work/tt-runtime-evidence/requirements.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check check | Set-Content -Encoding utf8 .work/tt-runtime-evidence/pip-check.txt
+          & $py -m pip --isolated --disable-pip-version-check list --format=json | Set-Content -Encoding utf8 .work/tt-runtime-evidence/installed.json
+          $inventory = Get-Content .work/tt-runtime-evidence/wheel-inventory.json -Raw | ConvertFrom-Json
+          $before = @{}
+          Get-Content .work/tt-runtime-evidence/bootstrap-installed.json -Raw | ConvertFrom-Json | ForEach-Object {
+            $before[($_.name.ToLowerInvariant() -replace '[-_.]+','-')] = $_.version
+          }
+          $actual = @{}
+          Get-Content .work/tt-runtime-evidence/installed.json -Raw | ConvertFrom-Json | ForEach-Object {
+            $actual[($_.name.ToLowerInvariant() -replace '[-_.]+','-')] = $_.version
+          }
+          $locked = @{}
+          foreach ($wheel in $inventory.wheels) {
+            $locked[$wheel.name] = $wheel.version
+            if ($actual[$wheel.name] -cne $wheel.version) { throw "Installed version mismatch: $($wheel.name)" }
+          }
+          foreach ($name in $actual.Keys) {
+            if (-not $locked.ContainsKey($name) -and $before[$name] -cne $actual[$name]) {
+              throw "Unexpected non-lock distribution: $name"
+            }
+          }
+          $environment = [ordered]@{
+            source_sha = $env:EXPECTED_SOURCE
+            source_tree = $env:EXPECTED_TREE
+            python = (& $py --version)
+            pip = ((& $py -m pip --version) -replace ' from .+$','')
+            os_version = [System.Environment]::OSVersion.Version.ToString()
+            pyproject_sha256 = (Get-FileHash -LiteralPath (Join-Path $root 'pyproject.toml') -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $environment | ConvertTo-Json | Set-Content -Encoding utf8 .work/tt-runtime-evidence/environment.json
+          "Recorded and verified $($inventory.wheels.Count) runtime wheels; evidence only."
+      - name: Retain text-only evidence (no wheels or binaries)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-runtime-text-evidence
+          path: |
+            .work/tt-runtime-evidence/requirements.lock.txt
+            .work/tt-runtime-evidence/wheel-inventory.json
+            .work/tt-runtime-evidence/source-pin.json
+            .work/tt-runtime-evidence/bootstrap-installed.json
+            .work/tt-runtime-evidence/installed.json
+            .work/tt-runtime-evidence/pip-check.txt
+            .work/tt-runtime-evidence/environment.json
+          retention-days: 7
+          if-no-files-found: error
