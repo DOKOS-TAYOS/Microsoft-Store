@@ -1,0 +1,69 @@
+# Reacquire exact hash-locked wheels after the ephemeral runner expires; no solve/install/freeze.
+name: TransTools locked wheel audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
+      - 'preflight/TransToolsMSIX/inspect_locked_wheels.py'
+      - 'preflight/TransToolsMSIX/test_inspect_locked_wheels.py'
+      - '.github/workflows/tt-locked-wheel-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-locked-wheel-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-wheel-audit:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/TransTools
+          ref: ad5ccb3e0bac2692bb452bffe64a4151a1b734bf
+          path: .work/tt-runtime-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate passive inspection and exact reviewed inputs
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m unittest discover -s preflight/TransToolsMSIX -p 'test_*.py' -v
+          if ((git -C .work/tt-runtime-source rev-parse HEAD) -cne 'ad5ccb3e0bac2692bb452bffe64a4151a1b734bf' -or
+              (git -C .work/tt-runtime-source rev-parse 'HEAD^{tree}') -cne '9bfca2ebfc8e561fa173ca171211642da7997cad') {
+            throw 'Unexpected runtime evidence source.'
+          }
+          $req = '.work/tt-runtime-source/requirements.txt'
+          # Use exact Git blob bytes, independent of Windows checkout line endings.
+          python -c "import pathlib,subprocess; pathlib.Path('.work/tt-lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt']))"
+          $lock = '.work/tt-lock.txt'
+          if ((Get-FileHash $req -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'feca42f4398ad9a628cafe38e8e7c73c996947d88938e6508c71b46ec67e889f' -or
+              (Get-FileHash $lock -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c') {
+            throw 'Unexpected retained requirements or lock bytes.'
+          }
+          python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
+          $env:PIP_CONFIG_FILE = 'NUL'
+          New-Item -ItemType Directory -Path .work/tt-locked-wheels, .work/tt-locked-evidence | Out-Null
+          python -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-locked-wheels --index-url https://pypi.org/simple -r $lock
+          python preflight/TransToolsMSIX/inspect_locked_wheels.py .work/tt-locked-wheels $req $lock .work/tt-locked-evidence/locked-wheel-audit.json
+      - name: Retain text-only notice and native inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-locked-wheel-audit-text
+          path: .work/tt-locked-evidence/locked-wheel-audit.json
+          retention-days: 7
+          if-no-files-found: error
