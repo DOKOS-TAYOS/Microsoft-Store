@@ -61,6 +61,8 @@ jobs:
           & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-wheels -r .work/tt-lock.txt
           & $py -m pip --isolated --disable-pip-version-check check
           git -C .work/tt-source rev-parse HEAD 'HEAD^{tree}' | Set-Content -Encoding utf8 .work/tt-evidence/source.txt
+      - name: Test Store PortAudio selection with synthetic imports
+        run: python -m unittest discover -s preflight/TransToolsFrozen -p 'test_*.py'
       - name: Reacquire separate exact build tool closure
         run: |
           $ErrorActionPreference = 'Stop'
@@ -101,8 +103,9 @@ jobs:
           $site = (Resolve-Path .work/tt-env/Lib/site-packages).Path
           $common = @('--noconfirm', '--clean', '--onedir', '--noupx',
             '--paths', $src,
+            '--runtime-hook', 'preflight/TransToolsFrozen/store_portaudio_hook.py',
             '--add-data', "${src}/data/contacts.json:data", '--add-data', "${src}/locales:locales",
-            '--hidden-import', 'sounddevice',
+            '--hidden-import', 'sounddevice', '--hidden-import', 'store_portaudio',
             '--hidden-import', 'matplotlib.backends.backend_tkagg',
             '--hidden-import', 'matplotlib.backends.backend_agg',
             '--collect-all', 'librosa', '--collect-data', 'reportlab',
@@ -113,6 +116,7 @@ jobs:
             $dest = ".work/tt-dist/$($item.name)/images"
             New-Item -ItemType Directory -Path $dest | Out-Null
             Copy-Item .work/tt-source/images/TransTools_logo.png $dest
+            & $py preflight/TransToolsFrozen/inspect_freeze.py prune-portaudio ".work/tt-dist/$($item.name)" ".work/tt-evidence/$($item.name)-portaudio.json"
             & $py preflight/TransToolsFrozen/inspect_freeze.py inventory ".work/tt-dist/$($item.name)" "$($item.name).exe" ".work/tt-evidence/$($item.name)-inventory.json"
           }
       - name: Run frozen probe from unrelated directory with no source on path
@@ -136,6 +140,8 @@ jobs:
             .work/tt-evidence/frozen-probe.json
             .work/tt-evidence/TransTools-inventory.json
             .work/tt-evidence/TransToolsProbe-inventory.json
+            .work/tt-evidence/TransTools-portaudio.json
+            .work/tt-evidence/TransToolsProbe-portaudio.json
             .work/tt-tool-evidence/requirements.lock.txt
             .work/tt-tool-evidence/wheel-inventory.json
           retention-days: 7

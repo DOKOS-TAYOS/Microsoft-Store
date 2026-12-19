@@ -28,6 +28,14 @@ RESOURCE_BLOBS = {
 }
 PORTAUDIO = "libportaudio64bit.dll"
 PORTAUDIO_SHA = "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+PORTAUDIO_VARIANTS = (
+    "libportaudio32bit-asio.dll",
+    "libportaudio32bit.dll",
+    "libportaudio64bit-asio.dll",
+    PORTAUDIO,
+    "libportaudioarm64-asio.dll",
+    "libportaudioarm64.dll",
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -61,7 +69,9 @@ def smoke(root: Path) -> dict:
     os.environ["LOCALAPPDATA"] = str(root)
     os.environ["MPLCONFIGDIR"] = str(root / "matplotlib-cache")
     os.environ["NUMBA_CACHE_DIR"] = str(root / "numba-cache")
-    os.environ.pop("SD_ENABLE_ASIO", None)
+    from store_portaudio import bundled_portaudio_path, install_store_portaudio
+
+    install_store_portaudio()
     import tkinter as tk
     import numpy as np
     from PIL import Image
@@ -92,10 +102,14 @@ def smoke(root: Path) -> dict:
     sounddevice = _load_sounddevice()  # import/PortAudio initialization only; never call rec() or open a stream
     portaudio = loaded_module_path(PORTAUDIO)
     require(portaudio is not None, "Missing PortAudio module")
+    bundled_portaudio = bundled_portaudio_path()
+    require(portaudio.resolve() == bundled_portaudio, "Loaded PortAudio path is not the bundled wheel member")
+    require(Path(sounddevice._libname).resolve() == bundled_portaudio,
+            "sounddevice selected a different PortAudio path")
     require(hashlib.sha256(portaudio.read_bytes()).hexdigest() == PORTAUDIO_SHA,
             "Unexpected PortAudio bytes: do not infer native provenance from import success")
-    require(loaded_module_path("libportaudio64bit-asio.dll", optional=True) is None,
-            "ASIO library unexpectedly loaded")
+    loaded_portaudio = [name for name in PORTAUDIO_VARIANTS if loaded_module_path(name, optional=True) is not None]
+    require(loaded_portaudio == [PORTAUDIO], f"Unexpected loaded PortAudio modules: {loaded_portaudio}")
     print("Exact x64 non-ASIO PortAudio imported; no microphone opened", flush=True)
 
     t = np.arange(44100 * 2, dtype=np.float64) / 44100
@@ -171,7 +185,9 @@ def smoke(root: Path) -> dict:
     print("Native DPAPI, protected recording, reopen and CSV/XLSX/PDF/PNG checked", flush=True)
     return {"mode": "frozen-diagnostic" if getattr(sys, "frozen", False) else "source-diagnostic",
             "resource_git_blobs": RESOURCE_BLOBS, "tcl_version": tcl_version,
-            "portaudio_sha256": PORTAUDIO_SHA, "microphone_opened": False,
+            "portaudio_name": PORTAUDIO, "portaudio_path": str(portaudio.resolve()),
+            "portaudio_sha256": PORTAUDIO_SHA, "loaded_portaudio_modules": loaded_portaudio,
+            "microphone_opened": False,
             "synthetic_pitch_hz": float(analysis.pitch_mean_hz), "synthetic_rms": float(analysis.energy_rms),
             "exports": formats, "dpapi_same_user_reopen": True, "installed_app": False}
 
