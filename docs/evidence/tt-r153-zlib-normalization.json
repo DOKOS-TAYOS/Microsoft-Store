@@ -1,0 +1,99 @@
+{
+  "installed": {
+    "label": "CPython 3.12.10 x64 DLLs/zlib1.dll",
+    "bytes": 148336,
+    "sha256": "a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f",
+    "pe": {
+      "machine": "x64",
+      "file_version": null,
+      "pe_checksum_field_offset": 216,
+      "security_directory_entry_offset": 296,
+      "certificate_table_file_offset": 134144,
+      "certificate_table_size": 14192,
+      "certificate_table_ends_at_eof": true,
+      "normalized_size": 134144,
+      "normalized_sha256": "cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983"
+    },
+    "matches_r152_expected_raw_size": true,
+    "matches_r152_expected_raw_sha256": true,
+    "matches_expected_normalized_sha256": true,
+    "authenticode": {
+      "status": "Valid",
+      "signer": "Python Software Foundation",
+      "checked_read_only": true
+    }
+  },
+  "references": [
+    {
+      "repository": "python/cpython-bin-deps",
+      "commit": "c807be2b19bafc06767b2ed8afec4d5f9a9553b2",
+      "path": "amd64/bin/zlib1.dll",
+      "bytes": 146208,
+      "sha256": "1dd27f0411ebb31bd148a61589cee254410915f1e6c37aa3ffa52fac71a5426c",
+      "git_blob_sha1": "2532af11931676e2fb0950a7308ba89bed9bc514",
+      "pe": {
+        "machine": "x64",
+        "file_version": null,
+        "pe_checksum_field_offset": 216,
+        "security_directory_entry_offset": 296,
+        "certificate_table_file_offset": 134144,
+        "certificate_table_size": 12064,
+        "certificate_table_ends_at_eof": true,
+        "normalized_size": 134144,
+        "normalized_sha256": "cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983"
+      },
+      "normalized_matches_installed": true
+    },
+    {
+      "repository": "python/cpython-source-deps",
+      "commit": "275286594fd3e162af29e8c0ba4e365d3d1f7775",
+      "path": "compat/zlib/win64/zlib1.dll",
+      "bytes": 134144,
+      "sha256": "7d612a16d04513c4764235a6c7c702485509f6ba244fdd6ef1fc98908c61832c",
+      "git_blob_sha1": "06eead446dcf569e5f937358e75dd8a2560b71e0",
+      "pe": {
+        "machine": "x64",
+        "file_version": null,
+        "pe_checksum_field_offset": 216,
+        "security_directory_entry_offset": 296,
+        "certificate_table_file_offset": 0,
+        "certificate_table_size": 0,
+        "certificate_table_ends_at_eof": true,
+        "normalized_size": 134144,
+        "normalized_sha256": "cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983"
+      },
+      "normalized_matches_installed": true
+    }
+  ],
+  "license_notice": {
+    "path": "licenses/runtime/cpython-3.12.10/zlib/LICENSE.txt",
+    "git_blob_sha1": "ab8ee6f71428c3e4646b12b64ad387cde33462e5",
+    "expected_git_blob_sha1": "ab8ee6f71428c3e4646b12b64ad387cde33462e5",
+    "matches_expected_git_blob_sha1": true
+  },
+  "all_normalized_hashes_match": true,
+  "r152_frozen_payload_match": {
+    "path": "_internal/zlib1.dll",
+    "bytes": 148336,
+    "sha256": "a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f",
+    "machine": "x64",
+    "matches_installed_raw_file": true
+  },
+  "normalization_method": {
+    "checksum_field_offset": 216,
+    "security_directory_entry_offset": 296,
+    "certificate_table": "If present, excluded only when it ends exactly at EOF.",
+    "working_copy": "Each original byte sequence was read-only; normalization used a separate in-memory bytearray.",
+    "expected_normalized_sha256": "cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983"
+  },
+  "notice_applicability": {
+    "source_release": "zlib 1.3.1",
+    "notice_is_exact_source_blob": true,
+    "conditions": [
+      "Do not misrepresent zlib origin.",
+      "Mark altered source versions as altered.",
+      "Retain the notice unmodified."
+    ],
+    "conclusion": "The retained zlib notice applies to this CPython-matching DLL; this is component-specific and does not clear other payload licenses."
+  }
+}
