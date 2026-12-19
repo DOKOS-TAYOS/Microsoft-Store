@@ -1,4 +1,20 @@
-# TransTools Windows native provenance and dependency review (r151)
+# TransTools Windows native provenance and dependency review (r152)
+
+## r152: corrected archive and Numba backend validation
+
+### Change under review
+
+The draft PR adds the exact Store hook directory as a second explicit PyInstaller search path in the shared argument list, used by both the Probe and TransTools builds. The corrected workflow runs pyi-archive_viewer recursively on the actual TransTools.exe, requires exact archive entries for store_portaudio and store_portaudio_hook, and retains the listing as text. It also compares every relative path, byte size, SHA-256 and PE machine in the pruned TransTools inventory against the preserved r147 inventory JSON from the existing text artifact (run 50420719103, artifact 17281542121). The comparison output records added, removed and changed paths. It does not compare the Probe executable as a substitute for the application executable.
+
+The synthetic source/frozen probe records whether Numba initialized a parallel threading layer during TransTools audio analysis. It uses synthetic audio and its existing disposable temporary application-data root; it does not read an existing user profile or open a microphone. The workflow retains only text evidence. No lock, source application, DLL, local runtime, UCRT, VCOMP140 or VCRUNTIME was changed.
+
+### TBB dependency assessment
+
+The previous warning came from static packaging analysis of Numba's tbbpool extension, not proof that the application loads it. The exact locked Numba 0.68.1 code only calls _check_tbb_version_compatible and loads tbbpool when its parallel threading backend is selected. If the default parallel backend is requested, Numba tries its backend priority (TBB, OpenMP, then workqueue); TBB absence can fall through to the next usable backend. TransTools does not set NUMBA_THREADING_LAYER or call Numba parallel APIs. Its pinned audio analyzer calls librosa resample, pyin and feature RMS. In the corresponding locked Librosa paths, Numba-decorated routines use ordinary jit/njit with no parallel=True or prange. No current feature path justifies adding the TBB package or a tbb12.dll dependency to the locks. The synthetic runtime probe records whether that audio path initializes any Numba parallel layer; read its result from this PR's Windows workflow artifact before treating the finding as runtime-verified. A future feature that explicitly requests Numba parallel execution would require its own backend decision and validation.
+
+### Validation gate
+
+Exactly one Windows workflow run on the draft PR is the planned validation. Its recorded outcome must establish that both PyInstaller entries can import the selector, that the actual TransTools.exe embeds the selector module and hook, that the frozen probe loads only the expected x64 non-ASIO PortAudio DLL, and that the full inventory comparison has been retained. Do not treat the r151 invalid freeze as this result. The r147 inventory remains the reference; this is a structural payload comparison, not a provenance review. Windows build 19041, native DLL normalization, real microphone, installation and MSIX remain outside scope.
 
 ## r151: static native dependency diagnostic
 

@@ -118,6 +118,10 @@ def smoke(root: Path) -> dict:
     require(math.isfinite(analysis.pitch_mean_hz) and abs(analysis.pitch_mean_hz - 220) <= 8,
             "Synthetic pitch outside tolerance")
     require(math.isfinite(analysis.energy_rms) and analysis.energy_rms > 0, "Invalid synthetic RMS")
+    from numba.np.ufunc import parallel as numba_parallel
+    numba_threading_backend = (
+        numba_parallel.threading_layer() if numba_parallel._is_initialized else None
+    )
     wav = _encode_wav(samples, 44100)
     with wave.open(BytesIO(wav), "rb") as reader:
         require((reader.getnchannels(), reader.getsampwidth(), reader.getframerate(), reader.getnframes())
@@ -188,6 +192,8 @@ def smoke(root: Path) -> dict:
             "portaudio_name": PORTAUDIO, "portaudio_path": str(portaudio.resolve()),
             "portaudio_sha256": PORTAUDIO_SHA, "loaded_portaudio_modules": loaded_portaudio,
             "microphone_opened": False,
+            "numba_parallel_backend_initialized": numba_parallel._is_initialized,
+            "numba_threading_backend": numba_threading_backend,
             "synthetic_pitch_hz": float(analysis.pitch_mean_hz), "synthetic_rms": float(analysis.energy_rms),
             "exports": formats, "dpapi_same_user_reopen": True, "installed_app": False}
 
