@@ -41,7 +41,9 @@ class StorePortAudioSelectionTests(unittest.TestCase):
             "from ctypes.util import find_library as _find_library\n"
             "_libname = _find_library('portaudio')\n"
             "_asio_was_present = 'SD_ENABLE_ASIO' in os.environ\n"
-            "_external_lookup = _find_library('external-probe')\n"
+            "_external_lookup = _find_library(r'bin\\libportaudio-2.dll')\n"
+            "_other_portaudio_lookup = _find_library('lib/libportaudio.dylib')\n"
+            "_unrelated_lookup = _find_library('unrelated-probe')\n"
         )
         (root / "sounddevice.py").write_text(source, encoding="utf-8")
         sys.path.insert(0, str(root))
@@ -64,7 +66,9 @@ class StorePortAudioSelectionTests(unittest.TestCase):
             store_portaudio.install_store_portaudio()
             module = importlib.import_module("sounddevice")
             self.assertIs(ctypes.util.find_library, external_lookup)
-            self.assertEqual(external_lookup.call_count, 0)
+            external_lookup.assert_called_once_with("unrelated-probe")
+            self.assertIsNone(module._other_portaudio_lookup)
+            self.assertEqual(module._unrelated_lookup, "C:/external/portaudio.dll")
         self.assertIs(ctypes.util.find_library, original_finder)
         self.assertIsNotNone(original_finder)
         if asio_enabled:
@@ -90,6 +94,69 @@ class StorePortAudioSelectionTests(unittest.TestCase):
         self.assertEqual(selected.parent.name, "portaudio-binaries")
         self.assertTrue(asio_was_present)
         self.assertIsNone(external_lookup)
+
+    def test_failed_import_retry_cannot_bypass_store_selector(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package_root = root / "_sounddevice_data"
+            library = (
+                package_root / "portaudio-binaries" / store_portaudio.PORTAUDIO_NAME
+            )
+            library.parent.mkdir(parents=True)
+            library.write_bytes(b"reviewed DLL fixture")
+            package = types.ModuleType("_sounddevice_data")
+            package.__path__ = [str(package_root)]  # type: ignore[attr-defined]
+            source = root / "sounddevice.py"
+            source.write_text(
+                "from ctypes.util import find_library as _find_library\n"
+                "from pathlib import Path\n"
+                "_libname = _find_library('portaudio')\n"
+                "if not Path(__file__).with_suffix('.ready').is_file():\n"
+                "    raise ImportError('synthetic first load failure')\n"
+                "if not Path(__file__).with_suffix('.valid').is_file():\n"
+                "    _libname = 'C:/unexpected/portaudio.dll'\n",
+                encoding="utf-8",
+            )
+            old_module = sys.modules.pop("sounddevice", None)
+            self.addCleanup(self._restore_module, "sounddevice", old_module)
+            old_package = sys.modules.get("_sounddevice_data")
+            sys.modules["_sounddevice_data"] = package
+            self.addCleanup(self._restore_module, "_sounddevice_data", old_package)
+            sys.path.insert(0, str(root))
+            self.addCleanup(self._remove_path, str(root))
+            external_lookup = Mock(return_value="C:/external/portaudio.dll")
+            with (
+                patch.object(
+                    store_portaudio,
+                    "PORTAUDIO_SHA256",
+                    hashlib.sha256(library.read_bytes()).hexdigest(),
+                ),
+                patch.object(ctypes.util, "find_library", external_lookup),
+            ):
+                store_portaudio.install_store_portaudio()
+                try:
+                    with self.assertRaisesRegex(
+                        ImportError, "synthetic first load failure"
+                    ):
+                        importlib.import_module("sounddevice")
+                    self.assertIs(ctypes.util.find_library, external_lookup)
+                    source.with_suffix(".ready").touch()
+                    with self.assertRaisesRegex(
+                        ImportError, "did not select the reviewed bundled PortAudio DLL"
+                    ):
+                        importlib.import_module("sounddevice")
+                    self.assertIs(ctypes.util.find_library, external_lookup)
+                    source.with_suffix(".valid").touch()
+                    imported = importlib.import_module("sounddevice")
+                    self.assertEqual(
+                        Path(imported._libname).resolve(), library.resolve()
+                    )
+                    self.assertEqual(external_lookup.call_count, 0)
+                    self.assertIs(ctypes.util.find_library, external_lookup)
+                finally:
+                    for finder in tuple(sys.meta_path):
+                        if isinstance(finder, store_portaudio._SoundDeviceFinder):
+                            finder.remove()
 
     def test_rejects_sounddevice_imported_before_store_selector(self) -> None:
         previous = sys.modules.get("sounddevice")

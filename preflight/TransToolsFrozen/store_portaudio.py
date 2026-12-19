@@ -71,20 +71,26 @@ class _SoundDeviceLoader(Loader):
         def find_library(name: str) -> str | None:
             # sounddevice tries this portable name before its SD_ENABLE_ASIO fallback.
             # Returning the absolute wheel path avoids both external lookup and ASIO selection.
-            return str(self._library) if name == "portaudio" else None
+            if name == "portaudio":
+                return str(self._library)
+            if name in (r"bin\libportaudio-2.dll", "lib/libportaudio.dylib"):
+                return None
+            return original_find_library(name)
 
         ctypes.util.find_library = find_library
         try:
             self._loader.exec_module(module)
         finally:
             ctypes.util.find_library = original_find_library
-            self._finder.remove()
 
         selected = getattr(module, "_libname", None)
         if not isinstance(selected, str) or Path(selected).resolve() != self._library:
             raise ImportError(
                 "sounddevice did not select the reviewed bundled PortAudio DLL"
             )
+        # A failed import can be retried by the recording worker. Keep the
+        # selector installed until a verified import completes successfully.
+        self._finder.remove()
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._loader, name)
