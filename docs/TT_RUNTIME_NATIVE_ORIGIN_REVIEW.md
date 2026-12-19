@@ -1,4 +1,28 @@
-# TransTools Windows native provenance and dependency review (r152)
+# TransTools Windows native provenance and dependency review (r153)
+
+## r153: zlib1.dll provenance and notice applicability
+
+### Read-only comparison
+
+The installed CPython 3.12.10 x64 DLL at DLLs/zlib1.dll is 148,336 bytes, raw SHA-256 a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f, x64, with a valid Python Software Foundation Authenticode signature. These exact raw size/hash/architecture values also occur for r152 _internal/zlib1.dll.
+
+I fetched both requested committed references directly by immutable commit and path into memory, alongside a read-only byte read of the installed file. Each is a valid x64 PE. For each in-memory copy, I zeroed the PE checksum field (file offset 216) and the 8-byte security-directory entry (offset 296); where a certificate table existed at EOF, I excluded that tail. The original source bytes were not written or altered.
+
+| File | Raw bytes / SHA-256 | Certificate tail | Normalized bytes / SHA-256 |
+| --- | --- | --- | --- |
+| Installed CPython DLL; also the r152 frozen DLL | 148,336 / a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f | Offset 134,144; 14,192 bytes | 134,144 / cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983 |
+| [cpython-bin-deps c807be2b19bafc06767b2ed8afec4d5f9a9553b2, amd64/bin/zlib1.dll](https://github.com/python/cpython-bin-deps/blob/c807be2b19bafc06767b2ed8afec4d5f9a9553b2/amd64/bin/zlib1.dll) | 146,208 / 1dd27f0411ebb31bd148a61589cee254410915f1e6c37aa3ffa52fac71a5426c | Offset 134,144; 12,064 bytes | 134,144 / cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983 |
+| [cpython-source-deps 275286594fd3e162af29e8c0ba4e365d3d1f7775, compat/zlib/win64/zlib1.dll](https://github.com/python/cpython-source-deps/blob/275286594fd3e162af29e8c0ba4e365d3d1f7775/compat/zlib/win64/zlib1.dll) | 134,144 / 7d612a16d04513c4764235a6c7c702485509f6ba244fdd6ef1fc98908c61832c | No certificate table | 134,144 / cfcb1f162ce4cde9f7ff5381c6056af303207992d3aa305ade228be52f206983 |
+
+All three normalized digests equal the expected value. The r152 payload is also an exact raw match to the installed CPython DLL, not merely a normalized match. The binary-deps and source-deps raw files differ in signature metadata; that is why their raw SHA-256/lengths differ.
+
+The complete machine-readable record, including reference Git blob IDs, PE offsets, certificate sizes, installed signature result and notice blob check, is [tt-r153-zlib-normalization.json](evidence/tt-r153-zlib-normalization.json). CPython 3.12.10's [external dependency recipe](https://github.com/python/cpython/blob/v3.12.10/PCbuild/get_externals.bat) selects zlib-1.3.1 from cpython-source-deps; the locked source dependency reference is the win64 compatibility DLL in the specified commit.
+
+### Conserved zlib notice
+
+The repository's [zlib LICENSE.txt](../licenses/runtime/cpython-3.12.10/zlib/LICENSE.txt) hashes to the expected upstream Git blob ab8ee6f71428c3e4646b12b64ad387cde33462e5 for zlib-1.3.1. It is the exact [upstream zlib license](https://github.com/python/cpython-source-deps/blob/zlib-1.3.1/LICENSE). That license permits commercial use, alteration and redistribution subject to its conditions: do not misrepresent origin, mark altered source versions as altered, and retain the notice unmodified. Thus the already-conserved zlib notice applies to the CPython-matching r152 DLL. This finding is specific to this DLL and notice; it is not blanket licensing clearance for other bundled components.
+
+No binary was modified, no dependency or lock changed, and no build or installation was run.
 
 ## r152: corrected archive and Numba backend validation
 
