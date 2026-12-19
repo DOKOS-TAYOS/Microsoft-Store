@@ -1,4 +1,41 @@
-# TransTools Windows native provenance review (r150)
+# TransTools Windows native provenance and dependency review (r151)
+
+## r151: static native dependency diagnostic
+
+### Inputs and scope
+
+The repository was based on main r150 (8a145a1 docs: plan TransTools native runtime normalization (#79)). The only available prior TransTools build evidence was the text-only r147 artifact, not a reusable executable/DLL tree. A single local, windowed diagnostic freeze was therefore made from the pinned TransTools commit bf741382ab2c4202d33339acede164f1371d7e9f (tree 3d07e532fb1b644efd50df9c8ee9725e61236b06), CPython 3.12.10 x64, runtime lock SHA-256 2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c, freezer lock SHA-256 6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6, PyInstaller 6.22.3. Installed locked dependencies passed pip check; no lock or application source was changed.
+
+The host was Windows 11 Home 26H2 x64, NT build 10.0.26300.10253. This is the exact host checked. No Windows 10 build 19041 test was performed, so r150's proposed 19041 floor is not validated. The earlier r149 reference comparison was not repeated. The complete sanitized static import and host-resolution record is [tt-native-dependencies-r151.json](evidence/tt-native-dependencies-r151.json); paths in that report are payload-relative.
+
+### Frozen-tree discrepancy and validity
+
+The local output contains 332 PE files: 328 x64, two x86 and two ARM64. It contains all six sounddevice PortAudio binaries, including the five variants intended for later pruning. This differs from r147, whose text artifact recorded 329 PE files and all were x64. No PortAudio pruning procedure was run.
+
+The local PowerShell invocation omitted the workflow step that places preflight/TransToolsFrozen on PYTHONPATH. PyInstaller therefore recorded store_portaudio as a missing import from store_portaudio_hook.py. Since the hook calls that module at frozen startup, this output is not a valid Store build and cannot prove deterministic PortAudio selection. There was no second freeze. PyInstaller also reported that it could not resolve tbb12.dll for Numba's tbbpool.cp312-win_amd64.pyd; the locked Numba source dynamically loads tbb12.dll when its TBB backend is selected. Whether this optional backend is reached or needed by TransTools remains unverified. These warnings block using this particular freeze as final-payload evidence.
+
+### Import consumers and current-host resolution
+
+The read-only PE scan parsed both normal and delay imports for every native PE; it found no parse errors and no delay-import records for the target runtime families. The 43 API-set contracts have static consumers and required symbols listed individually in the JSON record. On this host, scripts/system_runtime.py's read-only imports_for results agreed with the independent PE scan, and all 43 API-set contracts resolved with every recorded imported symbol. Their host modules were kernelbase.dll (24 contracts), ucrtbase.dll (14 CRT contracts), kernel32.dll (4) and ntdll.dll (1). The app-local _internal/ucrtbase.dll had no direct PE import by that filename; the CRT API-set contracts are the consumers that resolve to the OS ucrtbase.dll here. This only proves the current host's loader and exports, not a clean Windows image or build 19041.
+
+| Runtime family | Frozen copies / direct consumers | Required symbols in the import table | Current-host observation |
+| --- | --- | --- | --- |
+| UCRTBASE and 43 API sets | One app-local ucrtbase.dll (zero direct filename consumers); 43 API-set contracts | Each contract's consumer paths and symbols are in the JSON evidence. The CRT contract symbols were resolved to OS UCRT on this host. | All 43 contracts and symbols resolved on Windows 11 build 26300.10253. This is consistent with OS resolution for these contracts on the tested host; it does not validate the proposed minimum OS. Do not substitute sampled system DLL copies. |
+| VCOMP140 | Two app-local copies: _internal/VCOMP140.DLL and _internal/sklearn/.libs/vcomp140.dll; 14 importing PEs | 18 distinct symbols, including _vcomp_* and omp_*; exact consumer-to-symbol mapping is in JSON. | vcomp140.dll loaded from this host's System32 and all 18 symbols resolved. The locked scikit-learn _distributor_init.py also explicitly loads its nested .libs/vcomp140.dll by absolute path. The current machine's installed runtime does not make VCOMP a guaranteed Windows component. |
+| VCRUNTIME140 | One app-local copy; 183 importing PEs | 33 distinct symbols (C++ exception/type-info, memory/string and runtime symbols); full per-consumer list is in JSON. | All 33 symbols were present when a module of this name was loaded, but the module path was the local CPython 3.12 installation, not System32; the required System32-origin check failed. Do not count this as OS-provided resolution. |
+| VCRUNTIME140_1 | One app-local copy; 39 importing PEs | __CxxFrameHandler4 | The current host resolved this symbol from its System32 VCRUNTIME140_1. This one-host observation does not show that a clean supported Windows image supplies it. |
+
+The current host resolves imports, but it contains installed development/runtime components and is newer than the proposed floor. For packaging, the API sets and UCRT can be treated as OS candidates only after exact minimum-build testing. VCOMP140 and both VCRUNTIME files remain local-runtime/framework candidates until all consumers, load order, minimum OS behavior and eligible redistribution source are verified. No remove_system_copies or other deletion/substitution procedure was run.
+
+### Dynamic loading and remaining evidence
+
+The pinned application lazily imports sounddevice only for recording (src/audio/recorder.py). Locked sounddevice 0.5.6 first calls ctypes.util.find_library("portaudio"); if no library is found, it chooses a packaged name based on architecture and SD_ENABLE_ASIO. The Store hook is intended to override that selection, but the local freeze's missing store_portaudio import means its behavior was not exercised. The report also records scikit-learn's absolute VCOMP preloader, Numba's conditional TBB load, and the sole API-set alias found by the existing wheel source scan: SciPy's exact scipy/integrate/tests/test_quadpack.py reference to api-ms-win-crt-math-l1-1-0.dll. That test-file reference is separately reviewed by the existing helper and is not evidence that the production app dynamically loads that alias.
+
+No app, frozen probe or microphone was run. No DLL was deleted, replaced or moved. No MSIX was generated, no app was installed, no binaries were published, and no previous provenance/hash comparison was repeated. The r151 PE inventory must not be conflated with r147's CI inventory.
+
+### Next gate
+
+Correct the diagnostic invocation so the Store selector module is importable through the same workflow setup, then obtain a valid frozen startup/selection result before relying on its payload inventory. Resolve whether the Numba TBB backend is part of the exercised feature set. Test the final candidate on Windows build 19041 if that remains the chosen floor, then verify every API-set/UCRT export and VCOMP/VCRUNTIME import against that image and the exact installed/eligible local runtime. Retain the r149 provenance findings and the publisher's outstanding notice and redistribution decisions; this diagnostic grants no redistribution rights.
 
 ## r149: passive Windows reference comparison
 
