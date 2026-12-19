@@ -100,9 +100,10 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
           $src = (Resolve-Path .work/tt-source/src).Path
+          $storeRuntime = (Resolve-Path preflight/TransToolsFrozen).Path
           $site = (Resolve-Path .work/tt-env/Lib/site-packages).Path
           $common = @('--noconfirm', '--clean', '--onedir', '--noupx',
-            '--paths', $src,
+            '--paths', $src, '--paths', $storeRuntime,
             '--runtime-hook', 'preflight/TransToolsFrozen/store_portaudio_hook.py',
             '--add-data', "${src}/data/contacts.json:data", '--add-data', "${src}/locales:locales",
             '--hidden-import', 'sounddevice', '--hidden-import', 'store_portaudio',
@@ -119,6 +120,17 @@ jobs:
             & $py preflight/TransToolsFrozen/inspect_freeze.py prune-portaudio ".work/tt-dist/$($item.name)" ".work/tt-evidence/$($item.name)-portaudio.json"
             & $py preflight/TransToolsFrozen/inspect_freeze.py inventory ".work/tt-dist/$($item.name)" "$($item.name).exe" ".work/tt-evidence/$($item.name)-inventory.json"
           }
+          $appExe = (Resolve-Path .work/tt-dist/TransTools/TransTools.exe).Path
+          $archiveText = & $py -m PyInstaller.utils.cliutils.archive_viewer -r -b $appExe 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'pyi-archive_viewer failed for the actual TransTools.exe.' }
+          $archiveText | Set-Content -Encoding utf8 .work/tt-evidence/TransTools-archive.txt
+          $archiveEntries = @($archiveText | ForEach-Object { $_.ToString().Trim() })
+          foreach ($requiredEntry in @('store_portaudio', 'store_portaudio_hook')) {
+            if ($archiveEntries -notcontains $requiredEntry) {
+              throw "Actual TransTools.exe archive is missing exact entry $requiredEntry."
+            }
+          }
+          & $py preflight/TransToolsFrozen/compare_inventory.py docs/evidence/tt-r147-frozen-inventory.json .work/tt-evidence/TransTools-inventory.json .work/tt-evidence/TransTools-r147-inventory-diff.json
       - name: Run frozen probe from unrelated directory with no source on path
         run: |
           $ErrorActionPreference = 'Stop'
@@ -139,6 +151,8 @@ jobs:
             .work/tt-evidence/source-probe.json
             .work/tt-evidence/frozen-probe.json
             .work/tt-evidence/TransTools-inventory.json
+            .work/tt-evidence/TransTools-archive.txt
+            .work/tt-evidence/TransTools-r147-inventory-diff.json
             .work/tt-evidence/TransToolsProbe-inventory.json
             .work/tt-evidence/TransTools-portaudio.json
             .work/tt-evidence/TransToolsProbe-portaudio.json
