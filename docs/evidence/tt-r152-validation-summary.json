@@ -1,0 +1,81 @@
+{
+  "checkpoint": "r152",
+  "workflow": {
+    "run_id": 50482991609,
+    "run_url": "https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/50482991609",
+    "job_id": 155768903390,
+    "conclusion": "success",
+    "windows_runner": "windows-2025",
+    "python": "3.12.10 x64",
+    "pyinstaller": "6.22.3",
+    "source_commit": "bf741382ab2c4202d33339acede164f1371d7e9f",
+    "runtime_lock_sha256": "2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c",
+    "tool_lock_sha256": "6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6"
+  },
+  "artifact": {
+    "id": 17307414599,
+    "name": "tt-frozen-diagnostic-text",
+    "size_bytes": 262966,
+    "sha256": "4f5d9987b630160c3239b1928d1a5c40af31a8ee2cac0bfeae72e8148bbf3ef9",
+    "contains_executables_or_msix": false,
+    "expires_at": "2026-12-26T11:45:40Z"
+  },
+  "actual_application_archive": {
+    "executable": "TransTools.exe",
+    "inspection": "pyi-archive_viewer -r -b",
+    "store_portaudio_module_present": true,
+    "store_portaudio_hook_present": true,
+    "evidence_file": "tt-r152-TransTools-archive.txt"
+  },
+  "portaudio": {
+    "selected_name": "libportaudio64bit.dll",
+    "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+    "machine": "x64",
+    "frozen_probe_loaded_modules": [
+      "libportaudio64bit.dll"
+    ],
+    "microphone_opened": false,
+    "evidence_file": "tt-r152-PortAudio.json"
+  },
+  "inventory_vs_r147": {
+    "baseline": {
+      "files": 2554,
+      "pe_files": 329,
+      "architectures": {
+        "x64": 329
+      }
+    },
+    "current_application": {
+      "files": 2554,
+      "pe_files": 329,
+      "architectures": {
+        "x64": 329
+      }
+    },
+    "added_paths": 0,
+    "removed_paths": 0,
+    "changed_paths": [
+      "_internal/base_library.zip",
+      "_internal/numpy-2.5.5.dist-info/RECORD",
+      "TransTools.exe"
+    ],
+    "evidence_files": [
+      "tt-r152-frozen-inventory.json",
+      "tt-r152-r147-inventory-diff.json"
+    ]
+  },
+  "numba_tbb": {
+    "numba_version": "0.68.1",
+    "transTools_audio_feature_path": "librosa resample, pyin and feature RMS",
+    "parallel_backend_initialized_in_source_probe": false,
+    "parallel_backend_initialized_in_frozen_probe": false,
+    "threading_backend": null,
+    "tbb12_dependency_added": false,
+    "profiles": "Synthetic temporary app data only; no existing user profile accessed."
+  },
+  "limitations": [
+    "This is a diagnostic onedir freeze, not a production MSIX or installed application.",
+    "No real microphone, Windows build 19041, native DLL normalization, or redistribution approval was tested.",
+    "The three changed inventory hashes are recorded; no cause is inferred from this text-only inventory comparison."
+  ]
+}

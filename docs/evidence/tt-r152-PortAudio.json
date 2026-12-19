@@ -1,0 +1,39 @@
+{
+  "kept": {
+    "name": "libportaudio64bit.dll",
+    "bytes": 307712,
+    "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+  },
+  "removed": [
+    {
+      "name": "libportaudio.dylib",
+      "bytes": 236064,
+      "sha256": "f48bedb7f4f79c0ca050776afe943458555db7341e0dae00511d109ccde907c0"
+    },
+    {
+      "name": "libportaudio32bit-asio.dll",
+      "bytes": 280576,
+      "sha256": "b96d817debe1747d8ca3a5e5b57d1021bf0207ebbd907242331357b97c65e6d7"
+    },
+    {
+      "name": "libportaudio32bit.dll",
+      "bytes": 260608,
+      "sha256": "3d27383a00397dae64b266189791ac20f84a19820778724e05705c2f6012dfd9"
+    },
+    {
+      "name": "libportaudio64bit-asio.dll",
+      "bytes": 343040,
+      "sha256": "e38618a0cb83a0287bee3b8bd68a710ae0d34178217ef4fa21ed56f765111943"
+    },
+    {
+      "name": "libportaudioarm64-asio.dll",
+      "bytes": 316416,
+      "sha256": "57b7826fd3883daabbb8951814655a4ec253acb822c0ff6ce4002da9463064f5"
+    },
+    {
+      "name": "libportaudioarm64.dll",
+      "bytes": 293888,
+      "sha256": "e39e95e95c0cb262c70ca4e676e440cf34be5643fe5a31cdfe23e8ab6f1422cb"
+    }
+  ]
+}

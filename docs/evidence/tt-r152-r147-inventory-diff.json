@@ -1,0 +1,66 @@
+{
+  "baseline": {
+    "checkpoint": "r147",
+    "file_count": 2554,
+    "pe_count": 329,
+    "pe_architectures": {
+      "x64": 329
+    }
+  },
+  "current": {
+    "entry": "TransTools.exe",
+    "file_count": 2554,
+    "pe_count": 329,
+    "pe_architectures": {
+      "x64": 329
+    },
+    "portaudio": {
+      "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+      "bytes": 307712,
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+      "machine": "x64"
+    }
+  },
+  "added_count": 0,
+  "removed_count": 0,
+  "changed_count": 3,
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "path": "_internal/base_library.zip",
+      "r147": {
+        "bytes": 1333717,
+        "sha256": "b5768eb07a9949f79d51bddcbf530a751e92ca2523b4bb5d612a9d1a704fbb5f"
+      },
+      "current": {
+        "bytes": 1333717,
+        "sha256": "8036f2b217b2ef2fcd1ab47e425e554f48b4ccaa3729e42f901228b2f9d97922"
+      }
+    },
+    {
+      "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+      "r147": {
+        "bytes": 113361,
+        "sha256": "8352c68825a9b34218e3d5b949f3170f4a6b4ae01b4c8670da8aef0f06d53cc7"
+      },
+      "current": {
+        "bytes": 113361,
+        "sha256": "36cef3806d9a9f8e281a344045859241d0a26044ff9f88bf425edf3b6d30bc16"
+      }
+    },
+    {
+      "path": "TransTools.exe",
+      "r147": {
+        "bytes": 27686958,
+        "sha256": "0ba6d57d0f542bde74c20efac90334ff8dda09d445b8270fed623d079c310e48",
+        "machine": "x64"
+      },
+      "current": {
+        "bytes": 27691165,
+        "sha256": "397381c74779136389c6498d1f2a300d1735a8e83d2cd9c7b21479116f049db1",
+        "machine": "x64"
+      }
+    }
+  ]
+}
