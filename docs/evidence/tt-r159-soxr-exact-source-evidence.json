@@ -1,0 +1,2034 @@
+{
+  "wheel": {
+    "name": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+    "bytes": 394527,
+    "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+    "record_verified": true,
+    "entries": [
+      {
+        "path": "soxr/soxr_ext.pyd",
+        "bytes": 422912,
+        "sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b"
+      },
+      {
+        "path": "soxr/soxr_ext.pyi",
+        "bytes": 4424,
+        "sha256": "b1c514528fae4438fd0c90803fb5b8a0ce894926c23324f8d8e367100b56e80b"
+      },
+      {
+        "path": "soxr/_version.py",
+        "bytes": 552,
+        "sha256": "bc554e0e288050990a6f90bd43cf8fd033b9a1849e5df96720a2a841d06dc4f8"
+      },
+      {
+        "path": "soxr/__init__.py",
+        "bytes": 9115,
+        "sha256": "f359be9f0e7115c9f78f2fb96f31dbe4b5c0f38151320cdca18ec7554c6258ee"
+      },
+      {
+        "path": "soxr.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "bytes": 575056,
+        "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/DELVEWHEEL",
+        "bytes": 402,
+        "sha256": "c7cb2fc67732e5a072e421d82811b2c5d19de746c8c93ba37c607d21c81eab6b"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/METADATA",
+        "bytes": 6015,
+        "sha256": "9de3c66eafd727d572d447afde8d7c8e6deefabdf00eeeab2c23356973132ca9"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/RECORD",
+        "bytes": 1101,
+        "sha256": "664a6c39b1e0f3fa40a4bb8987d7a19a88dd6d0a7ee97496cbc3021896187dae"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/WHEEL",
+        "bytes": 104,
+        "sha256": "f3f55188d41b28ee72e5e00e7fc7b58fae30e539ac65c432bd78ea41f20a1cde"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/licenses/COPYING.LGPL",
+        "bytes": 26920,
+        "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/licenses/LICENSE-libsoxr.txt",
+        "bytes": 1047,
+        "sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/licenses/LICENSE-PFFFT.txt",
+        "bytes": 2174,
+        "sha256": "7847a2f45a0da613240a7e542980677c16613b1c8258190c15f8bf275032bb2d"
+      },
+      {
+        "path": "soxr-1.2.0.dist-info/licenses/LICENSE.txt",
+        "bytes": 728,
+        "sha256": "16ce7f03077f25fac6a9b89fdf6136927595f6b85db9197381ee99c1ecba357b"
+      }
+    ],
+    "licenses": [
+      {
+        "wheel_path": "soxr-1.2.0.dist-info/licenses/COPYING.LGPL",
+        "wheel_sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639",
+        "source_path": "COPYING.LGPL",
+        "source_sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+        "exact_crlf_conversion": true
+      },
+      {
+        "wheel_path": "soxr-1.2.0.dist-info/licenses/LICENSE.txt",
+        "wheel_sha256": "16ce7f03077f25fac6a9b89fdf6136927595f6b85db9197381ee99c1ecba357b",
+        "source_path": "LICENSE.txt",
+        "source_sha256": "aeeb7bce59a3dcc7bb08a48a2f012f340c6b28ec50cd22f0ad93194a7d254420",
+        "exact_crlf_conversion": true
+      },
+      {
+        "wheel_path": "soxr-1.2.0.dist-info/licenses/LICENSE-libsoxr.txt",
+        "wheel_sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af",
+        "source_path": "libsoxr/LICENCE",
+        "source_sha256": "dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135",
+        "exact_crlf_conversion": true
+      },
+      {
+        "wheel_path": "soxr-1.2.0.dist-info/licenses/LICENSE-PFFFT.txt",
+        "wheel_sha256": "7847a2f45a0da613240a7e542980677c16613b1c8258190c15f8bf275032bb2d",
+        "source_path": "cmake/LICENSE-PFFFT.txt",
+        "source_sha256": "a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42",
+        "exact_crlf_conversion": true
+      }
+    ]
+  },
+  "sdist": {
+    "name": "soxr-1.2.0.tar.gz",
+    "bytes": 175870,
+    "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef",
+    "git_comparison": {
+      "entries": [
+        {
+          "path": ".gitignore",
+          "size_bytes": 3333,
+          "sha256": "df1ca2b3adddb939f8c2634590f77c51c78faa1d1dc7a88d06b7c50364546a12",
+          "git_blob": "b68ee33c72a5af6df93eea26f179fc8ebd19096a",
+          "expected_git_blob": "b68ee33c72a5af6df93eea26f179fc8ebd19096a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": ".gitmodules",
+          "size_bytes": 80,
+          "sha256": "26185249203e309e0e8e41a5ff9f589f5a686313842daf80d66d361683d9de1c",
+          "git_blob": "29288216aa1ab367fa63458d97825fbce5ceb7ac",
+          "expected_git_blob": "29288216aa1ab367fa63458d97825fbce5ceb7ac",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": ".readthedocs.yaml",
+          "size_bytes": 656,
+          "sha256": "8d6a99cc87e1d8ad16ecac0bd2ad2d14f8b6aac475336adc8b19b1b847622179",
+          "git_blob": "f7e9cd4924eb16d7888c63d1819d26c5a42924c3",
+          "expected_git_blob": "f7e9cd4924eb16d7888c63d1819d26c5a42924c3",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "BUILDING.md",
+          "size_bytes": 919,
+          "sha256": "3a15de1ce6b6cbf176ffb782fc0409ef0e30746dcab08e38f7317bab2eebd9a1",
+          "git_blob": "7236faad50f266dabe8ba9df7321ded1404b5750",
+          "expected_git_blob": "7236faad50f266dabe8ba9df7321ded1404b5750",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "size_bytes": 4497,
+          "sha256": "29fbadfaa85b4b73a3e54ac2ab19e0e8108f07ba908958ff110077007d37c2b2",
+          "git_blob": "bcd7c38cd051e1c1baf6440b56ebc6dd76375825",
+          "expected_git_blob": "bcd7c38cd051e1c1baf6440b56ebc6dd76375825",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "COPYING.LGPL",
+          "size_bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "git_blob": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+          "expected_git_blob": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "LICENSE.txt",
+          "size_bytes": 713,
+          "sha256": "aeeb7bce59a3dcc7bb08a48a2f012f340c6b28ec50cd22f0ad93194a7d254420",
+          "git_blob": "5352afe334aa6ca288f2251f7ff2591dd27bd09a",
+          "expected_git_blob": "5352afe334aa6ca288f2251f7ff2591dd27bd09a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 4507,
+          "sha256": "7c49e80e409e12b71fc93064229271e5863647b66a45842f5b14cce992e1063a",
+          "git_blob": "c745665aa116dda14b94e755af051020620dbc54",
+          "expected_git_blob": "c745665aa116dda14b94e755af051020620dbc54",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "cmake/LICENSE-PFFFT.txt",
+          "size_bytes": 2122,
+          "sha256": "a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42",
+          "git_blob": "fa3a3618b1562e95368979c74bbb6bc28cf822de",
+          "expected_git_blob": "fa3a3618b1562e95368979c74bbb6bc28cf822de",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "cmake/versioning.cmake",
+          "size_bytes": 1159,
+          "sha256": "007803765bdb2dc2ec2c250cf23e76515ed1d6cd788a7c8a7afd9080cf27a126",
+          "git_blob": "f447ae269c9691e2b2fbc4dc522b1f104b72a593",
+          "expected_git_blob": "f447ae269c9691e2b2fbc4dc522b1f104b72a593",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "docs/conf.py",
+          "size_bytes": 2210,
+          "sha256": "5d6622f3b71bc4d8004783d5504672bb05b426882f0f1ab7d3b1d303828745ff",
+          "git_blob": "05665dee0f323016dbb7bd466d48213ae184ebd8",
+          "expected_git_blob": "05665dee0f323016dbb7bd466d48213ae184ebd8",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "docs/index.md",
+          "size_bytes": 76,
+          "sha256": "78a3c03cb7581e9a24c68741589c413812cbc5bc40fe9e93a3f1df72abef738c",
+          "git_blob": "073af3916cfa829a97d294b4f16a15f033d5bee9",
+          "expected_git_blob": "073af3916cfa829a97d294b4f16a15f033d5bee9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "docs/soxr.md",
+          "size_bytes": 87,
+          "sha256": "8c3f5f5238b638df3a92ab203338815c39c2ada8ba88c97a83494fc0a3a7faae",
+          "git_blob": "5995e702845eedfb927ae5e1ecb4861bf99e3a86",
+          "expected_git_blob": "5995e702845eedfb927ae5e1ecb4861bf99e3a86",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/.gitignore",
+          "size_bytes": 18,
+          "sha256": "5daead9dc5a1b9ac1b2c20193df5e172096a616682ddcb7826c6b87df9d560a1",
+          "git_blob": "ac1dff9b4585867758ad16e25adb1923c7aa7133",
+          "expected_git_blob": "ac1dff9b4585867758ad16e25adb1923c7aa7133",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/AUTHORS",
+          "size_bytes": 39,
+          "sha256": "e5d53cd6c716dfeabe47a9f3613a8c6815aa4a67f0f77900787c59445396aeff",
+          "git_blob": "2ba76d3a7b3245a7d79afab5854fe68e9d1f09d4",
+          "expected_git_blob": "2ba76d3a7b3245a7d79afab5854fe68e9d1f09d4",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/CMakeLists.txt",
+          "size_bytes": 10068,
+          "sha256": "4c92c88aab7c5b3d7f676f35d2a2dbd760939c12ad04aed4f7c090ecd90013fb",
+          "git_blob": "8e9925af7acf344e6fe370b74780f868bb27dc8a",
+          "expected_git_blob": "8e9925af7acf344e6fe370b74780f868bb27dc8a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/COPYING.LGPL",
+          "size_bytes": 26432,
+          "sha256": "f2f118b9029ec1871b953639ecc46651b2fc7b62e295e6cf3ef2ac4c9a058b33",
+          "git_blob": "551cb4acb9d8ce4270b11c8267704c2fb447f22b",
+          "expected_git_blob": "551cb4acb9d8ce4270b11c8267704c2fb447f22b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/INSTALL",
+          "size_bytes": 5537,
+          "sha256": "8609f7018089a320b2cb92193f5825ce28ab523c5ab3304aeafaeffd7007dfcb",
+          "git_blob": "5599870a1d98c077eaed647d74df90c990d9a713",
+          "expected_git_blob": "5599870a1d98c077eaed647d74df90c990d9a713",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/LICENCE",
+          "size_bytes": 1024,
+          "sha256": "dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135",
+          "git_blob": "43e5a7165867ba2bdcfcec5719b07adf3329545e",
+          "expected_git_blob": "43e5a7165867ba2bdcfcec5719b07adf3329545e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/NEWS",
+          "size_bytes": 2410,
+          "sha256": "490966b220ad4b335057c5c92ecc47380c346709b08f942354df085d05163211",
+          "git_blob": "9e7c298f298b6b429c9ba681b68619912b224105",
+          "expected_git_blob": "9e7c298f298b6b429c9ba681b68619912b224105",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/README",
+          "size_bytes": 3432,
+          "sha256": "f0cb9f9d0299106fcac0f669c00dce0ebfb71e2e6baf2a5fac48db758fd2b661",
+          "git_blob": "26a02885828a8a88b513bfb2f2242c5f0f2f6dd5",
+          "expected_git_blob": "26a02885828a8a88b513bfb2f2242c5f0f2f6dd5",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/TODO",
+          "size_bytes": 61,
+          "sha256": "47a2f475ae7df383024561ae5a5753f9712b46f2432f286cc3fb521f83ac9265",
+          "git_blob": "2d1bc192ed5c7592edd8b46c85b6853e01bd00c9",
+          "expected_git_blob": "2d1bc192ed5c7592edd8b46c85b6853e01bd00c9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/FindCFlags.cmake",
+          "size_bytes": 1214,
+          "sha256": "5b22b2f42e3b299a1075326e6604306315476358bcf4c47796b8d95f0de32cd1",
+          "git_blob": "f118727512785b26f5c1756fe19784682db02bad",
+          "expected_git_blob": "f118727512785b26f5c1756fe19784682db02bad",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/FindLibAVCodec.cmake",
+          "size_bytes": 816,
+          "sha256": "f31063fb630346c1c4c932fbfc07cc97dec9c73c5c6dcf9253dd2cc59eee7159",
+          "git_blob": "f1bbf89ac7493af981fcf36c5234eeec7003121a",
+          "expected_git_blob": "f1bbf89ac7493af981fcf36c5234eeec7003121a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/FindLibAVUtil.cmake",
+          "size_bytes": 793,
+          "sha256": "62aa3335b057f32e8679ef1107e59e0e4c639b9ee709a5717afe5662529a6f84",
+          "git_blob": "464e6cf4b3ae4c7f49a38d11e900407021e629b0",
+          "expected_git_blob": "464e6cf4b3ae4c7f49a38d11e900407021e629b0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/FindSIMD32.cmake",
+          "size_bytes": 1669,
+          "sha256": "c764820996ee46e55ebf9d8bcbfc8155aa4d89c8367b9a929b3101beb8b63c1e",
+          "git_blob": "c6660fb7cf97faa3dcdcbb7bdbcfd11fdee9127d",
+          "expected_git_blob": "c6660fb7cf97faa3dcdcbb7bdbcfd11fdee9127d",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/FindSIMD64.cmake",
+          "size_bytes": 796,
+          "sha256": "04260db256a6fa2e114c0283672062a40ebe4b50a6d6f3c01c6724ba7f24388d",
+          "git_blob": "33b2c3551ccb11e56a906c157f0f4a50313ba1e0",
+          "expected_git_blob": "33b2c3551ccb11e56a906c157f0f4a50313ba1e0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/cmake/Modules/SetSystemProcessor.cmake",
+          "size_bytes": 1490,
+          "sha256": "ff91c703aa6e0905a6ac6b08e2f62b68eca3be853545fce7a9f09092b6a808ce",
+          "git_blob": "8c47875922a8a097f440d20a7016f4414ffcc821",
+          "expected_git_blob": "8c47875922a8a097f440d20a7016f4414ffcc821",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/deinstall.cmake.in",
+          "size_bytes": 902,
+          "sha256": "1ccff986fbffdfc42dde3d41590695e721aae2712a7ddf252ecc01c15f71f854",
+          "git_blob": "307be50184bdd9c3d47c3eb0d45881796f4c6012",
+          "expected_git_blob": "307be50184bdd9c3d47c3eb0d45881796f4c6012",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/dist",
+          "size_bytes": 304,
+          "sha256": "b8b84b3a842bd564a75764fa842c1c9b8ccddd4e7c9ada3e3705d193be33a2ac",
+          "git_blob": "ee68b30bc90316c37db8f9c021b3dd9258910bf8",
+          "expected_git_blob": "ee68b30bc90316c37db8f9c021b3dd9258910bf8",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/1-single-block.c",
+          "size_bytes": 2104,
+          "sha256": "52cf2603fb5b03964b716ef93c390c281c6a440b39cb809cf5eadd8f2cee883b",
+          "git_blob": "3b919b4585641436dcd1056c8f11de0a7d25bdc2",
+          "expected_git_blob": "3b919b4585641436dcd1056c8f11de0a7d25bdc2",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/1a-lsr.c",
+          "size_bytes": 1559,
+          "sha256": "6384ffc5270f79069322182a309a61e1d315807f87a94329fe6038bd975c789f",
+          "git_blob": "6b50a8f50b2f76a907df70c620a7edc6cc2b0253",
+          "expected_git_blob": "6b50a8f50b2f76a907df70c620a7edc6cc2b0253",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/2-stream.c",
+          "size_bytes": 3109,
+          "sha256": "4f410223670634364778ad4162a2f0082a275436d8653af2994c846bdd0ad7e7",
+          "git_blob": "29c1bf62e3d050989540ec1a974b151b519e9bc1",
+          "expected_git_blob": "29c1bf62e3d050989540ec1a974b151b519e9bc1",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/3-options-input-fn.c",
+          "size_bytes": 5139,
+          "sha256": "4679ae5ef51d0e02323774a479e2f86278f7e38f94f4c553f3bcae17cc613159",
+          "git_blob": "afd43b9fffc446af1929a2f115cdff5c07d07b14",
+          "expected_git_blob": "afd43b9fffc446af1929a2f115cdff5c07d07b14",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/4-split-channels.c",
+          "size_bytes": 5953,
+          "sha256": "61f24f8cde674ba39e70c4ccb3f2e26639c8d077f579821303478116341d683b",
+          "git_blob": "a9022ce09f9ebd481e850b9c850897575742abab",
+          "expected_git_blob": "a9022ce09f9ebd481e850b9c850897575742abab",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/5-variable-rate.c",
+          "size_bytes": 3834,
+          "sha256": "5c5759a3118442e8acf75933360f65c9d817cd5cb80a95992b0b07ab1dc2b740",
+          "git_blob": "1a1c63f568818e6c2ea96b103a7901af11edb65d",
+          "expected_git_blob": "1a1c63f568818e6c2ea96b103a7901af11edb65d",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/CMakeLists.txt",
+          "size_bytes": 1140,
+          "sha256": "8262d5cd43eefda9b4d4d3e6b704c010cbf46a6e987c82f6b923c8e1ed312909",
+          "git_blob": "5005f008c8aadeade3b0cd408b22089d92c23e07",
+          "expected_git_blob": "5005f008c8aadeade3b0cd408b22089d92c23e07",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/README",
+          "size_bytes": 841,
+          "sha256": "8d1ff793183fb5cdc4dd96b2ef98bd83b71406fda0c1d2a97f6de5e77d3c06b4",
+          "git_blob": "a58939be5130796997f37e17bde8570d486aff02",
+          "expected_git_blob": "a58939be5130796997f37e17bde8570d486aff02",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/examples/examples-common.h",
+          "size_bytes": 1143,
+          "sha256": "b119bbf8790cf195a2aff4b4045853e6892248a3a19d7ac099fa077d9b52a85e",
+          "git_blob": "fc8ed82ec1792de3007c0c4a496bf59d2ee4e3d8",
+          "expected_git_blob": "fc8ed82ec1792de3007c0c4a496bf59d2ee4e3d8",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/go",
+          "size_bytes": 543,
+          "sha256": "b6555c1a6cbe2fed043bc604d1f0a436935ea5ef4b560667f81a4e8c9f0ac3e6",
+          "git_blob": "7fba810adb59d88c7ac14781edef4e6ed20f5aa0",
+          "expected_git_blob": "7fba810adb59d88c7ac14781edef4e6ed20f5aa0",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/go.bat",
+          "size_bytes": 555,
+          "sha256": "a8d01d7e0dda03fad8f5aeedffd631efeb2d8ca82909d72f944ad5825917108d",
+          "git_blob": "aabff75edfb6b5144bfd2a417e775261cc71d9c0",
+          "expected_git_blob": "aabff75edfb6b5144bfd2a417e775261cc71d9c0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/inst-check",
+          "size_bytes": 910,
+          "sha256": "d109f7ec8b0338e8872814a72b97d590b4634a82ee2b7bd4f256106d216ac096",
+          "git_blob": "8cf64b76d663f33e6ec1561e926a4174f283c7e2",
+          "expected_git_blob": "8cf64b76d663f33e6ec1561e926a4174f283c7e2",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/inst-check-soxr",
+          "size_bytes": 1557,
+          "sha256": "92b7e00d0dec30c01458386c7080ec74a5084a1cf4e15a7703fd079bd19b383a",
+          "git_blob": "5f923b84b63cae213f69bca374112d77bb225a08",
+          "expected_git_blob": "5f923b84b63cae213f69bca374112d77bb225a08",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/inst-check-soxr-lsr",
+          "size_bytes": 15,
+          "sha256": "1ccca2ae99f4e683c2ca3703528bdb67307605f2a9f77c61d37409a685c21244",
+          "git_blob": "ec971fb7aecf56f783c351045ad4eac6c299d06a",
+          "expected_git_blob": "ec971fb7aecf56f783c351045ad4eac6c299d06a",
+          "mode": "120000",
+          "matches": true,
+          "kind": "symlink"
+        },
+        {
+          "path": "libsoxr/lsr-tests/CMakeLists.txt",
+          "size_bytes": 1610,
+          "sha256": "52d6ecb827036f569b7778fc4c4f1ae0fddd748e3fd5cc284ea516858669ca95",
+          "git_blob": "af3475303d69ff1dd71a1cc86e5cf44cff11adc5",
+          "expected_git_blob": "af3475303d69ff1dd71a1cc86e5cf44cff11adc5",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/COPYING",
+          "size_bytes": 17992,
+          "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+          "git_blob": "d60c31a97a544b53039088d14fe9114583c0efc3",
+          "expected_git_blob": "d60c31a97a544b53039088d14fe9114583c0efc3",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/README",
+          "size_bytes": 434,
+          "sha256": "2b66b653b30fae330f1f9bd897d21c3bd8e818e106e18ed00d28e001dd95aca1",
+          "git_blob": "f468446cb1d5be0ffef175d810877e9acb08c000",
+          "expected_git_blob": "f468446cb1d5be0ffef175d810877e9acb08c000",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/calc_snr.c",
+          "size_bytes": 6509,
+          "sha256": "df0bdc5c02059ee21018b8fb326f5eaf785a1791bb3f23128eafa9afdd9220a8",
+          "git_blob": "ddfc04c8e5be8a7ba904959dcc1a0a788a268c2b",
+          "expected_git_blob": "ddfc04c8e5be8a7ba904959dcc1a0a788a268c2b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/callback_hang_test.c",
+          "size_bytes": 2942,
+          "sha256": "c12128eb9e7c3a8bf9dbb373734368b9f8c54355a9ad180c17632b61eb84fc57",
+          "git_blob": "be8936910042dc2671967dad5b0fe1952ad50dc2",
+          "expected_git_blob": "be8936910042dc2671967dad5b0fe1952ad50dc2",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/callback_test.c",
+          "size_bytes": 6577,
+          "sha256": "415275fe8be292e75a3ea0da0cc670db7ca3f63ab87d1bc06334c919129d9257",
+          "git_blob": "0854d645019607917f4e9c7ed382cba78f1ed558",
+          "expected_git_blob": "0854d645019607917f4e9c7ed382cba78f1ed558",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/cmake/Modules/FindFFTW.cmake",
+          "size_bytes": 755,
+          "sha256": "718503dd9e82707b17701046ebda7e9be79b2c0e9e28f5666f88a25866d76e68",
+          "git_blob": "409268e97df80ac75f72bae6345256722bc92f5f",
+          "expected_git_blob": "409268e97df80ac75f72bae6345256722bc92f5f",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/cmake/Modules/Findsndfile.cmake",
+          "size_bytes": 801,
+          "sha256": "4f52a8bf7b5638a0f16c134db98446141cd9915b31bac7361a6295063d4ec321",
+          "git_blob": "e0f092c3f096185aad7a63edcc4955e0dacd8607",
+          "expected_git_blob": "e0f092c3f096185aad7a63edcc4955e0dacd8607",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/config.h.in",
+          "size_bytes": 588,
+          "sha256": "fd0de4ab22a363d6d5e4339dad0f2585cc7c1a07c968f65a80a599b86ce3ba79",
+          "git_blob": "1095e0063f43b9b5694623ab7a3a21580db61fff",
+          "expected_git_blob": "1095e0063f43b9b5694623ab7a3a21580db61fff",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/downsample_test.c",
+          "size_bytes": 1640,
+          "sha256": "431a500e847e752949b09b5de10b2c35da2c702a392b064f347fceaea0851287",
+          "git_blob": "87243e7e6b67d198212e7ac2b88a1bdf3b9a073a",
+          "expected_git_blob": "87243e7e6b67d198212e7ac2b88a1bdf3b9a073a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/float_cast.h",
+          "size_bytes": 6102,
+          "sha256": "cf36dcd5c78a1d9cf9175883b6ed31c3f54638dbff30cfc10ae1bff21a28a1c4",
+          "git_blob": "77ad5b4de2fd7263e12cdecb56468436e118c5fe",
+          "expected_git_blob": "77ad5b4de2fd7263e12cdecb56468436e118c5fe",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/float_short_test.c",
+          "size_bytes": 4766,
+          "sha256": "4804358b26ff9bfb337825f1da3c26b14648c10852fd06934432007c0d6c8d6a",
+          "git_blob": "6664a3b65f5c279ec2f8e0dd7416b8b496343362",
+          "expected_git_blob": "6664a3b65f5c279ec2f8e0dd7416b8b496343362",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/misc_test.c",
+          "size_bytes": 4049,
+          "sha256": "64d1c43643017e8803d17baa2943bbd7f27a987921f930c5bc7fc472632933e3",
+          "git_blob": "4baa3343f05cee8f2d21157cc42cc6ae98772ea8",
+          "expected_git_blob": "4baa3343f05cee8f2d21157cc42cc6ae98772ea8",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/multi_channel_test.c",
+          "size_bytes": 11497,
+          "sha256": "5d2f0cf0f60b421fa0478abc84da1fe1bccfaf9ceb754632326f79acc080f871",
+          "git_blob": "1ad9cedee3c44ed78fd4e2e2923efc4791bdf3b7",
+          "expected_git_blob": "1ad9cedee3c44ed78fd4e2e2923efc4791bdf3b7",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/multichan_throughput_test.c",
+          "size_bytes": 5811,
+          "sha256": "ac9a2c851d5f9e9443565a1ee484d9505691e1280aee63b51d9518d83f8bf7d9",
+          "git_blob": "523139e7107750eb95311c593ed755ba2c468290",
+          "expected_git_blob": "523139e7107750eb95311c593ed755ba2c468290",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/reset_test.c",
+          "size_bytes": 6467,
+          "sha256": "90a983b64236ca3a7c2c46f810504278a021b4fa33e2a2cd01d6b8daa4a21198",
+          "git_blob": "40485c24838a2e50c7741f5bc3aac472982192a5",
+          "expected_git_blob": "40485c24838a2e50c7741f5bc3aac472982192a5",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/simple_test.c",
+          "size_bytes": 3194,
+          "sha256": "9684c8312662fd4caa7605aef93a5972fd370eb6fbec8a51c85855a83d58b894",
+          "git_blob": "91dcde3ce3fe774d2c330e12770aa8429e333bf9",
+          "expected_git_blob": "91dcde3ce3fe774d2c330e12770aa8429e333bf9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/sndfile-resample.c",
+          "size_bytes": 9173,
+          "sha256": "d4be45efa6cc1da9f377afa50e931c412d6fa1490e145f6763d3db582aca8158",
+          "git_blob": "63d179c335baa14477ee7a5fc9be53b45c7b06ef",
+          "expected_git_blob": "63d179c335baa14477ee7a5fc9be53b45c7b06ef",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/snr_bw_test.c",
+          "size_bytes": 11026,
+          "sha256": "80a317296b4fff576a4608581a58a6bc56a305eb2be085ec94c4597cb31a31df",
+          "git_blob": "55130b44ef4291cd8406eeda32a426c1b1a71c82",
+          "expected_git_blob": "55130b44ef4291cd8406eeda32a426c1b1a71c82",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/termination_test.c",
+          "size_bytes": 10007,
+          "sha256": "d3ebcd4844146e897650d39c809f8710e267159d44929e2eae0be743add20741",
+          "git_blob": "6bb0fc0b728deb1a75a57004ddfdbac7a169025e",
+          "expected_git_blob": "6bb0fc0b728deb1a75a57004ddfdbac7a169025e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/throughput_test.c",
+          "size_bytes": 5828,
+          "sha256": "aa023d2df9da896b9e197d15bc4efdd85dfadc5a641a27cb4a85f1cc815cadad",
+          "git_blob": "28b6fe559bbab64905fb26c15c0b7d0a310408c7",
+          "expected_git_blob": "28b6fe559bbab64905fb26c15c0b7d0a310408c7",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/util.c",
+          "size_bytes": 5624,
+          "sha256": "c2540b06ad4b8ce839ad8bde5fa6f9f9a0b38d552cc404676c4ff5f6966b1185",
+          "git_blob": "fefcaf2945a33e87dcfc85492df9550e7fff1e2f",
+          "expected_git_blob": "fefcaf2945a33e87dcfc85492df9550e7fff1e2f",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/util.h",
+          "size_bytes": 1776,
+          "sha256": "396b086604d67cfbf91b5782c1d184954fa342eb6385a5da8762224230a258b1",
+          "git_blob": "80b1b492de0f3928e5d35440db3090b31f3560dd",
+          "expected_git_blob": "80b1b492de0f3928e5d35440db3090b31f3560dd",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/lsr-tests/varispeed_test.c",
+          "size_bytes": 4403,
+          "sha256": "ce1fb5ac1f0e9c7bad3c422f0e9d16018ed92325bde9fe5aa194e30c726d8130",
+          "git_blob": "52b2f436cff971ab23bfcd168997658f738ea230",
+          "expected_git_blob": "52b2f436cff971ab23bfcd168997658f738ea230",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/msvc/README",
+          "size_bytes": 853,
+          "sha256": "43706eb1c9c6d63662254b2fedf0ff9ec8a9d8c50646e40f1a2066055c529044",
+          "git_blob": "5b7f60a5e3d73fa09188051fe6cccef16e955773",
+          "expected_git_blob": "5b7f60a5e3d73fa09188051fe6cccef16e955773",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/msvc/example1.vcproj",
+          "size_bytes": 2051,
+          "sha256": "5f0b6d4b98c7d700e4894d20488f8cde809bcf8d838b1948f3613fd798554fb0",
+          "git_blob": "1523855ce56e78bd3bc6aeb3027a89c2bd1de4ce",
+          "expected_git_blob": "1523855ce56e78bd3bc6aeb3027a89c2bd1de4ce",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/msvc/libsoxr.sln",
+          "size_bytes": 1492,
+          "sha256": "5029f36bf7e74a9ff10f2a51475c59f573cca9e8fc0ca8ee135640c05844d960",
+          "git_blob": "bb3e9c74a5053a9253bdbe1b904ccce7e4a9554e",
+          "expected_git_blob": "bb3e9c74a5053a9253bdbe1b904ccce7e4a9554e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/msvc/libsoxr.vcproj",
+          "size_bytes": 2779,
+          "sha256": "a6023c0cf489bedd0284dd9eda9b104baff21310415b0cddb89f4389b33a89ef",
+          "git_blob": "65ee42dc38de7b624380f30e52c29a913619e2f7",
+          "expected_git_blob": "65ee42dc38de7b624380f30e52c29a913619e2f7",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/msvc/soxr-config.h",
+          "size_bytes": 800,
+          "sha256": "222585f3f737e3bddd2d52b39306f3754f4dea82b22f8461f8aa5a67fe8b5d11",
+          "git_blob": "89f7a91f95f5c11a5066c2cf67d0da86703d53ca",
+          "expected_git_blob": "89f7a91f95f5c11a5066c2cf67d0da86703d53ca",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/multi-arch",
+          "size_bytes": 954,
+          "sha256": "cf410a831fe01e869532fdfa0134afe539f9d174c4bedc09701113ab333fdecf",
+          "git_blob": "288b5780a8b68cc26d58c73c8299d138cd943e44",
+          "expected_git_blob": "288b5780a8b68cc26d58c73c8299d138cd943e44",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/soxr-config.h.in",
+          "size_bytes": 693,
+          "sha256": "eb14fed7c02b5446e0266681f29ffcd97923f294ab4c3c7fb924fb84a3045321",
+          "git_blob": "00b3b4570581cd118ddb77fb2027097e71b40e7f",
+          "expected_git_blob": "00b3b4570581cd118ddb77fb2027097e71b40e7f",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/CMakeLists.txt",
+          "size_bytes": 3733,
+          "sha256": "d1f80e4bda7d92b8c680f2f70cca67ecd1d6721cd42f11b4924ab8e1826070bd",
+          "git_blob": "abcd26d518ac95cffe6568080d489f2e8576cee0",
+          "expected_git_blob": "abcd26d518ac95cffe6568080d489f2e8576cee0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/aliases.h",
+          "size_bytes": 1989,
+          "sha256": "5ad419882124571d5e7c031f6c2eeaec3b7f7a2daba3dc2a906b2be65fff8fd8",
+          "git_blob": "d1a392f6e94aff05b0d69d907e0ac10b108ffcce",
+          "expected_git_blob": "d1a392f6e94aff05b0d69d907e0ac10b108ffcce",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/avfft32.c",
+          "size_bytes": 1116,
+          "sha256": "7ad90b45495e70ec40bb7414935d86c2c1b47c859740c2c7302b81300630fb69",
+          "git_blob": "8d8e0480684466fe484ed9b6cac4fd0989057fc7",
+          "expected_git_blob": "8d8e0480684466fe484ed9b6cac4fd0989057fc7",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/avfft32s.c",
+          "size_bytes": 1142,
+          "sha256": "04d3e3a9486f562337b066227a76d2a1e2a92cc1b55e24c8f18333d54dc616d6",
+          "git_blob": "0c9e30dd330fa38dd6fa49f118bf8f93c593f655",
+          "expected_git_blob": "0c9e30dd330fa38dd6fa49f118bf8f93c593f655",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/ccrw2.h",
+          "size_bytes": 2048,
+          "sha256": "620542698a4af0cd503b35e94965f76f0696681dc283c4963080c808ea919074",
+          "git_blob": "09331a4b10eca34b9dda9e807edaef53064c091a",
+          "expected_git_blob": "09331a4b10eca34b9dda9e807edaef53064c091a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr-core.c",
+          "size_bytes": 7702,
+          "sha256": "fd6b39c02ed324b51a950513bccbabc70cf970ed9d04c840d5e940e6393f38e0",
+          "git_blob": "6f6763be88abbe6319948bd36dbe814985907331",
+          "expected_git_blob": "6f6763be88abbe6319948bd36dbe814985907331",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr.c",
+          "size_bytes": 22524,
+          "sha256": "431071bb7e664e3fa579748a90ecbda9d8892895172f66033c3e9fb7d970725f",
+          "git_blob": "941517247754880a8d85611cf2893f6254a64711",
+          "expected_git_blob": "941517247754880a8d85611cf2893f6254a64711",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr.h",
+          "size_bytes": 5278,
+          "sha256": "c712cda53c3ac23bdfda9bc8658be00420b007afab9ef019a5ebd391fead445d",
+          "git_blob": "d6e86379964c0d337bb04498eac448a2b5c444da",
+          "expected_git_blob": "d6e86379964c0d337bb04498eac448a2b5c444da",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr32.c",
+          "size_bytes": 265,
+          "sha256": "6eaf2b8b33f75c4892c83c7aeb458f8040d416d494e39e442c699a57719d2876",
+          "git_blob": "b9eb264d0db95f5f558f7706f4b9d4e6846a4543",
+          "expected_git_blob": "b9eb264d0db95f5f558f7706f4b9d4e6846a4543",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr32s.c",
+          "size_bytes": 311,
+          "sha256": "ff94ae48c7fe5ccbd54273261bcfafddfe29e515f57b9769e435bb0ee8c6a6ad",
+          "git_blob": "5de2a433601fa781d070c133681afbd687c20228",
+          "expected_git_blob": "5de2a433601fa781d070c133681afbd687c20228",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr64.c",
+          "size_bytes": 272,
+          "sha256": "d6614bf50d2b34578dc1720e3c6a2e9c6a301a575bed3636f72c686d42ad8558",
+          "git_blob": "518cdd761903ae2ae58ba65ce92f1fb508e832cc",
+          "expected_git_blob": "518cdd761903ae2ae58ba65ce92f1fb508e832cc",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/cr64s.c",
+          "size_bytes": 320,
+          "sha256": "5120e3f128b09a328f8a541cfbac37a09b80d4727d2ad5bd9b771adb63f1e3f9",
+          "git_blob": "5dcd6f1003e9e23b4877fb1aec227bbf555d3f99",
+          "expected_git_blob": "5dcd6f1003e9e23b4877fb1aec227bbf555d3f99",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/data-io.c",
+          "size_bytes": 5795,
+          "sha256": "1e937f93237993bcbb9a602b04b0a6569b9e804aff07c85ddc880c8c8332b2d2",
+          "git_blob": "2a93fda1207a159dc94d202d600039e46bdee787",
+          "expected_git_blob": "2a93fda1207a159dc94d202d600039e46bdee787",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/data-io.h",
+          "size_bytes": 961,
+          "sha256": "ee1afcbc3e8bbfe77fa013f3298a6cfd570be165153aa05dcd0c55db6d84d488",
+          "git_blob": "340d8f35385e46566b58f6b475bfb46ab7babd3e",
+          "expected_git_blob": "340d8f35385e46566b58f6b475bfb46ab7babd3e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/dbesi0.c",
+          "size_bytes": 6745,
+          "sha256": "06ea6d16a2d781c77a3f528357c42a7d4559a39b515dbf8109290d679edc3394",
+          "git_blob": "654216eb40836734b763c730ba11c7d3644f6a9b",
+          "expected_git_blob": "654216eb40836734b763c730ba11c7d3644f6a9b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/dev32s.h",
+          "size_bytes": 1687,
+          "sha256": "d2c89075fd1737c85f188c168c1be2df432d27ed26a336a4058be5d49035a613",
+          "git_blob": "8e2f92ecd91626d3f0b5a0b51a1362b4457d4508",
+          "expected_git_blob": "8e2f92ecd91626d3f0b5a0b51a1362b4457d4508",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/dev64s.h",
+          "size_bytes": 1261,
+          "sha256": "061249a244cd5e420cb12c43827e772ef502b45bf37544e2d352655557eca6be",
+          "git_blob": "92d006b035a0b82ba6f8b725ba8fed59261469b8",
+          "expected_git_blob": "92d006b035a0b82ba6f8b725ba8fed59261469b8",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g.c",
+          "size_bytes": 37406,
+          "sha256": "604e71c0dcebe1922f718f43077ccebf588c770aa76e37d28b70cbefbaa2eca1",
+          "git_blob": "cf6293a044d250903a0e8ffe984af9e64a17bc00",
+          "expected_git_blob": "cf6293a044d250903a0e8ffe984af9e64a17bc00",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g.h",
+          "size_bytes": 1070,
+          "sha256": "81c587dfca362c501ab11f7a245135175217b1c58da1b85632372b769978e6aa",
+          "git_blob": "0f906abcf524973228d7a764452840311c31605c",
+          "expected_git_blob": "0f906abcf524973228d7a764452840311c31605c",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g32.c",
+          "size_bytes": 1209,
+          "sha256": "6db2ea67a3712192f21909980e5e7ddfaa7016d8530eb0556524d74a8057906e",
+          "git_blob": "4773f1ed960cb6a46eb30a19b8fd54e4cd5312f9",
+          "expected_git_blob": "4773f1ed960cb6a46eb30a19b8fd54e4cd5312f9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g32s.c",
+          "size_bytes": 1168,
+          "sha256": "8520ecc09eb04450ff2c5b2505c183ba9164ffcbd1adf7b90a300c3ee38924bb",
+          "git_blob": "8a4f1f1ccf15efba89f4af3e507283476323e3d5",
+          "expected_git_blob": "8a4f1f1ccf15efba89f4af3e507283476323e3d5",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g64.c",
+          "size_bytes": 1190,
+          "sha256": "2f39f1c2962e0069955c0822f650f2a47fbf0a686b299c1129a91cdb0dc2953f",
+          "git_blob": "5b66934c6fe52c9e6877b760950946703de740e3",
+          "expected_git_blob": "5b66934c6fe52c9e6877b760950946703de740e3",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fft4g_cache.h",
+          "size_bytes": 2198,
+          "sha256": "1eea9b4a924e6004b438f64352b74399fbb3bcea57ee936c0ad44bdc6b2e325b",
+          "git_blob": "d776c16c4e2ca80c0380f9149c77643ec3b701e6",
+          "expected_git_blob": "d776c16c4e2ca80c0380f9149c77643ec3b701e6",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/fifo.h",
+          "size_bytes": 2729,
+          "sha256": "400502cea5c47022b0350f14b90209470f6cbc2e15c96e5adb9297bb5d44d28f",
+          "git_blob": "33af9fe63837227b0b3ebd844b0a71b44b370e90",
+          "expected_git_blob": "33af9fe63837227b0b3ebd844b0a71b44b370e90",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/filter.c",
+          "size_bytes": 9689,
+          "sha256": "86bff80d41d720f2758ef7cf77a4bd2c3c4b2d8ab9a310cb1c9d1daab2fc537a",
+          "git_blob": "019d24d906f034b47efdde516c713f94a67c98be",
+          "expected_git_blob": "019d24d906f034b47efdde516c713f94a67c98be",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/filter.h",
+          "size_bytes": 1860,
+          "sha256": "419065db3578a061fe822d091b641409df7761fb791e5570c71e31aa64dc9801",
+          "git_blob": "ccb3ba8363964be5553f8100c1f1f71cace7a72d",
+          "expected_git_blob": "ccb3ba8363964be5553f8100c1f1f71cace7a72d",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/half-coefs.h",
+          "size_bytes": 2734,
+          "sha256": "95d3b41777f070544ef394ef0a031f0be51035590285f66698b1cadd6422abf8",
+          "git_blob": "a5a0882bcba7d1ed9200c8b691000d237d5546ff",
+          "expected_git_blob": "a5a0882bcba7d1ed9200c8b691000d237d5546ff",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/half-fir.h",
+          "size_bytes": 1931,
+          "sha256": "f2f683646d1a25ac2c7b3e275d9fd9bac82a81d1f8cae50e1fb535b94a371863",
+          "git_blob": "782be1bc75f70f94afcc79002d567949d11b8175",
+          "expected_git_blob": "782be1bc75f70f94afcc79002d567949d11b8175",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/internal.h",
+          "size_bytes": 1923,
+          "sha256": "25208e096c6f67029d9cbc29acda3580031a02454f81d28eb84fac35efaf96a0",
+          "git_blob": "08924d500ac60742208a34176319c0bd7b102493",
+          "expected_git_blob": "08924d500ac60742208a34176319c0bd7b102493",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/math-wrap.h",
+          "size_bytes": 763,
+          "sha256": "444ecdd5403f8de33682f032f4c2d002207c5bfe0fcde2e11e43e71dd3b87600",
+          "git_blob": "8a526f13eddf909ad056e5ce95e7c4d1a111c645",
+          "expected_git_blob": "8a526f13eddf909ad056e5ce95e7c4d1a111c645",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft-avx.h",
+          "size_bytes": 1500,
+          "sha256": "def56e05a280aa08167240ff2655e5a9f541edb36dc682da1b18f25630c1c1e6",
+          "git_blob": "be0a454e48452930e4ba5ed646ba2c95eaf36ed9",
+          "expected_git_blob": "be0a454e48452930e4ba5ed646ba2c95eaf36ed9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft-wrap.c",
+          "size_bytes": 2552,
+          "sha256": "73c3d4e86e05a966a83dd39b9b6994ad78ca746f561dcd4bfdb1f515fef533ab",
+          "git_blob": "c920f06eae4c06173a9435cbfe8ae4e3b41810d9",
+          "expected_git_blob": "c920f06eae4c06173a9435cbfe8ae4e3b41810d9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft.c",
+          "size_bytes": 68076,
+          "sha256": "f96ac4651b97ecaf9e44f3074c02d8fbd64f9e35686106e15710327e15384713",
+          "git_blob": "6bb432088759d6e4ce5aed55280a93da7107982e",
+          "expected_git_blob": "6bb432088759d6e4ce5aed55280a93da7107982e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft.h",
+          "size_bytes": 7013,
+          "sha256": "98df5afd0529f0be91c5308bd4b5296454df565d4a50eaa042b477b4d8d796d7",
+          "git_blob": "63522cacb132ea4474ed08bf51348bb88d3186fa",
+          "expected_git_blob": "63522cacb132ea4474ed08bf51348bb88d3186fa",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft32.c",
+          "size_bytes": 1648,
+          "sha256": "22683e58db40c9e729129936ef8eff72d470fa4dcaf88ca7f63899fc3a980522",
+          "git_blob": "f480809494f823822f62e17eb7875f9073706397",
+          "expected_git_blob": "f480809494f823822f62e17eb7875f9073706397",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft32s.c",
+          "size_bytes": 1523,
+          "sha256": "e062c0ffb5d9cd05eab71da67bb1a8d15ed79a432b8f65bbb0aa8b5e5f054b8e",
+          "git_blob": "7798a45c06cdc44a92b277fa98c920133bbf8fb6",
+          "expected_git_blob": "7798a45c06cdc44a92b277fa98c920133bbf8fb6",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/pffft64s.c",
+          "size_bytes": 1533,
+          "sha256": "b7a9f7aea8c2c43769f3d18c450b60a5a29803df3081d554c616cce8611b85d7",
+          "git_blob": "7c37c9d4de153241e6983b6fde02065246fa9185",
+          "expected_git_blob": "7c37c9d4de153241e6983b6fde02065246fa9185",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/poly-fir.h",
+          "size_bytes": 4415,
+          "sha256": "178fdb1ccac2ff24f2d5d856b63a3d6b756830a6254326381e06ce46b9c4a4a4",
+          "git_blob": "d138e030fcbcc62627605f1032708c81365b3799",
+          "expected_git_blob": "d138e030fcbcc62627605f1032708c81365b3799",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/poly-fir0.h",
+          "size_bytes": 1784,
+          "sha256": "c06b652aaa9e034729782ff52c8a8f68df6eb956dc000cd521590f349df92559",
+          "git_blob": "76fca2d6bb57d297e261c9a66aabdafa963b0d86",
+          "expected_git_blob": "76fca2d6bb57d297e261c9a66aabdafa963b0d86",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/rdft.h",
+          "size_bytes": 825,
+          "sha256": "2a0c68bce7395ad380b7ec19f1c73ee57a46e9cd50e339e48aaa4e335e0fa531",
+          "git_blob": "59ba1741734e47130a1455e6e511fb15d4a23ea9",
+          "expected_git_blob": "59ba1741734e47130a1455e6e511fb15d4a23ea9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/rdft_t.h",
+          "size_bytes": 1362,
+          "sha256": "0641f2c59f4634ebc67001d474405fb6c1210985b812ed914054e5c343c36f6f",
+          "git_blob": "293d9c37b7fa8d9639c73a3ec5489ff89aa0e2d1",
+          "expected_git_blob": "293d9c37b7fa8d9639c73a3ec5489ff89aa0e2d1",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/rint-clip.h",
+          "size_bytes": 4044,
+          "sha256": "832e316db149b26d386e99efa505912c4937b8c8559fc9f956ec2c00fcd86007",
+          "git_blob": "b960871bd99199203e07ef40cb7a3b0959a8575f",
+          "expected_git_blob": "b960871bd99199203e07ef40cb7a3b0959a8575f",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/rint.h",
+          "size_bytes": 3561,
+          "sha256": "3235f8d9876877088400bce92daabf79151090a74c9417e9b979a3f5f417cd46",
+          "git_blob": "6d81b285a1f2f99b6b82a5ef55249b12edcc6c32",
+          "expected_git_blob": "6d81b285a1f2f99b6b82a5ef55249b12edcc6c32",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/samplerate.h",
+          "size_bytes": 22,
+          "sha256": "56204403ea88dfeac8b1d315e28280efd9b550872085adb574b01631956d75b4",
+          "git_blob": "911cc5d0c53551192b97f689c6dd642b5f14d4fd",
+          "expected_git_blob": "911cc5d0c53551192b97f689c6dd642b5f14d4fd",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr-lsr.c",
+          "size_bytes": 4388,
+          "sha256": "a5aff245aa4e10a91aff97947711785d60946a280aeb76d7cc39886f77f031c6",
+          "git_blob": "58ab50a2148e30a0852a9ed72abc20f6e7101c53",
+          "expected_git_blob": "58ab50a2148e30a0852a9ed72abc20f6e7101c53",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr-lsr.h",
+          "size_bytes": 3112,
+          "sha256": "d93e2f3055c584dab454ef99bf3f0dace537a8ae3a2b57a6a113fe43f8e74d6a",
+          "git_blob": "b1cc24706b3441e1081eedea90287c135cda75d2",
+          "expected_git_blob": "b1cc24706b3441e1081eedea90287c135cda75d2",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr-lsr.pc.in",
+          "size_bytes": 181,
+          "sha256": "039895dda8f8c52b205e5e79e418b830d4029b624e3cc9ee86ae1586468ba0e1",
+          "git_blob": "7b757576937073b6fbc6ee143359fdfc69f9bb9c",
+          "expected_git_blob": "7b757576937073b6fbc6ee143359fdfc69f9bb9c",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr.c",
+          "size_bytes": 23526,
+          "sha256": "d32d67ebb4858d0a90ecb9d891ce16d219ac5c41cdc7a05507374ae87fed160c",
+          "git_blob": "db42d60ab5c6f3d7e9568af564e3ec61a154bc2e",
+          "expected_git_blob": "db42d60ab5c6f3d7e9568af564e3ec61a154bc2e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr.h",
+          "size_bytes": 13984,
+          "sha256": "dfd18fae32b77b484bda918dbaac122ddd402512041a96977fc01377f69684a4",
+          "git_blob": "09ec7c4669ef53a4ee8bca379f37c5c825638d2c",
+          "expected_git_blob": "09ec7c4669ef53a4ee8bca379f37c5c825638d2c",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/soxr.pc.in",
+          "size_bytes": 164,
+          "sha256": "faa53c3f52430fb10d7912cd9057ab4518920eb761bb074cb9a840962d0ed30e",
+          "git_blob": "69d225b22ffc12d1779d136c9c7fff3278f69f52",
+          "expected_git_blob": "69d225b22ffc12d1779d136c9c7fff3278f69f52",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/std-types.h",
+          "size_bytes": 1002,
+          "sha256": "b10b0d00a8b1f8a04207dd5efa331fe69a1a315f4da4ddf0f7a9586c83f22d01",
+          "git_blob": "c5e8636ac0e5492cd515dc6db36c8a6481f8db4b",
+          "expected_git_blob": "c5e8636ac0e5492cd515dc6db36c8a6481f8db4b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/util-simd.c",
+          "size_bytes": 2095,
+          "sha256": "0ef71eff4ddcadac17c3a0ea56ef47b6a379facc0a9f00852be51e124fada4b7",
+          "git_blob": "ec548fdee1d15e67a94fe95efbf3bbfcfd131f1a",
+          "expected_git_blob": "ec548fdee1d15e67a94fe95efbf3bbfcfd131f1a",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/util32s.c",
+          "size_bytes": 230,
+          "sha256": "fcf3e92a8713d103289e64f1c53bbb00bef395d16c33b813243c12903f4d85ed",
+          "git_blob": "b9c9e08bd670e9c581fedd17eb2f478dcca3966e",
+          "expected_git_blob": "b9c9e08bd670e9c581fedd17eb2f478dcca3966e",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/util32s.h",
+          "size_bytes": 862,
+          "sha256": "8b06e69fd1bf122cdc62cad7913de205f14aa950f20c9db67ac8e490d281b82d",
+          "git_blob": "12226e501d06c7957a6e9eb9d8dd57de91224ee1",
+          "expected_git_blob": "12226e501d06c7957a6e9eb9d8dd57de91224ee1",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/util64s.c",
+          "size_bytes": 230,
+          "sha256": "d566a5135647edc7b5cd90b35753618722efcbb42fd221d5748e14a0dc4f0087",
+          "git_blob": "0faa9e9efb02d4d6d2bf7353c39d986405c845e0",
+          "expected_git_blob": "0faa9e9efb02d4d6d2bf7353c39d986405c845e0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/util64s.h",
+          "size_bytes": 866,
+          "sha256": "e890d3d569feefda54c49b14a097f142e13f4bf22c92ed3f40cfca93f1cbc483",
+          "git_blob": "7beeb8991d078565f5f667f4fe540137148b9722",
+          "expected_git_blob": "7beeb8991d078565f5f667f4fe540137148b9722",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/vr-coefs.c",
+          "size_bytes": 5563,
+          "sha256": "9f15fa8f1100d260b9d7571bb087c38468073ec8fbeeb13ea9e5118b58f9a6a4",
+          "git_blob": "a57bec8c2ec7a53328c182cd21135a83d6b36f61",
+          "expected_git_blob": "a57bec8c2ec7a53328c182cd21135a83d6b36f61",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/vr-coefs.h",
+          "size_bytes": 5336,
+          "sha256": "4b3c91f2ab202aa2eded009985b5a51f05a678dcb5cb7dc883437ae1a78d5bc0",
+          "git_blob": "e44138ed35e0e5ac669f6b428cb026fd09c6cfc3",
+          "expected_git_blob": "e44138ed35e0e5ac669f6b428cb026fd09c6cfc3",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/src/vr32.c",
+          "size_bytes": 21770,
+          "sha256": "f083b669c9829f868e64ac033049426b124e6ea3f78a4480d54c89241bb85dec",
+          "git_blob": "be185e53dbf7cead782f178791b8e4ac252dcbd0",
+          "expected_git_blob": "be185e53dbf7cead782f178791b8e4ac252dcbd0",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/1-delay-clear.c",
+          "size_bytes": 2043,
+          "sha256": "ace4dc8381721ab284325f9e7454f54c9679803d9475e89507fab6e48848deba",
+          "git_blob": "ba4d47c00f455f8c6040f3762c8b15ea184c0409",
+          "expected_git_blob": "ba4d47c00f455f8c6040f3762c8b15ea184c0409",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/CMakeLists.txt",
+          "size_bytes": 2021,
+          "sha256": "123fcb07173f3165307afc0da2d9ebe83571fee73d80abeb14758dda2dd1e0e5",
+          "git_blob": "daabf95aee58e966696c871f18d8ee452945d502",
+          "expected_git_blob": "daabf95aee58e966696c871f18d8ee452945d502",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/README",
+          "size_bytes": 74,
+          "sha256": "5d1c4fa9e1f956fcc95c2ce9b379346582c11ba728c24166d4acdca2fb74867e",
+          "git_blob": "44460d630f4f3b59a0c2be9b12c2afc24bdd54e2",
+          "expected_git_blob": "44460d630f4f3b59a0c2be9b12c2afc24bdd54e2",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/bandwidth-test",
+          "size_bytes": 1049,
+          "sha256": "500d3cd43f7473d742830141514d96942235f331a22c984831b983217367974f",
+          "git_blob": "4efdcc95618fa98dd841295c1a907a9b5826087f",
+          "expected_git_blob": "4efdcc95618fa98dd841295c1a907a9b5826087f",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/cmp-test.cmake",
+          "size_bytes": 1001,
+          "sha256": "55cd911feae29618714f7e6d44362adf2e7a836dcfcfe74beae7781c62a02b01",
+          "git_blob": "050e51a9794dfeafee754c52180d96ba19a8d3e8",
+          "expected_git_blob": "050e51a9794dfeafee754c52180d96ba19a8d3e8",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/eg-test",
+          "size_bytes": 1221,
+          "sha256": "13f6bba91e11ee398ed6cc5a12e4eaeb0aa04d1d5c001ec1239eab1201d8d93b",
+          "git_blob": "ccf4ce321b35825bcc277def45b236dc5a671a2a",
+          "expected_git_blob": "ccf4ce321b35825bcc277def45b236dc5a671a2a",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/io-test",
+          "size_bytes": 1461,
+          "sha256": "276265c099a2a3280780d65885037c4aeafbff794aea581ea6443bdd55c550ec",
+          "git_blob": "608bc9ab782769077d81a6be885f67c13d4f0c18",
+          "expected_git_blob": "608bc9ab782769077d81a6be885f67c13d4f0c18",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/large-ratio-test",
+          "size_bytes": 743,
+          "sha256": "b9ba8ce07e78eb9ea30a76da6ca0adb66ee3958988284cdeed9c8f215b00c688",
+          "git_blob": "540c5df3f42c5d861e497702f33ec0959185826d",
+          "expected_git_blob": "540c5df3f42c5d861e497702f33ec0959185826d",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/phase-test",
+          "size_bytes": 1179,
+          "sha256": "04463479f34c5d9427943339ec8eeb2d8832fa74947e66840af98ad04cb9aaa0",
+          "git_blob": "3c3426897030e43e776863c2870d8b598378a4ad",
+          "expected_git_blob": "3c3426897030e43e776863c2870d8b598378a4ad",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/q-test",
+          "size_bytes": 1517,
+          "sha256": "e3426605d625834f1dac7fc9a289ef0dc1c93796122e63d122ce9583288a449a",
+          "git_blob": "f274cb590f54502df75cec93904b6f91c4cffe44",
+          "expected_git_blob": "f274cb590f54502df75cec93904b6f91c4cffe44",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/scripts",
+          "size_bytes": 373,
+          "sha256": "002f2d42a3ae2aefcd30c14b2da8b98b70be2ef8384e14f4d8585d0f560b6a04",
+          "git_blob": "8b6023f14f03646e59c3ad97529dc2ceb11d1fab",
+          "expected_git_blob": "8b6023f14f03646e59c3ad97529dc2ceb11d1fab",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/throughput-test",
+          "size_bytes": 320,
+          "sha256": "dbca3e884f2afb59070770db13f36c8877fd8f6a7f4ec4d072d3d8c5412c34b3",
+          "git_blob": "aef36f6c8169ed95c888d21db47e7d77f140af7e",
+          "expected_git_blob": "aef36f6c8169ed95c888d21db47e7d77f140af7e",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/throughput-test.bat",
+          "size_bytes": 227,
+          "sha256": "d9af7f5c0b6cbef5fae5f21faef22bd408f0a6f82d882f3e97a5ceb079b98a13",
+          "git_blob": "46b8f7d109925cfac7b4db6085d9950fb85df767",
+          "expected_git_blob": "46b8f7d109925cfac7b4db6085d9950fb85df767",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/throughput.c",
+          "size_bytes": 5776,
+          "sha256": "4b9d69d700ea295428d0aefc7d6aa86012a5d39954a680dfbc4208a0d688dc1a",
+          "git_blob": "9988142ac678aa30a42edb61db79348edd57db0b",
+          "expected_git_blob": "9988142ac678aa30a42edb61db79348edd57db0b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/time-test",
+          "size_bytes": 953,
+          "sha256": "db909c5e6d11d2ac78a5e07aa8ac380b9e720c024ab8991b78639c0fd910776f",
+          "git_blob": "f2537174de8c6437dea11e0b8b6a8ff1ae987192",
+          "expected_git_blob": "f2537174de8c6437dea11e0b8b6a8ff1ae987192",
+          "mode": "100755",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/vector-cmp.c",
+          "size_bytes": 1663,
+          "sha256": "fd5708fed1f6e15478944e38ce54838cb32a82749d24c0d0d60f8e64c69aaa68",
+          "git_blob": "f90cc7faab3fb22aa0dce0c9c97a4d1bed66da47",
+          "expected_git_blob": "f90cc7faab3fb22aa0dce0c9c97a4d1bed66da47",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "libsoxr/tests/vector-gen.c",
+          "size_bytes": 1797,
+          "sha256": "fc5f9a990b2a24071453a7d1b6b94660783974878b44614f638a0e73612ee749",
+          "git_blob": "0446ec9852f84927046dbd457bd9760fbbc5df89",
+          "expected_git_blob": "0446ec9852f84927046dbd457bd9760fbbc5df89",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "pyproject.toml",
+          "size_bytes": 2473,
+          "sha256": "0766964bd94fe94e3c3a2db5344e6ecc779c9d5b1d07e55612951cebc0cc6276",
+          "git_blob": "e2e9f70bdb95943cb6a01d8f18b8268ec7a60249",
+          "expected_git_blob": "e2e9f70bdb95943cb6a01d8f18b8268ec7a60249",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "src/csoxr_ver_vcs.cpp",
+          "size_bytes": 130,
+          "sha256": "07ea7cd7d54a5909afa3a8e33bb6d908996c30072d3b4d10147775ee45d57a43",
+          "git_blob": "88f71272edd62820b0e0efa29273d0556b8cd6c5",
+          "expected_git_blob": null,
+          "mode": null,
+          "matches": false,
+          "kind": "file"
+        },
+        {
+          "path": "src/csoxr_ver_vcs.cpp.in",
+          "size_bytes": 126,
+          "sha256": "ce45c136b552f1a52d2017f6ab18ad81915d2693f6bb7331a666b7b9a4293cb4",
+          "git_blob": "6acb331a3810d107248ab438835cf315fbd581df",
+          "expected_git_blob": "6acb331a3810d107248ab438835cf315fbd581df",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "src/csoxr_version.cpp",
+          "size_bytes": 146,
+          "sha256": "21005f33d02764d80e0e398bd589843224d3b4decadadd2f06e2abd32d53c193",
+          "git_blob": "e8418b539ce7f1991127bff9111814fa68fa4bb1",
+          "expected_git_blob": "e8418b539ce7f1991127bff9111814fa68fa4bb1",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "src/csoxr_version.h",
+          "size_bytes": 183,
+          "sha256": "a7a23ce050d7660ebbad96f09cdca06b16a99892d5f39d86148650aa9e176439",
+          "git_blob": "5f121d22caa2d536099a28580d0a69ea9e194a5c",
+          "expected_git_blob": "5f121d22caa2d536099a28580d0a69ea9e194a5c",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "src/soxr/__init__.py",
+          "size_bytes": 8537,
+          "sha256": "55447506895080a51ed67efcad3b86ec1789b682c5d2a47343f86e3997dd5e8c",
+          "git_blob": "0329a9d1a537cc0bafeb3103f47c60e4145fdc0d",
+          "expected_git_blob": "0329a9d1a537cc0bafeb3103f47c60e4145fdc0d",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "src/soxr/_version.py",
+          "size_bytes": 528,
+          "sha256": "cb105f59a8b1d12f1eb0ebd84454488b30abee8d2916aa34f5776b215c5acd5a",
+          "git_blob": "e8de98f5e2a8c4d43a5922db6b09e1ca489dda4b",
+          "expected_git_blob": null,
+          "mode": null,
+          "matches": false,
+          "kind": "file"
+        },
+        {
+          "path": "src/soxr_ext.cpp",
+          "size_bytes": 17051,
+          "sha256": "41ece1fc83623ed3306605cd0bdafd44ffd2d81f1ed174367e6f7679860e33b2",
+          "git_blob": "140d6b0ae719b370f02e358b83c9d7ef47e7ebc6",
+          "expected_git_blob": "140d6b0ae719b370f02e358b83c9d7ef47e7ebc6",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/bench.py",
+          "size_bytes": 2450,
+          "sha256": "593523d9f147e1d587df5deefde90e490f7eae6880bd85334f10c04c42c564ec",
+          "git_blob": "4a1f9cc0be09cc5d038dcbe99261b5ee3c212dc9",
+          "expected_git_blob": "4a1f9cc0be09cc5d038dcbe99261b5ee3c212dc9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/bench_soxr_oneshot.py",
+          "size_bytes": 1593,
+          "sha256": "314454dd24d4d902928bcd3fbb0602a63f4a1e5e9b545aa85a527c34cabec971",
+          "git_blob": "1e8f50958fb2df1a4b0dea9807da15a9e1618134",
+          "expected_git_blob": "1e8f50958fb2df1a4b0dea9807da15a9e1618134",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/conftest.py",
+          "size_bytes": 439,
+          "sha256": "4b0479b751f4f89abec59d18a3474c57ccab2ba59062210945ffbfd14ff1bc84",
+          "git_blob": "feff0a78a49b33157f4f83e82e43b042a15f5e8b",
+          "expected_git_blob": "feff0a78a49b33157f4f83e82e43b042a15f5e8b",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/gil_bench.py",
+          "size_bytes": 1089,
+          "sha256": "5b9362e1bc345c4e1b90df11865be4ceaa7aadd42e6013ecccfe3d4cb6bf688b",
+          "git_blob": "e81c31597fbfb9d285fd02920bece5834c50bc1d",
+          "expected_git_blob": "e81c31597fbfb9d285fd02920bece5834c50bc1d",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/resample_stream.py",
+          "size_bytes": 768,
+          "sha256": "58a06d4ce65b1d45d890acc25606e887d7654967b694e72ad79691708551cde0",
+          "git_blob": "76cfea3ef64f27552c91c19f4ad3abcd02b330f7",
+          "expected_git_blob": "76cfea3ef64f27552c91c19f4ad3abcd02b330f7",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/test_random.py",
+          "size_bytes": 10170,
+          "sha256": "483f76906189f67994a129f3b6e96015acfbd7eb236ebe131fa9071ee3f929a7",
+          "git_blob": "c10758fea6ec8eb88bd0203a16e9796df21be6c9",
+          "expected_git_blob": "c10758fea6ec8eb88bd0203a16e9796df21be6c9",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/test_resample.py",
+          "size_bytes": 10124,
+          "sha256": "e4e1e7d17e123f2126ded8a66370f06e58092d7e1f9304a44f4b5548063b221e",
+          "git_blob": "070fd0b873ec79a230ff32a15af70a0d6829b181",
+          "expected_git_blob": "070fd0b873ec79a230ff32a15af70a0d6829b181",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "tests/vr.py",
+          "size_bytes": 3026,
+          "sha256": "41c23b6d1324e9c91b39ab371bdaebc6f3e26fc1f354d43826deb0417791b531",
+          "git_blob": "183cb6ef07cb70032518daf171c73590cae9bb52",
+          "expected_git_blob": "183cb6ef07cb70032518daf171c73590cae9bb52",
+          "mode": "100644",
+          "matches": true,
+          "kind": "file"
+        },
+        {
+          "path": "PKG-INFO",
+          "size_bytes": 6015,
+          "sha256": "9de3c66eafd727d572d447afde8d7c8e6deefabdf00eeeab2c23356973132ca9",
+          "git_blob": "504bbb24eba20651e1c801fda28b5761824f5f83",
+          "expected_git_blob": null,
+          "mode": null,
+          "matches": false,
+          "kind": "file"
+        }
+      ],
+      "tracked_missing": [
+        ".github/workflows/build-dist.yml",
+        ".github/workflows/run-test.yml",
+        "libsoxr/.github/workflows/build-test.yml"
+      ],
+      "generated_extra": [
+        "PKG-INFO",
+        "src/csoxr_ver_vcs.cpp",
+        "src/soxr/_version.py"
+      ],
+      "tracked_different": []
+    }
+  },
+  "passive_pe": {
+    "soxr_ext.pyd": {
+      "sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b",
+      "bytes": 422912,
+      "machine": "x64",
+      "imports": [
+        "python3.dll",
+        "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "security_directory": [
+        "0000000000000000",
+        "00000000"
+      ],
+      "delay_import_directory": [
+        "0000000000000000",
+        "00000000"
+      ],
+      "renamed_msvcp_import_symbols": [
+        "?_Xlength_error@std@@YAXPEBD@Z",
+        "?__ExceptionPtrDestroy@@YAXPEAX@Z",
+        "?__ExceptionPtrCopy@@YAXPEAXPEBX@Z",
+        "?__ExceptionPtrRethrow@@YAXPEBX@Z",
+        "?__ExceptionPtrCreate@@YAXPEAX@Z",
+        "?__ExceptionPtrAssign@@YAXPEAXPEBX@Z",
+        "?__ExceptionPtrCurrentException@@YAXPEAX@Z"
+      ],
+      "bound_import_directory": [
+        "0000000000000000",
+        "00000000"
+      ]
+    },
+    "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": {
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "bytes": 575056,
+      "machine": "x64",
+      "imports": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "KERNEL32.dll"
+      ],
+      "security_directory": [
+        "0000000000087600",
+        "00005050"
+      ],
+      "delay_import_directory": [
+        "0000000000000000",
+        "00000000"
+      ],
+      "file_version_string": "14.40.33810.0",
+      "authenticode_validation": "not performed on this Linux host; PE certificate directory present, not proof of trust or redistributability"
+    }
+  },
+  "upstream_log": {
+    "run_id": 46258757067,
+    "job_id": 141333357641,
+    "received_text_sha256": "bbeb3992aa81d98ad081ca8bdccc758d9e87030b209f7dce059dfae5d3c1b77e",
+    "received_text_bytes": 298094,
+    "reported_final_wheel_digest": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+    "compiler": "MSVC 19.52.37029.0",
+    "toolset": "14.52.37025",
+    "MSBuild": "18.12.3-1.26559.12+8df097b6f",
+    "cmake": "4.5.0",
+    "cibuildwheel": "4.3.5",
+    "python": "3.12.10 NuGet x64",
+    "build": "1.6.1",
+    "delvewheel": "1.13.2",
+    "build_dependencies": {
+      "nanobind": "3.1.0",
+      "scikit-build-core": "1.1.2",
+      "setuptools": "84.2.1",
+      "setuptools-scm": "10.3.4"
+    },
+    "libsoxr_vcs_version": "0.1.3-28-g88eeb1a",
+    "simd64_flag": "/arch:AVX",
+    "static_outputs": [
+      "nanobind-static-abi3.lib",
+      "soxr.lib"
+    ],
+    "abi3audit": {
+      "version": "0.0.26",
+      "baseline": "3.12",
+      "compatible": true,
+      "non_abi3_symbols": []
+    },
+    "pytest": {
+      "passed": 390,
+      "numpy": "2.5.5",
+      "pytest": "9.2.0"
+    },
+    "delvewheel_runtime_source": "hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/17.0.21-100000002/x64/bin/msvcp140.dll",
+    "delvewheel_warning": "toolset 14.52 vs discovered msvcp140.dll 14.40, possible compatibility issue",
+    "log_line_references": {
+      "build_dependency_versions": [
+        1671,
+        1675
+      ],
+      "compiler_and_sdk_selection": [
+        1677,
+        1693
+      ],
+      "SIMD": [
+        1698,
+        1711
+      ],
+      "static_projects": [
+        1728,
+        1782
+      ],
+      "repair": [
+        1803,
+        1849
+      ],
+      "abi3_audit": 1932,
+      "tests": 2000,
+      "exact_digest": 3219
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15309473046,
+      "bytes": 2381235,
+      "sha256": "46be24b0d9604a0158f41d9995215e115f250c2f01140f4e2c0747a6b8df2c72",
+      "kind": "windows wheels ZIP",
+      "digest_verified": true
+    },
+    {
+      "id": 15308757542,
+      "bytes": 175914,
+      "sha256": "f14cec82bbe6e9842bedbaa9d98bd5b0e86e2185962033a936badccb1e2381ca",
+      "kind": "sdist ZIP",
+      "digest_verified": true
+    }
+  ],
+  "source_trees": [
+    {
+      "repo": "dofuuz/python-soxr",
+      "commit": "79bf70d5085be6085bd1559b226352da26655949",
+      "prefix": "",
+      "tree": "93aff4706ef4243e55bbe2cae8c8ce4759c72a96",
+      "truncated": false
+    },
+    {
+      "repo": "dofuuz/soxr",
+      "commit": "88eeb1a20a1854b47af268e972b2a8122110a924",
+      "prefix": "libsoxr/",
+      "tree": "c23202698df7b2f5ff98748670f12fa47be570ec",
+      "truncated": false
+    }
+  ],
+  "r152_frozen_inventory_matches": [
+    {
+      "path": "_internal/MSVCP140.dll",
+      "bytes": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "machine": "x64"
+    },
+    {
+      "path": "_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "bytes": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "machine": "x64"
+    },
+    {
+      "path": "_internal/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "bytes": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "machine": "x64"
+    },
+    {
+      "path": "_internal/soxr/soxr_ext.pyd",
+      "bytes": 422912,
+      "sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b",
+      "machine": "x64"
+    }
+  ],
+  "nanobind_and_robin_map": {
+    "reported_build_version": "nanobind 3.1.0",
+    "observed_static_archive": "nanobind-static-abi3.lib",
+    "nanobind_pypi_wheel_sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+    "nanobind_pypi_sdist_sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3",
+    "pypi_provenance": "not published; historical exact build input download hash not logged",
+    "tag_candidate_commit": "68480a9e6883bb1bf65e1925423321e2a89d07f9",
+    "tag_robin_map_gitlink": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+    "nanobind_robin_map_include_source_blob": "18ad65c4a193a772a47ac9fad31db30cf219a23d",
+    "nanobind_cmake_robin_map_link_source_blob": "700e09713d9c8e83539cf662c94e1b64181dc105",
+    "reference_notice_blobs": [
+      {
+        "repository_full_name": "wjakob/nanobind",
+        "ref": "68480a9e6883bb1bf65e1925423321e2a89d07f9",
+        "path": "LICENSE",
+        "blob": "3d3426d400064d53d291c028457f699b3edf9b7c",
+        "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+        "bytes": 1521
+      },
+      {
+        "repository_full_name": "Tessil/robin-map",
+        "ref": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+        "path": "LICENSE",
+        "blob": "e9c5ae95f36a6b4e4e9937adcc674b155f8011c8",
+        "sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5",
+        "bytes": 1102
+      }
+    ],
+    "notices_present_in_exact_soxr_wheel": false,
+    "scope": "static nanobind actual build evidenced by emitted archive; robin-map candidate header dependency from exact tag; verify actual downloaded build-input artifact and full notice/header scope before release"
+  },
+  "source_archive_and_log_retention": "exact source tar.gz and received full Windows log private retention verified; no binary uploaded or installed; originally public upstream artifacts inspected passively",
+  "scope": "Passive actual published artifacts, exact bytes and source/log provenance; not a new SoXR build, exact original object map, attestation cryptographic verification, CRT entitlement or LGPL compliance determination."
+}
