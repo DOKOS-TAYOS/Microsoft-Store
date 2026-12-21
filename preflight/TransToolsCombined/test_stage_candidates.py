@@ -71,6 +71,41 @@ class CombinedStageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Case-colliding"):
             stage.indexed(before)
 
+    def test_root_providers_preserve_actual_r163_path_spelling(self) -> None:
+        inv = inventory()
+        roots = {"msvcp140.dll": "_internal/MSVCP140.dll",
+                 "vcomp140.dll": "_internal/VCOMP140.DLL",
+                 "vcruntime140.dll": "_internal/VCRUNTIME140.dll",
+                 "vcruntime140_1.dll": "_internal/VCRUNTIME140_1.dll"}
+        inv["files"].extend([row(path, "d") for path in roots.values()])
+        # A same-name nested provider is NOT the root.
+        inv["files"].append(row("_internal/sklearn/.libs/msvcp140.dll", "e"))
+        inv["file_count"] = len(inv["files"])
+        actual = stage.root_provider_rows(inv, set(roots))
+        self.assertEqual({key: value["path"] for key, value in actual.items()}, roots)
+        self.assertEqual({value["sha256"] for value in actual.values()}, {"d" * 64})
+
+    def test_root_providers_reject_missing_nested_only_and_wrong_machine(self) -> None:
+        inv = inventory()
+        inv["files"].append(row("_internal/sklearn/.libs/msvcp140.dll", "e"))
+        inv["file_count"] = len(inv["files"])
+        with self.assertRaisesRegex(ValueError, "Missing or non-x64 root provider"):
+            stage.root_provider_rows(inv, {"msvcp140.dll"})
+        root = row("_internal/MSVCP140.dll", "d")
+        root["machine"] = "x86"
+        inv["files"].append(root)
+        inv["file_count"] = len(inv["files"])
+        with self.assertRaisesRegex(ValueError, "Missing or non-x64 root provider"):
+            stage.root_provider_rows(inv, {"msvcp140.dll"})
+
+    def test_root_providers_reject_case_collisions(self) -> None:
+        inv = inventory()
+        inv["files"].extend([row("_internal/MSVCP140.dll", "d"),
+                             row("_internal/msvcp140.dll", "e")])
+        inv["file_count"] = len(inv["files"])
+        with self.assertRaisesRegex(ValueError, "Case-colliding"):
+            stage.root_provider_rows(inv, {"msvcp140.dll"})
+
     def test_module_manifest_has_only_relative_paths(self) -> None:
         manifest = stage.module_manifest(inventory())
         self.assertEqual(set(manifest["modules"]), set(stage.MODULE_PATHS))

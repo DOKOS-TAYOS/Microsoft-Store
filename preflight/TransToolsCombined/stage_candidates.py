@@ -73,6 +73,21 @@ def indexed(inventory: dict) -> dict[str, dict]:
     return result
 
 
+def root_provider_rows(inventory: dict, root_names: set[str]) -> dict[str, dict]:
+    """Resolve Windows DLL names without losing the exact inventory path spelling."""
+    rows = indexed(inventory)  # rejects case-collisions before constructing the lookup
+    folded = {path.casefold(): row for path, row in rows.items()}
+    providers = {}
+    for name in sorted(root_names):
+        require(name == name.casefold() and "/" not in name and "\\" not in name,
+                "Invalid canonical root provider name")
+        row = folded.get(f"_internal/{name}")
+        require(row is not None and row.get("machine") == "x64",
+                f"Missing or non-x64 root provider: {name}")
+        providers[name] = row
+    return providers
+
+
 def import_pairs(rows: list[dict], *, graph: bool) -> set[tuple[str, str]]:
     key = "name" if graph else "dll"
     return {(r[key].lower(), s) for r in rows if not graph or r["type"] == "normal" for s in r["symbols"]}
@@ -258,9 +273,8 @@ def stage_one(root: Path, dest: Path, label: str, evidence: Path, projection: di
     # Recheck the existing full targeted CRT/API gate and all direct dependencies
     # of the two new DLLs on this actual current host.
     providers = {}
-    for name in stage_crt.ROOT_NAMES:
-        p = indexed(after)[f"_internal/{name}"]["path"]
-        providers[name] = ref_module.parse_pe((dest / p).read_bytes(), pefile)
+    for name, row in root_provider_rows(after, stage_crt.ROOT_NAMES).items():
+        providers[name] = ref_module.parse_pe((dest / row["path"]).read_bytes(), pefile)
     checks = stage_crt.target_requirements(after_graph, ref_module, providers, system)
     require(sum(len(r["checks"]) for r in checks["required"].values()) ==
             projection["trees"][label]["projected_crt_api_provider_pairs"], "CRT/API provider count drift")
