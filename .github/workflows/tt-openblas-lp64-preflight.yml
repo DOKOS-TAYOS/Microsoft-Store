@@ -1,0 +1,134 @@
+# Ephemeral source-library diagnostic. No production wheel, freeze, package or distribution.
+name: TransTools OpenBLAS LP64 source preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsOpenBLAS/**'
+      - '.github/workflows/tt-openblas-lp64-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-openblas-lp64-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lp64-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenMathLib/OpenBLAS
+          ref: 5ffbf38b41a1fe494d038efcb09cf22f4d527c22
+          path: .work/openblas-checkout
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: MacPython/openblas-libs
+          ref: 606fd9de93e44edfc20366c9be1a6a2667abdc01
+          path: .work/openblas-recipe
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate portable helpers and exact source and recipe
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -c "import struct,sys; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8"
+          python -m unittest discover -s preflight/TransToolsOpenBLAS -p 'test_*.py' -v
+          New-Item -ItemType Directory -Path .work/lp64-work, .work/lp64-evidence, .work/lp64-baseline, .work/lp64-wheels, .work/lp64-tool-wheels, .work/lp64-empty-cwd | Out-Null
+          python preflight/TransToolsOpenBLAS/prepare.py source .work/openblas-checkout .work/openblas-recipe .work/lp64-work .work/lp64-evidence
+      - name: Reacquire exact original wheel as data and exact PE inspection tool
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PIP_CONFIG_FILE = 'NUL'
+          python -m venv .work/lp64-env
+          $py = (Resolve-Path .work/lp64-env/Scripts/python.exe).Path
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/lp64-wheels --index-url https://pypi.org/simple -r preflight/TransToolsOpenBLAS/baseline.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/lp64-tool-wheels --index-url https://pypi.org/simple -r preflight/TransToolsOpenBLAS/tools.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/lp64-tool-wheels -r preflight/TransToolsOpenBLAS/tools.lock.txt
+          & $py preflight/TransToolsOpenBLAS/review.py extract .work/lp64-wheels/scipy_openblas32-0.3.31.22.0-py3-none-win_amd64.whl .work/lp64-baseline/libscipy_openblas.dll
+      - name: Verify and extract historical Rtools before executing anything from it
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $archive = Join-Path (Resolve-Path .work/lp64-work).Path 'rtools40-x86_64.7z'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.7z' -OutFile $archive
+          python preflight/TransToolsOpenBLAS/prepare.py archive $archive
+          $extract = Join-Path (Resolve-Path .work/lp64-work).Path 'rtools-extracted'
+          New-Item -ItemType Directory -Path $extract | Out-Null
+          $seven = (Get-Command 7z.exe -ErrorAction Stop).Source
+          & $seven x $archive "-o$extract" -y | Out-Null
+          $possible = @((Get-Item $extract)) + @(Get-ChildItem -LiteralPath $extract -Directory)
+          $roots = @($possible | Where-Object { (Test-Path (Join-Path $_.FullName 'usr/bin/bash.exe') -PathType Leaf) -and (Test-Path (Join-Path $_.FullName 'ucrt64/bin/gcc.exe') -PathType Leaf) -and (Test-Path (Join-Path $_.FullName 'var/lib/pacman/local') -PathType Container) })
+          if ($roots.Count -ne 1) { throw 'Unexpected historical archive root.' }
+          $root = $roots[0].FullName
+          python preflight/TransToolsOpenBLAS/prepare.py toolchain $archive $root .work/lp64-evidence
+          "TT_RTOOLS_ROOT=$root" | Add-Content -Encoding utf8 $env:GITHUB_ENV
+      - name: Build only the pinned x64 LP64 source DLL with the historical compiler
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:MSYSTEM = 'UCRT64'
+          $env:CHERE_INVOKING = 'yes'
+          $env:TT_OPENBLAS_SOURCE = (Resolve-Path .work/lp64-work/source).Path
+          $env:TT_OPENBLAS_EVIDENCE = (Resolve-Path .work/lp64-evidence).Path
+          # Actual Git bytes avoid Windows checkout line-ending conversion.
+          python -c "import pathlib,subprocess; pathlib.Path('.work/lp64-work/build.sh').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsOpenBLAS/build.sh']))"
+          $env:TT_OPENBLAS_SCRIPT = (Resolve-Path .work/lp64-work/build.sh).Path
+          $bash = Join-Path $env:TT_RTOOLS_ROOT 'usr/bin/bash.exe'
+          & $bash --noprofile --norc -c 'exec /usr/bin/bash "$(cygpath -u "$TT_OPENBLAS_SCRIPT")"'
+      - name: Compare exact LP64 ABI, actual import consumers and original link map
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/lp64-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsOpenBLAS/review.py review .work/lp64-baseline/libscipy_openblas.dll .work/lp64-work/source/libscipy_openblas.dll preflight/TransToolsOpenBLAS/lp64-required-exports.json .work/lp64-evidence
+      - name: Run original and candidate native probes in separate processes
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/lp64-env/Scripts/python.exe).Path
+          $script = (Resolve-Path preflight/TransToolsOpenBLAS/probe.py).Path
+          $base = (Resolve-Path .work/lp64-baseline/libscipy_openblas.dll).Path
+          $candidate = (Resolve-Path .work/lp64-work/source/libscipy_openblas.dll).Path
+          $ev = (Resolve-Path .work/lp64-evidence).Path
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/lp64-empty-cwd
+          try {
+            & $py $script run $base (Join-Path $ev 'baseline-probe.json')
+            & $py $script run $candidate (Join-Path $ev 'candidate-probe.json')
+            & $py $script compare (Join-Path $ev 'baseline-probe.json') (Join-Path $ev 'candidate-probe.json') (Join-Path $ev 'probe-comparison.json')
+          } finally { Pop-Location }
+      - name: Retain allowlisted text only, not DLLs, wheels, archives or object files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-openblas-lp64-diagnostic-text
+          path: |
+            .work/lp64-evidence/source-inputs.json
+            .work/lp64-evidence/toolchain-inputs.json
+            .work/lp64-evidence/compiler-and-archives.txt
+            .work/lp64-evidence/effective-make-command.txt
+            .work/lp64-evidence/build-log.txt
+            .work/lp64-evidence/output.map
+            .work/lp64-evidence/abi-review.json
+            .work/lp64-evidence/map-review.json
+            .work/lp64-evidence/baseline-probe.json
+            .work/lp64-evidence/candidate-probe.json
+            .work/lp64-evidence/probe-comparison.json
+          retention-days: 7
+          if-no-files-found: warn
