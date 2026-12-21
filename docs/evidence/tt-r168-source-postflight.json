@@ -1,0 +1,81 @@
+{
+  "scope": "independent passive text/source postflight, no executable/build/installation",
+  "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+  "artifact_members": 71,
+  "byte_identical_r167_anchors": {
+    "sndfile-evidence/runner-selection.json": "1ad91dadf67414d1fe0c65928e7e5a03f0fd9602ba57b686fd07d240e661a2ad",
+    "sndfile-evidence/source-toolchain.json": "b0cde62f9a477ce344809763b11f438a712cff266f50cfdaf760c42737cd2c2f",
+    "sndfile-evidence/source-patch.json": "f9ea518079edbc60e627f0e1164468e44a41987147becce15432e85985d0a634",
+    "sndfile-evidence/static-config.json": "ed1be719af2e79e74615c5377c4bbe01c6527a93b821f287e0725ed352a0b6a0",
+    "sndfile-evidence/shared-config.json": "c7bc463d4095aa19bc09a3091bf1d73a7ff3f5e0fb3ea93fa6874b2251d38b35",
+    "sndfile-evidence/link-map-review.json": "4fabe34551fe53736c7b2820f97d667055291faedd7f0533448df860fcbcc318",
+    "sndfile-evidence/wave-comparison.json": "1ada013b272c310909e5fe9920a39ad30f83748692f5435b54d97be6aa7362d0",
+    "lp64-evidence/source-inputs.json": "422fde82a042b7ad79e437f6c97e68bdaaad5d79f8ebe7062ed6989c7d928366",
+    "lp64-evidence/toolchain-inputs.json": "ed0818aed542a89123891d84da21ca1829883011cd5bd708efb008abe9d8ba29",
+    "lp64-evidence/compiler-and-archives.txt": "829c00af8ef00ead4f30771a8a017355c85084f67a760fec5c47bb90271e360e",
+    "lp64-evidence/effective-make-command.txt": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c",
+    "lp64-evidence/output.map": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2",
+    "lp64-evidence/map-review.json": "2bf20693469ded8be475a581b6e0cad5c7059cbbf37cc0f2c5a8a2673085b36d"
+  },
+  "libsndfile_map": {
+    "lines": 4514,
+    "changed_lines": 1,
+    "difference": "header timestamp only",
+    "sha256": "015bc4a6258fd03431937bf41b91a1db142b7ab70b94f6d53f4e01c6429a9415"
+  },
+  "source_archive_and_patches_match_preserved": true,
+  "exact_head_recipe_blobs_match_count": 13,
+  "validated_head": "4e811c6b672bc8890623a7fa6b24d992ee385b58",
+  "lp64_raw_map_matches_r167": true,
+  "candidate_modules": {
+    "libsndfile": {
+      "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+      "sha256": "6a1d97438ff48191134b9238eef703fddf892fd9e62c4a758d1983b9f8fa3237",
+      "bytes": 483328,
+      "loaded": true
+    },
+    "openblas_lp64": {
+      "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "sha256": "545df4a7f53c74abac9968550a4076b5f7122b76131afce4f9c0de21f86a2619",
+      "bytes": 20262912,
+      "loaded": true
+    },
+    "openblas_ilp64": {
+      "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "bytes": 20589568,
+      "loaded": true
+    },
+    "portaudio": {
+      "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+      "bytes": 307712,
+      "loaded": true
+    }
+  },
+  "independent_raw_probe_expected_inventory_hashes_match": true,
+  "numeric_exact": true,
+  "wav_fixture_model_exact": true,
+  "upstream_cases_pass": 144,
+  "both_tree_transitions": {
+    "app": {
+      "files": 2507,
+      "PE": 282,
+      "changed": [
+        "_internal/_soundfile_data/libsndfile_x64.dll",
+        "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll"
+      ]
+    },
+    "probe": {
+      "files": 2507,
+      "PE": 282,
+      "changed": [
+        "_internal/_soundfile_data/libsndfile_x64.dll",
+        "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll"
+      ]
+    }
+  },
+  "scope_limit": "Synthetic frozen probe on current host only; no actual app entry launch, microphone, installation, minimum-Windows, licensing or production release acceptance.",
+  "binary_digests_changed_again": true,
+  "remaining": "No candidate production release selection; source archive and tested recipe/patch available but generated build closure, LGPL/ALAC route, GCC runtime/source and relevant notices/servicing still require review; no final candidate binary in text ZIP."
+}

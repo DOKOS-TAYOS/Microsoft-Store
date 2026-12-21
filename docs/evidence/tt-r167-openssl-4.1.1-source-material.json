@@ -1,0 +1,28 @@
+{
+  "scope": "Exact public OpenSSL source archive identified by publisher SBOM, no build or legal clearance",
+  "reference_url": "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz",
+  "bytes": 55863916,
+  "sha256": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62",
+  "members": 6387,
+  "license": {
+    "path": "openssl-4.1.1/LICENSE.txt",
+    "bytes": 10175,
+    "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+  },
+  "sbom_member_sha256": "1e43e96d167e985cabccdd7fd6dd5f50b02075a4f9758ef7f4b244d0622e90e1",
+  "source_tag_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+  "build_properties": [
+    {
+      "name": "build:operating-system",
+      "value": "windows"
+    },
+    {
+      "name": "build:architecture",
+      "value": "win64"
+    },
+    {
+      "name": "build:flags",
+      "value": "no-zlib no-shared no-module no-comp no-apps no-docs no-sm2-precomp no-atexit"
+    }
+  ]
+}

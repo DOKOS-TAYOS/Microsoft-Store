@@ -1,0 +1,3408 @@
+{
+  "scope": "Static exact partial r167 application inventory/PE graph, not combined functional pass, provider resolution or minimum OS validation. No real DLL loaded.",
+  "basis": {
+    "run_id": 50896367430,
+    "artifact_id": 17483083209,
+    "zip_sha256": "60c755c855fdeb003de1e7e54822c15fe0977c270821bb730c15a4117dd742f0",
+    "zip_bytes": 2816779,
+    "member_sha256": {
+      "before_graph": "7212501d063e1d0a2b56a252fe61091d13668d96fefc91b99c2a198915255268",
+      "before_inv": "b49f2952824dd17fc50e0a35afa70aefe7975d844ccb0bbfafab03209fc79898",
+      "after_graph": "d49f624736b1e38f730bae4f108a6694d172107266cda047336c77a16f3c901c",
+      "after_inv": "0adcc86d20b7cf7ca10e4cf9318d027a5ebd4cf058119aa36d7bfb5e6f378b92",
+      "prior_target_checks": "6d05d31803d74cbddb971622573107480f32366da423e5b43eb56cba085d21ab"
+    },
+    "existing_system_resolver_git_blob": "e4aebd6c4eb4f35c11163e38aee94b4a6954e958"
+  },
+  "proposal_not_selected": "Windows.Desktop 10.0.19041.0",
+  "summary": {
+    "files": 2507,
+    "pe_x64": 282,
+    "distinct_imported_names_before": 58,
+    "distinct_imported_names_after": 57,
+    "groups": {
+      "unpackaged-existing-system-resolver-scope": {
+        "provider_names": 30,
+        "unique_dll_symbol_pairs": 1201
+      },
+      "unpackaged-new-system-candidate-review": {
+        "provider_names": 11,
+        "unique_dll_symbol_pairs": 71
+      },
+      "packaged-basename-observed": {
+        "provider_names": 15,
+        "unique_dll_symbol_pairs": 3573
+      },
+      "optional-tbb-prior-diagnostic-exclusion": {
+        "provider_names": 1,
+        "unique_dll_symbol_pairs": 21
+      }
+    },
+    "no_packaged_provider_pairs_before": 1296,
+    "no_packaged_provider_pairs_after": 1293,
+    "no_packaged_provider_names_after": 42,
+    "prior_current_host_system_pairs": 449,
+    "prior_current_host_pairs_still_required": 448,
+    "remaining_system_candidate_pairs_not_prior_target_checked": 824
+  },
+  "removed_no_packaged_provider_pairs": [
+    [
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "_memccpy"
+    ],
+    [
+      "shlwapi.dll",
+      "PathIsRelativeW"
+    ],
+    [
+      "shlwapi.dll",
+      "PathIsUNCW"
+    ]
+  ],
+  "duplicate_packaged_basenames": {
+    "_cyutility.cp312-win_amd64.pyd": [
+      {
+        "path": "_internal/pandas/_libs/_cyutility.cp312-win_amd64.pyd",
+        "bytes": 153088,
+        "sha256": "19457c685d5ee3d39eb83a05adb7eb42645e2a0a6d1f8c0e539818bfec2d8f46",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/scipy/_cyutility.cp312-win_amd64.pyd",
+        "bytes": 192512,
+        "sha256": "5d31b649995f6e9fb95e15f2ba35de18618347c33aee07b9b3eab506a2fdbd8f",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/sklearn/_cyutility.cp312-win_amd64.pyd",
+        "bytes": 129536,
+        "sha256": "b6734c56f55e66754dcf7dc50b9b7fd0124c5a2ed824881505b706731939e9d7",
+        "machine": "x64"
+      }
+    ],
+    "_qhull.cp312-win_amd64.pyd": [
+      {
+        "path": "_internal/matplotlib/_qhull.cp312-win_amd64.pyd",
+        "bytes": 617472,
+        "sha256": "a88d15e5448fa3b82cbc09fb81b1cede0f562845b6ba9ce8dcdeea717a290bb6",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/scipy/spatial/_qhull.cp312-win_amd64.pyd",
+        "bytes": 871936,
+        "sha256": "0fda7b02882cf95ac6e870b4472837366afe8bb45da148c9c7a91fe7f8678f47",
+        "machine": "x64"
+      }
+    ],
+    "_tree.cp312-win_amd64.pyd": [
+      {
+        "path": "_internal/sklearn/cluster/_hdbscan/_tree.cp312-win_amd64.pyd",
+        "bytes": 167424,
+        "sha256": "b74f73892d93d27ff8439146d7bdd65a5004eea5adabc0dc67f2ea6796b10347",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/sklearn/tree/_tree.cp312-win_amd64.pyd",
+        "bytes": 287232,
+        "sha256": "045d77285ba590d4e264145971e8160b05d629149a1902d93b1da0e2421895f7",
+        "machine": "x64"
+      }
+    ],
+    "_utils.cp312-win_amd64.pyd": [
+      {
+        "path": "_internal/sklearn/manifold/_utils.cp312-win_amd64.pyd",
+        "bytes": 47104,
+        "sha256": "0f68a11d4de511629097d4aa04dba0fb5b789905efdf1a798637e08acde5c447",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/sklearn/tree/_utils.cp312-win_amd64.pyd",
+        "bytes": 70144,
+        "sha256": "cb5d74de6cc13bfadd4a6977e6ebd14275a05c46b5627dc7da72a6e9e018449e",
+        "machine": "x64"
+      }
+    ],
+    "msvcp140.dll": [
+      {
+        "path": "_internal/MSVCP140.dll",
+        "bytes": 652136,
+        "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/sklearn/.libs/msvcp140.dll",
+        "bytes": 652136,
+        "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+        "machine": "x64"
+      }
+    ],
+    "vcomp140.dll": [
+      {
+        "path": "_internal/VCOMP140.DLL",
+        "bytes": 213864,
+        "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+        "machine": "x64"
+      },
+      {
+        "path": "_internal/sklearn/.libs/vcomp140.dll",
+        "bytes": 213864,
+        "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+        "machine": "x64"
+      }
+    ]
+  },
+  "requirement_rows": [
+    {
+      "name": "advapi32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 41,
+      "symbols_by_import_kind": {
+        "normal": [
+          "AccessCheck",
+          "AdjustTokenPrivileges",
+          "ConvertSidToStringSidW",
+          "ConvertStringSecurityDescriptorToSecurityDescriptorW",
+          "CryptAcquireContextW",
+          "CryptGenRandom",
+          "CryptReleaseContext",
+          "DeregisterEventSource",
+          "EqualSid",
+          "GetFileSecurityW",
+          "GetNamedSecurityInfoW",
+          "GetSecurityDescriptorOwner",
+          "GetSidIdentifierAuthority",
+          "GetTokenInformation",
+          "GetUserNameW",
+          "ImpersonateSelf",
+          "LookupPrivilegeValueA",
+          "LookupPrivilegeValueW",
+          "OpenProcessToken",
+          "OpenThreadToken",
+          "RegCloseKey",
+          "RegConnectRegistryW",
+          "RegCreateKeyExW",
+          "RegCreateKeyW",
+          "RegDeleteKeyExW",
+          "RegDeleteKeyW",
+          "RegDeleteValueW",
+          "RegEnumKeyExW",
+          "RegEnumValueW",
+          "RegFlushKey",
+          "RegGetValueW",
+          "RegLoadKeyW",
+          "RegOpenKeyExA",
+          "RegOpenKeyExW",
+          "RegQueryInfoKeyW",
+          "RegQueryValueExW",
+          "RegSaveKeyW",
+          "RegSetValueExW",
+          "RegisterEventSourceW",
+          "ReportEventW",
+          "RevertToSelf"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "9863be4caaa5c26cda58bf498870b937cfe6b790c01074de1787de0dd6fcaeb3",
+      "consumer_count_by_import_kind": {
+        "normal": 8,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "488c308b0d61984910f7b8bc6306ac37779e9adc4f9a970d63362576c4fbbf9c",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 8,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "api-ms-win-core-path-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 2,
+      "symbols_by_import_kind": {
+        "normal": [
+          "PathCchCombineEx",
+          "PathCchSkipRoot"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "50cf7a48977854a8e30e94be869a2bb1054e5cc969c0274dc09beb064c4edaa1",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8f42669c329af8369cb1492c9b20ec04e95160e5281a1ece8d3848cf6c9dac13",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "PathCchCombineEx",
+        "PathCchSkipRoot"
+      ]
+    },
+    {
+      "name": "api-ms-win-core-synch-l1-2-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 3,
+      "symbols_by_import_kind": {
+        "normal": [
+          "WaitOnAddress",
+          "WakeByAddressAll",
+          "WakeByAddressSingle"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "985a5f521902313825ab09f16060f3299d9bf2e226082b24c546a3bf1dfdc7ca",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8a1514a891ec5e03da0454dee58fb32ecec3c9de139a4954d6a32d6e76f3ee36",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "WaitOnAddress",
+        "WakeByAddressAll",
+        "WakeByAddressSingle"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-conio-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 9,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__conio_common_vcprintf",
+          "_getch",
+          "_getche",
+          "_getwch",
+          "_getwche",
+          "_putch",
+          "_putwch",
+          "_ungetch",
+          "_ungetwch"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "6baea8840f81a6b6515e00ee46bca0ad2b5dd6502b1520a7605475a234c80ac6",
+      "consumer_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8860df070fb8b48cf5e1a744691fcdcb247a936b2ce0d2ba444df43e86402443",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__conio_common_vcprintf",
+        "_getch",
+        "_getche",
+        "_getwch",
+        "_getwche",
+        "_putch",
+        "_putwch",
+        "_ungetch",
+        "_ungetwch"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-convert-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 22,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_strtoui64",
+          "_ultoa",
+          "_wtoi",
+          "atof",
+          "atoi",
+          "atol",
+          "btowc",
+          "mbrtowc",
+          "mbsrtowcs",
+          "mbstowcs",
+          "strtod",
+          "strtof",
+          "strtol",
+          "strtoll",
+          "strtoul",
+          "strtoull",
+          "wcrtomb",
+          "wcstod",
+          "wcstof",
+          "wcstol",
+          "wcstombs",
+          "wctob"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "0a856f7744be192639fca72e63c8afc677544f7f8744f31365e356e5bd66ab37",
+      "consumer_count_by_import_kind": {
+        "normal": 103,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "d7e67f52aed3377050bdbc87b289026eba0dfa30e28e537e931a539bd215cb4d",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 103,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_strtoui64",
+        "_ultoa",
+        "_wtoi",
+        "atof",
+        "atoi",
+        "atol",
+        "btowc",
+        "mbrtowc",
+        "mbsrtowcs",
+        "mbstowcs",
+        "strtod",
+        "strtof",
+        "strtol",
+        "strtoll",
+        "strtoul",
+        "strtoull",
+        "wcrtomb",
+        "wcstod",
+        "wcstof",
+        "wcstol",
+        "wcstombs",
+        "wctob"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-environment-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 8,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__p__environ",
+          "__p__wenviron",
+          "_wgetcwd",
+          "_wgetenv",
+          "_wputenv",
+          "_wputenv_s",
+          "getenv",
+          "getenv_s"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "bec94b5d77917526d9cafad8efb430ea089237fcc74e131bfddd5892ef6d74d5",
+      "consumer_count_by_import_kind": {
+        "normal": 42,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "6825f8978b6ee9a202d7804fd1e5897ef227159107e51119d9f64035bcc2981e",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 42,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__p__environ",
+        "__p__wenviron",
+        "_wgetcwd",
+        "_wgetenv",
+        "_wputenv",
+        "_wputenv_s",
+        "getenv",
+        "getenv_s"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 15,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_access",
+          "_chmod",
+          "_fstat64",
+          "_fstat64i32",
+          "_lock_file",
+          "_stat64",
+          "_stat64i32",
+          "_umask",
+          "_unlock_file",
+          "_wchdir",
+          "_wremove",
+          "_wrename",
+          "_wrmdir",
+          "_wstat64i32",
+          "remove"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "1cf18b894f5c3ff4605db58fd5f0d2a48711e42d49b208f0858682f0cb036370",
+      "consumer_count_by_import_kind": {
+        "normal": 21,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "86428d0c2f4ece23de0eda3cb9abf3493c5c11c7a4801289bad7955abe2870f8",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 21,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_access",
+        "_chmod",
+        "_fstat64",
+        "_fstat64i32",
+        "_lock_file",
+        "_stat64",
+        "_stat64i32",
+        "_umask",
+        "_unlock_file",
+        "_wchdir",
+        "_wremove",
+        "_wrename",
+        "_wrmdir",
+        "_wstat64i32",
+        "remove"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-heap-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 11,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_aligned_free",
+          "_aligned_malloc",
+          "_callnewh",
+          "_heapmin",
+          "_heapwalk",
+          "_msize",
+          "_set_new_mode",
+          "calloc",
+          "free",
+          "malloc",
+          "realloc"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "c366aa6808bf59fe2aa26120f986568998ce845cadb76d61ebf0e8b291c4c2f8",
+      "consumer_count_by_import_kind": {
+        "normal": 177,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "b0ccc269b8313230a52a961a9c2a0bfa30eed5f62a8b61599818b1c00d38b1e6",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 177,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_aligned_free",
+        "_aligned_malloc",
+        "_callnewh",
+        "_heapmin",
+        "_heapwalk",
+        "_msize",
+        "_set_new_mode",
+        "calloc",
+        "free",
+        "malloc",
+        "realloc"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-locale-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 10,
+      "symbols_by_import_kind": {
+        "normal": [
+          "___lc_codepage_func",
+          "___lc_collate_cp_func",
+          "___lc_locale_name_func",
+          "___mb_cur_max_func",
+          "__pctype_func",
+          "_lock_locales",
+          "_unlock_locales",
+          "_wsetlocale",
+          "localeconv",
+          "setlocale"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "bf52273fd5ad1ae0a24f5c57cde5af0b98a8328c77a8c9ee6e87fc09382ededf",
+      "consumer_count_by_import_kind": {
+        "normal": 69,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "ad08802bd6fabc1ea823d408139417f977f3dd63c8f5b9664f3c75d06615bd9d",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 69,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "___lc_codepage_func",
+        "___lc_collate_cp_func",
+        "___lc_locale_name_func",
+        "___mb_cur_max_func",
+        "__pctype_func",
+        "_lock_locales",
+        "_unlock_locales",
+        "_wsetlocale",
+        "localeconv",
+        "setlocale"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-math-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 157,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_FCbuild",
+          "__setusermatherr",
+          "_cabs",
+          "_copysign",
+          "_dclass",
+          "_dpcomp",
+          "_dsign",
+          "_fdclass",
+          "_fdopen",
+          "_fdpcomp",
+          "_fdsign",
+          "_finite",
+          "_fpclass",
+          "_hypot",
+          "_hypotf",
+          "_isnan",
+          "_ldclass",
+          "acos",
+          "acosf",
+          "acosh",
+          "acoshf",
+          "acoshl",
+          "asin",
+          "asinf",
+          "asinh",
+          "asinhf",
+          "asinhl",
+          "atan",
+          "atan2",
+          "atan2f",
+          "atanf",
+          "atanh",
+          "atanhf",
+          "atanhl",
+          "cabs",
+          "cabsf",
+          "cabsl",
+          "carg",
+          "cargf",
+          "cargl",
+          "catan",
+          "cbrt",
+          "cbrtf",
+          "cbrtl",
+          "ccos",
+          "ccosf",
+          "ccosh",
+          "ccoshf",
+          "ccoshl",
+          "ccosl",
+          "ceil",
+          "ceilf",
+          "cexp",
+          "cexpf",
+          "cexpl",
+          "cimag",
+          "cimagf",
+          "cimagl",
+          "clog",
+          "clogf",
+          "copysign",
+          "copysignf",
+          "copysignl",
+          "cos",
+          "cosf",
+          "cosh",
+          "coshf",
+          "cpow",
+          "cpowf",
+          "cpowl",
+          "creal",
+          "crealf",
+          "creall",
+          "csin",
+          "csinf",
+          "csinh",
+          "csinhf",
+          "csinhl",
+          "csinl",
+          "csqrt",
+          "csqrtf",
+          "ctan",
+          "ctanf",
+          "ctanh",
+          "ctanhf",
+          "ctanhl",
+          "ctanl",
+          "erf",
+          "erfc",
+          "erfcf",
+          "erff",
+          "exp",
+          "exp2",
+          "exp2f",
+          "exp2l",
+          "expf",
+          "expm1",
+          "expm1f",
+          "expm1l",
+          "fabs",
+          "floor",
+          "floorf",
+          "fma",
+          "fmax",
+          "fmaxf",
+          "fmin",
+          "fminf",
+          "fmod",
+          "fmodf",
+          "frexp",
+          "hypot",
+          "ilogb",
+          "ilogbf",
+          "ldexp",
+          "lgamma",
+          "lgammaf",
+          "lgammal",
+          "log",
+          "log10",
+          "log10f",
+          "log1p",
+          "log1pf",
+          "log1pl",
+          "log2",
+          "log2f",
+          "logb",
+          "logf",
+          "lrint",
+          "lround",
+          "modf",
+          "modff",
+          "nan",
+          "nextafter",
+          "nextafterf",
+          "nextafterl",
+          "pow",
+          "powf",
+          "rint",
+          "rintf",
+          "rintl",
+          "round",
+          "roundf",
+          "sin",
+          "sinf",
+          "sinh",
+          "sinhf",
+          "sqrt",
+          "sqrtf",
+          "tan",
+          "tanf",
+          "tanh",
+          "tanhf",
+          "tgamma",
+          "tgammaf",
+          "trunc",
+          "truncf",
+          "truncl"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "00e953caf3829c26f3c48925bc68c3a6abb20cd136f83b746ff3035e85438120",
+      "consumer_count_by_import_kind": {
+        "normal": 123,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "efbe3479b5cf41178a2a2a8377ca0ced3bee9c7f02b15e9ba916f4eba4ea58d8",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 123,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_FCbuild",
+        "__setusermatherr",
+        "_cabs",
+        "_copysign",
+        "_dclass",
+        "_dpcomp",
+        "_dsign",
+        "_fdclass",
+        "_fdopen",
+        "_fdpcomp",
+        "_fdsign",
+        "_finite",
+        "_fpclass",
+        "_hypot",
+        "_hypotf",
+        "_isnan",
+        "_ldclass",
+        "acos",
+        "acosf",
+        "acosh",
+        "acoshf",
+        "acoshl",
+        "asin",
+        "asinf",
+        "asinh",
+        "asinhf",
+        "asinhl",
+        "atan",
+        "atan2",
+        "atan2f",
+        "atanf",
+        "atanh",
+        "atanhf",
+        "atanhl",
+        "cabs",
+        "cabsf",
+        "cabsl",
+        "carg",
+        "cargf",
+        "cargl",
+        "catan",
+        "cbrt",
+        "cbrtf",
+        "cbrtl",
+        "ccos",
+        "ccosf",
+        "ccosh",
+        "ccoshf",
+        "ccoshl",
+        "ccosl",
+        "ceil",
+        "ceilf",
+        "cexp",
+        "cexpf",
+        "cexpl",
+        "cimag",
+        "cimagf",
+        "cimagl",
+        "clog",
+        "clogf",
+        "copysign",
+        "copysignf",
+        "copysignl",
+        "cos",
+        "cosf",
+        "cosh",
+        "coshf",
+        "cpow",
+        "cpowf",
+        "cpowl",
+        "creal",
+        "crealf",
+        "creall",
+        "csin",
+        "csinf",
+        "csinh",
+        "csinhf",
+        "csinhl",
+        "csinl",
+        "csqrt",
+        "csqrtf",
+        "ctan",
+        "ctanf",
+        "ctanh",
+        "ctanhf",
+        "ctanhl",
+        "ctanl",
+        "erf",
+        "erfc",
+        "erfcf",
+        "erff",
+        "exp",
+        "exp2",
+        "exp2f",
+        "exp2l",
+        "expf",
+        "expm1",
+        "expm1f",
+        "expm1l",
+        "fabs",
+        "floor",
+        "floorf",
+        "fma",
+        "fmax",
+        "fmaxf",
+        "fmin",
+        "fminf",
+        "fmod",
+        "fmodf",
+        "frexp",
+        "hypot",
+        "ilogb",
+        "ilogbf",
+        "ldexp",
+        "lgamma",
+        "lgammaf",
+        "lgammal",
+        "log",
+        "log10",
+        "log10f",
+        "log1p",
+        "log1pf",
+        "log1pl",
+        "log2",
+        "log2f",
+        "logb",
+        "logf",
+        "lrint",
+        "lround",
+        "modf",
+        "modff",
+        "nan",
+        "nextafter",
+        "nextafterf",
+        "nextafterl",
+        "pow",
+        "powf",
+        "rint",
+        "rintf",
+        "rintl",
+        "round",
+        "roundf",
+        "sin",
+        "sinf",
+        "sinh",
+        "sinhf",
+        "sqrt",
+        "sqrtf",
+        "tan",
+        "tanf",
+        "tanh",
+        "tanhf",
+        "tgamma",
+        "tgammaf",
+        "trunc",
+        "truncf",
+        "truncl"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-private-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 10,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__C_specific_handler",
+          "__intrinsic_setjmpex",
+          "longjmp",
+          "memchr",
+          "memcmp",
+          "memcpy",
+          "memmove",
+          "strchr",
+          "strrchr",
+          "strstr"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "b269da4a65adbf9477e9cfb2c390749076428c1993b52c15df656357ee92ac86",
+      "consumer_count_by_import_kind": {
+        "normal": 93,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "143994bf4f63ea9384957ff82f11acc092d22ab502a1ac13cc5950a6e3466ab9",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 93,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__C_specific_handler",
+        "__intrinsic_setjmpex",
+        "longjmp",
+        "memchr",
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "strchr",
+        "strrchr",
+        "strstr"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-process-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 5,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_cwait",
+          "_wexecv",
+          "_wexecve",
+          "_wspawnv",
+          "_wspawnve"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "12f477573439ce0315dc0ef8cec21e2a33ad69f9b43c0a92b15af5ba8fe52ba2",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8f42669c329af8369cb1492c9b20ec04e95160e5281a1ece8d3848cf6c9dac13",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_cwait",
+        "_wexecv",
+        "_wexecve",
+        "_wspawnv",
+        "_wspawnve"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 48,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__doserrno",
+          "__fpe_flt_rounds",
+          "__p___argc",
+          "__p___argv",
+          "__p___wargv",
+          "__sys_errlist",
+          "__sys_nerr",
+          "_assert",
+          "_beginthreadex",
+          "_cexit",
+          "_clearfp",
+          "_configure_narrow_argv",
+          "_configure_wide_argv",
+          "_controlfp",
+          "_crt_at_quick_exit",
+          "_crt_atexit",
+          "_endthreadex",
+          "_errno",
+          "_execute_onexit_table",
+          "_exit",
+          "_fpreset",
+          "_getpid",
+          "_initialize_narrow_environment",
+          "_initialize_onexit_table",
+          "_initialize_wide_environment",
+          "_initterm",
+          "_initterm_e",
+          "_invoke_watson",
+          "_register_onexit_function",
+          "_register_thread_local_exe_atexit_callback",
+          "_seh_filter_dll",
+          "_set_abort_behavior",
+          "_set_errno",
+          "_set_new_handler",
+          "_set_thread_local_invalid_parameter_handler",
+          "_statusfp",
+          "_wassert",
+          "_wsystem",
+          "abort",
+          "exit",
+          "feclearexcept",
+          "fetestexcept",
+          "perror",
+          "raise",
+          "signal",
+          "strerror",
+          "strerror_s",
+          "terminate"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "474ce86c7d55742793067b60afb08f24d37cdfae0abcd7b60a694103ef7f37ba",
+      "consumer_count_by_import_kind": {
+        "normal": 276,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "b99faad616c431e0110cb08fdb36f0f36b86cfd52b889d6927d4109f51dbbf00",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 276,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__doserrno",
+        "__fpe_flt_rounds",
+        "__p___argc",
+        "__p___argv",
+        "__p___wargv",
+        "__sys_errlist",
+        "__sys_nerr",
+        "_assert",
+        "_beginthreadex",
+        "_cexit",
+        "_clearfp",
+        "_configure_narrow_argv",
+        "_configure_wide_argv",
+        "_controlfp",
+        "_crt_at_quick_exit",
+        "_crt_atexit",
+        "_endthreadex",
+        "_errno",
+        "_execute_onexit_table",
+        "_exit",
+        "_fpreset",
+        "_getpid",
+        "_initialize_narrow_environment",
+        "_initialize_onexit_table",
+        "_initialize_wide_environment",
+        "_initterm",
+        "_initterm_e",
+        "_invoke_watson",
+        "_register_onexit_function",
+        "_register_thread_local_exe_atexit_callback",
+        "_seh_filter_dll",
+        "_set_abort_behavior",
+        "_set_errno",
+        "_set_new_handler",
+        "_set_thread_local_invalid_parameter_handler",
+        "_statusfp",
+        "_wassert",
+        "_wsystem",
+        "abort",
+        "exit",
+        "feclearexcept",
+        "fetestexcept",
+        "perror",
+        "raise",
+        "signal",
+        "strerror",
+        "strerror_s",
+        "terminate"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 64,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__acrt_iob_func",
+          "__stdio_common_vfprintf",
+          "__stdio_common_vfscanf",
+          "__stdio_common_vfwprintf",
+          "__stdio_common_vsnprintf_s",
+          "__stdio_common_vsprintf",
+          "__stdio_common_vsprintf_s",
+          "__stdio_common_vsscanf",
+          "__stdio_common_vswprintf",
+          "_chsize_s",
+          "_close",
+          "_commit",
+          "_dup",
+          "_dup2",
+          "_fileno",
+          "_fseeki64",
+          "_fsopen",
+          "_ftelli64",
+          "_get_osfhandle",
+          "_get_stream_buffer_pointers",
+          "_isatty",
+          "_kbhit",
+          "_locking",
+          "_lseek",
+          "_lseeki64",
+          "_open",
+          "_open_osfhandle",
+          "_read",
+          "_setmode",
+          "_sopen",
+          "_wfopen",
+          "_wfsopen",
+          "_wopen",
+          "_write",
+          "clearerr",
+          "fclose",
+          "feof",
+          "ferror",
+          "fflush",
+          "fgetc",
+          "fgetpos",
+          "fgets",
+          "fgetwc",
+          "fopen",
+          "fputc",
+          "fputs",
+          "fputwc",
+          "fread",
+          "freopen",
+          "fseek",
+          "fsetpos",
+          "ftell",
+          "fwrite",
+          "getc",
+          "getwc",
+          "putc",
+          "putchar",
+          "puts",
+          "putwc",
+          "rewind",
+          "setbuf",
+          "setvbuf",
+          "ungetc",
+          "ungetwc"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "a53f30d98be403941c58a57370e5de84f287ae2a695ebe07a614fd695bc0c6c6",
+      "consumer_count_by_import_kind": {
+        "normal": 215,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "17f460fdf592b9063f7e6f25111339157bcd2d7f975427d3b915a1bd77b54ffe",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 215,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__acrt_iob_func",
+        "__stdio_common_vfprintf",
+        "__stdio_common_vfscanf",
+        "__stdio_common_vfwprintf",
+        "__stdio_common_vsnprintf_s",
+        "__stdio_common_vsprintf",
+        "__stdio_common_vsprintf_s",
+        "__stdio_common_vsscanf",
+        "__stdio_common_vswprintf",
+        "_chsize_s",
+        "_close",
+        "_commit",
+        "_dup",
+        "_dup2",
+        "_fileno",
+        "_fseeki64",
+        "_fsopen",
+        "_ftelli64",
+        "_get_osfhandle",
+        "_get_stream_buffer_pointers",
+        "_isatty",
+        "_kbhit",
+        "_locking",
+        "_lseek",
+        "_lseeki64",
+        "_open",
+        "_open_osfhandle",
+        "_read",
+        "_setmode",
+        "_sopen",
+        "_wfopen",
+        "_wfsopen",
+        "_wopen",
+        "_write",
+        "clearerr",
+        "fclose",
+        "feof",
+        "ferror",
+        "fflush",
+        "fgetc",
+        "fgetpos",
+        "fgets",
+        "fgetwc",
+        "fopen",
+        "fputc",
+        "fputs",
+        "fputwc",
+        "fread",
+        "freopen",
+        "fseek",
+        "fsetpos",
+        "ftell",
+        "fwrite",
+        "getc",
+        "getwc",
+        "putc",
+        "putchar",
+        "puts",
+        "putwc",
+        "rewind",
+        "setbuf",
+        "setvbuf",
+        "ungetc",
+        "ungetwc"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-string-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 52,
+      "symbols_by_import_kind": {
+        "normal": [
+          "__strncnt",
+          "_strdup",
+          "_stricmp",
+          "_strnicmp",
+          "_wcsdup",
+          "_wcsicmp",
+          "_wcsnicmp",
+          "isalnum",
+          "isalpha",
+          "isblank",
+          "isdigit",
+          "islower",
+          "isprint",
+          "isspace",
+          "isupper",
+          "iswctype",
+          "isxdigit",
+          "mbrlen",
+          "memset",
+          "strcat",
+          "strcat_s",
+          "strcmp",
+          "strcoll",
+          "strcpy",
+          "strcpy_s",
+          "strcspn",
+          "strlen",
+          "strncat",
+          "strncmp",
+          "strncpy",
+          "strncpy_s",
+          "strnlen",
+          "strpbrk",
+          "strspn",
+          "strtok",
+          "strxfrm",
+          "tolower",
+          "toupper",
+          "towlower",
+          "towupper",
+          "wcscat_s",
+          "wcscmp",
+          "wcscoll",
+          "wcscpy_s",
+          "wcslen",
+          "wcsncmp",
+          "wcsncpy",
+          "wcsncpy_s",
+          "wcsnlen",
+          "wcstok_s",
+          "wcsxfrm",
+          "wctype"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "6a2c0a3219a2f919cc2b7be8bd93f878b23738427a9cc7d8fcc5e77947d565a6",
+      "consumer_count_by_import_kind": {
+        "normal": 146,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "e2ca64082df235e6cf3a96be7b719c699a961a5cde9adf8ce3f96b885f4a3b39",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 146,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "__strncnt",
+        "_strdup",
+        "_stricmp",
+        "_strnicmp",
+        "_wcsdup",
+        "_wcsicmp",
+        "_wcsnicmp",
+        "isalnum",
+        "isalpha",
+        "isblank",
+        "isdigit",
+        "islower",
+        "isprint",
+        "isspace",
+        "isupper",
+        "iswctype",
+        "isxdigit",
+        "mbrlen",
+        "memset",
+        "strcat",
+        "strcat_s",
+        "strcmp",
+        "strcoll",
+        "strcpy",
+        "strcpy_s",
+        "strcspn",
+        "strlen",
+        "strncat",
+        "strncmp",
+        "strncpy",
+        "strncpy_s",
+        "strnlen",
+        "strpbrk",
+        "strspn",
+        "strtok",
+        "strxfrm",
+        "tolower",
+        "toupper",
+        "towlower",
+        "towupper",
+        "wcscat_s",
+        "wcscmp",
+        "wcscoll",
+        "wcscpy_s",
+        "wcslen",
+        "wcsncmp",
+        "wcsncpy",
+        "wcsncpy_s",
+        "wcsnlen",
+        "wcstok_s",
+        "wcsxfrm",
+        "wctype"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-time-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 24,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_Getdays",
+          "_Getmonths",
+          "_Gettnames",
+          "_Strftime",
+          "_W_Getdays",
+          "_W_Getmonths",
+          "_W_Gettnames",
+          "_Wcsftime",
+          "__daylight",
+          "__timezone",
+          "__tzname",
+          "_ctime64",
+          "_ftime64",
+          "_get_timezone",
+          "_gmtime64",
+          "_gmtime64_s",
+          "_localtime64",
+          "_localtime64_s",
+          "_mktime64",
+          "_time64",
+          "_tzset",
+          "clock",
+          "strftime",
+          "wcsftime"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "95f1f8c2536c378cb483edde16cdc99b883080f30bbe958f0bbb3fb2c5d3e73d",
+      "consumer_count_by_import_kind": {
+        "normal": 35,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "3a8984ab426cccebb22446bd181c8a8e5691c47844bf9553b5a40e101622dade",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 35,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_Getdays",
+        "_Getmonths",
+        "_Gettnames",
+        "_Strftime",
+        "_W_Getdays",
+        "_W_Getmonths",
+        "_W_Gettnames",
+        "_Wcsftime",
+        "__daylight",
+        "__timezone",
+        "__tzname",
+        "_ctime64",
+        "_ftime64",
+        "_get_timezone",
+        "_gmtime64",
+        "_gmtime64_s",
+        "_localtime64",
+        "_localtime64_s",
+        "_mktime64",
+        "_time64",
+        "_tzset",
+        "clock",
+        "strftime",
+        "wcsftime"
+      ]
+    },
+    {
+      "name": "api-ms-win-crt-utility-l1-1-0.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 8,
+      "symbols_by_import_kind": {
+        "normal": [
+          "_byteswap_uint64",
+          "abs",
+          "bsearch",
+          "llabs",
+          "qsort",
+          "rand",
+          "rand_s",
+          "srand"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "c1776632d7c1eda4215b692f180b7c0dfec7cc2ef7ba8728eb3d8a54b623e04f",
+      "consumer_count_by_import_kind": {
+        "normal": 47,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "30bf67f7738ad7c66940cdc42c6ac99142fa3e8ec20505d5a14a161d815e36b8",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 47,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": [
+        "_byteswap_uint64",
+        "abs",
+        "bsearch",
+        "llabs",
+        "qsort",
+        "rand",
+        "rand_s",
+        "srand"
+      ]
+    },
+    {
+      "name": "bcrypt.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 1,
+      "symbols_by_import_kind": {
+        "normal": [
+          "BCryptGenRandom"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "368f67ce753c000933e1d662634f212938d3ff282da5c96ec90eca50ce3e48ba",
+      "consumer_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "3caec7b567ceee9d7e0a0a74d73ba52b316de7274acff698a1408fb2eee33582",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 1,
+      "symbols_by_import_kind": {
+        "normal": [
+          "ProcessPrng"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "301b40be3237be139cd7b1ee060dc06429abb5e03af9fc78daf752728e563cb6",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8a1514a891ec5e03da0454dee58fb32ecec3c9de139a4954d6a32d6e76f3ee36",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "comctl32.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 5,
+      "symbols_by_import_kind": {
+        "normal": [
+          "#380",
+          "#410",
+          "#412",
+          "#413",
+          "InitCommonControlsEx"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "1337c98c6ccb2edd50ff6db16cfbce201cc701d66b1b503cc6786504735e906b",
+      "consumer_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "25eba4d0a7b3226262964b775cd6ab3f3e042f7a83e4af92057526c830a3ffc5",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "comdlg32.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 5,
+      "symbols_by_import_kind": {
+        "normal": [
+          "ChooseColorW",
+          "ChooseFontW",
+          "CommDlgExtendedError",
+          "GetOpenFileNameW",
+          "GetSaveFileNameW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "90aea9f3ea0bbbd9afb32181734188ac27f02b656a63081fde27f40789d40c50",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "dc64f78c4ebd0baaa5e15cf3fb84b6625c34ab90c012c5e5b9892210813fdd17",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "crypt32.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 10,
+      "symbols_by_import_kind": {
+        "normal": [
+          "CertAddStoreToCollection",
+          "CertCloseStore",
+          "CertEnumCRLsInStore",
+          "CertEnumCertificatesInStore",
+          "CertFindCertificateInStore",
+          "CertFreeCRLContext",
+          "CertFreeCertificateContext",
+          "CertGetEnhancedKeyUsage",
+          "CertOpenStore",
+          "CertOpenSystemStoreW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "3d78d68ded784cb5ae981cfd08e6b031cdb75938f25ca1c6446139b05ae93a71",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "3ef2689cb96a132582f6f1d79630c01a550ca984c0598555b4db446e43181e62",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "gdi32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 89,
+      "symbols_by_import_kind": {
+        "normal": [
+          "Arc",
+          "BeginPath",
+          "BitBlt",
+          "Chord",
+          "CloseFigure",
+          "CombineRgn",
+          "CreateBitmap",
+          "CreateCompatibleBitmap",
+          "CreateCompatibleDC",
+          "CreateDCA",
+          "CreateDCW",
+          "CreateDIBSection",
+          "CreateDIBitmap",
+          "CreateFontIndirectW",
+          "CreatePalette",
+          "CreatePatternBrush",
+          "CreatePen",
+          "CreateRectRgn",
+          "CreateRectRgnIndirect",
+          "CreateSolidBrush",
+          "DPtoLP",
+          "DeleteDC",
+          "DeleteEnhMetaFile",
+          "DeleteObject",
+          "EndPath",
+          "EnumEnhMetaFile",
+          "EnumFontFamiliesW",
+          "ExtCreatePen",
+          "ExtTextOutW",
+          "GdiFlush",
+          "GetBkMode",
+          "GetCharWidthA",
+          "GetCharWidthW",
+          "GetDIBits",
+          "GetDeviceCaps",
+          "GetFontData",
+          "GetICMProfileA",
+          "GetMapMode",
+          "GetNearestColor",
+          "GetNearestPaletteIndex",
+          "GetObjectA",
+          "GetPaletteEntries",
+          "GetPixel",
+          "GetRgnBox",
+          "GetStockObject",
+          "GetSystemPaletteEntries",
+          "GetTextCharset",
+          "GetTextExtentPoint32A",
+          "GetTextExtentPoint32W",
+          "GetTextExtentPointA",
+          "GetTextFaceA",
+          "GetTextFaceW",
+          "GetTextMetricsW",
+          "LineTo",
+          "MoveToEx",
+          "OffsetClipRgn",
+          "PatBlt",
+          "Pie",
+          "PlayEnhMetaFileRecord",
+          "Polygon",
+          "Polyline",
+          "RealizePalette",
+          "RectInRegion",
+          "Rectangle",
+          "ResizePalette",
+          "SelectClipRgn",
+          "SelectObject",
+          "SelectPalette",
+          "SetBkColor",
+          "SetBkMode",
+          "SetBrushOrgEx",
+          "SetDIBColorTable",
+          "SetEnhMetaFileBits",
+          "SetMapMode",
+          "SetPaletteEntries",
+          "SetPolyFillMode",
+          "SetROP2",
+          "SetRectRgn",
+          "SetTextAlign",
+          "SetTextColor",
+          "SetWinMetaFileBits",
+          "StretchBlt",
+          "StretchDIBits",
+          "StrokeAndFillPath",
+          "StrokePath",
+          "TextOutA",
+          "TextOutW",
+          "TranslateCharsetInfo",
+          "UpdateColors"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "7151caaf4b5f9f0f85ee6a6c7cc2069aaccc09105780bb84cf82a2e4c6af97f6",
+      "consumer_count_by_import_kind": {
+        "normal": 4,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "80c8c25c253ece87249052feae9ae6500a27f838da0f3a5ac19ea458bcde7db5",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 4,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "imm32.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 4,
+      "symbols_by_import_kind": {
+        "normal": [
+          "ImmGetCompositionStringW",
+          "ImmGetContext",
+          "ImmReleaseContext",
+          "ImmSetCompositionWindow"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "8f0f51c0fe84de8dbc4687350720cb07a8707fb0ce97e4129e2da5ca8132cf69",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "dc64f78c4ebd0baaa5e15cf3fb84b6625c34ab90c012c5e5b9892210813fdd17",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "iphlpapi.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 5,
+      "symbols_by_import_kind": {
+        "normal": [
+          "ConvertInterfaceLuidToNameW",
+          "FreeMibTable",
+          "GetIfTable2Ex",
+          "if_indextoname",
+          "if_nametoindex"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "71ef3bfdf27ed1e8bdaf59c9c59ecee6a9635940436e311b35e2784ac3becb97",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "f3b97e8fb6911d7da1d4678322155ad0e72a4c6d60162533fd43cd10500a7a78",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "kernel32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 361,
+      "symbols_by_import_kind": {
+        "normal": [
+          "AcquireSRWLockExclusive",
+          "AcquireSRWLockShared",
+          "AddDllDirectory",
+          "AddVectoredExceptionHandler",
+          "AreFileApisANSI",
+          "AssignProcessToJobObject",
+          "BuildCommDCBW",
+          "CallbackMayRunLong",
+          "CancelIoEx",
+          "CancelWaitableTimer",
+          "ClearCommError",
+          "CloseHandle",
+          "CloseThreadpoolTimer",
+          "CloseThreadpoolWait",
+          "CloseThreadpoolWork",
+          "CompareStringEx",
+          "CompareStringOrdinal",
+          "CompareStringW",
+          "ConnectNamedPipe",
+          "ConvertFiberToThread",
+          "ConvertThreadToFiberEx",
+          "CopyFile2",
+          "CopyFileW",
+          "CreateDirectoryW",
+          "CreateEventA",
+          "CreateEventExW",
+          "CreateEventW",
+          "CreateFiberEx",
+          "CreateFile2",
+          "CreateFileA",
+          "CreateFileMappingA",
+          "CreateFileMappingW",
+          "CreateFileW",
+          "CreateHardLinkW",
+          "CreateIoCompletionPort",
+          "CreateJobObjectW",
+          "CreateMutexA",
+          "CreateMutexW",
+          "CreateNamedPipeW",
+          "CreatePipe",
+          "CreateProcessW",
+          "CreateRemoteThreadEx",
+          "CreateSemaphoreA",
+          "CreateSemaphoreExW",
+          "CreateSymbolicLinkW",
+          "CreateThread",
+          "CreateThreadpoolTimer",
+          "CreateThreadpoolWait",
+          "CreateThreadpoolWork",
+          "CreateToolhelp32Snapshot",
+          "CreateWaitableTimerExW",
+          "CreateWaitableTimerW",
+          "DecodePointer",
+          "DeleteCriticalSection",
+          "DeleteFiber",
+          "DeleteFileA",
+          "DeleteFileW",
+          "DeleteProcThreadAttributeList",
+          "DeviceIoControl",
+          "DisableThreadLibraryCalls",
+          "DuplicateHandle",
+          "EncodePointer",
+          "EnterCriticalSection",
+          "EscapeCommFunction",
+          "ExitProcess",
+          "ExitThread",
+          "ExpandEnvironmentStringsW",
+          "FileTimeToSystemTime",
+          "FindClose",
+          "FindFirstFileExW",
+          "FindFirstFileW",
+          "FindFirstVolumeW",
+          "FindNextFileW",
+          "FindNextVolumeW",
+          "FindResourceExW",
+          "FindResourceW",
+          "FindVolumeClose",
+          "FlsAlloc",
+          "FlsFree",
+          "FlsGetValue",
+          "FlsSetValue",
+          "FlushFileBuffers",
+          "FlushInstructionCache",
+          "FlushProcessWriteBuffers",
+          "FlushViewOfFile",
+          "FormatMessageA",
+          "FormatMessageW",
+          "FreeEnvironmentStringsW",
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "FreeLibraryWhenCallbackReturns",
+          "GenerateConsoleCtrlEvent",
+          "GetACP",
+          "GetActiveProcessorCount",
+          "GetCPInfo",
+          "GetCommModemStatus",
+          "GetCommState",
+          "GetCommandLineA",
+          "GetCommandLineW",
+          "GetComputerNameExW",
+          "GetConsoleCP",
+          "GetConsoleMode",
+          "GetConsoleOutputCP",
+          "GetConsoleScreenBufferInfo",
+          "GetConsoleWindow",
+          "GetCurrentDirectoryW",
+          "GetCurrentProcess",
+          "GetCurrentProcessId",
+          "GetCurrentProcessorNumber",
+          "GetCurrentThread",
+          "GetCurrentThreadId",
+          "GetDiskFreeSpaceA",
+          "GetDiskFreeSpaceExW",
+          "GetDiskFreeSpaceW",
+          "GetDriveTypeW",
+          "GetEnvironmentStringsW",
+          "GetEnvironmentVariableA",
+          "GetEnvironmentVariableW",
+          "GetErrorMode",
+          "GetExitCodeProcess",
+          "GetExitCodeThread",
+          "GetFileAttributesA",
+          "GetFileAttributesExW",
+          "GetFileAttributesW",
+          "GetFileInformationByHandle",
+          "GetFileInformationByHandleEx",
+          "GetFileSize",
+          "GetFileSizeEx",
+          "GetFileType",
+          "GetFinalPathNameByHandleW",
+          "GetFullPathNameA",
+          "GetFullPathNameW",
+          "GetHandleInformation",
+          "GetLargePageMinimum",
+          "GetLastError",
+          "GetLocaleInfoA",
+          "GetLocaleInfoEx",
+          "GetLocaleInfoW",
+          "GetLogicalDriveStringsA",
+          "GetLogicalDriveStringsW",
+          "GetLogicalProcessorInformationEx",
+          "GetLongPathNameW",
+          "GetModuleFileNameW",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetNamedPipeHandleStateW",
+          "GetNativeSystemInfo",
+          "GetNumberOfConsoleInputEvents",
+          "GetOEMCP",
+          "GetOverlappedResult",
+          "GetPriorityClass",
+          "GetProcAddress",
+          "GetProcessAffinityMask",
+          "GetProcessGroupAffinity",
+          "GetProcessHeap",
+          "GetProcessTimes",
+          "GetQueuedCompletionStatus",
+          "GetShortPathNameW",
+          "GetStartupInfoW",
+          "GetStdHandle",
+          "GetStringTypeExW",
+          "GetStringTypeW",
+          "GetSystemDirectoryA",
+          "GetSystemDirectoryW",
+          "GetSystemInfo",
+          "GetSystemTime",
+          "GetSystemTimeAdjustment",
+          "GetSystemTimeAsFileTime",
+          "GetSystemTimePreciseAsFileTime",
+          "GetTempFileNameW",
+          "GetTempPathA",
+          "GetTempPathW",
+          "GetThreadContext",
+          "GetThreadGroupAffinity",
+          "GetThreadPreferredUILanguages",
+          "GetThreadPriority",
+          "GetThreadTimes",
+          "GetTickCount",
+          "GetTickCount64",
+          "GetTimeZoneInformation",
+          "GetVersion",
+          "GetVersionExW",
+          "GetVolumeInformationA",
+          "GetVolumeInformationW",
+          "GetVolumeNameForVolumeMountPointW",
+          "GetVolumePathNameW",
+          "GetVolumePathNamesForVolumeNameW",
+          "GlobalAlloc",
+          "GlobalFree",
+          "GlobalLock",
+          "GlobalSize",
+          "GlobalUnlock",
+          "HeapAlloc",
+          "HeapCompact",
+          "HeapCreate",
+          "HeapDestroy",
+          "HeapFree",
+          "HeapReAlloc",
+          "HeapSize",
+          "HeapValidate",
+          "InitOnceBeginInitialize",
+          "InitOnceComplete",
+          "InitOnceExecuteOnce",
+          "InitializeConditionVariable",
+          "InitializeCriticalSection",
+          "InitializeCriticalSectionAndSpinCount",
+          "InitializeCriticalSectionEx",
+          "InitializeProcThreadAttributeList",
+          "InitializeSListHead",
+          "InitializeSRWLock",
+          "InterlockedFlushSList",
+          "InterlockedPushEntrySList",
+          "IsDBCSLeadByte",
+          "IsDBCSLeadByteEx",
+          "IsDebuggerPresent",
+          "IsProcessorFeaturePresent",
+          "IsThreadAFiber",
+          "IsValidCodePage",
+          "K32EnumProcessModules",
+          "K32EnumProcessModulesEx",
+          "K32GetModuleFileNameExW",
+          "K32GetProcessMemoryInfo",
+          "LCMapStringEx",
+          "LCMapStringW",
+          "LeaveCriticalSection",
+          "LoadLibraryA",
+          "LoadLibraryExA",
+          "LoadLibraryExW",
+          "LoadLibraryW",
+          "LoadResource",
+          "LocalAlloc",
+          "LocalFree",
+          "LockFile",
+          "LockFileEx",
+          "LockResource",
+          "MapViewOfFile",
+          "MoveFileExW",
+          "MoveFileW",
+          "MulDiv",
+          "MultiByteToWideChar",
+          "NeedCurrentDirectoryForExePathW",
+          "OpenFileMappingW",
+          "OpenProcess",
+          "OpenSemaphoreA",
+          "OutputDebugStringA",
+          "OutputDebugStringW",
+          "PeekConsoleInputW",
+          "PeekNamedPipe",
+          "PostQueuedCompletionStatus",
+          "Process32FirstW",
+          "Process32NextW",
+          "PssCaptureSnapshot",
+          "PssFreeSnapshot",
+          "PssQuerySnapshot",
+          "PurgeComm",
+          "QueryFullProcessImageNameW",
+          "QueryPerformanceCounter",
+          "QueryPerformanceFrequency",
+          "RaiseException",
+          "ReadConsoleA",
+          "ReadConsoleW",
+          "ReadFile",
+          "RegisterWaitForSingleObject",
+          "ReleaseMutex",
+          "ReleaseSRWLockExclusive",
+          "ReleaseSRWLockShared",
+          "ReleaseSemaphore",
+          "RemoveDirectoryW",
+          "RemoveDllDirectory",
+          "RemoveVectoredExceptionHandler",
+          "ResetEvent",
+          "ResumeThread",
+          "RtlCaptureContext",
+          "RtlCaptureStackBackTrace",
+          "RtlLookupFunctionEntry",
+          "RtlPcToFileHeader",
+          "RtlUnwind",
+          "RtlUnwindEx",
+          "RtlVirtualUnwind",
+          "SearchPathW",
+          "SetCommState",
+          "SetCommTimeouts",
+          "SetConsoleCtrlHandler",
+          "SetConsoleMode",
+          "SetConsoleTextAttribute",
+          "SetCurrentDirectoryW",
+          "SetDllDirectoryW",
+          "SetEndOfFile",
+          "SetEnvironmentVariableW",
+          "SetErrorMode",
+          "SetEvent",
+          "SetFileAttributesW",
+          "SetFileInformationByHandle",
+          "SetFilePointer",
+          "SetFilePointerEx",
+          "SetFileTime",
+          "SetHandleInformation",
+          "SetInformationJobObject",
+          "SetLastError",
+          "SetNamedPipeHandleState",
+          "SetProcessAffinityMask",
+          "SetStdHandle",
+          "SetSystemTime",
+          "SetThreadContext",
+          "SetThreadGroupAffinity",
+          "SetThreadPreferredUILanguages",
+          "SetThreadPriority",
+          "SetThreadpoolTimer",
+          "SetThreadpoolWait",
+          "SetUnhandledExceptionFilter",
+          "SetWaitableTimer",
+          "SetWaitableTimerEx",
+          "SetupComm",
+          "SignalObjectAndWait",
+          "Sleep",
+          "SleepConditionVariableCS",
+          "SleepConditionVariableSRW",
+          "SleepEx",
+          "SubmitThreadpoolWork",
+          "SuspendThread",
+          "SwitchToFiber",
+          "SwitchToThread",
+          "SystemTimeToFileTime",
+          "SystemTimeToTzSpecificLocalTime",
+          "TerminateProcess",
+          "TerminateThread",
+          "TlsAlloc",
+          "TlsFree",
+          "TlsGetValue",
+          "TlsSetValue",
+          "TryAcquireSRWLockExclusive",
+          "TryEnterCriticalSection",
+          "UnhandledExceptionFilter",
+          "UnlockFile",
+          "UnlockFileEx",
+          "UnmapViewOfFile",
+          "UnregisterWait",
+          "UnregisterWaitEx",
+          "UpdateProcThreadAttribute",
+          "VerSetConditionMask",
+          "VerifyVersionInfoA",
+          "VirtualAlloc",
+          "VirtualFree",
+          "VirtualLock",
+          "VirtualProtect",
+          "VirtualQuery",
+          "WaitForMultipleObjects",
+          "WaitForMultipleObjectsEx",
+          "WaitForSingleObject",
+          "WaitForSingleObjectEx",
+          "WaitForThreadpoolTimerCallbacks",
+          "WaitNamedPipeW",
+          "WakeAllConditionVariable",
+          "WakeConditionVariable",
+          "WideCharToMultiByte",
+          "WriteConsoleW",
+          "WriteFile",
+          "lstrcmpA",
+          "lstrcmpiA",
+          "lstrlenW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "7c0613507691afb1e9ce8b804f60f0b6b029cc3c0f2f52441a84f13578867f04",
+      "consumer_count_by_import_kind": {
+        "normal": 281,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "90002eb775d85b8d6c42d67dd1a4b2c1c62b4810274039a385bd3b6d6ddbc713",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 281,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "libcrypto-3.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/libcrypto-3.dll",
+          "bytes": 5231472,
+          "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 564,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "18844b86e28325fd293e964807528ec5d3af4fd9ebbd75a31d643619b2c61e0b",
+      "consumer_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "39a151733d142cad68b2723186325f29bc11e96f63b204f5c84e71bfb8bb7d85",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 3,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "libffi-8.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/libffi-8.dll",
+          "bytes": 39696,
+          "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 15,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "7a3410162582dc0ea00be2a3f248eaae046ed35409c5a8ff6dbc06ad7e448f83",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8c59e9fdeeda7d2585a90a6352f78b50e2efef2b0ffb53d8c450ec82b2da6419",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "bytes": 20262912,
+          "sha256": "1b29d52e6867c1b57da80e072460ab03704e76e6604b2c4ba6582aae8c407e07",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 1644,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "7b768673d2daf02c47162389464860b7713c89134415aac2995e5fb1533a9d76",
+      "consumer_count_by_import_kind": {
+        "normal": 15,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "3bf3247e7325abd556dc342dfdac4b7befd47cc3f61033e7864796cc470d68fd",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 15,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+          "bytes": 20589568,
+          "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 57,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "67038424e2c2510db29b803bb3e99669603665452393d3a5e79ffd8bd3f66aa6",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8fcc8f564e92c983ff90086c26117466da30ae75a1ffd2596e2d1eb59774685e",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "libssl-3.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/libssl-3.dll",
+          "bytes": 794992,
+          "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 100,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "46e937a24455f4fc187f57978217938bf823001c1c79b489c1b11887ad2db95d",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8b4967970c310b2c2d3893e92ec0d6e9d8ecee47726c835710d1de7a5abf938c",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "msvcp140.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/MSVCP140.dll",
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+          "machine": "x64"
+        },
+        {
+          "path": "_internal/sklearn/.libs/msvcp140.dll",
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 92,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "92ec4921009ac4e48bf5c4fac28bb7ff0c09add2ff6aa0c7d65661532be34918",
+      "consumer_count_by_import_kind": {
+        "normal": 20,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "2c5b1bbd863bc6e3b36921ed0feb9d73e83daac366381491a0ffbffaea5ac1f2",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 20,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "msvcrt.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 32,
+      "symbols_by_import_kind": {
+        "normal": [
+          "___lc_codepage_func",
+          "___mb_cur_max_func",
+          "__iob_func",
+          "_amsg_exit",
+          "_close",
+          "_errno",
+          "_initterm",
+          "_lock",
+          "_lseeki64",
+          "_open",
+          "_read",
+          "_unlock",
+          "_wopen",
+          "_write",
+          "abort",
+          "calloc",
+          "fputc",
+          "free",
+          "fwrite",
+          "localeconv",
+          "malloc",
+          "memchr",
+          "memcpy",
+          "memmove",
+          "memset",
+          "realloc",
+          "strerror",
+          "strlen",
+          "strncmp",
+          "vfprintf",
+          "wcslen",
+          "wcstombs"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "fc957438617fc569868f17cd451687667921d23c115f9be895b18c9b2b0c9e6a",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "1df4378c674be0e90c94c3c2bd1be88d09a9b863ada7745c6d2b18fced796f12",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "netapi32.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 3,
+      "symbols_by_import_kind": {
+        "normal": [
+          "NetApiBufferFree",
+          "NetGetDCName",
+          "NetUserGetInfo"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "f870b52936d7d4cf0fe0e872fd1c19a3d8060e0c6360a548392cbefae9a06d02",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "b22c7728456f74b32582cd501526563844986dadf4a40a0207d24d737af1d841",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "ntdll.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 6,
+      "symbols_by_import_kind": {
+        "normal": [
+          "NtWriteFile",
+          "RtlCaptureContext",
+          "RtlGetLastNtStatus",
+          "RtlLookupFunctionEntry",
+          "RtlNtStatusToDosError",
+          "RtlVirtualUnwind"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "8580f3c5e0161b741029eed980ab6463ba44e54d192822220c105f3f328d0d60",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "abfce5be050fd055b74fb17e0657bb6dd9b2f41f0b132923415143566a409ee7",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "ole32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 11,
+      "symbols_by_import_kind": {
+        "normal": [
+          "CoCreateInstance",
+          "CoGetInterfaceAndReleaseStream",
+          "CoInitialize",
+          "CoInitializeEx",
+          "CoMarshalInterThreadInterfaceInStream",
+          "CoTaskMemFree",
+          "CoUninitialize",
+          "ProgIDFromCLSID",
+          "PropVariantClear"
+        ],
+        "delay": [
+          "CoCreateInstance",
+          "CoInitializeEx",
+          "CoInitializeSecurity",
+          "CoSetProxyBlanket",
+          "CoTaskMemFree",
+          "CoUninitialize"
+        ]
+      },
+      "symbols_by_import_kind_sha256": "e98a792dca55968ac02ea3401a7bb911cfb2cfc506c14d93a0d5143a5f1d90c2",
+      "consumer_count_by_import_kind": {
+        "normal": 4,
+        "delay": 2
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "54b1273efa098e7e7a2ebe78ce3996a45b37c0e332b8814a840588b8d0d1569f",
+        "delay": "0fe8247a738ca2e0abdecd38449cd5f82a3c0a4dc33d65eb62bd12cbf1df03c0"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 4,
+        "delay": 2
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "oleaut32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 6,
+      "symbols_by_import_kind": {
+        "normal": [
+          "GetErrorInfo",
+          "SysAllocString",
+          "SysAllocStringLen",
+          "SysFreeString",
+          "SysStringLen",
+          "VariantClear"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "f292e5d0614248a99b0f383b67bc5ccda69c0fed4be288ec8aee4bcd96a52eda",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "558a215c7b93a06ce9eac8058c4e276729ab2257ac7ab416d025b4bbe4c5fc06",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "propsys.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 1,
+      "symbols_by_import_kind": {
+        "normal": [
+          "VariantToString"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "0f10c1b4628b688188947e8bac789b0af219656044478c69de4980b78a58e53b",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "98fa5edc63fad03de06aa858467e4bd676362e7ec50e347c8d3e3f03930eab41",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "psapi.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 1,
+      "symbols_by_import_kind": {
+        "normal": [
+          "EnumProcessModules"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "ba81f327973827667d22b0c98c0529e5c33f1c3c10e02c20caa00b387c30bf29",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "6c38e7f3db3c6c7a78e9f666bb1926719051b847f10dc49aef46dce385d7ec31",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "python3.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/python3.dll",
+          "bytes": 70376,
+          "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 239,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "44f4cf287021c79346fcbe2c719e489e08bf6b8b2a4c51c796514839b46f53da",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "aab493eed0effba8b2d5f569d9098e7dbbd6f08b7dd1ce2850d283ae97f1f68b",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "python312.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/python312.dll",
+          "bytes": 6945272,
+          "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 636,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "49b5eff348b246b7131564d47b737cd9c2cd708d97508ee2b4e2fd940ffeb92c",
+      "consumer_count_by_import_kind": {
+        "normal": 259,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "fd4df9b9ffedf2b9f68a84948cae473f4a2b7f9481ab40de58249c5a7bddfd67",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 259,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "rpcrt4.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 4,
+      "symbols_by_import_kind": {
+        "normal": [
+          "RpcStringFreeW",
+          "UuidCreateSequential",
+          "UuidFromStringW",
+          "UuidToStringW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "472735181477e8b191e5279786c172d8098b73560e36450539066d372df953df",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "d8a89bc2113f72730f96c9817e73bb7da1889c1250810edfa3a11e0232a793d7",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "setupapi.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 7,
+      "symbols_by_import_kind": {
+        "normal": [
+          "SetupDiDestroyDeviceInfoList",
+          "SetupDiEnumDeviceInterfaces",
+          "SetupDiGetClassDevsW",
+          "SetupDiGetDeviceInterfaceAlias",
+          "SetupDiGetDeviceInterfaceDetailW",
+          "SetupDiGetDeviceRegistryPropertyW",
+          "SetupDiOpenDeviceInterfaceRegKey"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "1b844d63c7674a7c2a5adad245cdb9efa9ffb9650cc8fc419064892eb6916929",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "6bb003e7bede0f721942a576923256e7b3ad024d451c03f56360eec7caf813e5",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "shell32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 8,
+      "symbols_by_import_kind": {
+        "normal": [
+          "GetCurrentProcessExplicitAppUserModelID",
+          "SHBrowseForFolderW",
+          "SHGetDesktopFolder",
+          "SHGetFileInfoW",
+          "SHGetMalloc",
+          "SHGetPathFromIDListW",
+          "SetCurrentProcessExplicitAppUserModelID"
+        ],
+        "delay": [
+          "SHGetKnownFolderPath"
+        ]
+      },
+      "symbols_by_import_kind_sha256": "11d8626d879867e3da43f0e832ed13cec9725b924e808885689b738e49174938",
+      "consumer_count_by_import_kind": {
+        "normal": 2,
+        "delay": 1
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8a7a8e18c9e48b83ad9c3727eb850bfc0239c0c72d1bafbf626cffe945dbd934",
+        "delay": "0b3fffffad657031fcef663b28e21794f231829dddc9a454879c753fc8db49c7"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 2,
+        "delay": 1
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "sqlite3.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/sqlite3.dll",
+          "bytes": 1583608,
+          "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 88,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "b78c9cde8cd2f382a6fcd5bfbae481075aabd86f254bb7e78d2bffc1755dd6e8",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "af8c5fc8c3fe4c0e45f70d7b71391703823661041a7822285d7198800e79ab3c",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "tbb12.dll",
+      "classification": "optional-tbb-prior-diagnostic-exclusion",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 21,
+      "symbols_by_import_kind": {
+        "normal": [
+          "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_K@Z",
+          "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_KAEBUexecution_data@523@@Z",
+          "?cancel_group_execution@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z",
+          "?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_KAEBUexecution_data@523@@Z",
+          "?destroy@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?execute@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@AEAVdelegate_base@523@@Z",
+          "?execute_and_wait@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@AEAVwait_context@523@1@Z",
+          "?execution_slot@r1@detail@tbb@@YAGPEBUexecution_data@d1@23@@Z",
+          "?finalize@r1@detail@tbb@@YA_NAEAVtask_scheduler_handle@d1@23@_J@Z",
+          "?get@r1@detail@tbb@@YAXAEAVtask_scheduler_handle@d1@23@@Z",
+          "?initialize@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z",
+          "?initialize@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?is_group_execution_cancelled@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z",
+          "?max_concurrency@r1@detail@tbb@@YAHPEBVtask_arena_base@d1@23@@Z",
+          "?notify_waiters@r1@detail@tbb@@YAX_K@Z",
+          "?observe@r1@detail@tbb@@YAXAEAVtask_scheduler_observer@d1@23@_N@Z",
+          "?reset@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@@Z",
+          "?terminate@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z",
+          "?throw_exception@r1@detail@tbb@@YAXW4exception_id@d0@23@@Z",
+          "?wait@r1@detail@tbb@@YAXAEAVwait_context@d1@23@AEAVtask_group_context@523@@Z"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "b964de960c34bff91314d423a3fce14beab9fa13a8bac557d53bcbe823d0d8fc",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "2cb257ca59d41367dc01e054821020dac8c9387fd5a5c8ab1e950e247d507c27",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "tcl86t.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/tcl86t.dll",
+          "bytes": 1841896,
+          "sha256": "b894e0c9a7d2b56f9f202de5044221cfc0938cbd9ffaca6b6793bba486e28081",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 68,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "5f58aad4e1c50b962d3de8acdf498a968bb577e92a3b71c981e520316428a7ec",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "44d83ed154aa92e2d2c57e6117d0e1329c906b838ae324e343bf83957c82df67",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "tk86t.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/tk86t.dll",
+          "bytes": 1590776,
+          "sha256": "3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 3,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "71f15acd190461571ab2801eed61545666d8b24cdfd15f67f059d3f8488de8e6",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "44d83ed154aa92e2d2c57e6117d0e1329c906b838ae324e343bf83957c82df67",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "user32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 140,
+      "symbols_by_import_kind": {
+        "normal": [
+          "AdjustWindowRectEx",
+          "BeginPaint",
+          "CallNextHookEx",
+          "CallWindowProcW",
+          "CharLowerW",
+          "ClientToScreen",
+          "CloseClipboard",
+          "CreateCaret",
+          "CreateIconFromResource",
+          "CreateIconFromResourceEx",
+          "CreateIconIndirect",
+          "CreateMenu",
+          "CreatePopupMenu",
+          "CreateWindowExA",
+          "CreateWindowExW",
+          "DefWindowProcA",
+          "DefWindowProcW",
+          "DestroyCaret",
+          "DestroyIcon",
+          "DestroyMenu",
+          "DestroyWindow",
+          "DialogBoxIndirectParamW",
+          "DispatchMessageA",
+          "DispatchMessageW",
+          "DrawEdge",
+          "DrawFrameControl",
+          "DrawMenuBar",
+          "DrawTextW",
+          "EmptyClipboard",
+          "EnableWindow",
+          "EndDialog",
+          "EndPaint",
+          "EnumClipboardFormats",
+          "EnumWindows",
+          "FillRect",
+          "GetAsyncKeyState",
+          "GetCapture",
+          "GetClassLongPtrW",
+          "GetClientRect",
+          "GetClipboardData",
+          "GetClipboardOwner",
+          "GetCursorPos",
+          "GetDC",
+          "GetDesktopWindow",
+          "GetDialogBaseUnits",
+          "GetDlgItem",
+          "GetFocus",
+          "GetForegroundWindow",
+          "GetKeyState",
+          "GetKeyboardLayout",
+          "GetLastInputInfo",
+          "GetMenuItemCount",
+          "GetMessageA",
+          "GetMessagePos",
+          "GetMessageW",
+          "GetMonitorInfoW",
+          "GetParent",
+          "GetProcessWindowStation",
+          "GetSysColor",
+          "GetSysColorBrush",
+          "GetSystemMenu",
+          "GetSystemMetrics",
+          "GetUserObjectInformationW",
+          "GetWindow",
+          "GetWindowLongPtrA",
+          "GetWindowLongPtrW",
+          "GetWindowPlacement",
+          "GetWindowRect",
+          "GetWindowTextW",
+          "InsertMenuW",
+          "InvalidateRect",
+          "IsClipboardFormatAvailable",
+          "IsIconic",
+          "IsWindow",
+          "IsWindowVisible",
+          "IsZoomed",
+          "KillTimer",
+          "LoadBitmapW",
+          "LoadCursorA",
+          "LoadCursorFromFileA",
+          "LoadCursorW",
+          "LoadIconA",
+          "LoadIconW",
+          "MapVirtualKeyW",
+          "MessageBeep",
+          "MessageBoxA",
+          "MessageBoxW",
+          "MonitorFromPoint",
+          "MoveWindow",
+          "MsgWaitForMultipleObjects",
+          "MsgWaitForMultipleObjectsEx",
+          "OpenClipboard",
+          "PeekMessageA",
+          "PeekMessageW",
+          "PostMessageW",
+          "PostQuitMessage",
+          "RegisterClassA",
+          "RegisterClassExW",
+          "RegisterClassW",
+          "RegisterClipboardFormatA",
+          "ReleaseCapture",
+          "ReleaseDC",
+          "RemoveMenu",
+          "ScreenToClient",
+          "ScrollWindowEx",
+          "SendInput",
+          "SendMessageW",
+          "SetActiveWindow",
+          "SetCapture",
+          "SetCaretPos",
+          "SetClassLongPtrW",
+          "SetClipboardData",
+          "SetCursor",
+          "SetCursorPos",
+          "SetFocus",
+          "SetForegroundWindow",
+          "SetLayeredWindowAttributes",
+          "SetMenu",
+          "SetParent",
+          "SetProcessDPIAware",
+          "SetScrollInfo",
+          "SetTimer",
+          "SetWindowLongPtrA",
+          "SetWindowLongPtrW",
+          "SetWindowPos",
+          "SetWindowTextW",
+          "SetWindowsHookExW",
+          "ShowWindow",
+          "ShutdownBlockReasonCreate",
+          "SystemParametersInfoW",
+          "ToUnicode",
+          "TrackPopupMenu",
+          "TranslateMessage",
+          "UnhookWindowsHookEx",
+          "UnregisterClassW",
+          "UpdateWindow",
+          "VkKeyScanW",
+          "WaitForInputIdle",
+          "WindowFromPoint",
+          "wsprintfW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "edbd219a26341fa5a01b668e709105958fa05b602eb89ce92ee8e7629bce568d",
+      "consumer_count_by_import_kind": {
+        "normal": 10,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "c71df4b8059ae1c3ffd6a9e4affc18c5f86724ab50a70a17049bdba8e072e011",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 10,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "userenv.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 2,
+      "symbols_by_import_kind": {
+        "normal": [
+          "GetProfilesDirectoryW",
+          "GetUserProfileDirectoryW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "8ffc9d3736bc4dcde845451eac33a76632c3ceaa4e07c54a76a52a132b338ff7",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "b22c7728456f74b32582cd501526563844986dadf4a40a0207d24d737af1d841",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "vcomp140.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/VCOMP140.DLL",
+          "bytes": 213864,
+          "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+          "machine": "x64"
+        },
+        {
+          "path": "_internal/sklearn/.libs/vcomp140.dll",
+          "bytes": 213864,
+          "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 18,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "0dee6bf78d560655e94a28ad514a3c65616925c39e9a15147b296485eb0f8f45",
+      "consumer_count_by_import_kind": {
+        "normal": 14,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "1e0a9172d7554519a036097b48724795e0a32fc8c2b7ffbfa1ede42fc92a6e50",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 14,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "vcruntime140.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/VCRUNTIME140.dll",
+          "bytes": 176488,
+          "sha256": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 33,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "8ac9cc864a1bca4137c9dd08d75c44183363376cfdb67e4c101be51e5cfe2620",
+      "consumer_count_by_import_kind": {
+        "normal": 182,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "58cef9ba9d1c95acb46a93d3f61b10cfb72898b0caf3d81626f73c3464d44c75",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 182,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "vcruntime140_1.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/VCRUNTIME140_1.dll",
+          "bytes": 50544,
+          "sha256": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 1,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "3f92a2c16239e3ff16a42be58bc23d740342c9e9a9a84dbe0c79139b44e791df",
+      "consumer_count_by_import_kind": {
+        "normal": 37,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "eb657ac585b561826b23efb15a649d4a2ac6d2a90356b4cfce1ab3acbc4b96e8",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 37,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "version.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 3,
+      "symbols_by_import_kind": {
+        "normal": [
+          "GetFileVersionInfoSizeW",
+          "GetFileVersionInfoW",
+          "VerQueryValueW"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "ae8d86aab81ec093a8d85411ed7b8eda6c87e4b92b078362b9a9b757d31b145f",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "8f42669c329af8369cb1492c9b20ec04e95160e5281a1ece8d3848cf6c9dac13",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "winmm.dll",
+      "classification": "unpackaged-new-system-candidate-review",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 28,
+      "symbols_by_import_kind": {
+        "normal": [
+          "timeBeginPeriod",
+          "timeEndPeriod",
+          "timeGetDevCaps",
+          "timeGetTime",
+          "waveInAddBuffer",
+          "waveInClose",
+          "waveInGetDevCapsW",
+          "waveInGetErrorTextW",
+          "waveInGetNumDevs",
+          "waveInMessage",
+          "waveInOpen",
+          "waveInPrepareHeader",
+          "waveInReset",
+          "waveInStart",
+          "waveInUnprepareHeader",
+          "waveOutClose",
+          "waveOutGetDevCapsW",
+          "waveOutGetErrorTextW",
+          "waveOutGetNumDevs",
+          "waveOutGetPosition",
+          "waveOutMessage",
+          "waveOutOpen",
+          "waveOutPause",
+          "waveOutPrepareHeader",
+          "waveOutReset",
+          "waveOutRestart",
+          "waveOutUnprepareHeader",
+          "waveOutWrite"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "b9232ad2285f6ec7b7c9f99ff65829058e6e48749ae919953f91c37996dc980d",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "6bb003e7bede0f721942a576923256e7b3ad024d451c03f56360eec7caf813e5",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "ws2_32.dll",
+      "classification": "unpackaged-existing-system-resolver-scope",
+      "packaged_basename_identities": [],
+      "unique_pair_count": 50,
+      "symbols_by_import_kind": {
+        "normal": [
+          "WSAAsyncSelect",
+          "WSACleanup",
+          "WSAConnect",
+          "WSADuplicateSocketW",
+          "WSAGetLastError",
+          "WSAIoctl",
+          "WSARecv",
+          "WSARecvFrom",
+          "WSASend",
+          "WSASendTo",
+          "WSASetLastError",
+          "WSASocketA",
+          "WSASocketW",
+          "WSAStartup",
+          "WSAStringToAddressW",
+          "__WSAFDIsSet",
+          "accept",
+          "bind",
+          "closesocket",
+          "connect",
+          "freeaddrinfo",
+          "getaddrinfo",
+          "gethostbyaddr",
+          "gethostbyname",
+          "gethostname",
+          "getnameinfo",
+          "getpeername",
+          "getprotobyname",
+          "getservbyname",
+          "getservbyport",
+          "getsockname",
+          "getsockopt",
+          "htonl",
+          "htons",
+          "inet_addr",
+          "inet_ntoa",
+          "inet_ntop",
+          "inet_pton",
+          "ioctlsocket",
+          "listen",
+          "ntohl",
+          "ntohs",
+          "recv",
+          "recvfrom",
+          "select",
+          "send",
+          "sendto",
+          "setsockopt",
+          "shutdown",
+          "socket"
+        ],
+        "delay": []
+      },
+      "symbols_by_import_kind_sha256": "f4c02bc5f52614cbc84e7be2fe40e6f4920915c7f3dced12ff51bb441f14034a",
+      "consumer_count_by_import_kind": {
+        "normal": 9,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "4298f7e77c4767170b1527056baccf36a7d044f3d76b032a29a969f402a51e11",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 9,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    },
+    {
+      "name": "zlib1.dll",
+      "classification": "packaged-basename-observed",
+      "packaged_basename_identities": [
+        {
+          "path": "_internal/zlib1.dll",
+          "bytes": 148336,
+          "sha256": "a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f",
+          "machine": "x64"
+        }
+      ],
+      "unique_pair_count": 15,
+      "symbols_by_import_kind": null,
+      "symbols_by_import_kind_sha256": "fae727b38626aa1e6634834364218d5960cb26274673ae22dbf8ca3225411664",
+      "consumer_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "consumer_path_roster_sha256_by_import_kind": {
+        "normal": "b22c7728456f74b32582cd501526563844986dadf4a40a0207d24d737af1d841",
+        "delay": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "descriptor_count_by_import_kind": {
+        "normal": 1,
+        "delay": 0
+      },
+      "prior_unchanged_current_host_checked_symbols": []
+    }
+  ],
+  "optional_tbb_consumer_path": "_internal/numba/np/ufunc/tbbpool.cp312-win_amd64.pyd",
+  "limitations": [
+    "A basename lookup is an inventory lead, not a Windows loader decision. DLL search, side-by-side activation, delay/dynamic imports, forwards and load order remain separate.",
+    "The r167 prior current-host resolution reports relate to the normalized baseline graph, not combined dynamic execution, not Windows 19041. The intersection only identifies unchanged requirements.",
+    "11 additional system candidates are not in the existing resolver allowlist; review each and exact load path before expanding scope. Never attempt the absent optional tbb12.dll or external arbitrary search.",
+    "Regenerate from actual successful final candidate; a later release freeze can change the graph. Use isolated clean target Windows, exact build/edition/architecture, static resolution plus actual installed functional acceptance."
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "artifact": {
+    "filename": "tt-r168-combined-success-text.zip",
+    "bytes": 3086399,
+    "sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "crc_verified": true,
+    "entries": [
+      {
+        "path": "combined-evidence/app-combined-graph.json",
+        "bytes": 1872762,
+        "sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006"
+      },
+      {
+        "path": "combined-evidence/app-combined-inventory.json",
+        "bytes": 470658,
+        "sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1"
+      },
+      {
+        "path": "combined-evidence/app-combined-stage-result.json",
+        "bytes": 192525,
+        "sha256": "434fb4fa52c55c477189d4414054fd0b5c53446622bd008f0fa0043981e65a09"
+      },
+      {
+        "path": "combined-evidence/combined-baseline-probe.json",
+        "bytes": 7077,
+        "sha256": "9dc60e0ada1fb943aec62da232607ce1cd7a7ab3a4171460925874e3ecb763d2"
+      },
+      {
+        "path": "combined-evidence/combined-candidate-probe.json",
+        "bytes": 7077,
+        "sha256": "4723920d2ce0a49dd43afb8475bced890465efff5ad0b5e4b4ceed418a07ce38"
+      },
+      {
+        "path": "combined-evidence/combined-expected-baseline.json",
+        "bytes": 902,
+        "sha256": "fc344e50d4014b2bc4324fa3f0a3b397baf74d0b7180b64cb524af34fa32991c"
+      },
+      {
+        "path": "combined-evidence/combined-expected-candidate.json",
+        "bytes": 901,
+        "sha256": "7d23b6d8c4f3c9feffbb0c5b0a961f73c229c2895b381b02737eccec3d762419"
+      },
+      {
+        "path": "combined-evidence/combined-runtime-comparison.json",
+        "bytes": 2509,
+        "sha256": "b27517802f7096e81c5b3cdd7c49f9a61501f6c2f5a8d8a6bc35fe6032a60995"
+      },
+      {
+        "path": "combined-evidence/probe-combined-graph.json",
+        "bytes": 1872107,
+        "sha256": "4e00b81fb87abd4782bcbab9cf7b47766dd8f27ed16d96b2bf6f770d67e4fe16"
+      },
+      {
+        "path": "combined-evidence/probe-combined-inventory.json",
+        "bytes": 470668,
+        "sha256": "fdec04fcb1b0fa53d83eb6e6b407d94f01bbbca092a3157c5bb0fedda3cb473a"
+      },
+      {
+        "path": "combined-evidence/probe-combined-stage-result.json",
+        "bytes": 192525,
+        "sha256": "84c0018623d137bd8c95de3043fdf092f5471ce93a1e4dccffc013b6a94dbdf1"
+      },
+      {
+        "path": "lp64-evidence/abi-review.json",
+        "bytes": 1685595,
+        "sha256": "0f5259e9cfe6e613fb240860e184aa4bfbd0c4eb5b4eeb8863c98ccbac002329"
+      },
+      {
+        "path": "lp64-evidence/baseline-probe.json",
+        "bytes": 606,
+        "sha256": "c46f2a48af9bcdf6df6df60e0b629748ef872c96efd88c95d22190311b61bd67"
+      },
+      {
+        "path": "lp64-evidence/build-log.txt",
+        "bytes": 10562395,
+        "sha256": "3c6e32dcdc63effe17c063c876dda94a4f52895d08685a6e16f9ddd017e86c2b"
+      },
+      {
+        "path": "lp64-evidence/candidate-probe.json",
+        "bytes": 606,
+        "sha256": "7bdd11d1bb33386bc311bd22f7a85d0b462387ad1da63fd4c274da308fc7732d"
+      },
+      {
+        "path": "lp64-evidence/compiler-and-archives.txt",
+        "bytes": 4748,
+        "sha256": "829c00af8ef00ead4f30771a8a017355c85084f67a760fec5c47bb90271e360e"
+      },
+      {
+        "path": "lp64-evidence/effective-make-command.txt",
+        "bytes": 643,
+        "sha256": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c"
+      },
+      {
+        "path": "lp64-evidence/map-review.json",
+        "bytes": 598171,
+        "sha256": "2bf20693469ded8be475a581b6e0cad5c7059cbbf37cc0f2c5a8a2673085b36d"
+      },
+      {
+        "path": "lp64-evidence/output.map",
+        "bytes": 6238204,
+        "sha256": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2"
+      },
+      {
+        "path": "lp64-evidence/probe-comparison.json",
+        "bytes": 773,
+        "sha256": "d6441803d167b40dc70241dbf0fdd6d436b5a98f52cf15c6abe74b6e7fbe042c"
+      },
+      {
+        "path": "lp64-evidence/source-inputs.json",
+        "bytes": 1484,
+        "sha256": "422fde82a042b7ad79e437f6c97e68bdaaad5d79f8ebe7062ed6989c7d928366"
+      },
+      {
+        "path": "lp64-evidence/toolchain-inputs.json",
+        "bytes": 137733,
+        "sha256": "ed0818aed542a89123891d84da21ca1829883011cd5bd708efb008abe9d8ba29"
+      },
+      {
+        "path": "sndfile-evidence/baseline-wave.json",
+        "bytes": 3166,
+        "sha256": "73c7c8728b7b7d84b394b991a9b034589e18e47660e01e7fbe4304fcc9a2d69b"
+      },
+      {
+        "path": "sndfile-evidence/candidate-identity.json",
+        "bytes": 503,
+        "sha256": "6efa6b0840557d674b1a28e6859887033801b7277fa3e37ddaad6b40ed12af78"
+      },
+      {
+        "path": "sndfile-evidence/candidate-wave.json",
+        "bytes": 3133,
+        "sha256": "00c2d4a208e5ecca9b4889b0857539193d3a9d580f298c670d3f2da5337a4682"
+      },
+      {
+        "path": "sndfile-evidence/libsndfile-link-map.txt",
+        "bytes": 399589,
+        "sha256": "015bc4a6258fd03431937bf41b91a1db142b7ab70b94f6d53f4e01c6429a9415"
+      },
+      {
+        "path": "sndfile-evidence/link-map-review.json",
+        "bytes": 160,
+        "sha256": "4fabe34551fe53736c7b2820f97d667055291faedd7f0533448df860fcbcc318"
+      },
+      {
+        "path": "sndfile-evidence/mat4-controls.json",
+        "bytes": 1525,
+        "sha256": "334c28042f16a6a9ff6ed27b4e64fb7e995940b7c0f9663e248ebb59bb220b68"
+      },
+      {
+        "path": "sndfile-evidence/native-comparison.json",
+        "bytes": 9699,
+        "sha256": "eae6f17e8137fe2ef549b6e2659009188d1f23a299b3a4087b185892173e83d0"
+      },
+      {
+        "path": "sndfile-evidence/protected-source.json",
+        "bytes": 1209,
+        "sha256": "a6e301e3bf49cb7d163aeaa865c8fb636b63c893a90b7a3fff49a08779a80873"
+      },
+      {
+        "path": "sndfile-evidence/runner-selection.json",
+        "bytes": 174,
+        "sha256": "1ad91dadf67414d1fe0c65928e7e5a03f0fd9602ba57b686fd07d240e661a2ad"
+      },
+      {
+        "path": "sndfile-evidence/shared-config.json",
+        "bytes": 1138,
+        "sha256": "c7bc463d4095aa19bc09a3091bf1d73a7ff3f5e0fb3ea93fa6874b2251d38b35"
+      },
+      {
+        "path": "sndfile-evidence/source-patch.json",
+        "bytes": 1094,
+        "sha256": "f9ea518079edbc60e627f0e1164468e44a41987147becce15432e85985d0a634"
+      },
+      {
+        "path": "sndfile-evidence/source-toolchain.json",
+        "bytes": 2966,
+        "sha256": "b0cde62f9a477ce344809763b11f438a712cff266f50cfdaf760c42737cd2c2f"
+      },
+      {
+        "path": "sndfile-evidence/static-config.json",
+        "bytes": 1139,
+        "sha256": "ed1be719af2e79e74615c5377c4bbe01c6527a93b821f287e0725ed352a0b6a0"
+      },
+      {
+        "path": "sndfile-evidence/upstream-tests.xml",
+        "bytes": 70255,
+        "sha256": "0c1fb7370389b17eeec5e33a08b12d966c8a815cfc6c391f3307cc7e4048513f"
+      },
+      {
+        "path": "sndfile-evidence/wave-comparison.json",
+        "bytes": 3222,
+        "sha256": "1ada013b272c310909e5fe9920a39ad30f83748692f5435b54d97be6aa7362d0"
+      },
+      {
+        "path": "tt-evidence/TransTools-archive.txt",
+        "bytes": 81691,
+        "sha256": "9ab689f538081f9d359df4137e0b4443e911d7d00ff06a7ac0d9384e5f08bda3"
+      },
+      {
+        "path": "tt-evidence/TransTools-inventory.json",
+        "bytes": 480595,
+        "sha256": "b28910be8eb9a239d1cd420321f2c67dea7265b525ddd024052cc9f0f83aac2c"
+      },
+      {
+        "path": "tt-evidence/TransTools-portaudio.json",
+        "bytes": 1177,
+        "sha256": "27d429d4770daf99d66b182eee913524778e3ea885356ff633b771a7c4b389da"
+      },
+      {
+        "path": "tt-evidence/TransTools-r147-inventory-diff.json",
+        "bytes": 1757,
+        "sha256": "c7457eb7c1c73c26f0db26d8cbab19ffa3e7444d5e200becf01c0764d62154fc"
+      },
+      {
+        "path": "tt-evidence/TransToolsProbe-inventory.json",
+        "bytes": 480605,
+        "sha256": "9994ebb1363277ce0577cc338dc3e50af6f5a3adad4454a2a50c61238eb5676e"
+      },
+      {
+        "path": "tt-evidence/TransToolsProbe-portaudio.json",
+        "bytes": 1177,
+        "sha256": "27d429d4770daf99d66b182eee913524778e3ea885356ff633b771a7c4b389da"
+      },
+      {
+        "path": "tt-evidence/app-crt-after-graph.json",
+        "bytes": 1906192,
+        "sha256": "8597a96ebf341da0a8fc39e35c560abc42541904ad7785ee8e76831feb4fa4e6"
+      },
+      {
+        "path": "tt-evidence/app-crt-after-inventory.json",
+        "bytes": 479892,
+        "sha256": "102033555b754cce816bfb9c05a64e9ce63fe035bcb86dd260140f2ce051b219"
+      },
+      {
+        "path": "tt-evidence/app-crt-baseline-targets.json",
+        "bytes": 195556,
+        "sha256": "60636f0c954b6fbc17f3d048059ebe46f37b2cc6d8ed2d87764bb0d81f6ea426"
+      },
+      {
+        "path": "tt-evidence/app-crt-before-graph.json",
+        "bytes": 1929925,
+        "sha256": "d230c39463f501a2985fda34def433238b82aeb4c64eb4b18de5bff44b8686d8"
+      },
+      {
+        "path": "tt-evidence/app-crt-stage-result.json",
+        "bytes": 188974,
+        "sha256": "522139477e9464080b9f2eb6c4987e2987541f574d875daddd3d1f8e1b501567"
+      },
+      {
+        "path": "tt-evidence/app-ucrt-after-graph.json",
+        "bytes": 1873964,
+        "sha256": "b8cd747e4a9b78c0d05df2f1eb287b653fd6437a7ba591da8b9f80237057bffb"
+      },
+      {
+        "path": "tt-evidence/app-ucrt-after-inventory.json",
+        "bytes": 470659,
+        "sha256": "3bc23542ce22817a76fe07e14c69444607fae8d8bed0f37838b36ed1374bae13"
+      },
+      {
+        "path": "tt-evidence/app-ucrt-stage-result.json",
+        "bytes": 151334,
+        "sha256": "6d05d31803d74cbddb971622573107480f32366da423e5b43eb56cba085d21ab"
+      },
+      {
+        "path": "tt-evidence/crt-candidate-probe.json",
+        "bytes": 3377,
+        "sha256": "a5d6b3d1ba94efd4983af6158359035cfcee546d76132ef370286e28e8c77d08"
+      },
+      {
+        "path": "tt-evidence/crt-probe-comparison.json",
+        "bytes": 4335,
+        "sha256": "8cbcbd42818297bf3c5bdc9187e0ad26cc6099a5897c29ac8ffb34dd5b738c53"
+      },
+      {
+        "path": "tt-evidence/crt-selected-reference.json",
+        "bytes": 2897,
+        "sha256": "8fdcab234cdd0a96864ea9643c5afa514d8d52c03ad234120c36cc8882a85c45"
+      },
+      {
+        "path": "tt-evidence/crt-source-name-leads.json",
+        "bytes": 1679,
+        "sha256": "3203b0c74dea07c585d6ea887ae22b4568bd3f46c88ebb5dd2879d26b334c3dc"
+      },
+      {
+        "path": "tt-evidence/environment.json",
+        "bytes": 1453,
+        "sha256": "1fff1557f3a2b636c4eaed6a01d2c7cdd91462adeeee54ab27aae84de081c27b"
+      },
+      {
+        "path": "tt-evidence/frozen-probe.json",
+        "bytes": 3941,
+        "sha256": "311c816ee6867232f15fcfaa4d3b51f35a6b1124f09aa8e61adb0f20eb7c3fac"
+      },
+      {
+        "path": "tt-evidence/probe-crt-after-graph.json",
+        "bytes": 1905537,
+        "sha256": "8373d1f934a66ee5594473223b4830a6e39a493ca3dfccffe13cbf7191dc6ff0"
+      },
+      {
+        "path": "tt-evidence/probe-crt-after-inventory.json",
+        "bytes": 479902,
+        "sha256": "4f19152ddf33612c49014b91d1959b32f196e4f2415ed31a06b80ddc1fa2444c"
+      },
+      {
+        "path": "tt-evidence/probe-crt-baseline-targets.json",
+        "bytes": 195566,
+        "sha256": "547baf3c459cd1c1052c78a3978c9e7e23d18e6232c4957efdec4e9a6db90a87"
+      },
+      {
+        "path": "tt-evidence/probe-crt-before-graph.json",
+        "bytes": 1929270,
+        "sha256": "8ee1d3338205ee84498d16ce0543accb313cdb1da535649ddd8c7a0f4d243e23"
+      },
+      {
+        "path": "tt-evidence/probe-crt-stage-result.json",
+        "bytes": 188974,
+        "sha256": "522139477e9464080b9f2eb6c4987e2987541f574d875daddd3d1f8e1b501567"
+      },
+      {
+        "path": "tt-evidence/probe-ucrt-after-graph.json",
+        "bytes": 1873309,
+        "sha256": "408988d918ea2d15069dc41726e2f6acc8c09d55ae31e81264a10e586e46b4fe"
+      },
+      {
+        "path": "tt-evidence/probe-ucrt-after-inventory.json",
+        "bytes": 470669,
+        "sha256": "10780e977c599d0ac2f208f15b71de00c8fd56595b00c9ac3f295a457e814088"
+      },
+      {
+        "path": "tt-evidence/probe-ucrt-stage-result.json",
+        "bytes": 151334,
+        "sha256": "6d05d31803d74cbddb971622573107480f32366da423e5b43eb56cba085d21ab"
+      },
+      {
+        "path": "tt-evidence/source-probe.json",
+        "bytes": 1024,
+        "sha256": "f6b86bf24d1f66008092847df58da4648f0ef74716c60e502e13e892afad5753"
+      },
+      {
+        "path": "tt-evidence/source.txt",
+        "bytes": 84,
+        "sha256": "6a4bef50a9aefd58ccadb8966aa5f5e2ab0c6be5866c5a1650c5838347bdabe8"
+      },
+      {
+        "path": "tt-evidence/ucrt-probe-comparison.json",
+        "bytes": 3594,
+        "sha256": "1e50ecd190e5055d61f58cf6937568c75deff62d1c016b8d11af0012e01bf972"
+      },
+      {
+        "path": "tt-evidence/ucrt-pruned-probe.json",
+        "bytes": 3173,
+        "sha256": "2261a7465361b984b524a1b47296ec82ffa1f5292eda67694d8f75276375f202"
+      },
+      {
+        "path": "tt-tool-evidence/requirements.lock.txt",
+        "bytes": 775,
+        "sha256": "6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6"
+      },
+      {
+        "path": "tt-tool-evidence/wheel-inventory.json",
+        "bytes": 9532,
+        "sha256": "491910baaf97be89679488108b0e5aeb362dc890805b7bff1ef15e905820a179"
+      }
+    ]
+  },
+  "missing_entries": [],
+  "trees": {
+    "app": {
+      "files": 2507,
+      "pe": 282,
+      "changes": [
+        {
+          "before": {
+            "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+            "bytes": 2364416,
+            "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+            "machine": "x64"
+          },
+          "after": {
+            "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+            "bytes": 483328,
+            "sha256": "6a1d97438ff48191134b9238eef703fddf892fd9e62c4a758d1983b9f8fa3237",
+            "machine": "x64"
+          }
+        },
+        {
+          "before": {
+            "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+            "bytes": 20262912,
+            "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+            "machine": "x64"
+          },
+          "after": {
+            "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+            "bytes": 20262912,
+            "sha256": "545df4a7f53c74abac9968550a4076b5f7122b76131afce4f9c0de21f86a2619",
+            "machine": "x64"
+          }
+        }
+      ],
+      "graph": {
+        "before": 4866,
+        "after": 4863,
+        "added": [],
+        "removed": [
+          [
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "_memccpy"
+          ],
+          [
+            "shlwapi.dll",
+            "PathIsRelativeW"
+          ],
+          [
+            "shlwapi.dll",
+            "PathIsUNCW"
+          ]
+        ],
+        "lp64_consumers": 15,
+        "lp64_required_names": 1644
+      },
+      "crt_api_provider_pairs": 592,
+      "scope": "text artifact, current host only"
+    },
+    "probe": {
+      "files": 2507,
+      "pe": 282,
+      "changes": [
+        {
+          "before": {
+            "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+            "bytes": 2364416,
+            "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+            "machine": "x64"
+          },
+          "after": {
+            "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+            "bytes": 483328,
+            "sha256": "6a1d97438ff48191134b9238eef703fddf892fd9e62c4a758d1983b9f8fa3237",
+            "machine": "x64"
+          }
+        },
+        {
+          "before": {
+            "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+            "bytes": 20262912,
+            "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+            "machine": "x64"
+          },
+          "after": {
+            "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+            "bytes": 20262912,
+            "sha256": "545df4a7f53c74abac9968550a4076b5f7122b76131afce4f9c0de21f86a2619",
+            "machine": "x64"
+          }
+        }
+      ],
+      "graph": {
+        "before": 4862,
+        "after": 4859,
+        "added": [],
+        "removed": [
+          [
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "_memccpy"
+          ],
+          [
+            "shlwapi.dll",
+            "PathIsRelativeW"
+          ],
+          [
+            "shlwapi.dll",
+            "PathIsUNCW"
+          ]
+        ],
+        "lp64_consumers": 15,
+        "lp64_required_names": 1644
+      },
+      "crt_api_provider_pairs": 592,
+      "scope": "text artifact, current host only"
+    }
+  },
+  "comparison": {
+    "passed": true,
+    "same_prior_smoke_and_crt_with_normalized_path": true,
+    "both_loaded_modules_match_fresh_staged_bytes": true,
+    "replaced_modules": [
+      "libsndfile",
+      "openblas_lp64"
+    ],
+    "unchanged_modules": [
+      "openblas_ilp64",
+      "portaudio"
+    ],
+    "baseline_modules": {
+      "libsndfile": {
+        "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+        "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+        "bytes": 2364416,
+        "loaded": true
+      },
+      "openblas_lp64": {
+        "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+        "bytes": 20262912,
+        "loaded": true
+      },
+      "openblas_ilp64": {
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "bytes": 20589568,
+        "loaded": true
+      },
+      "portaudio": {
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "bytes": 307712,
+        "loaded": true
+      }
+    },
+    "candidate_modules": {
+      "libsndfile": {
+        "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+        "sha256": "6a1d97438ff48191134b9238eef703fddf892fd9e62c4a758d1983b9f8fa3237",
+        "bytes": 483328,
+        "loaded": true
+      },
+      "openblas_lp64": {
+        "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "sha256": "545df4a7f53c74abac9968550a4076b5f7122b76131afce4f9c0de21f86a2619",
+        "bytes": 20262912,
+        "loaded": true
+      },
+      "openblas_ilp64": {
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "bytes": 20589568,
+        "loaded": true
+      },
+      "portaudio": {
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "bytes": 307712,
+        "loaded": true
+      }
+    },
+    "numeric_exact": true,
+    "wav_fixture_specific_reviewed_digests": true,
+    "scope": "Synthetic frozen probe on current host only; no actual app entry launch, microphone, installation, minimum-Windows, licensing or production release acceptance."
+  },
+  "candidate_identities": {
+    "libsndfile": {
+      "bytes": 483328,
+      "sha256": "6a1d97438ff48191134b9238eef703fddf892fd9e62c4a758d1983b9f8fa3237",
+      "machine": "x64"
+    },
+    "lp64": {
+      "bytes": 20262912,
+      "sha256": "545df4a7f53c74abac9968550a4076b5f7122b76131afce4f9c0de21f86a2619",
+      "machine": "x64"
+    }
+  },
+  "complete": true
+}

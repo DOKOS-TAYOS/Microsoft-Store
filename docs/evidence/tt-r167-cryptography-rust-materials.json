@@ -1,0 +1,4578 @@
+{
+  "schema": "tt.crypto-rust-review.v1",
+  "scope": "exact published wheel metadata and pinned source references only; no install, build, cargo, executable load or linked-object attribution",
+  "wheel": {
+    "path": "r160-work/wheels/cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+    "bytes": 3968981,
+    "sha256": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854"
+  },
+  "rust_pyd": {
+    "path": "_internal/cryptography/hazmat/bindings/_rust.pyd",
+    "bytes": 10275328,
+    "sha256": "2ae1a27cbab160132751b03aea62b83a397ba1c050e17e786204c1061dc3468b",
+    "machine": "x64"
+  },
+  "sbom": {
+    "member": "cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+    "sha256": "07209067e21905b499e4767ae9b5b4e8088dcca66839f41803a02fa5c6f8f079",
+    "components": 40,
+    "scope_counts": {
+      "required": 33,
+      "excluded": 7
+    },
+    "root": "cryptography-rust@0.51.1",
+    "all_targets_property": null,
+    "dependencies": [
+      {
+        "component": "cryptography-rust@0.51.1",
+        "depends_on": [
+          "asn1@0.25.1",
+          "base64@0.23.1",
+          "cfg-if@1.0.5",
+          "cryptography-cffi@0.51.1",
+          "cryptography-crypto@0.51.1",
+          "cryptography-keepalive@0.51.1",
+          "cryptography-key-parsing@0.51.1",
+          "cryptography-openssl@0.51.1",
+          "cryptography-x509@0.51.1",
+          "cryptography-x509-verification@0.51.1",
+          "foreign-types-shared@0.1.1",
+          "openssl@0.10.82",
+          "openssl-sys@0.9.118",
+          "pem@4.0.0",
+          "pyo3@0.30.1",
+          "pyo3-build-config@0.30.1",
+          "self_cell@1.3.0"
+        ]
+      },
+      {
+        "component": "cryptography-cffi@0.51.1",
+        "depends_on": [
+          "cc@1.12.0",
+          "openssl-sys@0.9.118",
+          "pyo3@0.30.1",
+          "pyo3-build-config@0.30.1"
+        ]
+      },
+      {
+        "component": "cryptography-crypto@0.51.1",
+        "depends_on": [
+          "openssl@0.10.82"
+        ]
+      },
+      {
+        "component": "cryptography-keepalive@0.51.1",
+        "depends_on": [
+          "pyo3@0.30.1"
+        ]
+      },
+      {
+        "component": "cryptography-key-parsing@0.51.1",
+        "depends_on": [
+          "asn1@0.25.1",
+          "cfg-if@1.0.5",
+          "cryptography-crypto@0.51.1",
+          "cryptography-openssl@0.51.1",
+          "cryptography-x509@0.51.1",
+          "openssl@0.10.82",
+          "openssl-sys@0.9.118",
+          "pem@4.0.0"
+        ]
+      },
+      {
+        "component": "cryptography-openssl@0.51.1",
+        "depends_on": [
+          "cfg-if@1.0.5",
+          "foreign-types@0.3.2",
+          "foreign-types-shared@0.1.1",
+          "openssl@0.10.82",
+          "openssl-sys@0.9.118"
+        ]
+      },
+      {
+        "component": "cryptography-x509@0.51.1",
+        "depends_on": [
+          "asn1@0.25.1"
+        ]
+      },
+      {
+        "component": "cryptography-x509-verification@0.51.1",
+        "depends_on": [
+          "asn1@0.25.1",
+          "cryptography-x509@0.51.1"
+        ]
+      },
+      {
+        "component": "asn1@0.25.1",
+        "depends_on": [
+          "asn1_derive@0.25.1",
+          "itoa@1.0.19"
+        ]
+      },
+      {
+        "component": "asn1_derive@0.25.1",
+        "depends_on": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "syn@3.0.10"
+        ]
+      },
+      {
+        "component": "base64@0.23.1",
+        "depends_on": []
+      },
+      {
+        "component": "bitflags@2.13.2",
+        "depends_on": []
+      },
+      {
+        "component": "cc@1.12.0",
+        "depends_on": [
+          "find-msvc-tools@0.1.16",
+          "shlex@2.0.1"
+        ]
+      },
+      {
+        "component": "cfg-if@1.0.5",
+        "depends_on": []
+      },
+      {
+        "component": "find-msvc-tools@0.1.16",
+        "depends_on": []
+      },
+      {
+        "component": "foreign-types-shared@0.1.1",
+        "depends_on": []
+      },
+      {
+        "component": "foreign-types@0.3.2",
+        "depends_on": [
+          "foreign-types-shared@0.1.1"
+        ]
+      },
+      {
+        "component": "heck@0.5.0",
+        "depends_on": []
+      },
+      {
+        "component": "itoa@1.0.19",
+        "depends_on": []
+      },
+      {
+        "component": "libc@0.2.191",
+        "depends_on": []
+      },
+      {
+        "component": "once_cell@1.21.4",
+        "depends_on": []
+      },
+      {
+        "component": "openssl-macros@0.1.1",
+        "depends_on": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "syn@2.0.119"
+        ]
+      },
+      {
+        "component": "openssl-sys@0.9.118",
+        "depends_on": [
+          "cc@1.12.0",
+          "libc@0.2.191",
+          "pkg-config@0.3.34",
+          "vcpkg@0.2.15"
+        ]
+      },
+      {
+        "component": "openssl@0.10.82",
+        "depends_on": [
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "foreign-types@0.3.2",
+          "libc@0.2.191",
+          "openssl-macros@0.1.1",
+          "openssl-sys@0.9.118"
+        ]
+      },
+      {
+        "component": "pem@4.0.0",
+        "depends_on": [
+          "base64@0.23.1"
+        ]
+      },
+      {
+        "component": "pkg-config@0.3.34",
+        "depends_on": []
+      },
+      {
+        "component": "portable-atomic@1.15.0",
+        "depends_on": []
+      },
+      {
+        "component": "proc-macro2@1.0.107",
+        "depends_on": [
+          "unicode-ident@1.0.27"
+        ]
+      },
+      {
+        "component": "pyo3-build-config@0.30.1",
+        "depends_on": [
+          "target-lexicon@0.13.6"
+        ]
+      },
+      {
+        "component": "pyo3-ffi@0.30.1",
+        "depends_on": [
+          "libc@0.2.191",
+          "pyo3-build-config@0.30.1"
+        ]
+      },
+      {
+        "component": "pyo3-macros-backend@0.30.1",
+        "depends_on": [
+          "heck@0.5.0",
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "syn@3.0.10"
+        ]
+      },
+      {
+        "component": "pyo3-macros@0.30.1",
+        "depends_on": [
+          "proc-macro2@1.0.107",
+          "pyo3-macros-backend@0.30.1",
+          "quote@1.0.47",
+          "syn@3.0.10"
+        ]
+      },
+      {
+        "component": "pyo3@0.30.1",
+        "depends_on": [
+          "libc@0.2.191",
+          "once_cell@1.21.4",
+          "portable-atomic@1.15.0",
+          "pyo3-build-config@0.30.1",
+          "pyo3-ffi@0.30.1",
+          "pyo3-macros@0.30.1"
+        ]
+      },
+      {
+        "component": "quote@1.0.47",
+        "depends_on": [
+          "proc-macro2@1.0.107"
+        ]
+      },
+      {
+        "component": "self_cell@1.3.0",
+        "depends_on": []
+      },
+      {
+        "component": "shlex@2.0.1",
+        "depends_on": []
+      },
+      {
+        "component": "syn@2.0.119",
+        "depends_on": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "unicode-ident@1.0.27"
+        ]
+      },
+      {
+        "component": "syn@3.0.10",
+        "depends_on": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "unicode-ident@1.0.27"
+        ]
+      },
+      {
+        "component": "target-lexicon@0.13.6",
+        "depends_on": []
+      },
+      {
+        "component": "unicode-ident@1.0.27",
+        "depends_on": []
+      },
+      {
+        "component": "vcpkg@0.2.15",
+        "depends_on": []
+      }
+    ]
+  },
+  "wheel_notice_candidates": [
+    {
+      "path": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+    },
+    {
+      "path": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    {
+      "path": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+    }
+  ],
+  "registry_crates": [
+    {
+      "name": "asn1",
+      "version": "0.25.1",
+      "scope": "required",
+      "expected_sha256": "c8c471698abfbafd1307fa726d63fad5a01c4c44328fb35ae5e7f9d1d0b0713a",
+      "index_url": "https://index.crates.io/as/n1/asn1",
+      "version_reference": "https://crates.io/crates/asn1/0.25.1",
+      "download_url": "https://static.crates.io/crates/asn1/asn1-0.25.1.crate",
+      "sbom_license": "BSD-3-Clause",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "asn1",
+        "vers": "0.25.1",
+        "deps": [
+          {
+            "name": "asn1_derive",
+            "req": "^0.25.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "criterion",
+            "req": "^0.7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "itoa",
+            "req": "^1.0.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "c8c471698abfbafd1307fa726d63fad5a01c4c44328fb35ae5e7f9d1d0b0713a",
+        "features": {
+          "default": [
+            "std"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "rust_version": "1.83.0",
+        "pubtime": "2026-11-30T23:44:38Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 52783,
+      "archive_sha256": "c8c471698abfbafd1307fa726d63fad5a01c4c44328fb35ae5e7f9d1d0b0713a",
+      "archive_regular_entries": 31,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "bytes": 1540,
+          "sha256": "c6deb2d156619439e147f8b62e1b3928598c8e3652ec8b56cc039490696b3985"
+        }
+      ],
+      "manifest_license": "BSD-3-Clause",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/alex/rust-asn1",
+      "manifest_sha256": "462529037e2e00418282a2384ee0804c6f95e619fd9617037c0672cc4bf979e6",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "asn1",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "27e951e84c69c6c3da0ee13d5b820c5b72144ea1"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "asn1_derive",
+      "version": "0.25.1",
+      "scope": "required",
+      "expected_sha256": "80e0938b96e7b7a78214c6367ade497f507b157cd45df7ed384a5afc795272c1",
+      "index_url": "https://index.crates.io/as/n1/asn1_derive",
+      "version_reference": "https://crates.io/crates/asn1_derive/0.25.1",
+      "download_url": "https://static.crates.io/crates/asn1_derive/asn1_derive-0.25.1.crate",
+      "sbom_license": "BSD-3-Clause",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "asn1_derive",
+        "vers": "0.25.1",
+        "deps": [
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.91",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1.0.35",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "syn",
+            "req": "^3.0.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "80e0938b96e7b7a78214c6367ade497f507b157cd45df7ed384a5afc795272c1",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.83.0",
+        "pubtime": "2026-11-30T23:44:36Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 9594,
+      "archive_sha256": "80e0938b96e7b7a78214c6367ade497f507b157cd45df7ed384a5afc795272c1",
+      "archive_regular_entries": 6,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "bytes": 1540,
+          "sha256": "c6deb2d156619439e147f8b62e1b3928598c8e3652ec8b56cc039490696b3985"
+        }
+      ],
+      "manifest_license": "BSD-3-Clause",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/alex/rust-asn1",
+      "manifest_sha256": "0ff5383e2b71f5f078be42c9a96055d192d2d8071d635959d068b441332044d1",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "asn1_derive",
+        "path": "src/lib.rs",
+        "proc-macro": true
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "27e951e84c69c6c3da0ee13d5b820c5b72144ea1"
+        },
+        "path_in_vcs": "asn1_derive"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "base64",
+      "version": "0.23.1",
+      "scope": "required",
+      "expected_sha256": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+      "index_url": "https://index.crates.io/ba/se/base64",
+      "version_reference": "https://crates.io/crates/base64/0.23.1",
+      "download_url": "https://static.crates.io/crates/base64/base64-0.23.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "base64",
+        "vers": "0.23.1",
+        "deps": [
+          {
+            "name": "clap",
+            "req": "^4.6.4",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "criterion",
+            "req": "^0.7.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rand",
+            "req": "^0.10.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rstest",
+            "req": "^0.26.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rstest_reuse",
+            "req": "^0.7.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "strum",
+            "req": "^0.28.0",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+        "features": {
+          "alloc": [],
+          "default": [
+            "std",
+            "simd-unsafe"
+          ],
+          "simd-unsafe": [],
+          "std": [
+            "alloc"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.71.0",
+        "pubtime": "2026-08-04T12:34:31Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 93605,
+      "archive_sha256": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+      "archive_regular_entries": 39,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1093,
+          "sha256": "ab499c75a0f0da8e0fe83bf9ba3a27e5c39705310f07107c6c66b69958d2401c"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/marshallpierce/rust-base64",
+      "manifest_sha256": "3951a99756ac9b339501a149c547ce0e24248287a10830298ea319c006090790",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "base64",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "069bf7067b949f5c0a92b6ceb82492920502f2c2"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "scope": "required",
+      "expected_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "index_url": "https://index.crates.io/bi/tf/bitflags",
+      "version_reference": "https://crates.io/crates/bitflags/2.13.2",
+      "download_url": "https://static.crates.io/crates/bitflags/bitflags-2.13.2.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "bitflags",
+        "vers": "2.13.2",
+        "deps": [
+          {
+            "name": "arbitrary",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "arbitrary",
+            "req": "^1.0",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "bytemuck",
+            "req": "^1.12",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "bytemuck",
+            "req": "^1.12.2",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_core",
+            "req": "^1.0.228",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_lib",
+            "req": "^1.0.103",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev",
+            "package": "serde"
+          },
+          {
+            "name": "serde_test",
+            "req": "^1.0.19",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "trybuild",
+            "req": "^1.0.18",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "zerocopy",
+            "req": "^0.8",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+        "features": {
+          "example_generated": [],
+          "serde": [
+            "serde_core"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "rust_version": "1.56.0",
+        "pubtime": "2026-09-10T01:11:38Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 51678,
+      "archive_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "archive_regular_entries": 64,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1071,
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/bitflags/bitflags",
+      "manifest_sha256": "562e660adbb084de042fc9ecc5ac7ba32b5f565d53188823bab9159a027b2b44",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "bitflags",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "80ce9b545acb0bd42150695fc351889cac1d8eb4"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "cc",
+      "version": "1.12.0",
+      "scope": "excluded",
+      "expected_sha256": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "index_url": "https://index.crates.io/2/cc",
+      "version_reference": "https://crates.io/crates/cc/1.12.0",
+      "download_url": "https://static.crates.io/crates/cc/cc-1.12.0.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "cc",
+        "vers": "1.12.0",
+        "deps": [
+          {
+            "name": "find-msvc-tools",
+            "req": "^0.1.16",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jobserver",
+            "req": "^0.1.32",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.168",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": "cfg(unix)",
+            "kind": "normal"
+          },
+          {
+            "name": "shlex",
+            "req": "^2.0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tempfile",
+            "req": "^3.0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+        "features": {
+          "compile-commands": [],
+          "jobserver": []
+        },
+        "features2": {
+          "parallel": [
+            "dep:jobserver",
+            "dep:libc"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.65.0",
+        "pubtime": "2026-11-27T06:16:09Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 152352,
+      "archive_sha256": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "archive_regular_entries": 39,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1057,
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-lang/cc-rs",
+      "manifest_sha256": "3e414631678a193341523f4cd9e64626c88c39c901bf4fd80616232385a26bf0",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "cc",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "96b7e093e21fa0fa0819a971768e94d92ef4346a"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "scope": "required",
+      "expected_sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "index_url": "https://index.crates.io/cf/g-/cfg-if",
+      "version_reference": "https://crates.io/crates/cfg-if/1.0.5",
+      "download_url": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.5.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "cfg-if",
+        "vers": "1.0.5",
+        "deps": [
+          {
+            "name": "core",
+            "req": "^1.0.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "rustc-std-workspace-core"
+          }
+        ],
+        "cksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "features": {
+          "rustc-dep-of-std": [
+            "core"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.32",
+        "pubtime": "2026-09-16T17:36:11Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 9578,
+      "archive_sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "archive_regular_entries": 14,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1057,
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-lang/cfg-if",
+      "manifest_sha256": "d646663ec1bd4e8e795bd6a386cff9c374880d6237bbfa36bbac08b7f26ce65c",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "cfg_if",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "8b0a2b0fc1fa3b3741b9e72895f390cf499fe36f"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.16",
+      "scope": "excluded",
+      "expected_sha256": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+      "index_url": "https://index.crates.io/fi/nd/find-msvc-tools",
+      "version_reference": "https://crates.io/crates/find-msvc-tools/0.1.16",
+      "download_url": "https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.16.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "find-msvc-tools",
+        "vers": "0.1.16",
+        "deps": [],
+        "cksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.65.0",
+        "pubtime": "2026-11-27T06:16:04Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 32810,
+      "archive_sha256": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+      "archive_regular_entries": 19,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1057,
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-lang/cc-rs",
+      "manifest_sha256": "a3e1fa0d2892826950d4d9bf972a049ca13c0b0399472ecec7992c0237713015",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "find_msvc_tools",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "96b7e093e21fa0fa0819a971768e94d92ef4346a"
+        },
+        "path_in_vcs": "find-msvc-tools"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "foreign-types-shared",
+      "version": "0.1.1",
+      "scope": "required",
+      "expected_sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+      "index_url": "https://index.crates.io/fo/re/foreign-types-shared",
+      "version_reference": "https://crates.io/crates/foreign-types-shared/0.1.1",
+      "download_url": "https://static.crates.io/crates/foreign-types-shared/foreign-types-shared-0.1.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "foreign-types-shared",
+        "vers": "0.1.1",
+        "deps": [],
+        "cksum": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2017-11-28T23:16:45Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 5672,
+      "archive_sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+      "archive_regular_entries": 5,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11358,
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1072,
+          "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+        }
+      ],
+      "manifest_license": "MIT/Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/sfackler/foreign-types",
+      "manifest_sha256": "6b91ae600fe7b521537096b2269ab7bfd606f8a1fcd97749634dd03ba18daf53",
+      "manifest_build": null,
+      "manifest_lib": null,
+      "license_expression_matches_exact_string": false
+    },
+    {
+      "name": "foreign-types",
+      "version": "0.3.2",
+      "scope": "required",
+      "expected_sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+      "index_url": "https://index.crates.io/fo/re/foreign-types",
+      "version_reference": "https://crates.io/crates/foreign-types/0.3.2",
+      "download_url": "https://static.crates.io/crates/foreign-types/foreign-types-0.3.2.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "foreign-types",
+        "vers": "0.3.2",
+        "deps": [
+          {
+            "name": "foreign-types-shared",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2017-11-28T23:17:39Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 7504,
+      "archive_sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+      "archive_regular_entries": 6,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11358,
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1072,
+          "sha256": "333ea3aaa3cadb819f4acd9f9153f9feee060a995ca8710f32bc5bd9a4b91734"
+        }
+      ],
+      "manifest_license": "MIT/Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/sfackler/foreign-types",
+      "manifest_sha256": "1a667c28f60115423b68fea369255c2dcb129b8dce10f30e0e1da73d05f9adab",
+      "manifest_build": null,
+      "manifest_lib": null,
+      "license_expression_matches_exact_string": false
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "scope": "required",
+      "expected_sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "index_url": "https://index.crates.io/he/ck/heck",
+      "version_reference": "https://crates.io/crates/heck/0.5.0",
+      "download_url": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "heck",
+        "vers": "0.5.0",
+        "deps": [],
+        "cksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.56",
+        "pubtime": "2024-03-12T22:42:23Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 11517,
+      "archive_sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "archive_regular_entries": 16,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1071,
+          "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/withoutboats/heck",
+      "manifest_sha256": "db0e63b72de157a2f5194458b73b6542c3f4e17e33ab34a71d0260bfc035467e",
+      "manifest_build": null,
+      "manifest_lib": null,
+      "vcs_info": {
+        "git": {
+          "sha1": "070693322aee7c5c7fbee7c9964bf8d7d3a29c96"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.19",
+      "scope": "required",
+      "expected_sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "index_url": "https://index.crates.io/it/oa/itoa",
+      "version_reference": "https://crates.io/crates/itoa/1.0.19",
+      "download_url": "https://static.crates.io/crates/itoa/itoa-1.0.19.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "itoa",
+        "vers": "1.0.19",
+        "deps": [
+          {
+            "name": "criterion",
+            "req": "^0.8",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "no-panic",
+            "req": "^0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.68",
+        "pubtime": "2026-11-09T01:42:29Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 16014,
+      "archive_sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "archive_regular_entries": 14,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/itoa",
+      "manifest_sha256": "390761f23126428f121c5c23dff87d42d9e78a2c0ac5031a59605b7eda8cc356",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "itoa",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "9339ca99a43c550b5ee36e2afe524d1c90413461"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "scope": "required",
+      "expected_sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "index_url": "https://index.crates.io/li/bc/libc",
+      "version_reference": "https://crates.io/crates/libc/0.2.191",
+      "download_url": "https://static.crates.io/crates/libc/libc-0.2.191.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "libc",
+        "vers": "0.2.191",
+        "deps": [
+          {
+            "name": "rustc-std-workspace-core",
+            "req": "^1.0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+        "features": {
+          "align": [],
+          "const-extern-fn": [],
+          "default": [
+            "std"
+          ],
+          "extra_traits": [],
+          "rustc-dep-of-std": [
+            "align",
+            "rustc-std-workspace-core"
+          ],
+          "std": [],
+          "use_std": [
+            "std"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.65",
+        "pubtime": "2026-10-16T22:56:46Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 855401,
+      "archive_sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "archive_regular_entries": 452,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1066,
+          "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-lang/libc",
+      "manifest_sha256": "c8e45fe04427917e1bbadf4b628353571c9a0f2574971231814bb71dc6a86f1f",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "libc",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "ccc2ff4aaab962f7fde7b8edda7379c045b1ca12"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "scope": "required",
+      "expected_sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "index_url": "https://index.crates.io/on/ce/once_cell",
+      "version_reference": "https://crates.io/crates/once_cell/1.21.4",
+      "download_url": "https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "once_cell",
+        "vers": "1.21.4",
+        "deps": [
+          {
+            "name": "critical-section",
+            "req": "^1.1.3",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "critical-section",
+            "req": "^1.1.3",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "parking_lot_core",
+            "req": "^0.9.10",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "portable-atomic",
+            "req": "^1.8",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "regex",
+            "req": "^1.10.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+        "features": {
+          "alloc": [
+            "race"
+          ],
+          "default": [
+            "std"
+          ],
+          "race": [],
+          "std": [
+            "alloc"
+          ],
+          "unstable": []
+        },
+        "features2": {
+          "atomic-polyfill": [
+            "critical-section"
+          ],
+          "critical-section": [
+            "dep:critical-section",
+            "portable-atomic"
+          ],
+          "parking_lot": [
+            "dep:parking_lot_core"
+          ],
+          "portable-atomic": [
+            "dep:portable-atomic"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.65",
+        "pubtime": "2026-03-12T10:59:52Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 35010,
+      "archive_sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "archive_regular_entries": 29,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/matklad/once_cell",
+      "manifest_sha256": "87e5b7ee438abdef12e46386e86370f54ad70cabdcf949556b9ef012a9da9587",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "once_cell",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "80fe900b21f6d76c1a2ed74d3343e8a3a88c46d0"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "openssl-macros",
+      "version": "0.1.1",
+      "scope": "required",
+      "expected_sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+      "index_url": "https://index.crates.io/op/en/openssl-macros",
+      "version_reference": "https://crates.io/crates/openssl-macros/0.1.1",
+      "download_url": "https://static.crates.io/crates/openssl-macros/openssl-macros-0.1.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "openssl-macros",
+        "vers": "0.1.1",
+        "deps": [
+          {
+            "name": "proc-macro2",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "syn",
+            "req": "^2",
+            "features": [
+              "full"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2023-04-01T13:58:02Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 5601,
+      "archive_sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c",
+      "archive_regular_entries": 6,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11358,
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1058,
+          "sha256": "ea5ab440900ab271811d5c2dc02a9de6e03a6956ac5727e85c11d76df5883d30"
+        }
+      ],
+      "manifest_license": "MIT/Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": null,
+      "manifest_sha256": "a0f4f5f613ead670c0512bf5f42c0426c8c3ab119f3737c6119190a5a34b657d",
+      "manifest_build": null,
+      "manifest_lib": {
+        "proc-macro": true
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "29d993ffaad363b2bfae80434d57d428ef25484d"
+        },
+        "path_in_vcs": "openssl-macros"
+      },
+      "license_expression_matches_exact_string": false
+    },
+    {
+      "name": "openssl-sys",
+      "version": "0.9.118",
+      "scope": "required",
+      "expected_sha256": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae",
+      "index_url": "https://index.crates.io/op/en/openssl-sys",
+      "version_reference": "https://crates.io/crates/openssl-sys/0.9.118",
+      "download_url": "https://static.crates.io/crates/openssl-sys/openssl-sys-0.9.118.crate",
+      "sbom_license": "MIT",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "openssl-sys",
+        "vers": "0.9.118",
+        "deps": [
+          {
+            "name": "aws-lc-fips-sys",
+            "req": "^0.14",
+            "features": [
+              "ssl",
+              "bindgen"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "aws-lc-sys",
+            "req": "^0.41",
+            "features": [
+              "ssl"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "bindgen",
+            "req": "^0.72.0",
+            "features": [
+              "experimental"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "bssl-sys",
+            "req": "^0.1.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "cc",
+            "req": "^1.0.61",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "openssl-src",
+            "req": "^300.2.0",
+            "features": [
+              "legacy"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "pkg-config",
+            "req": "^0.3.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "vcpkg",
+            "req": "^0.2.8",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          }
+        ],
+        "cksum": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae",
+        "features": {
+          "unstable_boringssl": [
+            "bssl-sys"
+          ],
+          "vendored": [
+            "openssl-src"
+          ]
+        },
+        "features2": {
+          "aws-lc": [
+            "dep:aws-lc-sys"
+          ],
+          "aws-lc-fips": [
+            "dep:aws-lc-fips-sys"
+          ]
+        },
+        "yanked": false,
+        "links": "openssl",
+        "rust_version": "1.80.0",
+        "pubtime": "2026-11-01T20:48:21Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 76886,
+      "archive_sha256": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae",
+      "archive_regular_entries": 81,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1057,
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "manifest_license": "MIT",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-openssl/rust-openssl",
+      "manifest_sha256": "a65ab3506d0af118f0d0885ccb786ce4100f6d9290fdc9f80ca5669a636a566b",
+      "manifest_build": "build/main.rs",
+      "manifest_lib": {
+        "name": "openssl_sys",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "321ba6c2877ecdd475e4a43043ea8f8f0500e37a"
+        },
+        "path_in_vcs": "openssl-sys"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "openssl",
+      "version": "0.10.82",
+      "scope": "required",
+      "expected_sha256": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+      "index_url": "https://index.crates.io/op/en/openssl",
+      "version_reference": "https://crates.io/crates/openssl/0.10.82",
+      "download_url": "https://static.crates.io/crates/openssl/openssl-0.10.82.crate",
+      "sbom_license": "Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "openssl",
+        "vers": "0.10.82",
+        "deps": [
+          {
+            "name": "bitflags",
+            "req": "^2.2.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "cfg-if",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "ffi",
+            "req": "^0.9.118",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "openssl-sys"
+          },
+          {
+            "name": "foreign-types",
+            "req": "^0.3.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "hex",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "openssl-macros",
+            "req": "^0.1.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+        "features": {
+          "aws-lc": [
+            "ffi/aws-lc"
+          ],
+          "aws-lc-fips": [
+            "ffi/aws-lc-fips"
+          ],
+          "bindgen": [
+            "ffi/bindgen"
+          ],
+          "default": [],
+          "unstable_boringssl": [
+            "ffi/unstable_boringssl"
+          ],
+          "v101": [],
+          "v102": [],
+          "v110": [],
+          "v111": [],
+          "vendored": [
+            "ffi/vendored"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.80.0",
+        "pubtime": "2026-11-01T20:48:23Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 316901,
+      "archive_sha256": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+      "archive_regular_entries": 112,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "bytes": 618,
+          "sha256": "f3d4287b4a21c5176fea2f9bd4ae800696004e2fb8e05cbc818be513f188a941"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11358,
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        }
+      ],
+      "manifest_license": "Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-openssl/rust-openssl",
+      "manifest_sha256": "6917cee31d1ff34aad65b2a44b36ea80816607ccdbaa3f24cfaa05c1569d388d",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "openssl",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "321ba6c2877ecdd475e4a43043ea8f8f0500e37a"
+        },
+        "path_in_vcs": "openssl"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pem",
+      "version": "4.0.0",
+      "scope": "required",
+      "expected_sha256": "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120",
+      "index_url": "https://index.crates.io/3/p/pem",
+      "version_reference": "https://crates.io/crates/pem/4.0.0",
+      "download_url": "https://static.crates.io/crates/pem/pem-4.0.0.crate",
+      "sbom_license": "MIT",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pem",
+        "vers": "4.0.0",
+        "deps": [
+          {
+            "name": "base64",
+            "req": "^0.23.0",
+            "features": [
+              "alloc"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "criterion",
+            "req": "^0.8.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "proptest",
+            "req": "^1",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_core",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120",
+        "features": {},
+        "features2": {
+          "default": [
+            "std"
+          ],
+          "serde": [
+            "dep:serde_core"
+          ],
+          "std": [
+            "base64/std",
+            "serde_core?/std"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.71.0",
+        "pubtime": "2026-07-28T13:38:46Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 18770,
+      "archive_sha256": "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120",
+      "archive_regular_entries": 13,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1085,
+          "sha256": "b7c76ff4466a3aeb6a7d903e81b651335e97d64ecb857e2ee9812a36c6fd1acf"
+        }
+      ],
+      "manifest_license": "MIT",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/jcreekmore/pem-rs.git",
+      "manifest_sha256": "5352d4883418c4e8c319bb5ee9721592f0cb6f29b23cbf7be17cf9b417ef02eb",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "pem",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "99c15c08f1389153ed037c33750f8605bbf8bd55"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "scope": "excluded",
+      "expected_sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "index_url": "https://index.crates.io/pk/g-/pkg-config",
+      "version_reference": "https://crates.io/crates/pkg-config/0.3.34",
+      "download_url": "https://static.crates.io/crates/pkg-config/pkg-config-0.3.34.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pkg-config",
+        "vers": "0.3.34",
+        "deps": [],
+        "cksum": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.63",
+        "pubtime": "2026-08-14T08:27:51Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 21370,
+      "archive_sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "archive_regular_entries": 16,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1057,
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/rust-lang/pkg-config-rs",
+      "manifest_sha256": "26612dc6bbb8c045f4c91f95fc026b926e9adb942655dddfd21ffecf2595b70b",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "pkg_config",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "a8852cc148f8f7d504bf3a62444c298dcd3637f0"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.15.0",
+      "scope": "required",
+      "expected_sha256": "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85",
+      "index_url": "https://index.crates.io/po/rt/portable-atomic",
+      "version_reference": "https://crates.io/crates/portable-atomic/1.15.0",
+      "download_url": "https://static.crates.io/crates/portable-atomic/portable-atomic-1.15.0.crate",
+      "sbom_license": "Apache-2.0 OR MIT",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "portable-atomic",
+        "vers": "1.15.0",
+        "deps": [
+          {
+            "name": "build-context",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "critical-section",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "crossbeam-utils",
+            "req": "^0.8",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "fastrand",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "libc",
+            "req": "=0.2.163",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(unix)",
+            "kind": "dev"
+          },
+          {
+            "name": "paste",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "quickcheck",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde",
+            "req": "^1.0.60",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "sptr",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "static_assertions",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "windows-sys",
+            "req": "^0.61",
+            "features": [
+              "Win32_Foundation",
+              "Win32_System_Threading"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "dev"
+          }
+        ],
+        "cksum": "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85",
+        "features": {
+          "default": [
+            "fallback"
+          ],
+          "disable-fiq": [],
+          "fallback": [],
+          "float": [],
+          "force-amo": [],
+          "require-cas": [],
+          "s-mode": [],
+          "std": [],
+          "unsafe-assume-privileged": [],
+          "unsafe-assume-single-core": []
+        },
+        "yanked": false,
+        "rust_version": "1.34",
+        "pubtime": "2026-08-09T17:31:27Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 202705,
+      "archive_sha256": "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85",
+      "archive_regular_entries": 69,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "Apache-2.0 OR MIT",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/taiki-e/portable-atomic",
+      "manifest_sha256": "30e602bcf54f19dbdcf52315a262c88e8efbd12455ee4d4fe63f2880e4ac10e1",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "portable_atomic",
+        "path": "src/lib.rs",
+        "doc-scrape-examples": false
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "e4595528211f1d53b7f4d93e528ef84b491fc871"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "scope": "required",
+      "expected_sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "index_url": "https://index.crates.io/pr/oc/proc-macro2",
+      "version_reference": "https://crates.io/crates/proc-macro2/1.0.107",
+      "download_url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "proc-macro2",
+        "vers": "1.0.107",
+        "deps": [
+          {
+            "name": "flate2",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "quote",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rayon",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tar",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "unicode-ident",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+        "features": {
+          "default": [
+            "proc-macro"
+          ],
+          "nightly": [],
+          "proc-macro": [],
+          "span-locations": []
+        },
+        "yanked": false,
+        "rust_version": "1.71",
+        "pubtime": "2026-07-19T00:18:25Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 59588,
+      "archive_sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "archive_regular_entries": 33,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/proc-macro2",
+      "manifest_sha256": "6bdbe54a7f052e552dcfca90351764476e2767237ec3f954df8bd9f602861056",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "proc_macro2",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "ed8a5497669cd63db33bf24646f261b012bbbc4a"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.30.1",
+      "scope": "excluded",
+      "expected_sha256": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700",
+      "index_url": "https://index.crates.io/py/o3/pyo3-build-config",
+      "version_reference": "https://crates.io/crates/pyo3-build-config/0.30.1",
+      "download_url": "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pyo3-build-config",
+        "vers": "0.30.1",
+        "deps": [
+          {
+            "name": "target-lexicon",
+            "req": "^0.13.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700",
+        "features": {
+          "default": [],
+          "extension-module": [],
+          "generate-import-lib": [],
+          "resolve-config": []
+        },
+        "yanked": false,
+        "rust_version": "1.85",
+        "pubtime": "2026-10-14T21:19:33Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 42996,
+      "archive_sha256": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700",
+      "archive_regular_entries": 9,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/pyo3/pyo3",
+      "manifest_sha256": "5756728af2a7dd54f21101867d21e43b6ca69b227f35e6a1740555042b1952b1",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "pyo3_build_config",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "f168538672f2c32e32f7c1b702a502ee92de1edf"
+        },
+        "path_in_vcs": "pyo3-build-config"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.30.1",
+      "scope": "required",
+      "expected_sha256": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4",
+      "index_url": "https://index.crates.io/py/o3/pyo3-ffi",
+      "version_reference": "https://crates.io/crates/pyo3-ffi/0.30.1",
+      "download_url": "https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.30.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pyo3-ffi",
+        "vers": "0.30.1",
+        "deps": [
+          {
+            "name": "libc",
+            "req": "^0.2.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "paste",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "pyo3-build-config",
+            "req": "=0.30.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          }
+        ],
+        "cksum": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4",
+        "features": {
+          "abi3": [],
+          "abi3-py310": [
+            "abi3-py311"
+          ],
+          "abi3-py311": [
+            "abi3-py312"
+          ],
+          "abi3-py312": [
+            "abi3-py313"
+          ],
+          "abi3-py313": [
+            "abi3-py314"
+          ],
+          "abi3-py314": [
+            "abi3-py315"
+          ],
+          "abi3-py315": [
+            "abi3"
+          ],
+          "abi3-py39": [
+            "abi3-py310"
+          ],
+          "abi3t": [],
+          "abi3t-py315": [
+            "abi3t"
+          ],
+          "default": [],
+          "extension-module": [
+            "pyo3-build-config/extension-module"
+          ],
+          "generate-import-lib": [
+            "pyo3-build-config/generate-import-lib"
+          ]
+        },
+        "yanked": false,
+        "links": "python",
+        "rust_version": "1.85",
+        "pubtime": "2026-10-14T21:19:35Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 93717,
+      "archive_sha256": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4",
+      "archive_regular_entries": 120,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/pyo3/pyo3",
+      "manifest_sha256": "462425b158002ae7691beda09335f7079633d89af18bf506e28cc0f40fa5ad17",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "pyo3_ffi",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "f168538672f2c32e32f7c1b702a502ee92de1edf"
+        },
+        "path_in_vcs": "pyo3-ffi"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pyo3-macros-backend",
+      "version": "0.30.1",
+      "scope": "required",
+      "expected_sha256": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b",
+      "index_url": "https://index.crates.io/py/o3/pyo3-macros-backend",
+      "version_reference": "https://crates.io/crates/pyo3-macros-backend/0.30.1",
+      "download_url": "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pyo3-macros-backend",
+        "vers": "0.30.1",
+        "deps": [
+          {
+            "name": "heck",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.60",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1.0.37",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "syn",
+            "req": "^3",
+            "features": [
+              "derive",
+              "parsing",
+              "printing",
+              "clone-impls",
+              "full",
+              "extra-traits",
+              "visit-mut"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b",
+        "features": {
+          "experimental-async": [],
+          "experimental-inspect": []
+        },
+        "yanked": false,
+        "rust_version": "1.85",
+        "pubtime": "2026-10-14T21:19:34Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 97593,
+      "archive_sha256": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b",
+      "archive_regular_entries": 26,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/pyo3/pyo3",
+      "manifest_sha256": "e4b2f23462b2d0a4a4b8b29625c4ea5fcd9f12fa62784e49acc9391142767e20",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "pyo3_macros_backend",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "f168538672f2c32e32f7c1b702a502ee92de1edf"
+        },
+        "path_in_vcs": "pyo3-macros-backend"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pyo3-macros",
+      "version": "0.30.1",
+      "scope": "required",
+      "expected_sha256": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60",
+      "index_url": "https://index.crates.io/py/o3/pyo3-macros",
+      "version_reference": "https://crates.io/crates/pyo3-macros/0.30.1",
+      "download_url": "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pyo3-macros",
+        "vers": "0.30.1",
+        "deps": [
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.60",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "pyo3-macros-backend",
+            "req": "=0.30.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "syn",
+            "req": "^3",
+            "features": [
+              "full",
+              "extra-traits"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60",
+        "features": {
+          "experimental-async": [
+            "pyo3-macros-backend/experimental-async"
+          ],
+          "experimental-inspect": [
+            "pyo3-macros-backend/experimental-inspect"
+          ],
+          "multiple-pymethods": []
+        },
+        "yanked": false,
+        "rust_version": "1.85",
+        "pubtime": "2026-10-14T21:19:36Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 9055,
+      "archive_sha256": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60",
+      "archive_regular_entries": 7,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/pyo3/pyo3",
+      "manifest_sha256": "1ffe31f5ab43a7fcabb54eec08417e03b331f40f21a2a769467093d4361a4109",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "pyo3_macros",
+        "path": "src/lib.rs",
+        "proc-macro": true
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "f168538672f2c32e32f7c1b702a502ee92de1edf"
+        },
+        "path_in_vcs": "pyo3-macros"
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "pyo3",
+      "version": "0.30.1",
+      "scope": "required",
+      "expected_sha256": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4",
+      "index_url": "https://index.crates.io/py/o3/pyo3",
+      "version_reference": "https://crates.io/crates/pyo3/0.30.1",
+      "download_url": "https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "pyo3",
+        "vers": "0.30.1",
+        "deps": [
+          {
+            "name": "anyhow",
+            "req": "^1.0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "assert_approx_eq",
+            "req": "^1.1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "bigdecimal",
+            "req": "^0.4.7",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "bytes",
+            "req": "^1.10",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "chrono",
+            "req": "^0.4.25",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "chrono",
+            "req": "^0.4.25",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "chrono-tz",
+            "req": ">=0.10, <0.11",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "chrono-tz",
+            "req": ">=0.10, <0.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "ctrlc",
+            "req": "^3.5.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(target_arch = \"wasm32\"))",
+            "kind": "dev"
+          },
+          {
+            "name": "either",
+            "req": "^1.9",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "eyre",
+            "req": ">=0.6.8, <0.7",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "futures",
+            "req": "^0.3.28",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "hashbrown",
+            "req": ">=0.15.0, <0.18",
+            "features": [
+              "default-hasher"
+            ],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "iana-time-zone",
+            "req": "^0.1",
+            "features": [
+              "fallback"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "indexmap",
+            "req": ">=2.5.0, <3",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "inventory",
+            "req": "^0.3.5",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jiff-02",
+            "req": "^0.2",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "jiff"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "lock_api",
+            "req": "^0.4",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "num-bigint",
+            "req": "^0.4.4",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "num-complex",
+            "req": ">=0.4.6, <0.5",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "num-rational",
+            "req": "^0.4.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "num-traits",
+            "req": "^0.2.16",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "once_cell",
+            "req": "^1.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "ordered-float",
+            "req": "^5.0.0",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "parking_lot",
+            "req": "^0.12",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "parking_lot",
+            "req": "^0.12.3",
+            "features": [
+              "arc_lock"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "portable-atomic",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(target_has_atomic = \"64\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "proptest",
+            "req": "^1.0",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "pyo3-build-config",
+            "req": "=0.30.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "pyo3-ffi",
+            "req": "=0.30.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "pyo3-macros",
+            "req": "=0.30.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "rayon",
+            "req": "^1.6.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "regex",
+            "req": "^1.12.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rust_decimal",
+            "req": "^1.15",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "send_wrapper",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1.0.61",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "smallvec",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "static_assertions",
+            "req": "^1.1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tempfile",
+            "req": "^3.12.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "time",
+            "req": "^0.3.38",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "ui_test",
+            "req": "^0.30.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "uuid",
+            "req": "^1.12.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "uuid",
+            "req": "^1.10.0",
+            "features": [
+              "v4"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4",
+        "features": {
+          "abi3": [
+            "pyo3-ffi/abi3"
+          ],
+          "abi3-py310": [
+            "abi3-py311",
+            "pyo3-ffi/abi3-py310"
+          ],
+          "abi3-py311": [
+            "abi3-py312",
+            "pyo3-ffi/abi3-py311"
+          ],
+          "abi3-py312": [
+            "abi3-py313",
+            "pyo3-ffi/abi3-py312"
+          ],
+          "abi3-py313": [
+            "abi3-py314",
+            "pyo3-ffi/abi3-py313"
+          ],
+          "abi3-py314": [
+            "abi3-py315",
+            "pyo3-ffi/abi3-py314"
+          ],
+          "abi3-py315": [
+            "abi3",
+            "pyo3-ffi/abi3-py315"
+          ],
+          "abi3-py39": [
+            "abi3-py310",
+            "pyo3-ffi/abi3-py39"
+          ],
+          "abi3t": [
+            "pyo3-ffi/abi3t"
+          ],
+          "abi3t-py315": [
+            "abi3t",
+            "pyo3-ffi/abi3t-py315"
+          ],
+          "auto-initialize": [],
+          "default": [
+            "macros"
+          ],
+          "experimental-async": [
+            "macros",
+            "pyo3-macros/experimental-async"
+          ],
+          "experimental-inspect": [
+            "pyo3-macros/experimental-inspect"
+          ],
+          "extension-module": [
+            "pyo3-ffi/extension-module"
+          ],
+          "generate-import-lib": [
+            "pyo3-ffi/generate-import-lib"
+          ],
+          "macros": [
+            "pyo3-macros"
+          ],
+          "multiple-pymethods": [
+            "inventory",
+            "pyo3-macros/multiple-pymethods"
+          ],
+          "nightly": [],
+          "py-clone": []
+        },
+        "features2": {
+          "arc_lock": [
+            "lock_api",
+            "lock_api/arc_lock",
+            "parking_lot?/arc_lock"
+          ],
+          "bigdecimal": [
+            "dep:bigdecimal",
+            "num-bigint"
+          ],
+          "chrono-local": [
+            "chrono/clock",
+            "dep:iana-time-zone"
+          ],
+          "full": [
+            "macros",
+            "anyhow",
+            "arc_lock",
+            "bigdecimal",
+            "bytes",
+            "chrono",
+            "chrono-local",
+            "chrono-tz",
+            "either",
+            "experimental-async",
+            "experimental-inspect",
+            "eyre",
+            "hashbrown",
+            "indexmap",
+            "jiff-02",
+            "lock_api",
+            "num-bigint",
+            "num-complex",
+            "num-rational",
+            "ordered-float",
+            "parking_lot",
+            "py-clone",
+            "rust_decimal",
+            "serde",
+            "smallvec",
+            "time",
+            "uuid"
+          ],
+          "num-bigint": [
+            "dep:num-bigint",
+            "dep:num-traits"
+          ],
+          "parking_lot": [
+            "dep:parking_lot",
+            "lock_api"
+          ]
+        },
+        "yanked": false,
+        "links": "pyo3-python",
+        "rust_version": "1.85",
+        "pubtime": "2026-10-14T21:19:37Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 1345706,
+      "archive_sha256": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4",
+      "archive_regular_entries": 300,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        },
+        {
+          "path": "pyo3-runtime/LICENSE-APACHE",
+          "bytes": 9807,
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "pyo3-runtime/LICENSE-MIT",
+          "bytes": 1107,
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/pyo3/pyo3",
+      "manifest_sha256": "e403940aeb80b9ef8fd9c119886d4a57596d99e408bef1425f0796209333c907",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "pyo3",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "f168538672f2c32e32f7c1b702a502ee92de1edf"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "scope": "required",
+      "expected_sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "index_url": "https://index.crates.io/qu/ot/quote",
+      "version_reference": "https://crates.io/crates/quote/1.0.47",
+      "download_url": "https://static.crates.io/crates/quote/quote-1.0.47.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "quote",
+        "vers": "1.0.47",
+        "deps": [
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.80",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "trybuild",
+            "req": "^1.0.108",
+            "features": [
+              "diff"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "features": {
+          "default": [
+            "proc-macro"
+          ],
+          "proc-macro": [
+            "proc-macro2/proc-macro"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.71",
+        "pubtime": "2026-07-19T00:16:57Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 31622,
+      "archive_sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "archive_regular_entries": 35,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/quote",
+      "manifest_sha256": "13d8c50837f14aff48cd622349f98fb2c46350b7a0c08fd574cf7de4def27d06",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "quote",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "723dcb47d3f0ddc896e17287c8a8d3f2ea2317d5"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "self_cell",
+      "version": "1.3.0",
+      "scope": "required",
+      "expected_sha256": "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813",
+      "index_url": "https://index.crates.io/se/lf/self_cell",
+      "version_reference": "https://crates.io/crates/self_cell/1.3.0",
+      "download_url": "https://static.crates.io/crates/self_cell/self_cell-1.3.0.crate",
+      "sbom_license": "Apache-2.0 OR GPL-2.0-only",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "self_cell",
+        "vers": "1.3.0",
+        "deps": [
+          {
+            "name": "once_cell",
+            "req": "=1.1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": ">=1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813",
+        "features": {
+          "old_rust": [
+            "rustversion"
+          ]
+        },
+        "yanked": false,
+        "pubtime": "2026-07-16T07:47:15Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 23869,
+      "archive_sha256": "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813",
+      "archive_regular_entries": 8,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "LICENSE-GPLv2",
+          "bytes": 18091,
+          "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+        }
+      ],
+      "manifest_license": "Apache-2.0 OR GPL-2.0-only",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/Voultapher/self_cell",
+      "manifest_sha256": "749b8099307e198cce66b130b9905175e51ab6b7c0acf2a7125ef256ab72f316",
+      "manifest_build": null,
+      "manifest_lib": null,
+      "vcs_info": {
+        "git": {
+          "sha1": "93cb06e430e7516ac9b436029a15127782b6c2b6"
+        }
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "shlex",
+      "version": "2.0.1",
+      "scope": "excluded",
+      "expected_sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "index_url": "https://index.crates.io/sh/le/shlex",
+      "version_reference": "https://crates.io/crates/shlex/2.0.1",
+      "download_url": "https://static.crates.io/crates/shlex/shlex-2.0.1.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "shlex",
+        "vers": "2.0.1",
+        "deps": [],
+        "cksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+        "features": {
+          "default": [
+            "std"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "rust_version": "1.46.0",
+        "pubtime": "2026-05-17T18:56:12Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 19332,
+      "archive_sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "archive_regular_entries": 13,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 566,
+          "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1092,
+          "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/comex/rust-shlex",
+      "manifest_sha256": "b6ead6cf404555ced33f7574c6c11413e29e7bcd5eb0ceeb59452830a46675ed",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "shlex",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "e82b1411beb7c92871c2c078c9ab415bbcf207ef"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "scope": "required",
+      "expected_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "index_url": "https://index.crates.io/3/s/syn",
+      "version_reference": "https://crates.io/crates/syn/2.0.119",
+      "download_url": "https://static.crates.io/crates/syn/syn-2.0.119.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "syn",
+        "vers": "2.0.119",
+        "deps": [
+          {
+            "name": "anyhow",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "automod",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "flate2",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "insta",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.91",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1.0.35",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "rayon",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "ref-cast",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "reqwest",
+            "req": "^0.13",
+            "features": [
+              "blocking"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "syn-test-suite",
+            "req": "^0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tar",
+            "req": "^0.4.16",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "termcolor",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "unicode-ident",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "walkdir",
+            "req": "^2.3.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          }
+        ],
+        "cksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+        "features": {
+          "clone-impls": [],
+          "derive": [],
+          "extra-traits": [],
+          "fold": [],
+          "full": [],
+          "parsing": [],
+          "test": [
+            "syn-test-suite/all-features"
+          ],
+          "visit": [],
+          "visit-mut": []
+        },
+        "features2": {
+          "default": [
+            "derive",
+            "parsing",
+            "printing",
+            "clone-impls",
+            "proc-macro"
+          ],
+          "printing": [
+            "dep:quote"
+          ],
+          "proc-macro": [
+            "proc-macro2/proc-macro",
+            "quote?/proc-macro"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.71",
+        "pubtime": "2026-07-15T00:23:48Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 307407,
+      "archive_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "archive_regular_entries": 105,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/syn",
+      "manifest_sha256": "da8b83ac2c66a7b404dc55d88ae42592f70714823251f51b620ae349b246a18f",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "syn",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "3295f9e9841785ac88a5e558c884854d5fb7d67f"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "syn",
+      "version": "3.0.10",
+      "scope": "required",
+      "expected_sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "index_url": "https://index.crates.io/3/s/syn",
+      "version_reference": "https://crates.io/crates/syn/3.0.10",
+      "download_url": "https://static.crates.io/crates/syn/syn-3.0.10.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "syn",
+        "vers": "3.0.10",
+        "deps": [
+          {
+            "name": "anyhow",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "automod",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "flate2",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "insta",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "proc-macro2",
+            "req": "^1.0.91",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1.0.35",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "rayon",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "ref-cast",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "reqwest",
+            "req": "^0.13",
+            "features": [
+              "blocking"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "rustversion",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "syn-test-suite",
+            "req": "^0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tar",
+            "req": "^0.4.16",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "termcolor",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "unicode-ident",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "walkdir",
+            "req": "^2.3.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          }
+        ],
+        "cksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+        "features": {
+          "clone-impls": [],
+          "derive": [],
+          "extra-traits": [],
+          "fold": [],
+          "full": [],
+          "parsing": [],
+          "test": [
+            "syn-test-suite/all-features"
+          ],
+          "visit": [],
+          "visit-mut": []
+        },
+        "features2": {
+          "default": [
+            "derive",
+            "parsing",
+            "printing",
+            "clone-impls",
+            "proc-macro"
+          ],
+          "printing": [
+            "dep:quote"
+          ],
+          "proc-macro": [
+            "proc-macro2/proc-macro",
+            "quote?/proc-macro"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.71",
+        "pubtime": "2026-11-09T05:53:12Z",
+        "v": 2
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 314214,
+      "archive_sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "archive_regular_entries": 104,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "manifest_license": "MIT OR Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/syn",
+      "manifest_sha256": "483292e3ca48fc6fc04c1ff03ef5fcafdb39417cee3df0727122b52129b1dc6b",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "syn",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "97ec37dda8a893a460066da694fd1eb7cb30538a"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.6",
+      "scope": "excluded",
+      "expected_sha256": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da",
+      "index_url": "https://index.crates.io/ta/rg/target-lexicon",
+      "version_reference": "https://crates.io/crates/target-lexicon/0.13.6",
+      "download_url": "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.6.crate",
+      "sbom_license": "Apache-2.0 WITH LLVM-exception",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "target-lexicon",
+        "vers": "0.13.6",
+        "deps": [
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da",
+        "features": {
+          "arch_z80": [],
+          "arch_zkasm": [],
+          "default": [],
+          "serde_support": [
+            "serde",
+            "std"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "pubtime": "2026-11-13T16:51:39Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 27375,
+      "archive_sha256": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da",
+      "archive_regular_entries": 14,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "bytes": 12243,
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        }
+      ],
+      "manifest_license": "Apache-2.0 WITH LLVM-exception",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/bytecodealliance/target-lexicon",
+      "manifest_sha256": "dee660dd37f9ed336eeee70feea96a71f70886629fc6350cf031ba78c73120e1",
+      "manifest_build": "build.rs",
+      "manifest_lib": {
+        "name": "target_lexicon",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "eb619a2f837d69ed9ba3b14548cb71fb8874fcbc"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "scope": "required",
+      "expected_sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "index_url": "https://index.crates.io/un/ic/unicode-ident",
+      "version_reference": "https://crates.io/crates/unicode-ident/1.0.27",
+      "download_url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.27.crate",
+      "sbom_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "unicode-ident",
+        "vers": "1.0.27",
+        "deps": [
+          {
+            "name": "criterion",
+            "req": "^0.8",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(not(miri))",
+            "kind": "dev"
+          },
+          {
+            "name": "fst",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "rand",
+            "req": "^0.10",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "roaring",
+            "req": "^0.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "ucd-trie",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "unicode-xid",
+            "req": "^0.2.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.71",
+        "pubtime": "2026-10-12T04:20:27Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 48807,
+      "archive_sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "archive_regular_entries": 26,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 9723,
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1023,
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "LICENSE-UNICODE",
+          "bytes": 1995,
+          "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+        }
+      ],
+      "manifest_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/dtolnay/unicode-ident",
+      "manifest_sha256": "c0e96a9c7ee62f5f9ab12de69e0ad44826ad753911d47638f605c936f7ea2c1c",
+      "manifest_build": false,
+      "manifest_lib": {
+        "name": "unicode_ident",
+        "path": "src/lib.rs"
+      },
+      "vcs_info": {
+        "git": {
+          "sha1": "c1ac3afb721f3cea6527bc2255340a04d0de3ca0"
+        },
+        "path_in_vcs": ""
+      },
+      "license_expression_matches_exact_string": true
+    },
+    {
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "scope": "excluded",
+      "expected_sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+      "index_url": "https://index.crates.io/vc/pk/vcpkg",
+      "version_reference": "https://crates.io/crates/vcpkg/0.2.15",
+      "download_url": "https://static.crates.io/crates/vcpkg/vcpkg-0.2.15.crate",
+      "sbom_license": "MIT OR Apache-2.0",
+      "status": "exact crate archive verified",
+      "index_record": {
+        "name": "vcpkg",
+        "vers": "0.2.15",
+        "deps": [
+          {
+            "name": "lazy_static",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tempdir",
+            "req": "^0.3.7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2021-06-19T16:35:46Z"
+      },
+      "index_status": "checksum matches",
+      "yanked": false,
+      "archive_bytes": 228735,
+      "archive_sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+      "archive_regular_entries": 833,
+      "notice_candidates": [
+        {
+          "path": "LICENSE-APACHE",
+          "bytes": 11050,
+          "sha256": "60c93a31f490375aadf64098b75f10715010379541021e00261045d7800611d3"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "bytes": 1082,
+          "sha256": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc"
+        }
+      ],
+      "manifest_license": "MIT/Apache-2.0",
+      "manifest_license_file": null,
+      "manifest_repository": "https://github.com/mcgoo/vcpkg-rs",
+      "manifest_sha256": "033f71986b9ec8b8d1fcef7fa8c2c02abafb5655e10b1bbe405b9465e80108b4",
+      "manifest_build": null,
+      "manifest_lib": null,
+      "vcs_info": {
+        "git": {
+          "sha1": "e7d37e095ef2aa85c80242aa3850d442832b7b54"
+        }
+      },
+      "license_expression_matches_exact_string": false
+    }
+  ],
+  "local_crate_source": {
+    "status": "exact published sdist verified",
+    "reference": "https://pypi.org/project/cryptography/51.0.1/",
+    "source_commit_reference": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+    "file": {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "e5a73c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b",
+        "md5": "2f2e907cca1ef8a1d036a0f8ef982b8e",
+        "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483"
+      },
+      "downloads": -1,
+      "filename": "cryptography-51.0.1.tar.gz",
+      "has_sig": false,
+      "md5_digest": "2f2e907cca1ef8a1d036a0f8ef982b8e",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "!=3.9.0,!=3.9.1,>=3.9",
+      "size": 909613,
+      "upload_time": "2026-12-04T04:10:42",
+      "upload_time_iso_8601": "2026-12-04T04:10:42.507415Z",
+      "url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    "bytes": 909613,
+    "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+    "notice_candidates": [
+      {
+        "path": "LICENSE",
+        "bytes": 197,
+        "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+      },
+      {
+        "path": "LICENSE.APACHE",
+        "bytes": 11360,
+        "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+      },
+      {
+        "path": "LICENSE.BSD",
+        "bytes": 1532,
+        "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+      }
+    ],
+    "cargo_lock_sha256": "a88e4acb862ce365fc3053e6cad4aa4f238c3cea01d61e584f5466f2d70cbd99",
+    "lock_registry_checksums": [
+      {
+        "name": "asn1",
+        "version": "0.25.1",
+        "matches_sbom": true,
+        "lock_checksum": "c8c471698abfbafd1307fa726d63fad5a01c4c44328fb35ae5e7f9d1d0b0713a"
+      },
+      {
+        "name": "asn1_derive",
+        "version": "0.25.1",
+        "matches_sbom": true,
+        "lock_checksum": "80e0938b96e7b7a78214c6367ade497f507b157cd45df7ed384a5afc795272c1"
+      },
+      {
+        "name": "base64",
+        "version": "0.23.1",
+        "matches_sbom": true,
+        "lock_checksum": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+      },
+      {
+        "name": "bitflags",
+        "version": "2.13.2",
+        "matches_sbom": true,
+        "lock_checksum": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+      },
+      {
+        "name": "cc",
+        "version": "1.12.0",
+        "matches_sbom": true,
+        "lock_checksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+      },
+      {
+        "name": "cfg-if",
+        "version": "1.0.5",
+        "matches_sbom": true,
+        "lock_checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      {
+        "name": "find-msvc-tools",
+        "version": "0.1.16",
+        "matches_sbom": true,
+        "lock_checksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+      },
+      {
+        "name": "foreign-types-shared",
+        "version": "0.1.1",
+        "matches_sbom": true,
+        "lock_checksum": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+      },
+      {
+        "name": "foreign-types",
+        "version": "0.3.2",
+        "matches_sbom": true,
+        "lock_checksum": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+      },
+      {
+        "name": "heck",
+        "version": "0.5.0",
+        "matches_sbom": true,
+        "lock_checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      {
+        "name": "itoa",
+        "version": "1.0.19",
+        "matches_sbom": true,
+        "lock_checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+      },
+      {
+        "name": "libc",
+        "version": "0.2.191",
+        "matches_sbom": true,
+        "lock_checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+      },
+      {
+        "name": "once_cell",
+        "version": "1.21.4",
+        "matches_sbom": true,
+        "lock_checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      {
+        "name": "openssl-macros",
+        "version": "0.1.1",
+        "matches_sbom": true,
+        "lock_checksum": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+      },
+      {
+        "name": "openssl-sys",
+        "version": "0.9.118",
+        "matches_sbom": true,
+        "lock_checksum": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+      },
+      {
+        "name": "openssl",
+        "version": "0.10.82",
+        "matches_sbom": true,
+        "lock_checksum": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+      },
+      {
+        "name": "pem",
+        "version": "4.0.0",
+        "matches_sbom": true,
+        "lock_checksum": "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120"
+      },
+      {
+        "name": "pkg-config",
+        "version": "0.3.34",
+        "matches_sbom": true,
+        "lock_checksum": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+      },
+      {
+        "name": "portable-atomic",
+        "version": "1.15.0",
+        "matches_sbom": true,
+        "lock_checksum": "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+      },
+      {
+        "name": "proc-macro2",
+        "version": "1.0.107",
+        "matches_sbom": true,
+        "lock_checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+      },
+      {
+        "name": "pyo3-build-config",
+        "version": "0.30.1",
+        "matches_sbom": true,
+        "lock_checksum": "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
+      },
+      {
+        "name": "pyo3-ffi",
+        "version": "0.30.1",
+        "matches_sbom": true,
+        "lock_checksum": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
+      },
+      {
+        "name": "pyo3-macros-backend",
+        "version": "0.30.1",
+        "matches_sbom": true,
+        "lock_checksum": "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"
+      },
+      {
+        "name": "pyo3-macros",
+        "version": "0.30.1",
+        "matches_sbom": true,
+        "lock_checksum": "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"
+      },
+      {
+        "name": "pyo3",
+        "version": "0.30.1",
+        "matches_sbom": true,
+        "lock_checksum": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"
+      },
+      {
+        "name": "quote",
+        "version": "1.0.47",
+        "matches_sbom": true,
+        "lock_checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      {
+        "name": "self_cell",
+        "version": "1.3.0",
+        "matches_sbom": true,
+        "lock_checksum": "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813"
+      },
+      {
+        "name": "shlex",
+        "version": "2.0.1",
+        "matches_sbom": true,
+        "lock_checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+      },
+      {
+        "name": "syn",
+        "version": "2.0.119",
+        "matches_sbom": true,
+        "lock_checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+      },
+      {
+        "name": "syn",
+        "version": "3.0.10",
+        "matches_sbom": true,
+        "lock_checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+      },
+      {
+        "name": "target-lexicon",
+        "version": "0.13.6",
+        "matches_sbom": true,
+        "lock_checksum": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+      },
+      {
+        "name": "unicode-ident",
+        "version": "1.0.27",
+        "matches_sbom": true,
+        "lock_checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      {
+        "name": "vcpkg",
+        "version": "0.2.15",
+        "matches_sbom": true,
+        "lock_checksum": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      }
+    ],
+    "workspace_license": "Apache-2.0 OR BSD-3-Clause",
+    "local_crates": [
+      {
+        "name": "cryptography-rust",
+        "path": "src/rust/Cargo.toml",
+        "manifest_sha256": "255631745bb2f077f26cf7cdbfa9ee831f96ed0c013e9fa0dce3e78af43abc54",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-cffi",
+        "path": "src/rust/cryptography-cffi/Cargo.toml",
+        "manifest_sha256": "e533932e1d882f258105f50601013c18888a44a56e3fbd8153a01b07ac5970be",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-crypto",
+        "path": "src/rust/cryptography-crypto/Cargo.toml",
+        "manifest_sha256": "5d3499ad8c4e564a789453bcd721782250435735e94407d8de061dc7fc57b32d",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-keepalive",
+        "path": "src/rust/cryptography-keepalive/Cargo.toml",
+        "manifest_sha256": "abe27146fda8c55a9ff3758bbcf34527b7fa42c677d7166d746cc9e541d37732",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-key-parsing",
+        "path": "src/rust/cryptography-key-parsing/Cargo.toml",
+        "manifest_sha256": "69904d1b1a7383a415924e379c496303f15e87bcb7a45a94512a43887b71480b",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-openssl",
+        "path": "src/rust/cryptography-openssl/Cargo.toml",
+        "manifest_sha256": "3109ef1f8a226c07e5728ac5a9475893a721694529d7d4dba4ef241bfb237399",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-x509",
+        "path": "src/rust/cryptography-x509/Cargo.toml",
+        "manifest_sha256": "70252c64c92650285f8f6effac3cfc0a9ecc65c4af047ff33ae828e8ed1efb87",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      },
+      {
+        "name": "cryptography-x509-verification",
+        "path": "src/rust/cryptography-x509-verification/Cargo.toml",
+        "manifest_sha256": "a3e20dcc02bc1ac52bdcd8f0b919b04b23d4d6dec03e1d487a16b387b511af3e",
+        "version": "0.51.1",
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "sbom_license": "Apache-2.0 OR BSD-3-Clause",
+        "version_matches": true,
+        "license_matches_exact_string": true
+      }
+    ]
+  },
+  "summary": {
+    "verified": 33,
+    "total": 33,
+    "license_string_exact_matches": 29,
+    "notice_candidates": 64,
+    "excluded_scope": [
+      [
+        "cc",
+        "1.12.0"
+      ],
+      [
+        "find-msvc-tools",
+        "0.1.16"
+      ],
+      [
+        "pkg-config",
+        "0.3.34"
+      ],
+      [
+        "pyo3-build-config",
+        "0.30.1"
+      ],
+      [
+        "shlex",
+        "2.0.1"
+      ],
+      [
+        "target-lexicon",
+        "0.13.6"
+      ],
+      [
+        "vcpkg",
+        "0.2.15"
+      ]
+    ]
+  }
+}

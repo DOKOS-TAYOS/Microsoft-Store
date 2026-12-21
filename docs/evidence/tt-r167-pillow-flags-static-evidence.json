@@ -1,0 +1,308 @@
+{
+  "scope": "Exact wheel PE/module initialization proof, not a fully enumerated static-link map or legal result. No Windows execution.",
+  "wheel": {
+    "filename": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "bytes": 7272166,
+    "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b"
+  },
+  "artifact": {
+    "filename": "tt-r167-combined-partial-text.zip",
+    "sha256": "60c755c855fdeb003de1e7e54822c15fe0977c270821bb730c15a4117dd742f0",
+    "member": "combined-evidence/app-combined-inventory.json"
+  },
+  "pe": {
+    "member": "PIL/_imaging.cp312-win_amd64.pyd",
+    "bytes": 2662400,
+    "sha256": "7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee",
+    "machine": "x64",
+    "exact_partial_path": "_internal/PIL/_imaging.cp312-win_amd64.pyd"
+  },
+  "analysis_tool": "GNU objdump (GNU Binutils for Debian) 2.44",
+  "cpython_header": {
+    "repo": "python/cpython",
+    "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+    "path": "Include/moduleobject.h",
+    "git_blob": "354d133e45ee709b5bac88428cf8abbac03ba70f",
+    "bytes": 3559,
+    "sha256": "5eb48f5d99322d7912a5c6f2b3a974e283c7a6045f79a503d7e09f3ac15b42ec",
+    "layout": "Py_mod_exec=2, x64 m_slots offset 0x48, PyModuleDef_Slot aligned pointer offset 8"
+  },
+  "x64_win_abi": "rcx, rdx, r8 first three arguments; rbp/rsi nonvolatile.",
+  "initialization": {
+    "export": "PyInit__imaging",
+    "function_va": "0x18002d370",
+    "PyModuleDef_Init_iat_va": "0x1801c46b0",
+    "moduledef_va": "0x180275500",
+    "moduledef_m_name": "_imaging",
+    "slots_va": "0x1802735f0",
+    "slot_id": 2,
+    "slot_va": "0x18002cfa0",
+    "unwind_function_end_va": "0x18002d36e",
+    "only_one_exec_slot": true,
+    "module_argument_saved_in_rsi_va": "0x18002cfa9"
+  },
+  "feature_flags": {
+    "HAVE_LIBJPEGTURBO": {
+      "compiled_value": true,
+      "attribute_string_va": "0x180252ca0",
+      "attribute_string_file_offset": "0x2516a0",
+      "single_rip_lea_rdx_reference_va": "0x18002d159",
+      "singleton_import": {
+        "iat_va": "0x1801c4680",
+        "dll": "python312.dll",
+        "symbol": "_Py_TrueStruct"
+      },
+      "setter_import": {
+        "iat_va": "0x1801c4728",
+        "dll": "python312.dll",
+        "symbol": "PyModule_AddObjectRef"
+      },
+      "dataflow": "rbp nonvolatile singleton load, then r8 copy",
+      "instructions": [
+        {
+          "va": "0x18002d10f",
+          "file_offset": "0x2c50f",
+          "bytes": "488b2d6a751900",
+          "assembly": "mov    rbp,QWORD PTR [rip+0x19756a]        # 0x1801c4680"
+        },
+        {
+          "va": "0x18002d156",
+          "file_offset": "0x2c556",
+          "bytes": "4c8bc5",
+          "assembly": "mov    r8,rbp"
+        },
+        {
+          "va": "0x18002d159",
+          "file_offset": "0x2c559",
+          "bytes": "488d15405b2200",
+          "assembly": "lea    rdx,[rip+0x225b40]        # 0x180252ca0"
+        },
+        {
+          "va": "0x18002d160",
+          "file_offset": "0x2c560",
+          "bytes": "488bce",
+          "assembly": "mov    rcx,rsi"
+        },
+        {
+          "va": "0x18002d163",
+          "file_offset": "0x2c563",
+          "bytes": "ff15bf751900",
+          "assembly": "call   QWORD PTR [rip+0x1975bf]        # 0x1801c4728"
+        }
+      ]
+    },
+    "HAVE_MOZJPEG": {
+      "compiled_value": false,
+      "attribute_string_va": "0x180252cb8",
+      "attribute_string_file_offset": "0x2516b8",
+      "single_rip_lea_rdx_reference_va": "0x18002d178",
+      "singleton_import": {
+        "iat_va": "0x1801c4780",
+        "dll": "python312.dll",
+        "symbol": "_Py_FalseStruct"
+      },
+      "setter_import": {
+        "iat_va": "0x1801c4728",
+        "dll": "python312.dll",
+        "symbol": "PyModule_AddObjectRef"
+      },
+      "dataflow": "direct r8 import slot",
+      "instructions": [
+        {
+          "va": "0x18002d171",
+          "file_offset": "0x2c571",
+          "bytes": "4c8b0508761900",
+          "assembly": "mov    r8,QWORD PTR [rip+0x197608]        # 0x1801c4780"
+        },
+        {
+          "va": "0x18002d178",
+          "file_offset": "0x2c578",
+          "bytes": "488d15395b2200",
+          "assembly": "lea    rdx,[rip+0x225b39]        # 0x180252cb8"
+        },
+        {
+          "va": "0x18002d17f",
+          "file_offset": "0x2c57f",
+          "bytes": "488bce",
+          "assembly": "mov    rcx,rsi"
+        },
+        {
+          "va": "0x18002d182",
+          "file_offset": "0x2c582",
+          "bytes": "ff15a0751900",
+          "assembly": "call   QWORD PTR [rip+0x1975a0]        # 0x1801c4728"
+        }
+      ]
+    },
+    "HAVE_LIBIMAGEQUANT": {
+      "compiled_value": false,
+      "attribute_string_va": "0x180252cc8",
+      "attribute_string_file_offset": "0x2516c8",
+      "single_rip_lea_rdx_reference_va": "0x18002d197",
+      "singleton_import": {
+        "iat_va": "0x1801c4780",
+        "dll": "python312.dll",
+        "symbol": "_Py_FalseStruct"
+      },
+      "setter_import": {
+        "iat_va": "0x1801c4728",
+        "dll": "python312.dll",
+        "symbol": "PyModule_AddObjectRef"
+      },
+      "dataflow": "direct r8 import slot",
+      "instructions": [
+        {
+          "va": "0x18002d190",
+          "file_offset": "0x2c590",
+          "bytes": "4c8b05e9751900",
+          "assembly": "mov    r8,QWORD PTR [rip+0x1975e9]        # 0x1801c4780"
+        },
+        {
+          "va": "0x18002d197",
+          "file_offset": "0x2c597",
+          "bytes": "488d152a5b2200",
+          "assembly": "lea    rdx,[rip+0x225b2a]        # 0x180252cc8"
+        },
+        {
+          "va": "0x18002d19e",
+          "file_offset": "0x2c59e",
+          "bytes": "488bce",
+          "assembly": "mov    rcx,rsi"
+        },
+        {
+          "va": "0x18002d1a1",
+          "file_offset": "0x2c5a1",
+          "bytes": "ff1581751900",
+          "assembly": "call   QWORD PTR [rip+0x197581]        # 0x1801c4728"
+        }
+      ]
+    },
+    "HAVE_ZLIBNG": {
+      "compiled_value": true,
+      "attribute_string_va": "0x180252d50",
+      "attribute_string_file_offset": "0x251750",
+      "single_rip_lea_rdx_reference_va": "0x18002d2a5",
+      "singleton_import": {
+        "iat_va": "0x1801c4680",
+        "dll": "python312.dll",
+        "symbol": "_Py_TrueStruct"
+      },
+      "setter_import": {
+        "iat_va": "0x1801c4728",
+        "dll": "python312.dll",
+        "symbol": "PyModule_AddObjectRef"
+      },
+      "dataflow": "rbp nonvolatile singleton load, then r8 copy",
+      "instructions": [
+        {
+          "va": "0x18002d25b",
+          "file_offset": "0x2c65b",
+          "bytes": "488b2d1e741900",
+          "assembly": "mov    rbp,QWORD PTR [rip+0x19741e]        # 0x1801c4680"
+        },
+        {
+          "va": "0x18002d2a2",
+          "file_offset": "0x2c6a2",
+          "bytes": "4c8bc5",
+          "assembly": "mov    r8,rbp"
+        },
+        {
+          "va": "0x18002d2a5",
+          "file_offset": "0x2c6a5",
+          "bytes": "488d15a45a2200",
+          "assembly": "lea    rdx,[rip+0x225aa4]        # 0x180252d50"
+        },
+        {
+          "va": "0x18002d2ac",
+          "file_offset": "0x2c6ac",
+          "bytes": "488bce",
+          "assembly": "mov    rcx,rsi"
+        },
+        {
+          "va": "0x18002d2af",
+          "file_offset": "0x2c6af",
+          "bytes": "ff1573741900",
+          "assembly": "call   QWORD PTR [rip+0x197473]        # 0x1801c4728"
+        }
+      ]
+    },
+    "HAVE_XCB": {
+      "compiled_value": false,
+      "attribute_string_va": "0x180252d70",
+      "attribute_string_file_offset": "0x251770",
+      "single_rip_lea_rdx_reference_va": "0x18002d305",
+      "singleton_import": {
+        "iat_va": "0x1801c4780",
+        "dll": "python312.dll",
+        "symbol": "_Py_FalseStruct"
+      },
+      "setter_import": {
+        "iat_va": "0x1801c4728",
+        "dll": "python312.dll",
+        "symbol": "PyModule_AddObjectRef"
+      },
+      "dataflow": "direct r8 import slot",
+      "instructions": [
+        {
+          "va": "0x18002d2fe",
+          "file_offset": "0x2c6fe",
+          "bytes": "4c8b057b741900",
+          "assembly": "mov    r8,QWORD PTR [rip+0x19747b]        # 0x1801c4780"
+        },
+        {
+          "va": "0x18002d305",
+          "file_offset": "0x2c705",
+          "bytes": "488d15645a2200",
+          "assembly": "lea    rdx,[rip+0x225a64]        # 0x180252d70"
+        },
+        {
+          "va": "0x18002d30c",
+          "file_offset": "0x2c70c",
+          "bytes": "488bce",
+          "assembly": "mov    rcx,rsi"
+        },
+        {
+          "va": "0x18002d30f",
+          "file_offset": "0x2c70f",
+          "bytes": "ff1513741900",
+          "assembly": "call   QWORD PTR [rip+0x197413]        # 0x1801c4728"
+        }
+      ]
+    }
+  },
+  "version_constants": {
+    "libjpeg_turbo_version": {
+      "compiled_constant": "3.2.0",
+      "string_va": "0x180252c80",
+      "string_load_va": "0x18002d116",
+      "attribute_va": "0x180252c88",
+      "attribute_reference_va": "0x18002d132"
+    },
+    "zlib_ng_version": {
+      "compiled_constant": "2.3.3",
+      "string_va": "0x180252d38",
+      "string_load_va": "0x18002d262",
+      "attribute_va": "0x180252d40",
+      "attribute_reference_va": "0x18002d27e"
+    }
+  },
+  "features_py": {
+    "member": "PIL/features.py",
+    "bytes": 11214,
+    "sha256": "377f0ed5a0d19df432fc38dc04160c8565863c48dfef72f676b269d44563d454",
+    "attribute_entries": {
+      "libjpeg_turbo": "\"libjpeg_turbo\": (\"PIL._imaging\", \"HAVE_LIBJPEGTURBO\", \"libjpeg_turbo_version\"),",
+      "mozjpeg": "\"mozjpeg\": (\"PIL._imaging\", \"HAVE_MOZJPEG\", \"libjpeg_turbo_version\"),",
+      "libimagequant": "\"libimagequant\": (\"PIL._imaging\", \"HAVE_LIBIMAGEQUANT\", \"imagequant_version\"),",
+      "zlib_ng": "\"zlib_ng\": (\"PIL._imaging\", \"HAVE_ZLIBNG\", \"zlib_ng_version\"),",
+      "xcb": "\"xcb\": (\"PIL._imaging\", \"HAVE_XCB\", None),"
+    },
+    "check_feature_returns_getattr_imported_module_flag": true
+  },
+  "limitations": [
+    "The proof derives the compile-time exported feature booleans. A normal successful module execution would publish these constants; no runtime behavior was measured.",
+    "False does not prove arbitrary dormant unrelated static-linked object absence; do not make a whole-link-map or legal conclusion from this finding.",
+    "Applies to this exact wheel PE and the matching partial inventory only; final candidate must retain exact digest or repeat the proof.",
+    "No claim about extension modules not retained in partial inventory. Pillow wheel generic SBOM is not Windows-specific feature proof."
+  ]
+}
