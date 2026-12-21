@@ -1,0 +1,225 @@
+"""Read-only input verification and creation of a disposable LP64 source tree."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tarfile
+
+SOURCE_COMMIT = '5ffbf38b41a1fe494d038efcb09cf22f4d527c22'
+SOURCE_TREE = 'e516cf1a43009760c60dbf0cb6254c83bb6afa1c'
+RECIPE_COMMIT = '7e852506b8b5bbbc36a19e3da4e57b81241b73174'
+RECIPE_TREE = '88357b2e68ecdb80e294029af01196c745fe950d'
+PATCH_BLOB = '1e4d4aeb2772badd8244399303e583fcfec30941'
+PATCH_SHA = 'd77d006b8f58267c2b416738fbd31e1a9e4ff629e82cccf8ca8565de182ecc17'
+SCRIPT_BLOB = '5ae3cc36786d544b1fa4e679ca7deca03bde7dfe'
+WORKFLOW_BLOB = 'c2b34608aaa48d251281a5cc635316863d97660e'
+SOURCE_MAKE_SHA = '2aef9e82d7c5c4c45de15d85bb0805919ec6332127e7438290e36c0af2db485f'
+PATCHED_MAKE_SHA = 'a71f8411561f998118ebe65ce17e0e829af21c29fd094a94351603f72c942158'
+RTOOLS_SHA = 'a44c6bf6099c5ed18e2feba5dd1fdc4a62a5fd1dc06683e39ca0f0d720af9a6a'
+RTOOLS_SIZE = 218808742
+RTOOLS_PACKAGES = {'mingw-w64-ucrt-x86_64-gcc': '10.3.0-9804',
+                  'mingw-w64-ucrt-x86_64-gcc-fortran': '10.3.0-9804'}
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def blob(data):
+    return hashlib.sha1(f'blob {len(data)}\0'.encode('ascii')+data).hexdigest()
+
+
+def write_json(path, data):
+    with path.open('x', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, indent=2, ensure_ascii=True)
+        f.write('\n')
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '-C', str(root), *args])
+
+
+def require_checkout(root, commit, tree):
+    require(git(root, 'rev-parse', 'HEAD').decode().strip() == commit, 'Wrong source commit')
+    require(git(root, 'rev-parse', 'HEAD^{tree}').decode().strip() == tree, 'Wrong source tree')
+    require(not git(root, 'status', '--porcelain', '--untracked-files=all'), 'Unexpected checkout changes')
+
+
+def recipe_blobs(root):
+    require_checkout(root, RECIPE_COMMIT, RECIPE_TREE)
+    paths = {'patches-windows/openblas-make-libs.patch': PATCH_BLOB,
+             'tools/build_steps_windows.sh': SCRIPT_BLOB,
+             '.github/workflows/windows.yml': WORKFLOW_BLOB}
+    out = {}
+    for path, digest in paths.items():
+        data = git(root, 'show', 'HEAD:'+path)
+        require(blob(data) == digest, f'Unexpected recipe blob: {path}')
+        out[path] = {'git_blob': digest, 'sha256': sha(data)}
+    require(out['patches-windows/openblas-make-libs.patch']['sha256'] == PATCH_SHA, 'Unexpected patch bytes')
+    require(git(root, 'show', 'HEAD:openblas_commit.txt').strip() == b'v0.3.31-22-g5ffbf38b',
+            'Unexpected historical source selector')
+    return out
+
+
+def patch_makefile(data):
+    require(sha(data) == SOURCE_MAKE_SHA, 'Unreviewed OpenBLAS Makefile bytes')
+    old = b'\t-shared -o ../$(LIBDLLNAME) -Wl,--out-implib,../$(IMPLIBNAME) \\\n'
+    new = b'\t-shared -o ../$(LIBDLLNAME) -Wl,-gc-sections -Wl,-s -Wl,-Map,output.map \\\n'
+    end = b'\t-Wl,--whole-archive ../$(LIBNAME) -Wl,--no-whole-archive $(FEXTRALIB) $(EXTRALIB)\n'
+    require(data.count(old+end) == 1, 'Expected exactly one reviewed link recipe')
+    revised = data.replace(old+end, new+end+b'\tdlltool -D $(LIBDLLNAME) -d $(LIBPREFIX).def -l ../$(LIBDLLNAME).a\n')
+    require(sha(revised) == PATCHED_MAKE_SHA, 'Unexpected patched bytes')
+    return revised
+
+
+def tree_manifest(root):
+    out = {}
+    for line in git(root, 'ls-tree', '-r', '-z', '--full-tree', 'HEAD').split(b'\0'):
+        if not line:
+            continue
+        header, name = line.split(b'\t', 1)
+        mode, kind, digest = header.decode('ascii').split()
+        path = name.decode('utf-8')
+        pure = PurePosixPath(path)
+        require(kind == 'blob' and mode in ('100644', '100755'),
+                f'Unexpected nonregular Git tree member: {path}')
+        require(not pure.is_absolute() and '..' not in pure.parts and '\\' not in path, 'Unsafe source path')
+        require(path.lower() not in out, 'Case-colliding source paths')
+        out[path.lower()] = (path, digest)
+    return out
+
+
+def prepare_source(source, recipe, work, evidence):
+    require_checkout(source, SOURCE_COMMIT, SOURCE_TREE)
+    recipe_report = recipe_blobs(recipe)
+    expected = tree_manifest(source)
+    require(len(expected)==12550, 'Unexpected exact Git tree file count')
+    archive = work/'source.tar'
+    tree = work/'source'
+    require(not archive.exists() and not tree.exists(), 'Source staging already exists')
+    subprocess.run(['git', '-C', str(source), 'archive', '--format=tar',
+                    f'--output={archive}', 'HEAD'], check=True)
+    tree.mkdir()
+    with tarfile.open(archive, 'r:') as tf:
+        files = set()
+        for member in tf:
+            name = member.name.rstrip('/')
+            pure = PurePosixPath(name)
+            require(not pure.is_absolute() and '..' not in pure.parts and '\\' not in name, 'Unsafe tar member')
+            require(member.isfile() or member.isdir(), 'Unexpected tar member type')
+            if member.isfile():
+                require(name.lower() not in files, 'Duplicate tar entry')
+                files.add(name.lower())
+                require(name.lower() in expected and expected[name.lower()][0] == name, 'Unexpected tar file')
+        require(files == set(expected), 'Archive differs from Git tree')
+        tf.extractall(tree, filter='data')
+    for path, digest in expected.values():
+        require(blob((tree/path).read_bytes()) == digest, f'Archive blob differs: {path}')
+    makefile = tree/'exports/Makefile'
+    before = makefile.read_bytes()
+    after = patch_makefile(before)
+    makefile.write_bytes(after)
+    write_json(evidence/'source-inputs.json', {
+        'source_commit': SOURCE_COMMIT, 'source_tree': SOURCE_TREE,
+        'recipe_commit': RECIPE_COMMIT, 'recipe_tree': RECIPE_TREE,
+        'source_files_verified': len(expected), 'source_tar_sha256': file_sha(archive),
+        'recipe_blobs': recipe_report, 'modified_only': 'exports/Makefile',
+        'original_make_sha256': sha(before), 'patched_make_sha256': sha(after),
+        'patch_application': 'Two exact guarded line edits; equals locally reviewed upstream patch application (offset 3, fuzz 1).',
+        'scope': 'Candidate recipe, not authenticated original wheel build or production selection.'})
+
+
+def read_desc(text):
+    result = {}
+    key = None
+    for line in text.splitlines():
+        if re.fullmatch(r'%[A-Z0-9_]+%', line):
+            key = line[1:-1]
+            require(key not in result, 'Duplicate package descriptor field')
+            result[key] = []
+        elif line:
+            require(key is not None, 'Invalid package descriptor')
+            result[key].append(line)
+    return result
+
+
+def scalar(fields, key):
+    values = fields.get(key, [])
+    require(len(values) == 1, f'Missing or ambiguous package field: {key}')
+    return values[0]
+
+
+def verify_package_versions(packages):
+    for name, version in RTOOLS_PACKAGES.items():
+        require(packages.get(name, {}).get('version') == version, f'Wrong target package: {name}')
+
+
+def verify_rtools_archive(archive):
+    require(archive.stat().st_size == RTOOLS_SIZE and file_sha(archive) == RTOOLS_SHA,
+            'Rtools bytes differ from previously observed archive; do not extract or execute')
+
+
+def toolchain_report(archive, root, evidence):
+    verify_rtools_archive(archive)
+    db = root/'var/lib/pacman/local'
+    require(db.is_dir(), 'Missing historical package database')
+    packages = {}
+    for desc in sorted(db.glob('*/desc')):
+        fields = read_desc(desc.read_text('utf-8'))
+        name = scalar(fields, 'NAME')
+        require(name not in packages, 'Duplicate package name')
+        packages[name] = {'version': scalar(fields, 'VERSION'),
+                          'descriptor_sha256': file_sha(desc),
+                          'descriptor': fields}
+    verify_package_versions(packages)
+    wanted = ('ucrt64/bin/gcc.exe', 'ucrt64/bin/gfortran.exe', 'ucrt64/bin/ld.exe',
+              'ucrt64/bin/as.exe', 'ucrt64/bin/ar.exe', 'ucrt64/bin/ranlib.exe',
+              'ucrt64/bin/dlltool.exe', 'ucrt64/bin/objdump.exe',
+              'usr/bin/make.exe', 'usr/bin/bash.exe', 'usr/bin/sha256sum.exe')
+    tools = {}
+    for path in wanted:
+        p = root/path
+        require(p.is_file(), f'Historical tool missing: {path}')
+        tools[path] = {'bytes': p.stat().st_size, 'sha256': file_sha(p)}
+    write_json(evidence/'toolchain-inputs.json', {
+        'archive_bytes': archive.stat().st_size, 'archive_sha256': RTOOLS_SHA,
+        'archive_hash_basis': 'Publisher-observed r115 archive hash, independently matched here, not an official release digest.',
+        'tool_identity': tools, 'package_count': len(packages), 'packages': packages})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('source')
+    for name in ('source','recipe','work','evidence'):
+        p.add_argument(name, type=Path)
+    p = sub.add_parser('archive')
+    p.add_argument('archive', type=Path)
+    p = sub.add_parser('toolchain')
+    for name in ('archive','root','evidence'):
+        p.add_argument(name,type=Path)
+    a = parser.parse_args()
+    if a.command == 'source':
+        prepare_source(a.source.resolve(), a.recipe.resolve(), a.work.resolve(), a.evidence.resolve())
+    elif a.command == 'archive':
+        verify_rtools_archive(a.archive.resolve())
+    else:
+        toolchain_report(a.archive.resolve(), a.root.resolve(), a.evidence.resolve())
+
+
+if __name__ == '__main__':
+    main()
