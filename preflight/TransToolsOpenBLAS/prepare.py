@@ -7,7 +7,6 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
-import tarfile
 
 SOURCE_COMMIT = '5ffbf38b41a1fe494d038efcb09cf22f4d527c22'
 SOURCE_TREE = 'e516cf1a43009760c60dbf0cb6254c83bb6afa1c'
@@ -103,32 +102,49 @@ def tree_manifest(root):
     return out
 
 
+def materialize_tree(source, expected, work, tree):
+    """Read raw verified blobs directly, never checkout/archive filters."""
+    require(not tree.exists(), 'Source staging already exists')
+    tree.mkdir()
+    ordered = sorted(expected.values())
+    manifest = b''.join(f'{digest}\t{path}\n'.encode('utf-8') for path,digest in ordered)
+    requests = work/'source-blob-requests.txt'
+    with requests.open('xb') as f:
+        for _,digest in ordered:
+            f.write(digest.encode('ascii')+b'\n')
+    with requests.open('rb') as inputs:
+        with subprocess.Popen(['git','-C',str(source),'cat-file','--batch'],
+                              stdin=inputs,stdout=subprocess.PIPE) as proc:
+            try:
+                for path,digest in ordered:
+                    header=proc.stdout.readline().decode('ascii').strip().split()
+                    require(len(header)==3 and header[:2]==[digest,'blob'], f'Unexpected raw blob: {path}')
+                    size=int(header[2])
+                    data=proc.stdout.read(size)
+                    require(len(data)==size and proc.stdout.read(1)==b'\n' and blob(data)==digest,
+                            f'Raw Git blob verification failed: {path}')
+                    dest=tree/path
+                    dest.parent.mkdir(parents=True,exist_ok=True)
+                    with dest.open('xb') as f:f.write(data)
+                require(not proc.stdout.read(1), 'Unexpected additional raw blob')
+                require(proc.wait()==0, 'Git raw blob retrieval failed')
+            except BaseException:
+                proc.kill()
+                raise
+    actual={p.relative_to(tree).as_posix().lower() for p in tree.rglob('*') if p.is_file()}
+    require(actual==set(expected), 'Materialized file set differs from Git tree')
+    for path,digest in ordered:
+        require(blob((tree/path).read_bytes())==digest,f'Materialized bytes differ: {path}')
+    return sha(manifest)
+
+
 def prepare_source(source, recipe, work, evidence):
     require_checkout(source, SOURCE_COMMIT, SOURCE_TREE)
     recipe_report = recipe_blobs(recipe)
     expected = tree_manifest(source)
     require(len(expected)==12550, 'Unexpected exact Git tree file count')
-    archive = work/'source.tar'
-    tree = work/'source'
-    require(not archive.exists() and not tree.exists(), 'Source staging already exists')
-    subprocess.run(['git', '-C', str(source), 'archive', '--format=tar',
-                    f'--output={archive}', 'HEAD'], check=True)
-    tree.mkdir()
-    with tarfile.open(archive, 'r:') as tf:
-        files = set()
-        for member in tf:
-            name = member.name.rstrip('/')
-            pure = PurePosixPath(name)
-            require(not pure.is_absolute() and '..' not in pure.parts and '\\' not in name, 'Unsafe tar member')
-            require(member.isfile() or member.isdir(), 'Unexpected tar member type')
-            if member.isfile():
-                require(name.lower() not in files, 'Duplicate tar entry')
-                files.add(name.lower())
-                require(name.lower() in expected and expected[name.lower()][0] == name, 'Unexpected tar file')
-        require(files == set(expected), 'Archive differs from Git tree')
-        tf.extractall(tree, filter='data')
-    for path, digest in expected.values():
-        require(blob((tree/path).read_bytes()) == digest, f'Archive blob differs: {path}')
+    tree=work/'source'
+    manifest_sha=materialize_tree(source,expected,work,tree)
     makefile = tree/'exports/Makefile'
     before = makefile.read_bytes()
     after = patch_makefile(before)
@@ -136,7 +152,8 @@ def prepare_source(source, recipe, work, evidence):
     write_json(evidence/'source-inputs.json', {
         'source_commit': SOURCE_COMMIT, 'source_tree': SOURCE_TREE,
         'recipe_commit': RECIPE_COMMIT, 'recipe_tree': RECIPE_TREE,
-        'source_files_verified': len(expected), 'source_tar_sha256': file_sha(archive),
+        'source_files_verified': len(expected), 'raw_git_blob_materialization':True,
+        'source_member_manifest_sha256':manifest_sha,
         'recipe_blobs': recipe_report, 'modified_only': 'exports/Makefile',
         'original_make_sha256': sha(before), 'patched_make_sha256': sha(after),
         'patch_application': 'Two exact guarded line edits; equals locally reviewed upstream patch application (offset 3, fuzz 1).',

@@ -1,4 +1,7 @@
 import hashlib
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import prepare
@@ -14,6 +17,27 @@ class InputTests(unittest.TestCase):
             self.assertEqual(prepare.patch_makefile(old),new)
             with self.assertRaises(ValueError):prepare.patch_makefile(old+b'x')
             with self.assertRaises(ValueError):prepare.patch_makefile(new)
+
+    def test_raw_materialization_preserves_git_bytes_not_checkout_filters(self):
+        with TemporaryDirectory() as td:
+            root=Path(td);repo=root/'repo';repo.mkdir();work=root/'work';work.mkdir()
+            def git(*args):
+                return subprocess.check_output(['git','-C',str(repo),*args],stderr=subprocess.DEVNULL)
+            git('init','-q')
+            git('config','user.name','Synthetic test')
+            git('config','user.email','synthetic@example.invalid')
+            git('config','core.autocrlf','true')
+            (repo/'one.txt').write_bytes(b'one\r\ntwo\r\n')
+            (repo/'nested').mkdir()
+            (repo/'nested'/'two.bin').write_bytes(b'\x00\xff\x01')
+            git('add','.')
+            git('commit','-qm','synthetic')
+            expected=prepare.tree_manifest(repo)
+            sha=prepare.materialize_tree(repo,expected,work,work/'source')
+            self.assertEqual(len(sha),64)
+            self.assertEqual((work/'source'/'one.txt').read_bytes(),git('show','HEAD:one.txt'))
+            self.assertEqual((work/'source'/'one.txt').read_bytes(),b'one\ntwo\n')
+            self.assertEqual((work/'source'/'nested'/'two.bin').read_bytes(),b'\x00\xff\x01')
 
     def test_pacman_descriptor_and_version_guard(self):
         fields=prepare.read_desc('%NAME%\nx\n\n%VERSION%\n1-2\n\n%DEPENDS%\na\nb\n')
