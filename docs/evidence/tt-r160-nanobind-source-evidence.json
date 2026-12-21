@@ -1,0 +1,2531 @@
+{
+  "checkpoint": "r160",
+  "inputs": [
+    {
+      "filename": "nanobind-3.1.0-py3-none-any.whl",
+      "bytes": 316917,
+      "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+      "url": "https://files.pythonhosted.org/packages/36/c1/6fd56f7a02a478d54a1a3e6000eccd34b446b1c45cbf0d002fe5d2937126/nanobind-3.1.0-py3-none-any.whl",
+      "upload_time": "2026-09-18T15:59:37.796479Z",
+      "yanked": false
+    },
+    {
+      "filename": "nanobind-3.1.0.tar.gz",
+      "bytes": 1145390,
+      "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3",
+      "url": "https://files.pythonhosted.org/packages/c7/1f/e28fae715401e8f57400e72aeaff4fde12046d31828164f34f61f0816da8/nanobind-3.1.0.tar.gz",
+      "upload_time": "2026-09-18T15:59:42.726744Z",
+      "yanked": false
+    }
+  ],
+  "pypi_provenance": "not published; original SoXR build log reports version 3.1.0 but not historical artifact digest",
+  "source_trees": [
+    {
+      "repo": "wjakob/nanobind",
+      "commit": "68480a9e6883bb1bf65e1925423321e2a89d07f9",
+      "tree_sha": "60ce7a42d07e18ac21837faa7ecf3d6ed4ab1a28",
+      "truncated": false
+    },
+    {
+      "repo": "Tessil/robin-map",
+      "commit": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+      "tree_sha": "d427e39344f576b726a1176314d80305d096651f",
+      "truncated": false
+    }
+  ],
+  "sdist": {
+    "regular_members": 269,
+    "tracked_exact_matches": 268,
+    "nanobind_matches": 248,
+    "robin_map_matches": 20,
+    "generated_extra": [
+      "PKG-INFO"
+    ],
+    "missing_tracked": [],
+    "different_tracked": [],
+    "entries": [
+      {
+        "path": ".github/ISSUE_TEMPLATE/all-other.yml",
+        "bytes": 927,
+        "sha256": "1414a435ae98a1013ed87aff041885c8bc9cb36bc5165893514b7be0f41d49b3",
+        "git_blob": "5ad35b020c30758759a2a3fc6e038d9cc1805eb7",
+        "expected_blob": "5ad35b020c30758759a2a3fc6e038d9cc1805eb7"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/bug-report.yml",
+        "bytes": 1413,
+        "sha256": "789b9ef5f2c1b76e4ca4b8bae0ff5b72acb9a40826787fc3fab709dc701f4b6c",
+        "git_blob": "8923754d053d71116bef2bcc4b80c670cbfc17dd",
+        "expected_blob": "8923754d053d71116bef2bcc4b80c670cbfc17dd"
+      },
+      {
+        "path": ".github/workflows/backend-wheels.yml",
+        "bytes": 4649,
+        "sha256": "901261a3982ec08bffc354ebd235d81a378a41192f5c8f1934b90cc0b099990e",
+        "git_blob": "b2057ed08d44313b9411dab56ba4ffc4f07fb221",
+        "expected_blob": "b2057ed08d44313b9411dab56ba4ffc4f07fb221"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "bytes": 9688,
+        "sha256": "db74a290802176df9ea7f26eb4baae3dd64ea75eae3d448ba7cd39bfe2d8ef85",
+        "git_blob": "26f07a28ddd849dea46f5f3d1b6cf497f6996772",
+        "expected_blob": "26f07a28ddd849dea46f5f3d1b6cf497f6996772"
+      },
+      {
+        "path": ".github/workflows/nvcc-win.yml",
+        "bytes": 922,
+        "sha256": "a462dff6f582eb143e5aa45b55e7eb9e2168807b323583241a46048a88d7939b",
+        "git_blob": "ce9b19b935849f332a54150e19c5a73c9db2c059",
+        "expected_blob": "ce9b19b935849f332a54150e19c5a73c9db2c059"
+      },
+      {
+        "path": ".github/workflows/split.yml",
+        "bytes": 6193,
+        "sha256": "fdd3525e2bc54bca9a714f6dfe92c7b97316f6faeb952001ca641a1d68cb504b",
+        "git_blob": "54f339b98f761b915b8bc7b80f03c99c2d011692",
+        "expected_blob": "54f339b98f761b915b8bc7b80f03c99c2d011692"
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 691,
+        "sha256": "ebd704cf58e647b196cf9a2f898d1798a73a5bb87d0d2926d29c514efdd45a18",
+        "git_blob": "0bdb95f62d9ce3075af7e4453dbd9dad5ed7babd",
+        "expected_blob": "0bdb95f62d9ce3075af7e4453dbd9dad5ed7babd"
+      },
+      {
+        "path": ".gitmodules",
+        "bytes": 93,
+        "sha256": "a1fe220496f66b06ef666f900d48228fe78a303e4145c3d6f6a9a455cb1e54ad",
+        "git_blob": "1aa486e292010fcc0e94f43006b2b508a6856024",
+        "expected_blob": "1aa486e292010fcc0e94f43006b2b508a6856024"
+      },
+      {
+        "path": ".readthedocs.yaml",
+        "bytes": 221,
+        "sha256": "621c7d8db3689d14a31997d32bc9bdc4fb504c7979a234cf038e925685d3d824",
+        "git_blob": "794762503b0519d6dd0cbca2a6e71ee5e56be7aa",
+        "expected_blob": "794762503b0519d6dd0cbca2a6e71ee5e56be7aa"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "bytes": 6149,
+        "sha256": "93f116c948c02c206bc78d1111afc1c948dcc701fab097036030cef249e708b3",
+        "git_blob": "f84fbb2bb4b228afc18c65225292ca3ede2adba3",
+        "expected_blob": "f84fbb2bb4b228afc18c65225292ca3ede2adba3"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1521,
+        "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+        "git_blob": "3d3426d400064d53d291c028457f699b3edf9b7c",
+        "expected_blob": "3d3426d400064d53d291c028457f699b3edf9b7c"
+      },
+      {
+        "path": "PKG-INFO",
+        "bytes": 1836,
+        "sha256": "7346f7a7710f11762faf6607aaa1aa06d10d029980b5937db5b94640531ee601",
+        "git_blob": "4dc2e9d6cfcdf8f10d1f90a660c978776826b77a",
+        "expected_blob": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 5536,
+        "sha256": "d924493dcd04dc8055ad55a8228ed82d130b35e90cd2481c090143848f57734c",
+        "git_blob": "efff040f5dab8adfb7248930297dbed56993f69a",
+        "expected_blob": "efff040f5dab8adfb7248930297dbed56993f69a"
+      },
+      {
+        "path": "cmake/collect-symbols-pypy.py",
+        "bytes": 973,
+        "sha256": "12eaa8a05164a0eef7c46f5ffabd289688683a716b5a5254d44477f4dc22bb49",
+        "git_blob": "b76886d017f5d9735b1f8feee07ca4ccf92d453c",
+        "expected_blob": "b76886d017f5d9735b1f8feee07ca4ccf92d453c"
+      },
+      {
+        "path": "cmake/collect-symbols.py",
+        "bytes": 1487,
+        "sha256": "27c358d2eb73f5c7ede62bf5b886016bf3e665c078c61110df03ead4fb12a7db",
+        "git_blob": "100ea983f5746150bc4b8e9325407482bab0e5fb",
+        "expected_blob": "100ea983f5746150bc4b8e9325407482bab0e5fb"
+      },
+      {
+        "path": "cmake/darwin-ld-cpython.sym",
+        "bytes": 24301,
+        "sha256": "bc47e7590f0a4c8f49e523e5fc0ae4d827131f633b4dfe13391150027359fb41",
+        "git_blob": "759b3613d435fafce7825d7e7d636a1abb3c93cf",
+        "expected_blob": "759b3613d435fafce7825d7e7d636a1abb3c93cf"
+      },
+      {
+        "path": "cmake/darwin-ld-pypy.sym",
+        "bytes": 29863,
+        "sha256": "7420ba460bb22f5133164485d02a60416f7f01a128dbc5cf0b27c15cbfe9eb70",
+        "git_blob": "4e3e1c7090b8a643e6919894f3811d3b1332e334",
+        "expected_blob": "4e3e1c7090b8a643e6919894f3811d3b1332e334"
+      },
+      {
+        "path": "cmake/darwin-python-path.py",
+        "bytes": 742,
+        "sha256": "abcad53262945dc5e289d2ded36703228286c176ad905b508710c42ddd283ccc",
+        "git_blob": "c9d216f160c55e4f6d18826f577f6eda63b2245f",
+        "expected_blob": "c9d216f160c55e4f6d18826f577f6eda63b2245f"
+      },
+      {
+        "path": "cmake/nanobind-config.cmake",
+        "bytes": 33268,
+        "sha256": "a67859c4993772845fc22a6cacaaa0006e737bf00d1ad993332ea8d650719fdb",
+        "git_blob": "700e09713d9c8e83539cf662c94e1b64181dc105",
+        "expected_blob": "700e09713d9c8e83539cf662c94e1b64181dc105"
+      },
+      {
+        "path": "docs/api_cmake.rst",
+        "bytes": 26883,
+        "sha256": "5792c0c8e4692bd1ccb0efecbe51bf6bef8856245adca90e8a06c709807ab7cd",
+        "git_blob": "8687ec25186f87a43dae4786b45f9682227767fe",
+        "expected_blob": "8687ec25186f87a43dae4786b45f9682227767fe"
+      },
+      {
+        "path": "docs/api_core.rst",
+        "bytes": 139325,
+        "sha256": "683f45d2288cfe66a1ca1ad27e7e64bad1d4d79c521480a0ddee9f6803582e84",
+        "git_blob": "7f74a2223be4bc2caf439de53ae745c867d0fe5c",
+        "expected_blob": "7f74a2223be4bc2caf439de53ae745c867d0fe5c"
+      },
+      {
+        "path": "docs/api_extra.rst",
+        "bytes": 63090,
+        "sha256": "edb11b029c4cf1e075f0ff6f86df2404068e962b08ac3c75de51dfbe7ede3457",
+        "git_blob": "55ab3596a87be32fa4fd6f6582a3f6bafb2464fd",
+        "expected_blob": "55ab3596a87be32fa4fd6f6582a3f6bafb2464fd"
+      },
+      {
+        "path": "docs/basics.rst",
+        "bytes": 14897,
+        "sha256": "a515db11c6cf3d0f06368d48d49d0d2264549994ce9ba6b01547a6b4738e6b76",
+        "git_blob": "0deafe584fef41f9c0e64725fa8c310e083010b4",
+        "expected_blob": "0deafe584fef41f9c0e64725fa8c310e083010b4"
+      },
+      {
+        "path": "docs/bazel.rst",
+        "bytes": 7873,
+        "sha256": "8b745db1725c5b4670290e72a1b1b969ae2c1e0e558a5b42a4ddc7fc5e39b0ab",
+        "git_blob": "ea70c609c6b877eabdd9627ab5982ea89eb04133",
+        "expected_blob": "ea70c609c6b877eabdd9627ab5982ea89eb04133"
+      },
+      {
+        "path": "docs/benchmark.rst",
+        "bytes": 7857,
+        "sha256": "2605f44a45e3739cc93c505fc7352122e1b958221bf60828d110a62169a21ca3",
+        "git_blob": "00dd09ff5d4cb388ea9fea65ae086bae200d3c78",
+        "expected_blob": "00dd09ff5d4cb388ea9fea65ae086bae200d3c78"
+      },
+      {
+        "path": "docs/building.rst",
+        "bytes": 4705,
+        "sha256": "75ab5868f5ee95ca3b53b8d33ad84f67ec8935015acfcc0734f252bfb1d465e2",
+        "git_blob": "18e9eed06e4289af4ae8d6570b5054d4a2385527",
+        "expected_blob": "18e9eed06e4289af4ae8d6570b5054d4a2385527"
+      },
+      {
+        "path": "docs/changelog.rst",
+        "bytes": 142971,
+        "sha256": "ff5a20b473f914e13d3249ee3a56e5ab6302e2dc0a741f93f6310ae50383b0f4",
+        "git_blob": "2c21335bb159951fcd47c1a83f96008a438d2cfc",
+        "expected_blob": "2c21335bb159951fcd47c1a83f96008a438d2cfc"
+      },
+      {
+        "path": "docs/classes.rst",
+        "bytes": 44899,
+        "sha256": "b1a7474cd87352ed733863c8d4a4cf3bc8da7ae8e470ef171423069687898c9d",
+        "git_blob": "68a1fb6b453059c73627d07c5890e3d4e9968f91",
+        "expected_blob": "68a1fb6b453059c73627d07c5890e3d4e9968f91"
+      },
+      {
+        "path": "docs/conf.py",
+        "bytes": 8130,
+        "sha256": "f091da615d9ba4cca3ef5132c7b66cbc97ea9578277120f4a1ad3b29402576e6",
+        "git_blob": "3ec328a766a0053da51c291239166ecfca128e0e",
+        "expected_blob": "3ec328a766a0053da51c291239166ecfca128e0e"
+      },
+      {
+        "path": "docs/cppyy.h",
+        "bytes": 432,
+        "sha256": "1bbe94d76e7d1d91360c9b96e7cf6043821d07cd6b81693f7d62787fd926e721",
+        "git_blob": "4d7e86177da8dd1f05596bb542cda5d55560fb65",
+        "expected_blob": "4d7e86177da8dd1f05596bb542cda5d55560fb65"
+      },
+      {
+        "path": "docs/eigen.rst",
+        "bytes": 8882,
+        "sha256": "7cf78fd4030ef421a855b291c16750493b7b5eaab3ecd2b473eb0d6cc9b85510",
+        "git_blob": "60dc28cd9db13d59494ac35a978f803ae88593ab",
+        "expected_blob": "60dc28cd9db13d59494ac35a978f803ae88593ab"
+      },
+      {
+        "path": "docs/exceptions.rst",
+        "bytes": 10977,
+        "sha256": "3113d6e116dc30e04e64c781a956c19f1ea97026403f7d04555d768aba022f2f",
+        "git_blob": "5b14276a13a53fc75ba77f3ba85d0369b1685d87",
+        "expected_blob": "5b14276a13a53fc75ba77f3ba85d0369b1685d87"
+      },
+      {
+        "path": "docs/exchanging.rst",
+        "bytes": 15043,
+        "sha256": "8c3640d6e580ce2832b76c7a934697c3d3d234a10db5afcf5f22df4f14a11dba",
+        "git_blob": "5c11b6cc327871b864cd9c470eb617828fb58525",
+        "expected_blob": "5c11b6cc327871b864cd9c470eb617828fb58525"
+      },
+      {
+        "path": "docs/faq.rst",
+        "bytes": 19450,
+        "sha256": "97a9eaa4d0bfdf82e37ba7454bce2e7e618f73ae9a6f78d09bd9eb727cad1879",
+        "git_blob": "e3cf7913a0aeb61ead91bfcf8762d885caf68437",
+        "expected_blob": "e3cf7913a0aeb61ead91bfcf8762d885caf68437"
+      },
+      {
+        "path": "docs/free_threaded.rst",
+        "bytes": 14432,
+        "sha256": "6878e34ae63307a7f50180cdb1d1002543a521964810efd21ffde17bd3b5afb8",
+        "git_blob": "8946785c25748f1e42b5a9fb64be9fdee8376cf7",
+        "expected_blob": "8946785c25748f1e42b5a9fb64be9fdee8376cf7"
+      },
+      {
+        "path": "docs/functions.rst",
+        "bytes": 20663,
+        "sha256": "1086de8a982362afa1e148e16f8cc64e448d13f5ded100ecb5a600eae8a589ac",
+        "git_blob": "ff96240908e656836d5f73fcd7b86afc1c87ee2b",
+        "expected_blob": "ff96240908e656836d5f73fcd7b86afc1c87ee2b"
+      },
+      {
+        "path": "docs/images/binding-dark.svg",
+        "bytes": 20461,
+        "sha256": "c8b0f66c1d41aa686ccfd39a82237a92e5a3c2e821b7874480f46eea32662f63",
+        "git_blob": "9d5901ee8c2c6abc80fb134912d7c003fa35bf0b",
+        "expected_blob": "9d5901ee8c2c6abc80fb134912d7c003fa35bf0b"
+      },
+      {
+        "path": "docs/images/binding-light.svg",
+        "bytes": 20183,
+        "sha256": "153453a246734bdcc462cd65fd370642ade4a2da57841cf22f490849e0e4d49b",
+        "git_blob": "08e623c4ea807427b95697a7e43a863c1cf05cfe",
+        "expected_blob": "08e623c4ea807427b95697a7e43a863c1cf05cfe"
+      },
+      {
+        "path": "docs/images/caster-dark.svg",
+        "bytes": 18165,
+        "sha256": "0a667310e991275d66504b8ddb99b32f0d7fb5b422c3cdc8bbf806a6151c4882",
+        "git_blob": "59608cca9fdb607e0eedc4c2ad75de19e4686653",
+        "expected_blob": "59608cca9fdb607e0eedc4c2ad75de19e4686653"
+      },
+      {
+        "path": "docs/images/caster-light.svg",
+        "bytes": 17829,
+        "sha256": "b3e61dd6914423a84020233fbbf5a019d463b8603bd13b429226e69a04040663",
+        "git_blob": "f8ce092e27b8659c05f93c78ec7a3c9b389aa75f",
+        "expected_blob": "f8ce092e27b8659c05f93c78ec7a3c9b389aa75f"
+      },
+      {
+        "path": "docs/images/logo.jpg",
+        "bytes": 426666,
+        "sha256": "78d1d6c31809f4d8c16bb91dd51220793adaca6e518461caf932f08841a77809",
+        "git_blob": "b7763e9d11a4be4e11ceeac8a36a8fef2e7eceac",
+        "expected_blob": "b7763e9d11a4be4e11ceeac8a36a8fef2e7eceac"
+      },
+      {
+        "path": "docs/images/perf.svg",
+        "bytes": 56614,
+        "sha256": "cdda99bf29cc2c207fb106fb74d8ba60c25981d4de8881ee21f611844c7a81c4",
+        "git_blob": "ec68479236f89ebe104f2d8531df22cd646894c0",
+        "expected_blob": "ec68479236f89ebe104f2d8531df22cd646894c0"
+      },
+      {
+        "path": "docs/images/sizes.svg",
+        "bytes": 53541,
+        "sha256": "1c63a557a1001e31ed714f2e3d0e84bbfb62ce938cabac13d05575afc778a16d",
+        "git_blob": "4ad568b31c231d4a2d89fa0e6903104536e6d82c",
+        "expected_blob": "4ad568b31c231d4a2d89fa0e6903104536e6d82c"
+      },
+      {
+        "path": "docs/images/split-dark.svg",
+        "bytes": 4687,
+        "sha256": "35d5bbd888e7fcdbf8025b8751728ee73d713cceb9b0f2f98efc4e99b4beb934",
+        "git_blob": "5e8e2800ef22882b973b6102253e9edfff556214",
+        "expected_blob": "5e8e2800ef22882b973b6102253e9edfff556214"
+      },
+      {
+        "path": "docs/images/split-light.svg",
+        "bytes": 4687,
+        "sha256": "9e808776fb04f0c274f6aa76bba1fc97c520ec0dbbaa31cbf1f07e6316e67789",
+        "git_blob": "3a5e83b7d812290acc96f897d847bd0a90a09566",
+        "expected_blob": "3a5e83b7d812290acc96f897d847bd0a90a09566"
+      },
+      {
+        "path": "docs/images/times.svg",
+        "bytes": 52665,
+        "sha256": "f26205bbb3f58f1c08317f97f556161a5347f8bf1f36821e2439a8b245d49dc0",
+        "git_blob": "686dfe5fd2e285f0d48f03d048418509b0ca99f8",
+        "expected_blob": "686dfe5fd2e285f0d48f03d048418509b0ca99f8"
+      },
+      {
+        "path": "docs/images/wrapper-dark.svg",
+        "bytes": 14221,
+        "sha256": "c525b3b254d3440898bb38a536a86f795c8fbd633fa65789bc67eb9a516df6f1",
+        "git_blob": "4ca0ee09d1af01a055d77b2d1526f768be2bd4db",
+        "expected_blob": "4ca0ee09d1af01a055d77b2d1526f768be2bd4db"
+      },
+      {
+        "path": "docs/images/wrapper-light.svg",
+        "bytes": 13943,
+        "sha256": "f8e2b61791a048f4d61d5679b7ac356db246f735a38ad01b78a65dbc87c2e5bf",
+        "git_blob": "62f73c90f515b714246b008848cb275b8b86f5e8",
+        "expected_blob": "62f73c90f515b714246b008848cb275b8b86f5e8"
+      },
+      {
+        "path": "docs/index.rst",
+        "bytes": 3589,
+        "sha256": "4e977d9bc9c24603e3dda6deca394d371df405f42c94e887467b3b0334909c1e",
+        "git_blob": "c077c118effe68302f941672d760398d2ee49e59",
+        "expected_blob": "c077c118effe68302f941672d760398d2ee49e59"
+      },
+      {
+        "path": "docs/installing.rst",
+        "bytes": 1565,
+        "sha256": "68512bdc1c4554e41b896002c602920dfda3bedfe9ed4010ee64af2345ff79ce",
+        "git_blob": "7f5c7dd1296c6ec92a2eee84b780f5cc965c3254",
+        "expected_blob": "7f5c7dd1296c6ec92a2eee84b780f5cc965c3254"
+      },
+      {
+        "path": "docs/lowlevel.rst",
+        "bytes": 15817,
+        "sha256": "3e0775f5c38ad3d625e81d5818d2e857035b3013b59a6281143e8136ce2e60d3",
+        "git_blob": "b640a709bdbe7d8fc2fc6ed6463dba0cbd3dc1ba",
+        "expected_blob": "b640a709bdbe7d8fc2fc6ed6463dba0cbd3dc1ba"
+      },
+      {
+        "path": "docs/meson.rst",
+        "bytes": 3652,
+        "sha256": "daaca7f1a5730e5ab6ac9f4c65cbbf55a44330f61d2ba824ac74f4469585919c",
+        "git_blob": "3ab5c0f35f97c8d5d34ff751ce573b86fc1beb1d",
+        "expected_blob": "3ab5c0f35f97c8d5d34ff751ce573b86fc1beb1d"
+      },
+      {
+        "path": "docs/microbenchmark.ipynb",
+        "bytes": 17077,
+        "sha256": "6749f73b68a83aa1dfaa5b9a0f19af2b049fb9394e4d0ae47fa713c1177d488b",
+        "git_blob": "30a434a4c95738a05a303e11c2fc4d7446bc84d3",
+        "expected_blob": "30a434a4c95738a05a303e11c2fc4d7446bc84d3"
+      },
+      {
+        "path": "docs/ndarray.rst",
+        "bytes": 33990,
+        "sha256": "9b870aa26aba56a5e861dd8e08a2058866f773f248dfe9acf999c9c70eea7874",
+        "git_blob": "4ffd4a1221438a1d0aa0266970fc8cc0c10092f3",
+        "expected_blob": "4ffd4a1221438a1d0aa0266970fc8cc0c10092f3"
+      },
+      {
+        "path": "docs/ndarray_index.rst",
+        "bytes": 201,
+        "sha256": "6409488e0533e11db32bd592e80b9890bdbd58191050f40176c76570c9e61e3e",
+        "git_blob": "74106d4d59de1316763f5ac838b74a643b8538e4",
+        "expected_blob": "74106d4d59de1316763f5ac838b74a643b8538e4"
+      },
+      {
+        "path": "docs/normalize_changelog_links.py",
+        "bytes": 4791,
+        "sha256": "012c9bcd1d4d60e6dc467307e0067123f592f2e0703180f50bde182575d4afac",
+        "git_blob": "5d329bbc0b8c3e16d82813c67256de8ae24cd9c2",
+        "expected_blob": "5d329bbc0b8c3e16d82813c67256de8ae24cd9c2"
+      },
+      {
+        "path": "docs/ownership.rst",
+        "bytes": 15651,
+        "sha256": "4d67adedddb3a1c6dd4f1b778f32f63a6a977d89db68a6ad0ecaad03db01fdbc",
+        "git_blob": "6114c32c90a6e842453d338a107d835ad3024f1a",
+        "expected_blob": "6114c32c90a6e842453d338a107d835ad3024f1a"
+      },
+      {
+        "path": "docs/ownership_adv.rst",
+        "bytes": 17676,
+        "sha256": "416568fe5f03843509e1b4967b4b13a26454a02c30c23c7a9bf707b54ee37eda",
+        "git_blob": "3bfae35479d9cfe135b3fa955f2bb2dce6c17daf",
+        "expected_blob": "3bfae35479d9cfe135b3fa955f2bb2dce6c17daf"
+      },
+      {
+        "path": "docs/packaging.rst",
+        "bytes": 13227,
+        "sha256": "eb89ad4e3d3863b0a10c472d3364113160a5849fde7b80413b866751ae4d65d5",
+        "git_blob": "441abdbf46bf5bc7ce550fb396d8f80bcd4d4248",
+        "expected_blob": "441abdbf46bf5bc7ce550fb396d8f80bcd4d4248"
+      },
+      {
+        "path": "docs/porting.rst",
+        "bytes": 15164,
+        "sha256": "6cacedff8ac86da7faf5b55daf255ee3662dcb408c5fed14cc046c816175ba70",
+        "git_blob": "6fcc3ff41b3bde7e518689054f0dc1ceac73bf61",
+        "expected_blob": "6fcc3ff41b3bde7e518689054f0dc1ceac73bf61"
+      },
+      {
+        "path": "docs/pypy.rst",
+        "bytes": 950,
+        "sha256": "7bcfab48cb310f7e00e8b4ba827124edd0a17b90eb5d9a2480d153d648b15f93",
+        "git_blob": "ec320127ade89324242d90efc1ad249f9bb38c7f",
+        "expected_blob": "ec320127ade89324242d90efc1ad249f9bb38c7f"
+      },
+      {
+        "path": "docs/refleaks.rst",
+        "bytes": 16413,
+        "sha256": "57b41f0990c041c05e3718ba6c4c687a3706ded1ef34985e3846bd3cc9d109b6",
+        "git_blob": "1856bba7edc0d34ac2a87dd48e256533469e6878",
+        "expected_blob": "1856bba7edc0d34ac2a87dd48e256533469e6878"
+      },
+      {
+        "path": "docs/release.rst",
+        "bytes": 2013,
+        "sha256": "3118392005ae262b9e54e12c8b33d33d6cdbcb22994c827fe3058c16739dace6",
+        "git_blob": "ac1855da700df9e08f8ece27bb36485122b66ae9",
+        "expected_blob": "ac1855da700df9e08f8ece27bb36485122b66ae9"
+      },
+      {
+        "path": "docs/requirements.txt",
+        "bytes": 122,
+        "sha256": "a254833a4434a44c89e5b8b2dec4d34bf089a683325fa63ce7895b75f079a8c6",
+        "git_blob": "1d37ee92862bc1eecd1ef9a7e246f7391dff2c71",
+        "expected_blob": "1d37ee92862bc1eecd1ef9a7e246f7391dff2c71"
+      },
+      {
+        "path": "docs/split_mode.rst",
+        "bytes": 11040,
+        "sha256": "33b6b4faa69eb69bdfe8681c6d638e5e7bd1af8f546e9cf6384a0e310d8ea631",
+        "git_blob": "0441157a38729509f415211a746876ff76ba461a",
+        "expected_blob": "0441157a38729509f415211a746876ff76ba461a"
+      },
+      {
+        "path": "docs/typing.rst",
+        "bytes": 28937,
+        "sha256": "c96572eaf88d694e151f5d1a6648a86f143e4ae9f7fc34c983796927b29a5106",
+        "git_blob": "e108260497067885bd76e1f22d44e3c5ce9584f9",
+        "expected_blob": "e108260497067885bd76e1f22d44e3c5ce9584f9"
+      },
+      {
+        "path": "docs/utilities.rst",
+        "bytes": 1671,
+        "sha256": "d69207d0b75eefcb7d82bdb1193724ec5d7cf6469d07823957d123134c941aab",
+        "git_blob": "eebf6d35a62e5ce64ee5de0da9d3aa00c162d78c",
+        "expected_blob": "eebf6d35a62e5ce64ee5de0da9d3aa00c162d78c"
+      },
+      {
+        "path": "docs/why.rst",
+        "bytes": 13351,
+        "sha256": "1a62a1bb4944ae34d626b9c4ac1b61db5a9c7adf64741752806c85b3b1c2d3cf",
+        "git_blob": "baa6a754e837059228a3ca4f4e89bdbe74bc9896",
+        "expected_blob": "baa6a754e837059228a3ca4f4e89bdbe74bc9896"
+      },
+      {
+        "path": "ext/robin_map/.clang-format",
+        "bytes": 21,
+        "sha256": "51977317b1771c3789febc994d1072092996de145e0f588a9ed6fe8deac2cbea",
+        "git_blob": "f6cb8ad931f5442a5e2276ed66ba7b5a733b82c6",
+        "expected_blob": "f6cb8ad931f5442a5e2276ed66ba7b5a733b82c6"
+      },
+      {
+        "path": "ext/robin_map/.codecov.yml",
+        "bytes": 65,
+        "sha256": "8f4e35df75f50c3c0c024c9170c5a3532839cd4ffdcf88ffaca2d36f83bc2be1",
+        "git_blob": "92a0a4a07575a12529a76da5c0bc9ccedd7c7139",
+        "expected_blob": "92a0a4a07575a12529a76da5c0bc9ccedd7c7139"
+      },
+      {
+        "path": "ext/robin_map/.github/workflows/ci.yml",
+        "bytes": 4717,
+        "sha256": "c618c687096c0d462a84c9466a4bac9937e40a8c0eed8142d43dd091f64dc5e6",
+        "git_blob": "96b698a66243421a731afc048ee9c58c622bf06a",
+        "expected_blob": "96b698a66243421a731afc048ee9c58c622bf06a"
+      },
+      {
+        "path": "ext/robin_map/CMakeLists.txt",
+        "bytes": 3590,
+        "sha256": "c0032ace0ade5fdbe756bcf1dd98febfcba459289fcfb9a2cfb5a6cbeed24c51",
+        "git_blob": "be1a3ff1dfff4d41dbdcbbbdbd9616a5de1204b1",
+        "expected_blob": "be1a3ff1dfff4d41dbdcbbbdbd9616a5de1204b1"
+      },
+      {
+        "path": "ext/robin_map/LICENSE",
+        "bytes": 1102,
+        "sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5",
+        "git_blob": "e9c5ae95f36a6b4e4e9937adcc674b155f8011c8",
+        "expected_blob": "e9c5ae95f36a6b4e4e9937adcc674b155f8011c8"
+      },
+      {
+        "path": "ext/robin_map/README.md",
+        "bytes": 23185,
+        "sha256": "5fb32f5a69f37d4394673262e087921d7ae66d26e8bcc0d5c857e94474bf699d",
+        "git_blob": "09fc54458c67bd275045088898a7474805199fa4",
+        "expected_blob": "09fc54458c67bd275045088898a7474805199fa4"
+      },
+      {
+        "path": "ext/robin_map/cmake/tsl-robin-mapConfig.cmake.in",
+        "bytes": 407,
+        "sha256": "4fdc2c4c22b55fc4ea48c1541e973cc24432e8f80cf3610faa1c62ba54c3c440",
+        "git_blob": "d2ce23305ef9b89291e7fd22fd5a7e32d056d52b",
+        "expected_blob": "d2ce23305ef9b89291e7fd22fd5a7e32d056d52b"
+      },
+      {
+        "path": "ext/robin_map/doxygen.conf",
+        "bytes": 108206,
+        "sha256": "f76495ad894eae9cff623b52a6fb18a3b658b587700d56773c4d19fc0f4111d3",
+        "git_blob": "534fdb5446f1df7bdea1ff083222746b39ea97cd",
+        "expected_blob": "534fdb5446f1df7bdea1ff083222746b39ea97cd"
+      },
+      {
+        "path": "ext/robin_map/include/tsl/robin_growth_policy.h",
+        "bytes": 12135,
+        "sha256": "db8e3a693a220f227207a8616c5dd68b7e6e3002025b4a31418d9bdf6df9f6b8",
+        "git_blob": "787e19eb4686be216847c0e03994106e5e293ecc",
+        "expected_blob": "787e19eb4686be216847c0e03994106e5e293ecc"
+      },
+      {
+        "path": "ext/robin_map/include/tsl/robin_hash.h",
+        "bytes": 52791,
+        "sha256": "c68eb9cac91221246a2bc6edc63cee7bae382ae5b2d345f0af3216ae28dd397c",
+        "git_blob": "163e0e2fd9010004bb5a14ab101ffd5805097b4e",
+        "expected_blob": "163e0e2fd9010004bb5a14ab101ffd5805097b4e"
+      },
+      {
+        "path": "ext/robin_map/include/tsl/robin_map.h",
+        "bytes": 28770,
+        "sha256": "23bf96fe93dc5aea9b1e002d0df1cb91fa24cccbfa74ce0573f44bba865d20ab",
+        "git_blob": "b594810e62e81efca828ffad609ed2fa128c4843",
+        "expected_blob": "b594810e62e81efca828ffad609ed2fa128c4843"
+      },
+      {
+        "path": "ext/robin_map/include/tsl/robin_set.h",
+        "bytes": 23947,
+        "sha256": "1cfb73344b604c60cec68e21c67796945985f0924d79b145f151d717704c7f54",
+        "git_blob": "e115007d35820f9b5fe83f1ceadc7170f6206eef",
+        "expected_blob": "e115007d35820f9b5fe83f1ceadc7170f6206eef"
+      },
+      {
+        "path": "ext/robin_map/tests/CMakeLists.txt",
+        "bytes": 1134,
+        "sha256": "fa4038c84988e8cdf533a8355734706a289da361d80ec06d1233dfd9e2176efb",
+        "git_blob": "6d3bbcd09ca8f4ba580dce935f6d000c18c7c629",
+        "expected_blob": "6d3bbcd09ca8f4ba580dce935f6d000c18c7c629"
+      },
+      {
+        "path": "ext/robin_map/tests/custom_allocator_tests.cpp",
+        "bytes": 3875,
+        "sha256": "faaa4c44983f44c8feb90c3b7892f8f21725ddacecee7003c6398906e200e1d5",
+        "git_blob": "4ee18ee6cff1fb1a47f4c1ce723c45204cbf383c",
+        "expected_blob": "4ee18ee6cff1fb1a47f4c1ce723c45204cbf383c"
+      },
+      {
+        "path": "ext/robin_map/tests/main.cpp",
+        "bytes": 1247,
+        "sha256": "aaf162a0b2e4cf77bd562fa2f26123fd7798329101529c42f2350fe54a33b539",
+        "git_blob": "e33a020d880f7691ab42601906d2b034a4efcc74",
+        "expected_blob": "e33a020d880f7691ab42601906d2b034a4efcc74"
+      },
+      {
+        "path": "ext/robin_map/tests/policy_tests.cpp",
+        "bytes": 3351,
+        "sha256": "98a956dbd3973014a0eca53d77b807f4462519c2aca6498edb53a97c0e038af7",
+        "git_blob": "798a22d1493b7ab438e80751b61e8ed0678c5262",
+        "expected_blob": "798a22d1493b7ab438e80751b61e8ed0678c5262"
+      },
+      {
+        "path": "ext/robin_map/tests/robin_map_tests.cpp",
+        "bytes": 46146,
+        "sha256": "820b07a5d709bfffa2784f92d6f701d32f349fd8770ec82ae71c7a22c63ba871",
+        "git_blob": "68398e2a3a42d7a58e2469f0e0a05f0e478d73bc",
+        "expected_blob": "68398e2a3a42d7a58e2469f0e0a05f0e478d73bc"
+      },
+      {
+        "path": "ext/robin_map/tests/robin_set_tests.cpp",
+        "bytes": 5980,
+        "sha256": "27aa492bb541fc453412608431060987673d927cf48afc52cbb817d02f993491",
+        "git_blob": "e68b5140c2818b437cc9cfcd20feab42beae4247",
+        "expected_blob": "e68b5140c2818b437cc9cfcd20feab42beae4247"
+      },
+      {
+        "path": "ext/robin_map/tests/utils.h",
+        "bytes": 12624,
+        "sha256": "46478f52c52c8518cf607122f7130312e4968ec51d601086cc4789f229547391",
+        "git_blob": "74433a3969126d09ea773b4c827e4afe487089bb",
+        "expected_blob": "74433a3969126d09ea773b4c827e4afe487089bb"
+      },
+      {
+        "path": "ext/robin_map/tsl-robin-map.natvis",
+        "bytes": 4623,
+        "sha256": "15bc3121896bb00f5284387392e6471de335bb31e8a6afa9cac58399d98b8622",
+        "git_blob": "f6eb842e29e348d724f0efc85a6d3dfda817d09a",
+        "expected_blob": "f6eb842e29e348d724f0efc85a6d3dfda817d09a"
+      },
+      {
+        "path": "include/nanobind/eigen/dense.h",
+        "bytes": 19665,
+        "sha256": "c5a212615a9a653157594422b13d506b1709e4cd87e2cce464a816983ab76f6e",
+        "git_blob": "490ee5049a5ccd784cc32a82f8cd53eaf8cdcccb",
+        "expected_blob": "490ee5049a5ccd784cc32a82f8cd53eaf8cdcccb"
+      },
+      {
+        "path": "include/nanobind/eigen/sparse.h",
+        "bytes": 10910,
+        "sha256": "3b5ac807967dcfa4fdeb763a3b8996b0d5b092ee7372125389cb490beda39d8f",
+        "git_blob": "238fb742ec045f8be4f3869b1f5cf465d259d335",
+        "expected_blob": "238fb742ec045f8be4f3869b1f5cf465d259d335"
+      },
+      {
+        "path": "include/nanobind/eigen/tensor.h",
+        "bytes": 12186,
+        "sha256": "3e41f352a8e93dd0cd93325535baaf7f522c5d3fba9cd9d5388250dd0b1181d0",
+        "git_blob": "982ee9550dc7a24afb6d73fdeedf43ba8fd68af8",
+        "expected_blob": "982ee9550dc7a24afb6d73fdeedf43ba8fd68af8"
+      },
+      {
+        "path": "include/nanobind/eval.h",
+        "bytes": 2156,
+        "sha256": "5ac06c37fb36482dcff392d7a00c14c5b89fdc65f23b0dfb01f0a400ad008bb7",
+        "git_blob": "6ff43bfc514d02ae613288115e0fb5abf220524d",
+        "expected_blob": "6ff43bfc514d02ae613288115e0fb5abf220524d"
+      },
+      {
+        "path": "include/nanobind/intrusive/counter.h",
+        "bytes": 9356,
+        "sha256": "b56ff84d172c52b00dcc7109eecfe1f1cc0e9b9b2cc32787e3f14b590a6e0d09",
+        "git_blob": "f6c2ab532d8abd00f8e7ff39ecc9288566d6f29a",
+        "expected_blob": "f6c2ab532d8abd00f8e7ff39ecc9288566d6f29a"
+      },
+      {
+        "path": "include/nanobind/intrusive/counter.inl",
+        "bytes": 5382,
+        "sha256": "ade8c70a6e132896619c6849ea57d614b5ccbd3044c7d4da92a29f25e358a3c1",
+        "git_blob": "9e423202d5ed12ae5fc98543617afa10a8621a21",
+        "expected_blob": "9e423202d5ed12ae5fc98543617afa10a8621a21"
+      },
+      {
+        "path": "include/nanobind/intrusive/ref.h",
+        "bytes": 4862,
+        "sha256": "19135db2cade3648fb3e0a221bd8ff925c38d7c1305c426d711ea5202e98f941",
+        "git_blob": "045d24ff2d9e0b793d8057f44c67a3bf0613f611",
+        "expected_blob": "045d24ff2d9e0b793d8057f44c67a3bf0613f611"
+      },
+      {
+        "path": "include/nanobind/make_iterator.h",
+        "bytes": 14796,
+        "sha256": "9b522c852b8f77f8f8d648d3be6204761d262e7bbf5e8346b23ceda4e1e96a04",
+        "git_blob": "6f15c57a4424f8c0fce2d36b9dc9d40230db6e3d",
+        "expected_blob": "6f15c57a4424f8c0fce2d36b9dc9d40230db6e3d"
+      },
+      {
+        "path": "include/nanobind/nanobind.h",
+        "bytes": 2081,
+        "sha256": "b9702aa6d8c47491851fe144a0990625516980c9bffae2ed13cc54fddfcd1df9",
+        "git_blob": "5c12835a58bc5d0fdcbb14459e51c209f1671f1e",
+        "expected_blob": "5c12835a58bc5d0fdcbb14459e51c209f1671f1e"
+      },
+      {
+        "path": "include/nanobind/nb_accessor.h",
+        "bytes": 11161,
+        "sha256": "1d80a4210f5ec7b699610977aa7407db0c3e1d392558bd9a4853132ee5a0cfe8",
+        "git_blob": "f85ca9c8c26da636464e86e2540010aba10ed134",
+        "expected_blob": "f85ca9c8c26da636464e86e2540010aba10ed134"
+      },
+      {
+        "path": "include/nanobind/nb_attr.h",
+        "bytes": 12203,
+        "sha256": "c79fbb3ca956f92dcb30abceb7f30d04e5119c9d6ec6767c9cfdd198356283b2",
+        "git_blob": "1125ef9468e6ecb27c02e6494777ebd99f522fa5",
+        "expected_blob": "1125ef9468e6ecb27c02e6494777ebd99f522fa5"
+      },
+      {
+        "path": "include/nanobind/nb_backend.h",
+        "bytes": 25062,
+        "sha256": "db58adab983b7aff8bdaf512890b7fe86d3a78959bec61b62f5467f2e82bb34a",
+        "git_blob": "5732df5c73a2289fd53ba245709ba970eddf38b7",
+        "expected_blob": "5732df5c73a2289fd53ba245709ba970eddf38b7"
+      },
+      {
+        "path": "include/nanobind/nb_backend_slots.h",
+        "bytes": 26660,
+        "sha256": "561b79004bebb617f6d2d3bfef80018c0d93ab5b3ed000256aba996dcf5c67eb",
+        "git_blob": "259d4dd6af54b1af753bf1e640550badfc4eefd8",
+        "expected_blob": "259d4dd6af54b1af753bf1e640550badfc4eefd8"
+      },
+      {
+        "path": "include/nanobind/nb_call.h",
+        "bytes": 5209,
+        "sha256": "4de07995a3fdbac1b6ae7b1294b0c4087bbe840d37e53e57611127a4657027ca",
+        "git_blob": "359f44c06d54a126971bc9d0468aa48b97276dbd",
+        "expected_blob": "359f44c06d54a126971bc9d0468aa48b97276dbd"
+      },
+      {
+        "path": "include/nanobind/nb_cast.h",
+        "bytes": 30609,
+        "sha256": "651be894a1b2c59d720e88ae87137e8749e985b05242bc118af254e51e4541e2",
+        "git_blob": "52f06bed8d4f427ef63ab795ed52cdc83e6b3547",
+        "expected_blob": "52f06bed8d4f427ef63ab795ed52cdc83e6b3547"
+      },
+      {
+        "path": "include/nanobind/nb_class.h",
+        "bytes": 32189,
+        "sha256": "5961a386b9cf90f46e4ff0a54f5ec667f56c7fd248f43546d3e987056c8cdfd1",
+        "git_blob": "3502dfdb8c7d61a7e0b560291a219c19686e4c3c",
+        "expected_blob": "3502dfdb8c7d61a7e0b560291a219c19686e4c3c"
+      },
+      {
+        "path": "include/nanobind/nb_defs.h",
+        "bytes": 9876,
+        "sha256": "84ce067aff79e300c406a01c8e3c41b3b161b9677aef85b9d642a6d67d9d82c8",
+        "git_blob": "6e57abe392e750a9981161e53769b686f76f674d",
+        "expected_blob": "6e57abe392e750a9981161e53769b686f76f674d"
+      },
+      {
+        "path": "include/nanobind/nb_descr.h",
+        "bytes": 5452,
+        "sha256": "a37d05a23e48cd51ca4eab01615a70665d8d51911417e94fbca938c32cec07bd",
+        "git_blob": "c2b3ad1dfabf63ba131eabcc401747da1c6a381a",
+        "expected_blob": "c2b3ad1dfabf63ba131eabcc401747da1c6a381a"
+      },
+      {
+        "path": "include/nanobind/nb_error.h",
+        "bytes": 6247,
+        "sha256": "863379d33cd1a0b6fa057fb66c9fdca5bbadfce40a7e1e8126074f040bd7bc96",
+        "git_blob": "1a2ab2a2857855f88f610087e97e96c53c911991",
+        "expected_blob": "1a2ab2a2857855f88f610087e97e96c53c911991"
+      },
+      {
+        "path": "include/nanobind/nb_func.h",
+        "bytes": 21570,
+        "sha256": "cb9832b62456cc098183edce28727ba0a1bbf1d51d73bf8e87a5d5c3a13f057a",
+        "git_blob": "6447b7f6726684ba14221e54fe3c02e939dc440b",
+        "expected_blob": "6447b7f6726684ba14221e54fe3c02e939dc440b"
+      },
+      {
+        "path": "include/nanobind/nb_misc.h",
+        "bytes": 5571,
+        "sha256": "e5a7f4be98711eb597bbd6eafda08f49b7398ac44101df6c522b8e3b6f5232e4",
+        "git_blob": "fd10ff55702b0bb5cf0dd5f66ce2bdc5d65e6095",
+        "expected_blob": "fd10ff55702b0bb5cf0dd5f66ce2bdc5d65e6095"
+      },
+      {
+        "path": "include/nanobind/nb_platform.h",
+        "bytes": 4054,
+        "sha256": "16f9cf7cb28078b758286a697e79013f7cd10c00b9e6260a3bad4aab6653edc5",
+        "git_blob": "1d8d72a6b6acf22ad0019b2be0d870acac8c2d7a",
+        "expected_blob": "1d8d72a6b6acf22ad0019b2be0d870acac8c2d7a"
+      },
+      {
+        "path": "include/nanobind/nb_python.h",
+        "bytes": 1352,
+        "sha256": "aa6e684fb65c5b1f831ef73cca43adc12bd573695357ada884fb66fb4b8fcc85",
+        "git_blob": "11c7be6e960d028baa312155a227126140a75414",
+        "expected_blob": "11c7be6e960d028baa312155a227126140a75414"
+      },
+      {
+        "path": "include/nanobind/nb_traits.h",
+        "bytes": 9823,
+        "sha256": "3b9ebb174c7982329747826504fa179dde9bb347daf0391d672f46deae3f7b63",
+        "git_blob": "7bc2095a4d474e1af2571cabbbee227d78bef81f",
+        "expected_blob": "7bc2095a4d474e1af2571cabbbee227d78bef81f"
+      },
+      {
+        "path": "include/nanobind/nb_tuple.h",
+        "bytes": 2522,
+        "sha256": "b608be7316bbd56d586450af90cd52fd92231bad6d9a8068e79d8761fedd64ae",
+        "git_blob": "ac85d873d2c57a5f8a965cd9c6e403922bd273be",
+        "expected_blob": "ac85d873d2c57a5f8a965cd9c6e403922bd273be"
+      },
+      {
+        "path": "include/nanobind/nb_types.h",
+        "bytes": 60248,
+        "sha256": "96cc8e6b2d0f4fb0896bb8ff9c86aa8b58fd115d7556ea98b85e2f4a0bdca33b",
+        "git_blob": "598b4082147ae9b81d2b71f8425f6df59c85ea65",
+        "expected_blob": "598b4082147ae9b81d2b71f8425f6df59c85ea65"
+      },
+      {
+        "path": "include/nanobind/ndarray.h",
+        "bytes": 24562,
+        "sha256": "66192418c3a70c5370a0c444ff8deee01e88a1cc0d03b7fd3df88d755af7ab1e",
+        "git_blob": "13e2349971f8490d2079e547924d428334faa466",
+        "expected_blob": "13e2349971f8490d2079e547924d428334faa466"
+      },
+      {
+        "path": "include/nanobind/operators.h",
+        "bytes": 7836,
+        "sha256": "eb6fe6788595a894597eb7949645c72897d0509afbdcde396d0a754c22c7d19e",
+        "git_blob": "9e6c9a2ab14aaff1a01b18dabdc7858c8b04f62b",
+        "expected_blob": "9e6c9a2ab14aaff1a01b18dabdc7858c8b04f62b"
+      },
+      {
+        "path": "include/nanobind/stl/array.h",
+        "bytes": 535,
+        "sha256": "fa37554f2f6072a8c7e2405559b9b9d9d19e707afdd2bc24bac257eae707ac82",
+        "git_blob": "388b866f3db4450e911bab872bafd664a867a12b",
+        "expected_blob": "388b866f3db4450e911bab872bafd664a867a12b"
+      },
+      {
+        "path": "include/nanobind/stl/bind_map.h",
+        "bytes": 9090,
+        "sha256": "5539fb18ea9742b9d626f3a19c9f59b30ba7cd39ce875c7b470542e8457761b2",
+        "git_blob": "5739aae6846a7c0b8cd7e13889c6f4f0a377de54",
+        "expected_blob": "5739aae6846a7c0b8cd7e13889c6f4f0a377de54"
+      },
+      {
+        "path": "include/nanobind/stl/bind_vector.h",
+        "bytes": 10462,
+        "sha256": "55af4976c806a7619ca7f1fe54e24ccd3a32d4e4e812fad56ee0ad4a537bf54d",
+        "git_blob": "61ddc62eaa09b793f9b35f92c9e7f8ae2a5094b0",
+        "expected_blob": "61ddc62eaa09b793f9b35f92c9e7f8ae2a5094b0"
+      },
+      {
+        "path": "include/nanobind/stl/chrono.h",
+        "bytes": 12319,
+        "sha256": "cc33511b3e61695b5e951c5ca4983f19c5eba626d845072ad73cc68b38cf5a7d",
+        "git_blob": "f1ac22ddbd089245f00f51a721dcbaa3a3c198ac",
+        "expected_blob": "f1ac22ddbd089245f00f51a721dcbaa3a3c198ac"
+      },
+      {
+        "path": "include/nanobind/stl/complex.h",
+        "bytes": 1882,
+        "sha256": "b9c64ba327130565a2839777f5c234c3bf07a31302eb43865a7d3f92f4b5fb65",
+        "git_blob": "f746ac2e27c2470ae534ddf2d29a336bf9868d9c",
+        "expected_blob": "f746ac2e27c2470ae534ddf2d29a336bf9868d9c"
+      },
+      {
+        "path": "include/nanobind/stl/detail/nb_array.h",
+        "bytes": 1807,
+        "sha256": "d04b1bf633bc1fcc03fc2d3b8f86c6fc60b4079fb0d0c9b4be551d25ea5a9bbe",
+        "git_blob": "b1128e3924ba758a195aad5eb019b9a5fbf010a5",
+        "expected_blob": "b1128e3924ba758a195aad5eb019b9a5fbf010a5"
+      },
+      {
+        "path": "include/nanobind/stl/detail/nb_dict.h",
+        "bytes": 2731,
+        "sha256": "1238d61d65d25552da53b7289ef2c1bf66c4b531afe5c1a964f69861724fdbd5",
+        "git_blob": "7f826f6fe3a1496a6c2243020f711044f87edb18",
+        "expected_blob": "7f826f6fe3a1496a6c2243020f711044f87edb18"
+      },
+      {
+        "path": "include/nanobind/stl/detail/nb_list.h",
+        "bytes": 2289,
+        "sha256": "951fcfc298ad6e178d8d635e83f3cf974e0ceea155bdd2cbf3d9130152f6476b",
+        "git_blob": "73ddba45041d36d109b8b89fdb983ffd35ebc24d",
+        "expected_blob": "73ddba45041d36d109b8b89fdb983ffd35ebc24d"
+      },
+      {
+        "path": "include/nanobind/stl/detail/nb_optional.h",
+        "bytes": 1296,
+        "sha256": "0d036075a9fabc6cb3c598f47c5a9bea70dc8e4cae29478eff1920fc90e7bc34",
+        "git_blob": "8a9aa0ed87da98c970b7696e11e92d1097c696e3",
+        "expected_blob": "8a9aa0ed87da98c970b7696e11e92d1097c696e3"
+      },
+      {
+        "path": "include/nanobind/stl/detail/nb_set.h",
+        "bytes": 2405,
+        "sha256": "65faff914a01edddf334aedca79575862d902d50603f0192f11188e5e7f3e6af",
+        "git_blob": "a2f372131c71297f70d4e03a8f3a6d0f2cc1eaf5",
+        "expected_blob": "a2f372131c71297f70d4e03a8f3a6d0f2cc1eaf5"
+      },
+      {
+        "path": "include/nanobind/stl/detail/traits.h",
+        "bytes": 3219,
+        "sha256": "025fbcaf954c35a3a79e6174b52b8cc059314a76a0e24a55fdf5efd5ee46de63",
+        "git_blob": "24917c3d666906965b3f7189a68a0a8dd058044b",
+        "expected_blob": "24917c3d666906965b3f7189a68a0a8dd058044b"
+      },
+      {
+        "path": "include/nanobind/stl/filesystem.h",
+        "bytes": 2729,
+        "sha256": "f7691017325addfea87c3b13246cfbe8727be040819b8bcab67f751687a3fe66",
+        "git_blob": "52315710bea6a15c28763944facb0f211fb4b292",
+        "expected_blob": "52315710bea6a15c28763944facb0f211fb4b292"
+      },
+      {
+        "path": "include/nanobind/stl/function.h",
+        "bytes": 2869,
+        "sha256": "53a14ee3390817e93d5d3d3ef542120c7bfe718f92a980832230fdedc5d5db31",
+        "git_blob": "a596302192696c5413068e7ad205feaa99dcac06",
+        "expected_blob": "a596302192696c5413068e7ad205feaa99dcac06"
+      },
+      {
+        "path": "include/nanobind/stl/list.h",
+        "bytes": 527,
+        "sha256": "e9902d756f9ea6a49792b5d210e97c7dbbad1f7e84a2c77ca87d8aad74af2149",
+        "git_blob": "207300330d1e7ea2a4a28ba3eceac8d1866d4c72",
+        "expected_blob": "207300330d1e7ea2a4a28ba3eceac8d1866d4c72"
+      },
+      {
+        "path": "include/nanobind/stl/map.h",
+        "bytes": 596,
+        "sha256": "d70c71160b7fa315bcccdf803053c7842424698e5c665038eb1d3098a2a83cbc",
+        "git_blob": "48cdcabdf5d5e8c74cf2bf07e6b2333a5abccbae",
+        "expected_blob": "48cdcabdf5d5e8c74cf2bf07e6b2333a5abccbae"
+      },
+      {
+        "path": "include/nanobind/stl/optional.h",
+        "bytes": 791,
+        "sha256": "9949423e954c3d19070f1596bc3b22aeba2424be5aca880301ab11b07c8ebaba",
+        "git_blob": "27eb81ade0a2839a03b06c0e560514cf202723bc",
+        "expected_blob": "27eb81ade0a2839a03b06c0e560514cf202723bc"
+      },
+      {
+        "path": "include/nanobind/stl/pair.h",
+        "bytes": 2892,
+        "sha256": "abe4ca3cd576eda66424cbb0893711c1d51ba66854d067312e6cdff7b819e51d",
+        "git_blob": "028e93c0da2b51cca9233c2586bd9a393f88f279",
+        "expected_blob": "028e93c0da2b51cca9233c2586bd9a393f88f279"
+      },
+      {
+        "path": "include/nanobind/stl/set.h",
+        "bytes": 575,
+        "sha256": "fe437a0449222ca13a25d26395000575befd190dbbaed52f315ae4539671fce0",
+        "git_blob": "69b7e21b416423ee2addec7a381e0ce9bd34a3b9",
+        "expected_blob": "69b7e21b416423ee2addec7a381e0ce9bd34a3b9"
+      },
+      {
+        "path": "include/nanobind/stl/shared_ptr.h",
+        "bytes": 5007,
+        "sha256": "f0842ce245b3137d7d206d65695717b56135bcc1c77a090bbdfc9d9f05b6b38b",
+        "git_blob": "f2b7a55e5b20f3ff415a7afd9a0f478fa06b9f07",
+        "expected_blob": "f2b7a55e5b20f3ff415a7afd9a0f478fa06b9f07"
+      },
+      {
+        "path": "include/nanobind/stl/string.h",
+        "bytes": 1093,
+        "sha256": "7879c55a34c803f25a34b44ee0f0ad901682e048c31d4ffa96d40710b1e42805",
+        "git_blob": "b4e268fc0f6f2b0c0102d55facf84e55f50faa14",
+        "expected_blob": "b4e268fc0f6f2b0c0102d55facf84e55f50faa14"
+      },
+      {
+        "path": "include/nanobind/stl/string_view.h",
+        "bytes": 1137,
+        "sha256": "d7bf9752299756c52b3285085c2675ba772d668b69f7f4ca539033a04b787325",
+        "git_blob": "4bdd28011e0ccbb49bcc59dfd3dcd59ae7bf33f5",
+        "expected_blob": "4bdd28011e0ccbb49bcc59dfd3dcd59ae7bf33f5"
+      },
+      {
+        "path": "include/nanobind/stl/tuple.h",
+        "bytes": 3519,
+        "sha256": "64a89d46a1a5443a970405c44346fe471f6312a99652e26ec5dbaf38c6e29f47",
+        "git_blob": "8a5305842bc632ef3bbfaf40c1694fd4fb41efa2",
+        "expected_blob": "8a5305842bc632ef3bbfaf40c1694fd4fb41efa2"
+      },
+      {
+        "path": "include/nanobind/stl/unique_ptr.h",
+        "bytes": 5926,
+        "sha256": "707a48d71f2acdf6b2527918f7f39077c00d16768068110722363b2c858d02d8",
+        "git_blob": "507343ba7f99a60e742c50b49397794c0f33b6a4",
+        "expected_blob": "507343ba7f99a60e742c50b49397794c0f33b6a4"
+      },
+      {
+        "path": "include/nanobind/stl/unordered_map.h",
+        "bytes": 646,
+        "sha256": "0ad2c7d1ec97dc5cd83ca155eb2604afd47ec842a85539ca213c3058ba18c592",
+        "git_blob": "a6f94c9ef34ffe2809683ab4396ba99f2482b879",
+        "expected_blob": "a6f94c9ef34ffe2809683ab4396ba99f2482b879"
+      },
+      {
+        "path": "include/nanobind/stl/unordered_set.h",
+        "bytes": 652,
+        "sha256": "eb434d0cbc272ebf83d88370312a241d524fc1b989e74885bae8478e81ec3f48",
+        "git_blob": "e426b69917a33d1d81140cb21e158b3e3444976c",
+        "expected_blob": "e426b69917a33d1d81140cb21e158b3e3444976c"
+      },
+      {
+        "path": "include/nanobind/stl/variant.h",
+        "bytes": 3987,
+        "sha256": "096c870b4bc7440429df9c0d304aae16343f27a2bbcb5874141586eec5be6c80",
+        "git_blob": "b302354f08beb21ab6932b01c3eaabe023c2f384",
+        "expected_blob": "b302354f08beb21ab6932b01c3eaabe023c2f384"
+      },
+      {
+        "path": "include/nanobind/stl/vector.h",
+        "bytes": 537,
+        "sha256": "db6cea3b1f51eb92c22dce64e14262b7ce0dc16c4142c615b5c41a36b685b363",
+        "git_blob": "3414942ec60eb9773f98af689f580001f1ac1f16",
+        "expected_blob": "3414942ec60eb9773f98af689f580001f1ac1f16"
+      },
+      {
+        "path": "include/nanobind/stl/wstring.h",
+        "bytes": 1132,
+        "sha256": "ee70f237be3a235e85e9ebbccaf46e3c04b846a15b42817976f9850bb723e1ed",
+        "git_blob": "aa8a4133f03d6de2e8d499538c4b282c6d04646d",
+        "expected_blob": "aa8a4133f03d6de2e8d499538c4b282c6d04646d"
+      },
+      {
+        "path": "include/nanobind/trampoline.h",
+        "bytes": 4095,
+        "sha256": "6ca9c32fb1ad3ef4a81379ba49f2e5fd62f263ce8233ffbba64c3e76a6e60e54",
+        "git_blob": "9533197bcbe8eeb1efcc212d252d80056daade37",
+        "expected_blob": "9533197bcbe8eeb1efcc212d252d80056daade37"
+      },
+      {
+        "path": "include/nanobind/typing.h",
+        "bytes": 908,
+        "sha256": "0dbc36fafb0c19af7c1ac1d766bd805c00ef883fbc0a16ff850d25fef7d7a265",
+        "git_blob": "be1173713f4b6d30441cb27ba24b2195616ea647",
+        "expected_blob": "be1173713f4b6d30441cb27ba24b2195616ea647"
+      },
+      {
+        "path": "nanobind-backend/CMakeLists.txt",
+        "bytes": 2015,
+        "sha256": "f36dc98b1f957e5281c45c3f2db103a24bd7aee81c161957f537a4ffcec6ac9d",
+        "git_blob": "25511e837db9df27255a2ae503989664ebd31932",
+        "expected_blob": "25511e837db9df27255a2ae503989664ebd31932"
+      },
+      {
+        "path": "nanobind-backend/README.md",
+        "bytes": 657,
+        "sha256": "483c51d5f6a5d98dd7119b458f3f2383f86e58e3c6a3e56badd0c812f1e26018",
+        "git_blob": "14742e4167ebdcd2079875e70cdc33efe7521ad3",
+        "expected_blob": "14742e4167ebdcd2079875e70cdc33efe7521ad3"
+      },
+      {
+        "path": "nanobind-backend/pyproject.toml",
+        "bytes": 1263,
+        "sha256": "0a401c0e671af34b938f66dcac6501ae4cf9e9d01e10aba1089d57b837a25314",
+        "git_blob": "65d00d4e2c5f417c900061f2ba2532e5ab83c9be",
+        "expected_blob": "65d00d4e2c5f417c900061f2ba2532e5ab83c9be"
+      },
+      {
+        "path": "nanobind-backend/src/nanobind_backend/__init__.py",
+        "bytes": 1551,
+        "sha256": "681996cd8415d7b35108f45ccd7cf15c5b7ad92ead1fdc685f33abd1c96d891c",
+        "git_blob": "05a57efd832a2a0d7da2daab431093650ab0f21c",
+        "expected_blob": "05a57efd832a2a0d7da2daab431093650ab0f21c"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 2135,
+        "sha256": "1afc0fd22b1f564b2dbebd0e006c38a4d8832e728cff7f2b6d0b38e89d6d1ce4",
+        "git_blob": "3bea2f9bf6fe8d89a9d20c4206a9e3a7cba1bf06",
+        "expected_blob": "3bea2f9bf6fe8d89a9d20c4206a9e3a7cba1bf06"
+      },
+      {
+        "path": "src/__init__.py",
+        "bytes": 713,
+        "sha256": "bc4e2f78d9203e0f1876798b16d5160c76195a9da3784ec46b40c7a8e394f6a3",
+        "git_blob": "45fc9c5c8f5037299022001900212c1d27052f0e",
+        "expected_blob": "45fc9c5c8f5037299022001900212c1d27052f0e"
+      },
+      {
+        "path": "src/__main__.py",
+        "bytes": 855,
+        "sha256": "8ceccfb807f285ab6c2efd01ade72e9b5d7d21b73dddd7eedf78772f2fe02e12",
+        "git_blob": "78b8feca44bf5446adef5fcd2963c73799538034",
+        "expected_blob": "78b8feca44bf5446adef5fcd2963c73799538034"
+      },
+      {
+        "path": "src/buffer.h",
+        "bytes": 4282,
+        "sha256": "2bc23c2709af5f6565997bda8321334e758713ffc082514fea6436f8f26bec98",
+        "git_blob": "f5748265d2a74c58adeec2880acab69576f2fa0f",
+        "expected_blob": "f5748265d2a74c58adeec2880acab69576f2fa0f"
+      },
+      {
+        "path": "src/common.cpp",
+        "bytes": 35264,
+        "sha256": "02b2b1b1d0b990ec8da4092bee46f0f5f8555e8ab90106bea804c1ee6b61ec64",
+        "git_blob": "300c324314ee81b443e7bc6e5492ec744a9314cf",
+        "expected_blob": "300c324314ee81b443e7bc6e5492ec744a9314cf"
+      },
+      {
+        "path": "src/error.cpp",
+        "bytes": 9154,
+        "sha256": "fcefb2cc08ee554adaa4d71e8eeb5815f913bc8836f9949a3fa3cd74578ca39e",
+        "git_blob": "bd2f3f0e920f35ad6a5f2205fe6dcdde212674cf",
+        "expected_blob": "bd2f3f0e920f35ad6a5f2205fe6dcdde212674cf"
+      },
+      {
+        "path": "src/hash.h",
+        "bytes": 854,
+        "sha256": "418ef836711e001cac4ee091a404533ae528bc6446ba8d9f990d4b3fb81b66c9",
+        "git_blob": "2cf0536a3fb62a7ec471f2e395e9152070ef6df2",
+        "expected_blob": "2cf0536a3fb62a7ec471f2e395e9152070ef6df2"
+      },
+      {
+        "path": "src/implicit.cpp",
+        "bytes": 1945,
+        "sha256": "5a824fc446c34187e0fabebcd8041be8c7e7cc92c32c8f17cb9b491b19992a9d",
+        "git_blob": "188b1eb2c6cb3cb275701452933419f7c03078b0",
+        "expected_blob": "188b1eb2c6cb3cb275701452933419f7c03078b0"
+      },
+      {
+        "path": "src/nb_backend.cpp",
+        "bytes": 4420,
+        "sha256": "b00e9f4e8dc5cafed679715f2a91771cd903f691de13349e3ad5274c7e8aa4bb",
+        "git_blob": "dc2577554f6e9ffb599cca9c90afc72c898c6d8e",
+        "expected_blob": "dc2577554f6e9ffb599cca9c90afc72c898c6d8e"
+      },
+      {
+        "path": "src/nb_combined.cpp",
+        "bytes": 4222,
+        "sha256": "c6f09abcc7b6c255f05ac8faa6e480ac492eb5be324b82ad0b7e0df39b90c984",
+        "git_blob": "ac4aa81e24329fdbcccdc93a2015572da65e3227",
+        "expected_blob": "ac4aa81e24329fdbcccdc93a2015572da65e3227"
+      },
+      {
+        "path": "src/nb_datetime.cpp",
+        "bytes": 8174,
+        "sha256": "ce5f4074612805431eb558351f72094b2222a49b3360215650d31f7dc7ed5567",
+        "git_blob": "f42da6fe0fb7410ca679d0d2eb437802bf39f955",
+        "expected_blob": "f42da6fe0fb7410ca679d0d2eb437802bf39f955"
+      },
+      {
+        "path": "src/nb_enum.cpp",
+        "bytes": 15111,
+        "sha256": "5c6fd613b003ff2a129dde19f89582f8a6847cc5ed3a3819378eb447c311394b",
+        "git_blob": "a71506aca57d4a1d3ffa32a4c0dff445266d96d0",
+        "expected_blob": "a71506aca57d4a1d3ffa32a4c0dff445266d96d0"
+      },
+      {
+        "path": "src/nb_ft.cpp",
+        "bytes": 1838,
+        "sha256": "6dbedf3b32ad017765a649c4bccebb184fde4f3dc98e9f35cf164fef86df08c0",
+        "git_blob": "8a470d13fa8068408f9509df2270af4e08ddb71c",
+        "expected_blob": "8a470d13fa8068408f9509df2270af4e08ddb71c"
+      },
+      {
+        "path": "src/nb_ft.h",
+        "bytes": 2214,
+        "sha256": "656f558555251af56e90d2d0e2c79aa77bd2e0a5ffe68fdf8bf00d29f26f0764",
+        "git_blob": "477e7689b5d0d6d18adcc01878c8ea706aa81126",
+        "expected_blob": "477e7689b5d0d6d18adcc01878c8ea706aa81126"
+      },
+      {
+        "path": "src/nb_func.cpp",
+        "bytes": 69222,
+        "sha256": "24750ec0352e28f366beb3d5c79ce4c37ed38978891a4877797575d4b4db4929",
+        "git_blob": "5a98252de1c170421f8377c00058755209bf3344",
+        "expected_blob": "5a98252de1c170421f8377c00058755209bf3344"
+      },
+      {
+        "path": "src/nb_internals.cpp",
+        "bytes": 43648,
+        "sha256": "8b6b675e15d6dcb0c0a16f5f4d0fd8852effa7b3e80c56d1449cceaf1295c5b2",
+        "git_blob": "61af0775072cc7074929a4bb66d606aab6a978db",
+        "expected_blob": "61af0775072cc7074929a4bb66d606aab6a978db"
+      },
+      {
+        "path": "src/nb_internals.h",
+        "bytes": 42875,
+        "sha256": "d08c0679178e24ca472c65eb6a6978b070a7ba388409a9cf73b53883890dc420",
+        "git_blob": "18ad65c4a193a772a47ac9fad31db30cf219a23d",
+        "expected_blob": "18ad65c4a193a772a47ac9fad31db30cf219a23d"
+      },
+      {
+        "path": "src/nb_ndarray.cpp",
+        "bytes": 48187,
+        "sha256": "9ddf5b45224c6ca62dea0b3d84bd27bddc386ffd9e660b083534c777e713a87c",
+        "git_blob": "521a7255d42540934903c38a7bb202d273f8971d",
+        "expected_blob": "521a7255d42540934903c38a7bb202d273f8971d"
+      },
+      {
+        "path": "src/nb_static_property.cpp",
+        "bytes": 1822,
+        "sha256": "683bec325c1f87c2e45d4a54399e1928bce8021a75bcc35632500165a3df45d9",
+        "git_blob": "38b26b7294203de66c86deefd61067379c6843eb",
+        "expected_blob": "38b26b7294203de66c86deefd61067379c6843eb"
+      },
+      {
+        "path": "src/nb_type.cpp",
+        "bytes": 94279,
+        "sha256": "8d261f534c2282bea3d9599005d5d579f6fde3219ada78341aa8bdf3b95e05c3",
+        "git_blob": "04fe8f88c5fb9fcc89af0c9f6bee472642558e0e",
+        "expected_blob": "04fe8f88c5fb9fcc89af0c9f6bee472642558e0e"
+      },
+      {
+        "path": "src/stubgen.py",
+        "bytes": 67625,
+        "sha256": "804638f7db175114850c0f565262d65b76c14085633ff0761e8e1a0d5c8c09d2",
+        "git_blob": "f6a3368e7a8ee5c70e7b009d006917ff335a256e",
+        "expected_blob": "f6a3368e7a8ee5c70e7b009d006917ff335a256e"
+      },
+      {
+        "path": "src/trampoline.cpp",
+        "bytes": 18355,
+        "sha256": "a53dfeb78f40d19803a75a2c8f7901bfd9f5f8d07fcd3dcf6a1337844fb2a165",
+        "git_blob": "ae9a78decaa85fe1f3c8a8ae2c28bb7d2748aa85",
+        "expected_blob": "ae9a78decaa85fe1f3c8a8ae2c28bb7d2748aa85"
+      },
+      {
+        "path": "src/version.py",
+        "bytes": 6734,
+        "sha256": "b137e16481e74c71b432794c7f749e4a336eac344d28757c448ffb1af8c7cea8",
+        "git_blob": "3322c2021697c590c27b3f80a00c3f314e1c2d5d",
+        "expected_blob": "3322c2021697c590c27b3f80a00c3f314e1c2d5d"
+      },
+      {
+        "path": "tests/CMakeLists.txt",
+        "bytes": 10546,
+        "sha256": "b237a9045784994d8f359e15768789e95da48ace181e6eea7e549a3929ec8dd7",
+        "git_blob": "e02fd1c64099b536c3b77aa7a2f314b48cd3cd5b",
+        "expected_blob": "e02fd1c64099b536c3b77aa7a2f314b48cd3cd5b"
+      },
+      {
+        "path": "tests/common.py",
+        "bytes": 1070,
+        "sha256": "9682f8997a7a97d007ef6d3e7d4f6607bfc8f07173d1d32a72b1137a22ead59b",
+        "git_blob": "a38b9f8f9398f98470027e30b17f7c2b82f89dcd",
+        "expected_blob": "a38b9f8f9398f98470027e30b17f7c2b82f89dcd"
+      },
+      {
+        "path": "tests/conftest.py",
+        "bytes": 254,
+        "sha256": "3e1aba3b56d52921d3ca3d20a418388b68f483b3a3415acec2f2c3299ab44bcb",
+        "git_blob": "7f11b5acd50b1e82cdd01739f675f1f0edf28c58",
+        "expected_blob": "7f11b5acd50b1e82cdd01739f675f1f0edf28c58"
+      },
+      {
+        "path": "tests/inter_module.cpp",
+        "bytes": 233,
+        "sha256": "84c61cda0fd7cb181f3ffa609192b02ca46074286a00d15847127c4e29110d8b",
+        "git_blob": "2ed9a9b409e676c8ffaa3da257c30dd232cd7169",
+        "expected_blob": "2ed9a9b409e676c8ffaa3da257c30dd232cd7169"
+      },
+      {
+        "path": "tests/inter_module.h",
+        "bytes": 369,
+        "sha256": "057ea0556894b527d6054bdb33920953ecfcac71efb0b5f735547e87b758ba38",
+        "git_blob": "e13eeb7d1a73e06f7387aa4dc3349581280fd9a5",
+        "expected_blob": "e13eeb7d1a73e06f7387aa4dc3349581280fd9a5"
+      },
+      {
+        "path": "tests/object_py.h",
+        "bytes": 781,
+        "sha256": "130a22a97f757c775b451b5f42b145d8f1cb57f382f2a7692713b7e4081d29cb",
+        "git_blob": "4619defba4e7ee36454c52118af6f3f5ef99cc30",
+        "expected_blob": "4619defba4e7ee36454c52118af6f3f5ef99cc30"
+      },
+      {
+        "path": "tests/pattern_file.nb",
+        "bytes": 1232,
+        "sha256": "7b7dc2c8e6e69595c85f57ad714ec1ca9c473c5dc55d40ad2dae2952b07ccc90",
+        "git_blob": "d56c107830fd79dfad5eaf353e25b8abf9e27d41",
+        "expected_blob": "d56c107830fd79dfad5eaf353e25b8abf9e27d41"
+      },
+      {
+        "path": "tests/pattern_file_recursive.nb",
+        "bytes": 220,
+        "sha256": "eff9f918726f5f5ee71d7c3dcc5294c40b613f3905143199f73565e9e4ecfaf7",
+        "git_blob": "898130be83f5dc4fa052095f76d8e7a56a608346",
+        "expected_blob": "898130be83f5dc4fa052095f76d8e7a56a608346"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/__init__.py",
+        "bytes": 118,
+        "sha256": "8340930a71e99cd58db4bf12eb5e6a2d3ff788580f9f9602eda60a2b2276ef14",
+        "git_blob": "0714f31a3c6c2bc417e1174db2c5902ab8676b1e",
+        "expected_blob": "0714f31a3c6c2bc417e1174db2c5902ab8676b1e"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/__init__.pyi.ref",
+        "bytes": 195,
+        "sha256": "fb66040b9b5fcf094c6b11065ef0842f146cf05331b636b0a60fdfc6b21e95e9",
+        "git_blob": "9d922cba92dcded92722fba9a061427f4c82c1b8",
+        "expected_blob": "9d922cba92dcded92722fba9a061427f4c82c1b8"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/alias.py",
+        "bytes": 402,
+        "sha256": "71bfb0ea228e6ec679877f6045baa73298623c3b6404871537f2ed6c9b42a727",
+        "git_blob": "3376e6f92119e8144d94e26eb816b7b543304d7c",
+        "expected_blob": "3376e6f92119e8144d94e26eb816b7b543304d7c"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/alias.pyi.ref",
+        "bytes": 281,
+        "sha256": "e541a73d3d4d8df1bb38a84284053263085794e77f7f91a5941fe3ce0d09a23f",
+        "git_blob": "273bd2a2563478505b14f3e4d31e63016ae61a86",
+        "expected_blob": "273bd2a2563478505b14f3e4d31e63016ae61a86"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/bar.py",
+        "bytes": 8,
+        "sha256": "44973a59b97bb5ca522bb6a78720e3ca50c3cde3cf2aa36e0a471313635fc76b",
+        "git_blob": "86a04a999171f75ee8e68d3bc31981a813a17040",
+        "expected_blob": "86a04a999171f75ee8e68d3bc31981a813a17040"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/bar.pyi.ref",
+        "bytes": 15,
+        "sha256": "21ec2c995ee5943fe020c905e3ac4a88e7862d28c332970dc9141e9eb1e9afe9",
+        "git_blob": "cbf5ae666cc501575d7af96d01b02308fce6a6bd",
+        "expected_blob": "cbf5ae666cc501575d7af96d01b02308fce6a6bd"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/sub/__init__.py",
+        "bytes": 10,
+        "sha256": "15a81e51fe33ee569aa62ee608ecb7f64164c31f3765368f836d69adfe58f651",
+        "git_blob": "8785aba52785f3a8d838cb24909738d56ba96d62",
+        "expected_blob": "8785aba52785f3a8d838cb24909738d56ba96d62"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/sub/__init__.pyi.ref",
+        "bytes": 67,
+        "sha256": "3de9ba233497fdea277ec113b86f613405b81f428ce46f89f816d06f4450acc9",
+        "git_blob": "5e09ac946a4a63e52da68683bd49923d30ca260d",
+        "expected_blob": "5e09ac946a4a63e52da68683bd49923d30ca260d"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/sub/mod.py",
+        "bytes": 383,
+        "sha256": "0ab9ce07d9cf4f5ae1fdbbaea75941014939aaad9d7bf449b7eb1dbac5392498",
+        "git_blob": "17e2173bc2b783dece673cc8bb2ed8c2dfd5861d",
+        "expected_blob": "17e2173bc2b783dece673cc8bb2ed8c2dfd5861d"
+      },
+      {
+        "path": "tests/py_recursive_stub_test/sub/mod.pyi.ref",
+        "bytes": 83,
+        "sha256": "a2cf89b79607cc8ad3189699678797ca6dc2d60139873ab2267da69342f16537",
+        "git_blob": "ce8f04dce11e1bed0336d6ab7a9f37447b7ecf0e",
+        "expected_blob": "ce8f04dce11e1bed0336d6ab7a9f37447b7ecf0e"
+      },
+      {
+        "path": "tests/py_stub_test.py",
+        "bytes": 2720,
+        "sha256": "a8b10d56717ae4c9fa4e12667606e9b98c7d7196322609db8b5ca9a7f5af9b50",
+        "git_blob": "61aec437cf9363229688206ba790ba512246003a",
+        "expected_blob": "61aec437cf9363229688206ba790ba512246003a"
+      },
+      {
+        "path": "tests/py_stub_test.pyi.ref",
+        "bytes": 1249,
+        "sha256": "15b9e2d889b9e2aef0e7a6fd774fdf1a7b402cee0fdbff448cda5d1eb2bfdb77",
+        "git_blob": "3893a59aea2f6f17fc5d04af181509bd748cfac6",
+        "expected_blob": "3893a59aea2f6f17fc5d04af181509bd748cfac6"
+      },
+      {
+        "path": "tests/test_abi.py",
+        "bytes": 4622,
+        "sha256": "a299ebee0dcc25dace4e8d8b941d7c2951f7a91c84f22af1ecf99c844f56a002",
+        "git_blob": "eb9e582a0aeec322f3e1529eb900e08fa3963f32",
+        "expected_blob": "eb9e582a0aeec322f3e1529eb900e08fa3963f32"
+      },
+      {
+        "path": "tests/test_abi_layout.cpp",
+        "bytes": 6605,
+        "sha256": "4cdd2041418dcc98a439a105c099ad0938c0169901e13b295cdd8b7bf48ef8ff",
+        "git_blob": "0aaacaf5cc9eff59f431025408e7203cdd028ca6",
+        "expected_blob": "0aaacaf5cc9eff59f431025408e7203cdd028ca6"
+      },
+      {
+        "path": "tests/test_abi_missing.cpp",
+        "bytes": 241,
+        "sha256": "cccebd96425c119e3e5c45fea833ff94a7569a0208c59682930ceefe83480a62",
+        "git_blob": "56d56b932dd56a8c940e70e1b95b30a25e50efe5",
+        "expected_blob": "56d56b932dd56a8c940e70e1b95b30a25e50efe5"
+      },
+      {
+        "path": "tests/test_abi_multi.h",
+        "bytes": 878,
+        "sha256": "664bf1647022d9a4e2f7360524f8b6fa2f51422c564d95f77a622f4b0463fc4d",
+        "git_blob": "bdeaf1867b778e7093a78464378c380eb69341c7",
+        "expected_blob": "bdeaf1867b778e7093a78464378c380eb69341c7"
+      },
+      {
+        "path": "tests/test_abi_multi_1.cpp",
+        "bytes": 583,
+        "sha256": "453c2344162a3f15151a7dac29b11b82101b58b465a7604822efbcd0e9eea135",
+        "git_blob": "69bf4c2ed4dfcfbb90ece0dde6451571fac76ec8",
+        "expected_blob": "69bf4c2ed4dfcfbb90ece0dde6451571fac76ec8"
+      },
+      {
+        "path": "tests/test_abi_multi_2.cpp",
+        "bytes": 393,
+        "sha256": "7f2eed406169a724e7b32aac6138b1a21a5c5bb82d60a8e03f58ce51dbd235c0",
+        "git_blob": "e6603bf5192a6aeea58f93adc1178ec849b78dd1",
+        "expected_blob": "e6603bf5192a6aeea58f93adc1178ec849b78dd1"
+      },
+      {
+        "path": "tests/test_accessor.cpp",
+        "bytes": 4855,
+        "sha256": "d9152db9f28bac59f9546cfda27709a18fae1aeeb74a7bbc809ee578fd3e2b9e",
+        "git_blob": "3cdfa894df3cc91ed5b91c2ea2ede4a8a5fc7f3a",
+        "expected_blob": "3cdfa894df3cc91ed5b91c2ea2ede4a8a5fc7f3a"
+      },
+      {
+        "path": "tests/test_accessor.py",
+        "bytes": 4053,
+        "sha256": "f6648646c573a0f95152e4675420b6b2b05d7f1c375ac0f0cdb6bad7a27aee85",
+        "git_blob": "ee306c2e98e97180cd2745ff301b2e7921ada19a",
+        "expected_blob": "ee306c2e98e97180cd2745ff301b2e7921ada19a"
+      },
+      {
+        "path": "tests/test_callbacks.cpp",
+        "bytes": 5093,
+        "sha256": "74012538bf3a50e0b183c1ac9d0cf6bbfb9de9a2c7e4ec2d69cb55eae28fab51",
+        "git_blob": "1869fc44e67506509d6b85ba0c645169937eaf33",
+        "expected_blob": "1869fc44e67506509d6b85ba0c645169937eaf33"
+      },
+      {
+        "path": "tests/test_callbacks.py",
+        "bytes": 1353,
+        "sha256": "d1a6de2dd0753e313fff500aba3f22bb109080dd64a700cdfcd9703fa16aa43d",
+        "git_blob": "5f6796c3c53413715af054c30431449ee779a457",
+        "expected_blob": "5f6796c3c53413715af054c30431449ee779a457"
+      },
+      {
+        "path": "tests/test_chrono.cpp",
+        "bytes": 5483,
+        "sha256": "fa645f3c0facdff103cab029c69a20906e3da854809636fdb312612c62bfd3d2",
+        "git_blob": "fa7dfb4acd864771d943ee0dd9149ff185c9c741",
+        "expected_blob": "fa7dfb4acd864771d943ee0dd9149ff185c9c741"
+      },
+      {
+        "path": "tests/test_chrono.py",
+        "bytes": 11864,
+        "sha256": "00ccbfe776cd47dfd87cea09324ffc69a8f2e7e6d9ce2846c36101af6d298536",
+        "git_blob": "ba1c1c755e94f4376a1717d4aa2c1cbc399eddf0",
+        "expected_blob": "ba1c1c755e94f4376a1717d4aa2c1cbc399eddf0"
+      },
+      {
+        "path": "tests/test_classes.cpp",
+        "bytes": 38247,
+        "sha256": "f1046918b898ed9fd68d8960368a8eefb40548756a5f2509d8cd6edcb4fbebe8",
+        "git_blob": "e86ddb066b828c2664a85eb1e61403caba8cb2e9",
+        "expected_blob": "e86ddb066b828c2664a85eb1e61403caba8cb2e9"
+      },
+      {
+        "path": "tests/test_classes.h",
+        "bytes": 425,
+        "sha256": "05cb4fa47ccb18bec77ae17ebfc5d84ad00d6c5578174e17ddc6663001f9c7e9",
+        "git_blob": "c42652d028964f51b882e7990e8a75e96bbdcec3",
+        "expected_blob": "c42652d028964f51b882e7990e8a75e96bbdcec3"
+      },
+      {
+        "path": "tests/test_classes.py",
+        "bytes": 48318,
+        "sha256": "d1a59ad51ad01355a952ae263e712642961cf923c6e8db29c2e10115f1898849",
+        "git_blob": "161f8d40453e6176944ab645b263b1fda51ecab3",
+        "expected_blob": "161f8d40453e6176944ab645b263b1fda51ecab3"
+      },
+      {
+        "path": "tests/test_classes_ext.pyi.ref",
+        "bytes": 11166,
+        "sha256": "3e5087d64d5698614aafb0a04b842156a7910319321e45d9166b4f0ea850acb4",
+        "git_blob": "63849f1599dc79881b0e4fe55876c3e143419f97",
+        "expected_blob": "63849f1599dc79881b0e4fe55876c3e143419f97"
+      },
+      {
+        "path": "tests/test_classes_extra.cpp",
+        "bytes": 370,
+        "sha256": "daa76dd913664cf966869a879356444c633b7c5bc0ca8659f8fe87abd62b9fd0",
+        "git_blob": "ff6add9009ff964e76d06a487a6b1eabf78bda0b",
+        "expected_blob": "ff6add9009ff964e76d06a487a6b1eabf78bda0b"
+      },
+      {
+        "path": "tests/test_eigen.cpp",
+        "bytes": 13504,
+        "sha256": "dce9b36274fcd084d91122e3920eb653a19af027ca334c9e8c2cc22794854a88",
+        "git_blob": "c05a91491c0c9d27f99797e1c41a1efb7672f77c",
+        "expected_blob": "c05a91491c0c9d27f99797e1c41a1efb7672f77c"
+      },
+      {
+        "path": "tests/test_eigen.py",
+        "bytes": 19265,
+        "sha256": "4d692d2374594fce2484266c12241cd9a32bd8bba45bf43cbaf257c3ee38f182",
+        "git_blob": "f729dac0403c863f5991d39c0e57fff0786f9f19",
+        "expected_blob": "f729dac0403c863f5991d39c0e57fff0786f9f19"
+      },
+      {
+        "path": "tests/test_eigen_tensor.cpp",
+        "bytes": 3694,
+        "sha256": "2d59b6ceef753065f359fb0fd858e3ba9ea790342e55ec4ced798cb8a6dcc39e",
+        "git_blob": "2e560ef448e8e7fc0517e811773771027f641e02",
+        "expected_blob": "2e560ef448e8e7fc0517e811773771027f641e02"
+      },
+      {
+        "path": "tests/test_eigen_tensor.py",
+        "bytes": 4466,
+        "sha256": "c7de266ce3c13dbdf7de422a99c5be54046c13b29f59603018c36f5a78aed0dd",
+        "git_blob": "879f65b14fdd2cb811bcc5dbf9346c6ad19e6982",
+        "expected_blob": "879f65b14fdd2cb811bcc5dbf9346c6ad19e6982"
+      },
+      {
+        "path": "tests/test_enum.cpp",
+        "bytes": 5514,
+        "sha256": "0f6ea4cbb243d06f2c97cd53e08ffc64176820e614a2d350e79f4ea271ac9be6",
+        "git_blob": "568e1d2fa5822e83076ef688ce3d1fddfe24366c",
+        "expected_blob": "568e1d2fa5822e83076ef688ce3d1fddfe24366c"
+      },
+      {
+        "path": "tests/test_enum.py",
+        "bytes": 10396,
+        "sha256": "bf6b6f0ec2197a29a42d79c88532cb4981206a02e6e2f9b981ad4309220e5c09",
+        "git_blob": "8270196f5a1c4dbf0cfdad1157e11899102715c4",
+        "expected_blob": "8270196f5a1c4dbf0cfdad1157e11899102715c4"
+      },
+      {
+        "path": "tests/test_enum_ext.pyi.ref",
+        "bytes": 2889,
+        "sha256": "a388e86a12ae660bced8d1f8e6a7e967a4cbd8500ab7ad83005d5748ce9c77e0",
+        "git_blob": "cdbd55708afa37ae652cdc67cb6885de4019c334",
+        "expected_blob": "cdbd55708afa37ae652cdc67cb6885de4019c334"
+      },
+      {
+        "path": "tests/test_eval.cpp",
+        "bytes": 2565,
+        "sha256": "f7d861d845dedb5daad6873060fd1aee518849678844e616c9d108d1018e72d0",
+        "git_blob": "00de34c3dcfef1a09abbb9d71a16c04e1b8c47fe",
+        "expected_blob": "00de34c3dcfef1a09abbb9d71a16c04e1b8c47fe"
+      },
+      {
+        "path": "tests/test_eval.py",
+        "bytes": 1000,
+        "sha256": "f27e6db373f49c615aea159c684221fbafa69259ffa8c734176c3ef5b133d1c2",
+        "git_blob": "a5655d9b8ed85cb626142107e711933fc8c5aa23",
+        "expected_blob": "a5655d9b8ed85cb626142107e711933fc8c5aa23"
+      },
+      {
+        "path": "tests/test_exception.cpp",
+        "bytes": 3096,
+        "sha256": "7e5235ed803c149634e2a179ea67808c275eece76dae44eb16d750cd8e006d3a",
+        "git_blob": "487b1e855f65b1eb52a196f5d4b69febad2efda4",
+        "expected_blob": "487b1e855f65b1eb52a196f5d4b69febad2efda4"
+      },
+      {
+        "path": "tests/test_exception.py",
+        "bytes": 4246,
+        "sha256": "3b25b8f93f1fb9d85231cbffbd7af2c37d408bdc6d823d7eb647b967063ba10e",
+        "git_blob": "50c23d29ffb25758a47e0be78717ca369ab57ff6",
+        "expected_blob": "50c23d29ffb25758a47e0be78717ca369ab57ff6"
+      },
+      {
+        "path": "tests/test_foreign.cpp",
+        "bytes": 1934,
+        "sha256": "48494c64f18973a58a110b9159bc411a2a4296d3f73b716c4017d71d7dd18724",
+        "git_blob": "c15545af97344ee6e449c5b83e87b3a4c0444e88",
+        "expected_blob": "c15545af97344ee6e449c5b83e87b3a4c0444e88"
+      },
+      {
+        "path": "tests/test_foreign.py",
+        "bytes": 340,
+        "sha256": "47ab8c987a96199852e9425baf0d9019851b72970577df1f17943b32779f10f9",
+        "git_blob": "5643255d7edd934ec00b90d44bd5ed2b35d3fac9",
+        "expected_blob": "5643255d7edd934ec00b90d44bd5ed2b35d3fac9"
+      },
+      {
+        "path": "tests/test_functions.cpp",
+        "bytes": 27309,
+        "sha256": "e6c7139e5f523949007688ef30a0df05b2bc666b64152c17c5fa7a3f18f34229",
+        "git_blob": "3e4776e770ee98a01149a6715ebdf8b0054aca6a",
+        "expected_blob": "3e4776e770ee98a01149a6715ebdf8b0054aca6a"
+      },
+      {
+        "path": "tests/test_functions.py",
+        "bytes": 32965,
+        "sha256": "b53960a02927783d181e70d2c34ee20db3123388fa6ad487cda972acabb231be",
+        "git_blob": "2395ad03a57d2335a22247957d266be81784c011",
+        "expected_blob": "2395ad03a57d2335a22247957d266be81784c011"
+      },
+      {
+        "path": "tests/test_functions_ext.pyi.ref",
+        "bytes": 8410,
+        "sha256": "d1324f30da4228ee6f87528c506bb60da0e20d6a6f479af7f4b76bbe10924e32",
+        "git_blob": "abcc438df890f90c1ea67ed457d9d03cb6c30d20",
+        "expected_blob": "abcc438df890f90c1ea67ed457d9d03cb6c30d20"
+      },
+      {
+        "path": "tests/test_holders.cpp",
+        "bytes": 10562,
+        "sha256": "baf85654d720cd1bd2135b9525d3be485554e97fce900bbc8016157d4b429557",
+        "git_blob": "b4b62b899856db6b22c1b0b59fb411d5dff6eed5",
+        "expected_blob": "b4b62b899856db6b22c1b0b59fb411d5dff6eed5"
+      },
+      {
+        "path": "tests/test_holders.py",
+        "bytes": 15142,
+        "sha256": "d75cf5e9139e1ace5a8487e5523934ed7f37ed2bdad7601905ee276c4261e5b5",
+        "git_blob": "e966a16ae751b703262c5d638f081911103bc198",
+        "expected_blob": "e966a16ae751b703262c5d638f081911103bc198"
+      },
+      {
+        "path": "tests/test_inter_module.py",
+        "bytes": 2708,
+        "sha256": "0e6b5a51b406ab30fc54c668328dd8790a19c4c27068a0e625a069ade9bc6856",
+        "git_blob": "8a6f443211597f57741f51f9cd2684ac7a2808cb",
+        "expected_blob": "8a6f443211597f57741f51f9cd2684ac7a2808cb"
+      },
+      {
+        "path": "tests/test_inter_module_1.cpp",
+        "bytes": 170,
+        "sha256": "2bb2ee13a31bea89f2ebd141dc00bbd2a54f036bf903b8bff028a07e82a15202",
+        "git_blob": "edf4dad0e074790702a68b901a3104f462027c9f",
+        "expected_blob": "edf4dad0e074790702a68b901a3104f462027c9f"
+      },
+      {
+        "path": "tests/test_inter_module_2.cpp",
+        "bytes": 255,
+        "sha256": "b5dc7f35aaa120e19b90e7597aeb647c8e09264dbbf68433950a4f8f7960cfb4",
+        "git_blob": "5bea70b8bf75af5a8143ac39d2eb175ecdfd5ea6",
+        "expected_blob": "5bea70b8bf75af5a8143ac39d2eb175ecdfd5ea6"
+      },
+      {
+        "path": "tests/test_intrusive.cpp",
+        "bytes": 1957,
+        "sha256": "de3df5b26ae905de29fbbaa0fb4084234f1077c4e5961c6a4da32a2b51f9c968",
+        "git_blob": "3b065617380d0029b5bbee69d383ef3060dfd9c9",
+        "expected_blob": "3b065617380d0029b5bbee69d383ef3060dfd9c9"
+      },
+      {
+        "path": "tests/test_intrusive.py",
+        "bytes": 1281,
+        "sha256": "8edbae7c6c243d44fc5028adcfec75c25ab7fc7e2e5239480124be191509c4b2",
+        "git_blob": "ef62e25de2442e35c778c6c0de470b918de25f1b",
+        "expected_blob": "ef62e25de2442e35c778c6c0de470b918de25f1b"
+      },
+      {
+        "path": "tests/test_intrusive_impl.cpp",
+        "bytes": 42,
+        "sha256": "0dbbf82df98d766f90ff23c5208cd96575dc1da1f0d1d7e54673776957de908a",
+        "git_blob": "e9eade0696f1efd2424e58dc1f21cafd9faf4470",
+        "expected_blob": "e9eade0696f1efd2424e58dc1f21cafd9faf4470"
+      },
+      {
+        "path": "tests/test_issue.cpp",
+        "bytes": 2051,
+        "sha256": "63b4f532d4fae8402096cefa1a28510c88752b0893b5fca730ae5a62c7cf3c4e",
+        "git_blob": "e51cf0d416f90fd36c182e567d30319559080353",
+        "expected_blob": "e51cf0d416f90fd36c182e567d30319559080353"
+      },
+      {
+        "path": "tests/test_issue.py",
+        "bytes": 1019,
+        "sha256": "99afa31c73729f7e37d541d96e98b087b7e9a270c3c28f0ef4ee7bf0e8ca28ed",
+        "git_blob": "d2d81b40175b5e1bcad27410daa4683d4a2b933c",
+        "expected_blob": "d2d81b40175b5e1bcad27410daa4683d4a2b933c"
+      },
+      {
+        "path": "tests/test_jax.cpp",
+        "bytes": 678,
+        "sha256": "d24e6253b971b255d717a326119e6f854b0dd911ecf5487521e5d8efa6effc13",
+        "git_blob": "9f9f597c3002dcf621ae419f30d265f624a18c87",
+        "expected_blob": "9f9f597c3002dcf621ae419f30d265f624a18c87"
+      },
+      {
+        "path": "tests/test_jax.py",
+        "bytes": 2547,
+        "sha256": "a7927129ac145b322190bf542ba3744eb727e1a8460c1c978517802b940082f4",
+        "git_blob": "6802e6df4949cfb6a42369c340419bffbba79acd",
+        "expected_blob": "6802e6df4949cfb6a42369c340419bffbba79acd"
+      },
+      {
+        "path": "tests/test_jax_ext.pyi.ref",
+        "bytes": 157,
+        "sha256": "17476c6084a7e62eaddfc8c01e7853f973b7273da6eaa7fd942a0b7b958532fb",
+        "git_blob": "1383a0f561c0d09f09796c8763b1fa1e2e05da75",
+        "expected_blob": "1383a0f561c0d09f09796c8763b1fa1e2e05da75"
+      },
+      {
+        "path": "tests/test_make_iterator.cpp",
+        "bytes": 4299,
+        "sha256": "ffc389a834e706e4e55a16a464f74f4eff2e3160ee765222bd39af44763d6f0f",
+        "git_blob": "79d07df72760cb14fa9a565ce2f78391a7558045",
+        "expected_blob": "79d07df72760cb14fa9a565ce2f78391a7558045"
+      },
+      {
+        "path": "tests/test_make_iterator.py",
+        "bytes": 1297,
+        "sha256": "035f9c11fb39c5aed2d275d5524129c3976a37baeb3470c2b96d2cbba9654cba",
+        "git_blob": "2e736698557437e691d2c02301f41a0989fe6922",
+        "expected_blob": "2e736698557437e691d2c02301f41a0989fe6922"
+      },
+      {
+        "path": "tests/test_make_iterator_ext.pyi.ref",
+        "bytes": 812,
+        "sha256": "11a97ce519dfb42f647142f04918c27ba23beec61f35877eaef8581de61e219c",
+        "git_blob": "2f0b752419c92354f98cf1a9ac2db88abc32efe6",
+        "expected_blob": "2f0b752419c92354f98cf1a9ac2db88abc32efe6"
+      },
+      {
+        "path": "tests/test_ndarray.cpp",
+        "bytes": 25961,
+        "sha256": "9a7a8c4054e165e2b3b3cc4fd361c827beae6dede1b9268a21883c2e542e291b",
+        "git_blob": "8ca87a9e5d5bc7883c9be7c80f89a492a6a39d72",
+        "expected_blob": "8ca87a9e5d5bc7883c9be7c80f89a492a6a39d72"
+      },
+      {
+        "path": "tests/test_ndarray.py",
+        "bytes": 37608,
+        "sha256": "59753b7e2444baf0d63cc1c0fd3359d291f9bd83c8e6a3c0d56f79e51047b292",
+        "git_blob": "476ba92632e4a4da356cc2c003f8c7f5730d1498",
+        "expected_blob": "476ba92632e4a4da356cc2c003f8c7f5730d1498"
+      },
+      {
+        "path": "tests/test_ndarray_ext.pyi.ref",
+        "bytes": 9661,
+        "sha256": "69a23406fd8b715c8e8ddc34ba0a82484f76ef26b700283ccf33952f6f6da4d7",
+        "git_blob": "595c80bb561a9e08d6009ae8d1a464c74b7d6cfb",
+        "expected_blob": "595c80bb561a9e08d6009ae8d1a464c74b7d6cfb"
+      },
+      {
+        "path": "tests/test_prefix_module/__init__.py",
+        "bytes": 133,
+        "sha256": "fd23ce540d42408e8057af7b68898d4ae104dda3466b925cbe33df9c4d5cc8de",
+        "git_blob": "c76218963eaff9c7dd0da4a8b7c4d0aeaaffaf5c",
+        "expected_blob": "c76218963eaff9c7dd0da4a8b7c4d0aeaaffaf5c"
+      },
+      {
+        "path": "tests/test_prefix_module/__init__.pyi.ref",
+        "bytes": 174,
+        "sha256": "64f82061a3f5d66567c488df80836a096a373a8878fbeb48375a63e94f9fe866",
+        "git_blob": "1369bb2058507d68510274a84f4cd38c512b30fd",
+        "expected_blob": "1369bb2058507d68510274a84f4cd38c512b30fd"
+      },
+      {
+        "path": "tests/test_prefix_module/prefix.py",
+        "bytes": 86,
+        "sha256": "d4d0911f4ff9883fdd413832051a73aae9fed5d6b292133529dafbca621e08f2",
+        "git_blob": "0c79f9b5be395b26ee4fdfcd9e50a9c0ecf2c7df",
+        "expected_blob": "0c79f9b5be395b26ee4fdfcd9e50a9c0ecf2c7df"
+      },
+      {
+        "path": "tests/test_prefix_module/prefix.pyi.ref",
+        "bytes": 145,
+        "sha256": "04056e2fa9353bde2bc7cc130f978774514b18fec4971d1323c4fa97a6d5eec1",
+        "git_blob": "522d321f769a70b7de881fbd540de068910f7235",
+        "expected_blob": "522d321f769a70b7de881fbd540de068910f7235"
+      },
+      {
+        "path": "tests/test_prefix_module/prefixabc.py",
+        "bytes": 224,
+        "sha256": "dab737dfc3b1d98254f212824d66ff83fa4509a03b800d91d29edbf725b08dd4",
+        "git_blob": "ee49af787c4a214277be196c8b183c84523ce3fa",
+        "expected_blob": "ee49af787c4a214277be196c8b183c84523ce3fa"
+      },
+      {
+        "path": "tests/test_prefix_module/prefixabc.pyi.ref",
+        "bytes": 21,
+        "sha256": "56b84c0b1603a8b7dcc309398a402c5783da8f553753b153c144e14ccf0a0da8",
+        "git_blob": "e9c296d6443fed73e45e7a09eeddc148383579a9",
+        "expected_blob": "e9c296d6443fed73e45e7a09eeddc148383579a9"
+      },
+      {
+        "path": "tests/test_specialization.py",
+        "bytes": 3021,
+        "sha256": "862fce1c042a41e393110bfd2d5a20db2a54deafe1030e34e8a9afe98792d906",
+        "git_blob": "f7385f816d16ef7203b7f22b49cbfc45ab5542f5",
+        "expected_blob": "f7385f816d16ef7203b7f22b49cbfc45ab5542f5"
+      },
+      {
+        "path": "tests/test_stl.cpp",
+        "bytes": 20382,
+        "sha256": "939d189722e17a0033e55a2e22536aebfa8920eb847bee00450eab435bd97f06",
+        "git_blob": "c6af2082e329e988507b36c08937179aed24fd02",
+        "expected_blob": "c6af2082e329e988507b36c08937179aed24fd02"
+      },
+      {
+        "path": "tests/test_stl.py",
+        "bytes": 31645,
+        "sha256": "76f0ef0d09d9fdc915cd2402dd19fe67470b65ebfb87ed216728c3c8c498ea4f",
+        "git_blob": "ed8dc881d8adb7b7115067f1c30b0504d8e2682f",
+        "expected_blob": "ed8dc881d8adb7b7115067f1c30b0504d8e2682f"
+      },
+      {
+        "path": "tests/test_stl_bind_map.cpp",
+        "bytes": 4058,
+        "sha256": "ae30258c9c1fe4834bc54bb967c486417722cacaeca18362b37a075f15e6f28f",
+        "git_blob": "79d81e619214fdfc32ae2a146b24fe0340390f84",
+        "expected_blob": "79d81e619214fdfc32ae2a146b24fe0340390f84"
+      },
+      {
+        "path": "tests/test_stl_bind_map.py",
+        "bytes": 8456,
+        "sha256": "d5af48d867e4f06546d55a0249a342a54e7fbb203a00e0f2da5b6dad9c5f2306",
+        "git_blob": "d03f68bcbef4dc82d3d443be4871ae6704818e69",
+        "expected_blob": "d03f68bcbef4dc82d3d443be4871ae6704818e69"
+      },
+      {
+        "path": "tests/test_stl_bind_vector.cpp",
+        "bytes": 2901,
+        "sha256": "df1f89bdc9cb81499d832179c3cb19bb722cd8122e944978b95a7ccf2ff61cf9",
+        "git_blob": "dbe8ad1a04909965060dc2f21c3d690d40b94477",
+        "expected_blob": "dbe8ad1a04909965060dc2f21c3d690d40b94477"
+      },
+      {
+        "path": "tests/test_stl_bind_vector.py",
+        "bytes": 6736,
+        "sha256": "63174fde82e2eaeafcfc0230536da524deeef78f14c5744fb2df0ae16fd0fca2",
+        "git_blob": "d4b436e0e9c57064bda2a5565bca970e5c5c54b0",
+        "expected_blob": "d4b436e0e9c57064bda2a5565bca970e5c5c54b0"
+      },
+      {
+        "path": "tests/test_stl_ext.pyi.ref",
+        "bytes": 7827,
+        "sha256": "d95a70c2e2b3ce7fcbc58b214204d161aaa5c1646aa759651f2583c111c26701",
+        "git_blob": "7f01a48b0b4f476a5e172b91fa0b98b6078314c7",
+        "expected_blob": "7f01a48b0b4f476a5e172b91fa0b98b6078314c7"
+      },
+      {
+        "path": "tests/test_stubgen.py",
+        "bytes": 5753,
+        "sha256": "0cb19bdc4194331c0584ee783e1d1d44da3d8ade9ef39aa86983ec4d3e0a70ed",
+        "git_blob": "df3640cddbc8838423f0e6201081a05a99d4dae0",
+        "expected_blob": "df3640cddbc8838423f0e6201081a05a99d4dae0"
+      },
+      {
+        "path": "tests/test_stubs.py",
+        "bytes": 4063,
+        "sha256": "1f84faf6fd8bdbe6e3ed2d455382bceb0fbc55c5054c0dd64a57707c7d5fcb98",
+        "git_blob": "4e95e89e329a36c5c3ab0bd3f5c2cc2e9de17f4a",
+        "expected_blob": "4e95e89e329a36c5c3ab0bd3f5c2cc2e9de17f4a"
+      },
+      {
+        "path": "tests/test_tensorflow.cpp",
+        "bytes": 841,
+        "sha256": "b69a3db31ceb247d7a6072ae8de7f3f4ebc3a4dc9ad51805c2d5ba6d3e557c0c",
+        "git_blob": "a6c74e52df4b15019687a0fa36012ad2a071c572",
+        "expected_blob": "a6c74e52df4b15019687a0fa36012ad2a071c572"
+      },
+      {
+        "path": "tests/test_tensorflow.py",
+        "bytes": 2631,
+        "sha256": "34eff9736b911945f747e3a61140c700b2b4bd81c7d549c92fae48cd78a458c2",
+        "git_blob": "9092344b033e8515aa92671e117c86d7d221c883",
+        "expected_blob": "9092344b033e8515aa92671e117c86d7d221c883"
+      },
+      {
+        "path": "tests/test_tensorflow_ext.pyi.ref",
+        "bytes": 179,
+        "sha256": "8f52b9a511c6ac2f1435270a589eee2ee1ac5e351ae3a192a38aebc8669ef7bb",
+        "git_blob": "906370b23fb267a166c1bf19541a14aedae1e8e6",
+        "expected_blob": "906370b23fb267a166c1bf19541a14aedae1e8e6"
+      },
+      {
+        "path": "tests/test_thread.cpp",
+        "bytes": 2823,
+        "sha256": "6a6ae058aab464ecc2b2754df7eaae8199c0c4608668e75ac4933b67ac092e87",
+        "git_blob": "01c99b9bc7a27cdb539147b28f8b1f8bf5830030",
+        "expected_blob": "01c99b9bc7a27cdb539147b28f8b1f8bf5830030"
+      },
+      {
+        "path": "tests/test_thread.py",
+        "bytes": 6317,
+        "sha256": "69b147ee5dc8a7c8b44c689c0c2ba5cd4e4d342dd15f7f9d64f9ac61102d6bb2",
+        "git_blob": "e4347b151adb057b75bff22e42263fc88721bd5f",
+        "expected_blob": "e4347b151adb057b75bff22e42263fc88721bd5f"
+      },
+      {
+        "path": "tests/test_typing.cpp",
+        "bytes": 5472,
+        "sha256": "6d25aca25cec81cd93c45dd8a0fcc8ca1b28bc6870c9a184d537747c24e15a7f",
+        "git_blob": "efdff0aed9fa70f4de47b77653b538d3b06690b1",
+        "expected_blob": "efdff0aed9fa70f4de47b77653b538d3b06690b1"
+      },
+      {
+        "path": "tests/test_typing.py",
+        "bytes": 385,
+        "sha256": "df4da48296ab26bdcb4fa5f03810cee71f1079e1510acdd620ed24b148603c4d",
+        "git_blob": "6a51021bddeb9f3dc2799a3f87a50581e21daa04",
+        "expected_blob": "6a51021bddeb9f3dc2799a3f87a50581e21daa04"
+      },
+      {
+        "path": "tests/test_typing_ext.pyi.ref",
+        "bytes": 2056,
+        "sha256": "e8422ec3af04d77dce6b9ee23149b6a292950f45edf091f764a4950fc462a42c",
+        "git_blob": "76834808b3558d5aade644d1411706b852e93a2c",
+        "expected_blob": "76834808b3558d5aade644d1411706b852e93a2c"
+      }
+    ]
+  },
+  "wheel": {
+    "members": 91,
+    "record_verified": true,
+    "exact_sdist_members": 87,
+    "generated_or_metadata": [
+      "nanobind-3.1.0.dist-info/METADATA",
+      "nanobind-3.1.0.dist-info/RECORD",
+      "nanobind-3.1.0.dist-info/WHEEL",
+      "nanobind/cmake/nanobind-config-version.cmake"
+    ],
+    "entries": [
+      {
+        "path": "nanobind-3.1.0.dist-info/METADATA",
+        "bytes": 1836,
+        "sha256": "7346f7a7710f11762faf6607aaa1aa06d10d029980b5937db5b94640531ee601",
+        "matching_sdist_path": null
+      },
+      {
+        "path": "nanobind-3.1.0.dist-info/RECORD",
+        "bytes": 8405,
+        "sha256": "6a7661afcdf738c5b63be8b671f1c247c653bc995629c1ac291f580b6d4478e7",
+        "matching_sdist_path": null
+      },
+      {
+        "path": "nanobind-3.1.0.dist-info/WHEEL",
+        "bytes": 95,
+        "sha256": "0c905b07e20c5b2edec8fbd2766e4bdadf816eb50bb7078959fd180be6e5925d",
+        "matching_sdist_path": null
+      },
+      {
+        "path": "nanobind-3.1.0.dist-info/licenses/LICENSE",
+        "bytes": 1521,
+        "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+        "matching_sdist_path": "LICENSE"
+      },
+      {
+        "path": "nanobind/__init__.py",
+        "bytes": 713,
+        "sha256": "bc4e2f78d9203e0f1876798b16d5160c76195a9da3784ec46b40c7a8e394f6a3",
+        "matching_sdist_path": "src/__init__.py"
+      },
+      {
+        "path": "nanobind/__main__.py",
+        "bytes": 855,
+        "sha256": "8ceccfb807f285ab6c2efd01ade72e9b5d7d21b73dddd7eedf78772f2fe02e12",
+        "matching_sdist_path": "src/__main__.py"
+      },
+      {
+        "path": "nanobind/cmake/darwin-ld-cpython.sym",
+        "bytes": 24301,
+        "sha256": "bc47e7590f0a4c8f49e523e5fc0ae4d827131f633b4dfe13391150027359fb41",
+        "matching_sdist_path": "cmake/darwin-ld-cpython.sym"
+      },
+      {
+        "path": "nanobind/cmake/darwin-ld-pypy.sym",
+        "bytes": 29863,
+        "sha256": "7420ba460bb22f5133164485d02a60416f7f01a128dbc5cf0b27c15cbfe9eb70",
+        "matching_sdist_path": "cmake/darwin-ld-pypy.sym"
+      },
+      {
+        "path": "nanobind/cmake/darwin-python-path.py",
+        "bytes": 742,
+        "sha256": "abcad53262945dc5e289d2ded36703228286c176ad905b508710c42ddd283ccc",
+        "matching_sdist_path": "cmake/darwin-python-path.py"
+      },
+      {
+        "path": "nanobind/cmake/nanobind-config-version.cmake",
+        "bytes": 2759,
+        "sha256": "268c5b0cb4cd1f30f037564f2de2578363654db98db0cd82f66a56bd0365e619",
+        "matching_sdist_path": null
+      },
+      {
+        "path": "nanobind/cmake/nanobind-config.cmake",
+        "bytes": 33268,
+        "sha256": "a67859c4993772845fc22a6cacaaa0006e737bf00d1ad993332ea8d650719fdb",
+        "matching_sdist_path": "cmake/nanobind-config.cmake"
+      },
+      {
+        "path": "nanobind/ext/robin_map/include/tsl/robin_growth_policy.h",
+        "bytes": 12135,
+        "sha256": "db8e3a693a220f227207a8616c5dd68b7e6e3002025b4a31418d9bdf6df9f6b8",
+        "matching_sdist_path": "ext/robin_map/include/tsl/robin_growth_policy.h"
+      },
+      {
+        "path": "nanobind/ext/robin_map/include/tsl/robin_hash.h",
+        "bytes": 52791,
+        "sha256": "c68eb9cac91221246a2bc6edc63cee7bae382ae5b2d345f0af3216ae28dd397c",
+        "matching_sdist_path": "ext/robin_map/include/tsl/robin_hash.h"
+      },
+      {
+        "path": "nanobind/ext/robin_map/include/tsl/robin_map.h",
+        "bytes": 28770,
+        "sha256": "23bf96fe93dc5aea9b1e002d0df1cb91fa24cccbfa74ce0573f44bba865d20ab",
+        "matching_sdist_path": "ext/robin_map/include/tsl/robin_map.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/eigen/dense.h",
+        "bytes": 19665,
+        "sha256": "c5a212615a9a653157594422b13d506b1709e4cd87e2cce464a816983ab76f6e",
+        "matching_sdist_path": "include/nanobind/eigen/dense.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/eigen/sparse.h",
+        "bytes": 10910,
+        "sha256": "3b5ac807967dcfa4fdeb763a3b8996b0d5b092ee7372125389cb490beda39d8f",
+        "matching_sdist_path": "include/nanobind/eigen/sparse.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/eigen/tensor.h",
+        "bytes": 12186,
+        "sha256": "3e41f352a8e93dd0cd93325535baaf7f522c5d3fba9cd9d5388250dd0b1181d0",
+        "matching_sdist_path": "include/nanobind/eigen/tensor.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/eval.h",
+        "bytes": 2156,
+        "sha256": "5ac06c37fb36482dcff392d7a00c14c5b89fdc65f23b0dfb01f0a400ad008bb7",
+        "matching_sdist_path": "include/nanobind/eval.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/intrusive/counter.h",
+        "bytes": 9356,
+        "sha256": "b56ff84d172c52b00dcc7109eecfe1f1cc0e9b9b2cc32787e3f14b590a6e0d09",
+        "matching_sdist_path": "include/nanobind/intrusive/counter.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/intrusive/counter.inl",
+        "bytes": 5382,
+        "sha256": "ade8c70a6e132896619c6849ea57d614b5ccbd3044c7d4da92a29f25e358a3c1",
+        "matching_sdist_path": "include/nanobind/intrusive/counter.inl"
+      },
+      {
+        "path": "nanobind/include/nanobind/intrusive/ref.h",
+        "bytes": 4862,
+        "sha256": "19135db2cade3648fb3e0a221bd8ff925c38d7c1305c426d711ea5202e98f941",
+        "matching_sdist_path": "include/nanobind/intrusive/ref.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/make_iterator.h",
+        "bytes": 14796,
+        "sha256": "9b522c852b8f77f8f8d648d3be6204761d262e7bbf5e8346b23ceda4e1e96a04",
+        "matching_sdist_path": "include/nanobind/make_iterator.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nanobind.h",
+        "bytes": 2081,
+        "sha256": "b9702aa6d8c47491851fe144a0990625516980c9bffae2ed13cc54fddfcd1df9",
+        "matching_sdist_path": "include/nanobind/nanobind.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_accessor.h",
+        "bytes": 11161,
+        "sha256": "1d80a4210f5ec7b699610977aa7407db0c3e1d392558bd9a4853132ee5a0cfe8",
+        "matching_sdist_path": "include/nanobind/nb_accessor.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_attr.h",
+        "bytes": 12203,
+        "sha256": "c79fbb3ca956f92dcb30abceb7f30d04e5119c9d6ec6767c9cfdd198356283b2",
+        "matching_sdist_path": "include/nanobind/nb_attr.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_backend.h",
+        "bytes": 25062,
+        "sha256": "db58adab983b7aff8bdaf512890b7fe86d3a78959bec61b62f5467f2e82bb34a",
+        "matching_sdist_path": "include/nanobind/nb_backend.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_backend_slots.h",
+        "bytes": 26660,
+        "sha256": "561b79004bebb617f6d2d3bfef80018c0d93ab5b3ed000256aba996dcf5c67eb",
+        "matching_sdist_path": "include/nanobind/nb_backend_slots.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_call.h",
+        "bytes": 5209,
+        "sha256": "4de07995a3fdbac1b6ae7b1294b0c4087bbe840d37e53e57611127a4657027ca",
+        "matching_sdist_path": "include/nanobind/nb_call.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_cast.h",
+        "bytes": 30609,
+        "sha256": "651be894a1b2c59d720e88ae87137e8749e985b05242bc118af254e51e4541e2",
+        "matching_sdist_path": "include/nanobind/nb_cast.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_class.h",
+        "bytes": 32189,
+        "sha256": "5961a386b9cf90f46e4ff0a54f5ec667f56c7fd248f43546d3e987056c8cdfd1",
+        "matching_sdist_path": "include/nanobind/nb_class.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_defs.h",
+        "bytes": 9876,
+        "sha256": "84ce067aff79e300c406a01c8e3c41b3b161b9677aef85b9d642a6d67d9d82c8",
+        "matching_sdist_path": "include/nanobind/nb_defs.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_descr.h",
+        "bytes": 5452,
+        "sha256": "a37d05a23e48cd51ca4eab01615a70665d8d51911417e94fbca938c32cec07bd",
+        "matching_sdist_path": "include/nanobind/nb_descr.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_error.h",
+        "bytes": 6247,
+        "sha256": "863379d33cd1a0b6fa057fb66c9fdca5bbadfce40a7e1e8126074f040bd7bc96",
+        "matching_sdist_path": "include/nanobind/nb_error.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_func.h",
+        "bytes": 21570,
+        "sha256": "cb9832b62456cc098183edce28727ba0a1bbf1d51d73bf8e87a5d5c3a13f057a",
+        "matching_sdist_path": "include/nanobind/nb_func.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_misc.h",
+        "bytes": 5571,
+        "sha256": "e5a7f4be98711eb597bbd6eafda08f49b7398ac44101df6c522b8e3b6f5232e4",
+        "matching_sdist_path": "include/nanobind/nb_misc.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_platform.h",
+        "bytes": 4054,
+        "sha256": "16f9cf7cb28078b758286a697e79013f7cd10c00b9e6260a3bad4aab6653edc5",
+        "matching_sdist_path": "include/nanobind/nb_platform.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_python.h",
+        "bytes": 1352,
+        "sha256": "aa6e684fb65c5b1f831ef73cca43adc12bd573695357ada884fb66fb4b8fcc85",
+        "matching_sdist_path": "include/nanobind/nb_python.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_traits.h",
+        "bytes": 9823,
+        "sha256": "3b9ebb174c7982329747826504fa179dde9bb347daf0391d672f46deae3f7b63",
+        "matching_sdist_path": "include/nanobind/nb_traits.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_tuple.h",
+        "bytes": 2522,
+        "sha256": "b608be7316bbd56d586450af90cd52fd92231bad6d9a8068e79d8761fedd64ae",
+        "matching_sdist_path": "include/nanobind/nb_tuple.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/nb_types.h",
+        "bytes": 60248,
+        "sha256": "96cc8e6b2d0f4fb0896bb8ff9c86aa8b58fd115d7556ea98b85e2f4a0bdca33b",
+        "matching_sdist_path": "include/nanobind/nb_types.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/ndarray.h",
+        "bytes": 24562,
+        "sha256": "66192418c3a70c5370a0c444ff8deee01e88a1cc0d03b7fd3df88d755af7ab1e",
+        "matching_sdist_path": "include/nanobind/ndarray.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/operators.h",
+        "bytes": 7836,
+        "sha256": "eb6fe6788595a894597eb7949645c72897d0509afbdcde396d0a754c22c7d19e",
+        "matching_sdist_path": "include/nanobind/operators.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/array.h",
+        "bytes": 535,
+        "sha256": "fa37554f2f6072a8c7e2405559b9b9d9d19e707afdd2bc24bac257eae707ac82",
+        "matching_sdist_path": "include/nanobind/stl/array.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/bind_map.h",
+        "bytes": 9090,
+        "sha256": "5539fb18ea9742b9d626f3a19c9f59b30ba7cd39ce875c7b470542e8457761b2",
+        "matching_sdist_path": "include/nanobind/stl/bind_map.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/bind_vector.h",
+        "bytes": 10462,
+        "sha256": "55af4976c806a7619ca7f1fe54e24ccd3a32d4e4e812fad56ee0ad4a537bf54d",
+        "matching_sdist_path": "include/nanobind/stl/bind_vector.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/chrono.h",
+        "bytes": 12319,
+        "sha256": "cc33511b3e61695b5e951c5ca4983f19c5eba626d845072ad73cc68b38cf5a7d",
+        "matching_sdist_path": "include/nanobind/stl/chrono.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/complex.h",
+        "bytes": 1882,
+        "sha256": "b9c64ba327130565a2839777f5c234c3bf07a31302eb43865a7d3f92f4b5fb65",
+        "matching_sdist_path": "include/nanobind/stl/complex.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/nb_array.h",
+        "bytes": 1807,
+        "sha256": "d04b1bf633bc1fcc03fc2d3b8f86c6fc60b4079fb0d0c9b4be551d25ea5a9bbe",
+        "matching_sdist_path": "include/nanobind/stl/detail/nb_array.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/nb_dict.h",
+        "bytes": 2731,
+        "sha256": "1238d61d65d25552da53b7289ef2c1bf66c4b531afe5c1a964f69861724fdbd5",
+        "matching_sdist_path": "include/nanobind/stl/detail/nb_dict.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/nb_list.h",
+        "bytes": 2289,
+        "sha256": "951fcfc298ad6e178d8d635e83f3cf974e0ceea155bdd2cbf3d9130152f6476b",
+        "matching_sdist_path": "include/nanobind/stl/detail/nb_list.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/nb_optional.h",
+        "bytes": 1296,
+        "sha256": "0d036075a9fabc6cb3c598f47c5a9bea70dc8e4cae29478eff1920fc90e7bc34",
+        "matching_sdist_path": "include/nanobind/stl/detail/nb_optional.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/nb_set.h",
+        "bytes": 2405,
+        "sha256": "65faff914a01edddf334aedca79575862d902d50603f0192f11188e5e7f3e6af",
+        "matching_sdist_path": "include/nanobind/stl/detail/nb_set.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/detail/traits.h",
+        "bytes": 3219,
+        "sha256": "025fbcaf954c35a3a79e6174b52b8cc059314a76a0e24a55fdf5efd5ee46de63",
+        "matching_sdist_path": "include/nanobind/stl/detail/traits.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/filesystem.h",
+        "bytes": 2729,
+        "sha256": "f7691017325addfea87c3b13246cfbe8727be040819b8bcab67f751687a3fe66",
+        "matching_sdist_path": "include/nanobind/stl/filesystem.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/function.h",
+        "bytes": 2869,
+        "sha256": "53a14ee3390817e93d5d3d3ef542120c7bfe718f92a980832230fdedc5d5db31",
+        "matching_sdist_path": "include/nanobind/stl/function.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/list.h",
+        "bytes": 527,
+        "sha256": "e9902d756f9ea6a49792b5d210e97c7dbbad1f7e84a2c77ca87d8aad74af2149",
+        "matching_sdist_path": "include/nanobind/stl/list.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/map.h",
+        "bytes": 596,
+        "sha256": "d70c71160b7fa315bcccdf803053c7842424698e5c665038eb1d3098a2a83cbc",
+        "matching_sdist_path": "include/nanobind/stl/map.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/optional.h",
+        "bytes": 791,
+        "sha256": "9949423e954c3d19070f1596bc3b22aeba2424be5aca880301ab11b07c8ebaba",
+        "matching_sdist_path": "include/nanobind/stl/optional.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/pair.h",
+        "bytes": 2892,
+        "sha256": "abe4ca3cd576eda66424cbb0893711c1d51ba66854d067312e6cdff7b819e51d",
+        "matching_sdist_path": "include/nanobind/stl/pair.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/set.h",
+        "bytes": 575,
+        "sha256": "fe437a0449222ca13a25d26395000575befd190dbbaed52f315ae4539671fce0",
+        "matching_sdist_path": "include/nanobind/stl/set.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/shared_ptr.h",
+        "bytes": 5007,
+        "sha256": "f0842ce245b3137d7d206d65695717b56135bcc1c77a090bbdfc9d9f05b6b38b",
+        "matching_sdist_path": "include/nanobind/stl/shared_ptr.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/string.h",
+        "bytes": 1093,
+        "sha256": "7879c55a34c803f25a34b44ee0f0ad901682e048c31d4ffa96d40710b1e42805",
+        "matching_sdist_path": "include/nanobind/stl/string.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/string_view.h",
+        "bytes": 1137,
+        "sha256": "d7bf9752299756c52b3285085c2675ba772d668b69f7f4ca539033a04b787325",
+        "matching_sdist_path": "include/nanobind/stl/string_view.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/tuple.h",
+        "bytes": 3519,
+        "sha256": "64a89d46a1a5443a970405c44346fe471f6312a99652e26ec5dbaf38c6e29f47",
+        "matching_sdist_path": "include/nanobind/stl/tuple.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/unique_ptr.h",
+        "bytes": 5926,
+        "sha256": "707a48d71f2acdf6b2527918f7f39077c00d16768068110722363b2c858d02d8",
+        "matching_sdist_path": "include/nanobind/stl/unique_ptr.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/unordered_map.h",
+        "bytes": 646,
+        "sha256": "0ad2c7d1ec97dc5cd83ca155eb2604afd47ec842a85539ca213c3058ba18c592",
+        "matching_sdist_path": "include/nanobind/stl/unordered_map.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/unordered_set.h",
+        "bytes": 652,
+        "sha256": "eb434d0cbc272ebf83d88370312a241d524fc1b989e74885bae8478e81ec3f48",
+        "matching_sdist_path": "include/nanobind/stl/unordered_set.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/variant.h",
+        "bytes": 3987,
+        "sha256": "096c870b4bc7440429df9c0d304aae16343f27a2bbcb5874141586eec5be6c80",
+        "matching_sdist_path": "include/nanobind/stl/variant.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/vector.h",
+        "bytes": 537,
+        "sha256": "db6cea3b1f51eb92c22dce64e14262b7ce0dc16c4142c615b5c41a36b685b363",
+        "matching_sdist_path": "include/nanobind/stl/vector.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/stl/wstring.h",
+        "bytes": 1132,
+        "sha256": "ee70f237be3a235e85e9ebbccaf46e3c04b846a15b42817976f9850bb723e1ed",
+        "matching_sdist_path": "include/nanobind/stl/wstring.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/trampoline.h",
+        "bytes": 4095,
+        "sha256": "6ca9c32fb1ad3ef4a81379ba49f2e5fd62f263ce8233ffbba64c3e76a6e60e54",
+        "matching_sdist_path": "include/nanobind/trampoline.h"
+      },
+      {
+        "path": "nanobind/include/nanobind/typing.h",
+        "bytes": 908,
+        "sha256": "0dbc36fafb0c19af7c1ac1d766bd805c00ef883fbc0a16ff850d25fef7d7a265",
+        "matching_sdist_path": "include/nanobind/typing.h"
+      },
+      {
+        "path": "nanobind/src/buffer.h",
+        "bytes": 4282,
+        "sha256": "2bc23c2709af5f6565997bda8321334e758713ffc082514fea6436f8f26bec98",
+        "matching_sdist_path": "src/buffer.h"
+      },
+      {
+        "path": "nanobind/src/common.cpp",
+        "bytes": 35264,
+        "sha256": "02b2b1b1d0b990ec8da4092bee46f0f5f8555e8ab90106bea804c1ee6b61ec64",
+        "matching_sdist_path": "src/common.cpp"
+      },
+      {
+        "path": "nanobind/src/error.cpp",
+        "bytes": 9154,
+        "sha256": "fcefb2cc08ee554adaa4d71e8eeb5815f913bc8836f9949a3fa3cd74578ca39e",
+        "matching_sdist_path": "src/error.cpp"
+      },
+      {
+        "path": "nanobind/src/hash.h",
+        "bytes": 854,
+        "sha256": "418ef836711e001cac4ee091a404533ae528bc6446ba8d9f990d4b3fb81b66c9",
+        "matching_sdist_path": "src/hash.h"
+      },
+      {
+        "path": "nanobind/src/implicit.cpp",
+        "bytes": 1945,
+        "sha256": "5a824fc446c34187e0fabebcd8041be8c7e7cc92c32c8f17cb9b491b19992a9d",
+        "matching_sdist_path": "src/implicit.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_backend.cpp",
+        "bytes": 4420,
+        "sha256": "b00e9f4e8dc5cafed679715f2a91771cd903f691de13349e3ad5274c7e8aa4bb",
+        "matching_sdist_path": "src/nb_backend.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_combined.cpp",
+        "bytes": 4222,
+        "sha256": "c6f09abcc7b6c255f05ac8faa6e480ac492eb5be324b82ad0b7e0df39b90c984",
+        "matching_sdist_path": "src/nb_combined.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_datetime.cpp",
+        "bytes": 8174,
+        "sha256": "ce5f4074612805431eb558351f72094b2222a49b3360215650d31f7dc7ed5567",
+        "matching_sdist_path": "src/nb_datetime.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_enum.cpp",
+        "bytes": 15111,
+        "sha256": "5c6fd613b003ff2a129dde19f89582f8a6847cc5ed3a3819378eb447c311394b",
+        "matching_sdist_path": "src/nb_enum.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_ft.cpp",
+        "bytes": 1838,
+        "sha256": "6dbedf3b32ad017765a649c4bccebb184fde4f3dc98e9f35cf164fef86df08c0",
+        "matching_sdist_path": "src/nb_ft.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_ft.h",
+        "bytes": 2214,
+        "sha256": "656f558555251af56e90d2d0e2c79aa77bd2e0a5ffe68fdf8bf00d29f26f0764",
+        "matching_sdist_path": "src/nb_ft.h"
+      },
+      {
+        "path": "nanobind/src/nb_func.cpp",
+        "bytes": 69222,
+        "sha256": "24750ec0352e28f366beb3d5c79ce4c37ed38978891a4877797575d4b4db4929",
+        "matching_sdist_path": "src/nb_func.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_internals.cpp",
+        "bytes": 43648,
+        "sha256": "8b6b675e15d6dcb0c0a16f5f4d0fd8852effa7b3e80c56d1449cceaf1295c5b2",
+        "matching_sdist_path": "src/nb_internals.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_internals.h",
+        "bytes": 42875,
+        "sha256": "d08c0679178e24ca472c65eb6a6978b070a7ba388409a9cf73b53883890dc420",
+        "matching_sdist_path": "src/nb_internals.h"
+      },
+      {
+        "path": "nanobind/src/nb_ndarray.cpp",
+        "bytes": 48187,
+        "sha256": "9ddf5b45224c6ca62dea0b3d84bd27bddc386ffd9e660b083534c777e713a87c",
+        "matching_sdist_path": "src/nb_ndarray.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_static_property.cpp",
+        "bytes": 1822,
+        "sha256": "683bec325c1f87c2e45d4a54399e1928bce8021a75bcc35632500165a3df45d9",
+        "matching_sdist_path": "src/nb_static_property.cpp"
+      },
+      {
+        "path": "nanobind/src/nb_type.cpp",
+        "bytes": 94279,
+        "sha256": "8d261f534c2282bea3d9599005d5d579f6fde3219ada78341aa8bdf3b95e05c3",
+        "matching_sdist_path": "src/nb_type.cpp"
+      },
+      {
+        "path": "nanobind/src/trampoline.cpp",
+        "bytes": 18355,
+        "sha256": "a53dfeb78f40d19803a75a2c8f7901bfd9f5f8d07fcd3dcf6a1337844fb2a165",
+        "matching_sdist_path": "src/trampoline.cpp"
+      },
+      {
+        "path": "nanobind/stubgen.py",
+        "bytes": 67625,
+        "sha256": "804638f7db175114850c0f565262d65b76c14085633ff0761e8e1a0d5c8c09d2",
+        "matching_sdist_path": "src/stubgen.py"
+      }
+    ]
+  },
+  "notices": {
+    "nanobind": {
+      "source": "LICENSE",
+      "wheel_member": "nanobind-3.1.0.dist-info/licenses/LICENSE",
+      "bytes": 1521,
+      "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+      "git_blob": "3d3426d400064d53d291c028457f699b3edf9b7c"
+    },
+    "robin_map": {
+      "source": "ext/robin_map/LICENSE",
+      "bytes": 1102,
+      "sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5",
+      "git_blob": "e9c5ae95f36a6b4e4e9937adcc674b155f8011c8",
+      "standalone_notice_in_wheel": false,
+      "header_notice_members": [
+        "nanobind/ext/robin_map/include/tsl/robin_growth_policy.h",
+        "nanobind/ext/robin_map/include/tsl/robin_hash.h",
+        "nanobind/ext/robin_map/include/tsl/robin_map.h"
+      ]
+    }
+  },
+  "soxr_static_dependency_reference": {
+    "log_sha256": "bbeb3992aa81d98ad081ca8bdccc758d9e87030b209f7dce059dfae5d3c1b77e",
+    "original_version_line": 1672,
+    "static_archive_line": 1743,
+    "source_references": [
+      "cmake/nanobind-config.cmake",
+      "src/nb_internals.h",
+      "src/nb_enum.cpp"
+    ],
+    "historical_artifact_sha256_observed": false,
+    "standalone_notices_in_original_soxr_wheel": false
+  },
+  "scope": "Exact published current wheel/sdist and pinned tracked source comparison. No original build input hash or object map, no new build, no legal clearance.",
+  "private_retention": {
+    "filename": "tt-r160-nanobind-source-materials.zip",
+    "bytes": 1487910,
+    "sha256": "1e15de665534bfcfd5b426d064fff7f9bf050a6e3e9f539ed9171981ce645cac",
+    "scope": "Private exact published source archive, source-only wheel, two extracted reference notices, PyPI metadata and comparison JSON; no compiled payload."
+  }
+}
