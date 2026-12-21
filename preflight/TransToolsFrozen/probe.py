@@ -187,7 +187,7 @@ def smoke(root: Path) -> dict:
     require(launch_store(paths, WindowsUserKeyProtector(), confirm=no_consent, run=reopen) is LaunchOutcome.COMPLETED,
             "Protected reopen with a fresh DPAPI instance failed")
     print("Native DPAPI, protected recording, reopen and CSV/XLSX/PDF/PNG checked", flush=True)
-    return {"mode": "frozen-diagnostic" if getattr(sys, "frozen", False) else "source-diagnostic",
+    result = {"mode": "frozen-diagnostic" if getattr(sys, "frozen", False) else "source-diagnostic",
             "resource_git_blobs": RESOURCE_BLOBS, "tcl_version": tcl_version,
             "portaudio_name": PORTAUDIO, "portaudio_path": str(portaudio.resolve()),
             "portaudio_sha256": PORTAUDIO_SHA, "loaded_portaudio_modules": loaded_portaudio,
@@ -196,6 +196,11 @@ def smoke(root: Path) -> dict:
             "numba_threading_backend": numba_threading_backend,
             "synthetic_pitch_hz": float(analysis.pitch_mean_hz), "synthetic_rms": float(analysis.energy_rms),
             "exports": formats, "dpapi_same_user_reopen": True, "installed_app": False}
+    mode = os.environ.get("TT_CRT_PROBE_MODE")
+    if mode:
+        from crt_runtime_probe import run as crt_probe
+        result["crt_probe"] = crt_probe(mode)
+    return result
 
 
 def main() -> None:
