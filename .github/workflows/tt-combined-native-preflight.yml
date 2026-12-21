@@ -1,0 +1,415 @@
+# Ephemeral combined native diagnostic. No production executable, MSIX, installation or distribution.
+name: TransTools combined native preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsCombined/**'
+      - '.github/workflows/tt-combined-native-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-combined-native-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  combined-native-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: libsndfile/libsndfile
+          ref: 9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a
+          path: .work/libsndfile-checkout
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenMathLib/OpenBLAS
+          ref: 5ffbf38b41a1fe494d038efcb09cf22f4d527c22
+          path: .work/openblas-checkout
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: MacPython/openblas-libs
+          ref: 606fd9de93e44edfc20366c9be1a6a2667abdc01
+          path: .work/openblas-recipe
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/TransTools
+          ref: bf741382ab2c4202d33339acede164f1371d7e9f
+          path: .work/tt-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate exact source and reacquire reviewed runtime
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((git -C .work/tt-source rev-parse HEAD) -cne 'bf741382ab2c4202d33339acede164f1371d7e9f' -or
+              (git -C .work/tt-source rev-parse 'HEAD^{tree}') -cne '3d07e532fb1b644efd50df9c8ee9725e61236b06') {
+            throw 'Unexpected freeze source.'
+          }
+          python -c "import pathlib,subprocess; pathlib.Path('.work/tt-lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt']))"
+          if ((Get-FileHash .work/tt-source/requirements.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'feca42f4398ad9a628cafe38e8e7c73c996947d88938e6508c71b46ec67e889f' -or
+              (Get-FileHash .work/tt-lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c') {
+            throw 'Unexpected runtime requirements or lock bytes.'
+          }
+          python preflight/TransToolsFrozen/inspect_freeze.py prepare-resources .work/tt-source
+          python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
+          New-Item -ItemType Directory -Path .work/tt-wheels, .work/tt-tool-wheels, .work/tt-evidence, .work/empty-cwd | Out-Null
+          python -m venv .work/tt-env
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $env:PIP_CONFIG_FILE = 'NUL'
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-wheels --index-url https://pypi.org/simple -r .work/tt-lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-wheels -r .work/tt-lock.txt
+          & $py -m pip --isolated --disable-pip-version-check check
+          git -C .work/tt-source rev-parse HEAD 'HEAD^{tree}' | Set-Content -Encoding utf8 .work/tt-evidence/source.txt
+      - name: Test Store PortAudio selection with synthetic imports
+        run: python -m unittest discover -s preflight/TransToolsFrozen -p 'test_*.py'
+      - name: Prepare both pinned native source candidates
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m unittest discover -s preflight/TransToolsAudio -p 'test_*.py' -v
+          python -m unittest discover -s preflight/TransToolsOpenBLAS -p 'test_*.py' -v
+          $priorPythonPath = $env:PYTHONPATH
+          $env:PYTHONPATH = @('preflight/TransToolsCombined','preflight/TransToolsFrozen','preflight/TransToolsCRT','preflight/TransToolsAudio','preflight/TransToolsOpenBLAS') -join [IO.Path]::PathSeparator
+          try { python -m unittest discover -s preflight/TransToolsCombined -p 'test_*.py' -v }
+          finally { if ($null -eq $priorPythonPath) { Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue } else { $env:PYTHONPATH = $priorPythonPath } }
+          New-Item -ItemType Directory -Path .work/sndfile-build, .work/sndfile-evidence, .work/lp64-work, .work/lp64-evidence, .work/lp64-baseline, .work/lp64-wheels, .work/lp64-tool-wheels, .work/lp64-empty-cwd, .work/combined-evidence | Out-Null
+          & ./preflight/TransToolsAudio/build_candidate.ps1 -Source .work/libsndfile-checkout -Work .work/sndfile-build -Evidence .work/sndfile-evidence
+          python preflight/TransToolsOpenBLAS/prepare.py source .work/openblas-checkout .work/openblas-recipe .work/lp64-work .work/lp64-evidence
+      - name: Reacquire exact LP64 baseline and build tool input
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PIP_CONFIG_FILE = 'NUL'
+          python -m venv .work/lp64-env
+          $py = (Resolve-Path .work/lp64-env/Scripts/python.exe).Path
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/lp64-wheels --index-url https://pypi.org/simple -r preflight/TransToolsOpenBLAS/baseline.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/lp64-tool-wheels --index-url https://pypi.org/simple -r preflight/TransToolsOpenBLAS/tools.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/lp64-tool-wheels -r preflight/TransToolsOpenBLAS/tools.lock.txt
+          & $py preflight/TransToolsOpenBLAS/review.py extract .work/lp64-wheels/scipy_openblas32-0.3.31.22.0-py3-none-win_amd64.whl .work/lp64-baseline/libscipy_openblas.dll
+      - name: Verify and execute pinned historical LP64 toolchain
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $archive = Join-Path (Resolve-Path .work/lp64-work).Path 'rtools40-x86_64.7z'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/r-windows/rtools-installer/releases/download/2022-02-06/rtools40-x86_64.7z' -OutFile $archive
+          python preflight/TransToolsOpenBLAS/prepare.py archive $archive
+          $extract = Join-Path (Resolve-Path .work/lp64-work).Path 'rtools-extracted'
+          New-Item -ItemType Directory -Path $extract | Out-Null
+          $seven = (Get-Command 7z.exe -ErrorAction Stop).Source
+          & $seven x $archive "-o$extract" -y | Out-Null
+          $possible = @((Get-Item $extract)) + @(Get-ChildItem -LiteralPath $extract -Directory)
+          $roots = @($possible | Where-Object { (Test-Path (Join-Path $_.FullName 'usr/bin/bash.exe') -PathType Leaf) -and (Test-Path (Join-Path $_.FullName 'ucrt64/bin/gcc.exe') -PathType Leaf) -and (Test-Path (Join-Path $_.FullName 'var/lib/pacman/local') -PathType Container) })
+          if ($roots.Count -ne 1) { throw 'Unexpected historical archive root.' }
+          $root = $roots[0].FullName
+          python preflight/TransToolsOpenBLAS/prepare.py toolchain $archive $root .work/lp64-evidence
+          "TT_RTOOLS_ROOT=$root" | Add-Content -Encoding utf8 $env:GITHUB_ENV
+      - name: Build LP64 candidate once and gate both native candidates
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:MSYSTEM = 'UCRT64'
+          $env:CHERE_INVOKING = 'yes'
+          $env:TT_OPENBLAS_SOURCE = (Resolve-Path .work/lp64-work/source).Path
+          $env:TT_OPENBLAS_EVIDENCE = (Resolve-Path .work/lp64-evidence).Path
+          python -c "import pathlib,subprocess; pathlib.Path('.work/lp64-work/build.sh').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsOpenBLAS/build.sh']))"
+          $env:TT_OPENBLAS_SCRIPT = (Resolve-Path .work/lp64-work/build.sh).Path
+          $bash = Join-Path $env:TT_RTOOLS_ROOT 'usr/bin/bash.exe'
+          & $bash --noprofile --norc -c 'exec /usr/bin/bash "$(cygpath -u "$TT_OPENBLAS_SCRIPT")"'
+          $py = (Resolve-Path .work/lp64-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsOpenBLAS/review.py review .work/lp64-baseline/libscipy_openblas.dll .work/lp64-work/source/libscipy_openblas.dll preflight/TransToolsOpenBLAS/lp64-required-exports.json .work/lp64-evidence
+          & $py preflight/TransToolsAudio/native_audit.py pe .work/tt-env/Lib/site-packages/_soundfile_data/libsndfile_x64.dll .work/sndfile-build/candidate-libsndfile_x64.dll .work/sndfile-evidence/native-comparison.json
+          $probe = (Resolve-Path preflight/TransToolsOpenBLAS/probe.py).Path
+          $baselineDll = (Resolve-Path .work/lp64-baseline/libscipy_openblas.dll).Path
+          $candidateDll = (Resolve-Path .work/lp64-work/source/libscipy_openblas.dll).Path
+          $ev = (Resolve-Path .work/lp64-evidence).Path
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/lp64-empty-cwd
+          try {
+            & $py $probe run $baselineDll (Join-Path $ev 'baseline-probe.json')
+            & $py $probe run $candidateDll (Join-Path $ev 'candidate-probe.json')
+            & $py $probe compare (Join-Path $ev 'baseline-probe.json') (Join-Path $ev 'candidate-probe.json') (Join-Path $ev 'probe-comparison.json')
+          } finally { Pop-Location }
+      - name: Reacquire separate exact build tool closure
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $env:PIP_CONFIG_FILE = 'NUL'
+          & $py -c "import pathlib,subprocess; pathlib.Path('.work/tt-tools.lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt'])); pathlib.Path('.work/tt-tools.in').write_bytes(b'pyinstaller==6.22.3'+bytes([13,10]))"
+          if ((Get-FileHash .work/tt-tools.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') {
+            throw 'Unexpected build tool lock bytes.'
+          }
+          $env:PYTHONPATH = (Resolve-Path preflight/TransToolsFrozen).Path
+          & $py -c "from pathlib import Path; from inspect_freeze import lock_entries; a=lock_entries(Path('.work/tt-lock.txt')); b=lock_entries(Path('.work/tt-tools.lock.txt')); assert all(a[n]==b[n] for n in a.keys() & b.keys()), 'tool/runtime wheel mismatch'"
+          Remove-Item Env:PYTHONPATH
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-tool-wheels --index-url https://pypi.org/simple -r .work/tt-tools.lock.txt
+          & $py preflight/TransToolsMSIX/record_wheelhouse.py .work/tt-tool-wheels .work/tt-tools.in .work/tt-tool-evidence
+          if ((Get-FileHash .work/tt-tool-evidence/requirements.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') {
+            throw 'Reacquired tool wheels did not reproduce exact lock.'
+          }
+          & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-tool-wheels -r .work/tt-tools.lock.txt
+          & $py -m pip --isolated --disable-pip-version-check check
+          & $py preflight/TransToolsFrozen/inspect_freeze.py environment .work/tt-lock.txt .work/tt-tools.lock.txt .work/tt-evidence/environment.json
+      - name: Run source diagnostic with synthetic data only
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $probe = (Resolve-Path preflight/TransToolsFrozen/probe.py).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'source-probe.json'
+          $env:PYTHONPATH = (Resolve-Path .work/tt-source/src).Path
+          Push-Location .work/empty-cwd
+          try { & $py $probe $report } finally { Pop-Location; Remove-Item Env:PYTHONPATH }
+      - name: Build diagnostic and actual Store entry onedir in ephemeral runner
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          $src = (Resolve-Path .work/tt-source/src).Path
+          $storeRuntime = (Resolve-Path preflight/TransToolsFrozen).Path
+          $combinedRuntime = (Resolve-Path preflight/TransToolsCombined).Path
+          $site = (Resolve-Path .work/tt-env/Lib/site-packages).Path
+          $common = @('--noconfirm', '--clean', '--onedir', '--noupx',
+            '--paths', $src, '--paths', $storeRuntime,
+            '--runtime-hook', 'preflight/TransToolsFrozen/store_portaudio_hook.py',
+            '--add-data', "${src}/data/contacts.json:data", '--add-data', "${src}/locales:locales",
+            '--hidden-import', 'sounddevice', '--hidden-import', 'store_portaudio',
+            '--hidden-import', 'matplotlib.backends.backend_tkagg',
+            '--hidden-import', 'matplotlib.backends.backend_agg',
+            '--collect-all', 'librosa', '--collect-data', 'reportlab',
+            '--add-binary', "${site}/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll:_sounddevice_data/portaudio-binaries",
+            '--add-binary', "${site}/_soundfile_data/libsndfile_x64.dll:_soundfile_data")
+          foreach ($item in @(@{name='TransToolsProbe'; entry='preflight/TransToolsCombined/combined_probe.py'; mode='--console'}, @{name='TransTools'; entry='.work/tt-source/src/store_main.py'; mode='--windowed'})) {
+            $extra = @()
+            if ($item.name -eq 'TransToolsProbe') { $extra = @('--paths', $combinedRuntime, '--hidden-import', 'probe') }
+            & $py -m PyInstaller @common @extra --distpath .work/tt-dist --workpath ".work/tt-build/$($item.name)" --specpath .work/tt-spec $item.mode --name $item.name (Resolve-Path $item.entry).Path
+            $dest = ".work/tt-dist/$($item.name)/images"
+            New-Item -ItemType Directory -Path $dest | Out-Null
+            Copy-Item .work/tt-source/images/TransTools_logo.png $dest
+            & $py preflight/TransToolsFrozen/inspect_freeze.py prune-portaudio ".work/tt-dist/$($item.name)" ".work/tt-evidence/$($item.name)-portaudio.json"
+            & $py preflight/TransToolsFrozen/inspect_freeze.py inventory ".work/tt-dist/$($item.name)" "$($item.name).exe" ".work/tt-evidence/$($item.name)-inventory.json"
+          }
+          $appExe = (Resolve-Path .work/tt-dist/TransTools/TransTools.exe).Path
+          $archiveText = & $py -m PyInstaller.utils.cliutils.archive_viewer -r -b $appExe 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'pyi-archive_viewer failed for the actual TransTools.exe.' }
+          $archiveText | Set-Content -Encoding utf8 .work/tt-evidence/TransTools-archive.txt
+          $archiveEntries = @($archiveText | ForEach-Object { $_.ToString().Trim() })
+          foreach ($requiredEntry in @('store_portaudio', 'store_portaudio_hook')) {
+            if ($archiveEntries -notcontains $requiredEntry) {
+              throw "Actual TransTools.exe archive is missing exact entry $requiredEntry."
+            }
+          }
+          & $py preflight/TransToolsFrozen/compare_inventory.py docs/evidence/tt-r147-frozen-inventory.json .work/tt-evidence/TransTools-inventory.json .work/tt-evidence/TransTools-r147-inventory-diff.json
+      - name: Run frozen probe from unrelated directory with no source on path
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-dist/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'frozen-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'baseline'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+      - name: Inspect complete actual graph and stage isolated CRT-only copies
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          & ./preflight/TransToolsCRT/select_reference.ps1 -Output .work/tt-crt-selection-input.json
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/stage_crt.py . .work/tt-dist .work/tt-crt-staged .work/tt-evidence .work/tt-crt-selection-input.json .work/tt-lock.txt .work/tt-source/src
+      - name: Run CRT-only staged frozen probe and compare all synthetic results
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-crt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'crt-candidate-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'candidate'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/frozen-probe.json .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/crt-probe-comparison.json
+      - name: Stage exact UCRT and API-set exclusions separately
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/stage_ucrt.py . .work/tt-crt-staged .work/tt-ucrt-staged .work/tt-evidence
+      - name: Test UCRT-pruned frozen probe and compare to VC145-only stage
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-ucrt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'ucrt-pruned-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'ucrt-pruned'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/ucrt-pruned-probe.json .work/tt-evidence/ucrt-probe-comparison.json --ucrt-pruned
+      - name: Run exact libsndfile standalone PCM, MAT4 and protected source gates
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:PIP_CONFIG_FILE = 'NUL'
+          foreach ($kind in @('baseline','candidate')) {
+            python -m venv ".work/sndfile-$kind-env"
+            $venvPy = (Resolve-Path ".work/sndfile-$kind-env/Scripts/python.exe").Path
+            & $venvPy -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/tt-wheels -r .work/tt-lock.txt
+            & $venvPy -m pip --isolated --disable-pip-version-check check
+          }
+          $baseDll = (Resolve-Path .work/sndfile-baseline-env/Lib/site-packages/_soundfile_data/libsndfile_x64.dll).Path
+          $candidateDll = (Resolve-Path .work/sndfile-candidate-env/Lib/site-packages/_soundfile_data/libsndfile_x64.dll).Path
+          $freshCandidate = (Resolve-Path .work/sndfile-build/candidate-libsndfile_x64.dll).Path
+          $sndRecord = Get-Content .work/sndfile-evidence/candidate-identity.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash $baseDll -Algorithm SHA256).Hash.ToLowerInvariant() -cne '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559' -or
+              (Get-FileHash $candidateDll -Algorithm SHA256).Hash.ToLowerInvariant() -cne '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559' -or
+              (Get-FileHash $freshCandidate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $sndRecord.sha256) { throw 'Unexpected native DLL identity.' }
+          Copy-Item $freshCandidate $candidateDll -Force
+          if ((Get-FileHash $baseDll -Algorithm SHA256).Hash.ToLowerInvariant() -cne '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559' -or
+              (Get-FileHash $candidateDll -Algorithm SHA256).Hash.ToLowerInvariant() -cne $sndRecord.sha256) { throw 'Baseline/candidate isolation failed.' }
+          $src = (Resolve-Path .work/tt-source).Path
+          $prior = (Resolve-Path preflight/TransToolsFrozen).Path
+          $script = (Resolve-Path preflight/TransToolsAudio/wave_diagnostic.py).Path
+          $reports = (Resolve-Path .work/sndfile-evidence).Path
+          $candidateHash = (Get-Content (Join-Path $reports 'candidate-identity.json') -Raw | ConvertFrom-Json).sha256
+          $mat4 = (Resolve-Path preflight/TransToolsAudio/mat4_probe.py).Path
+          $basePy = (Resolve-Path .work/sndfile-baseline-env/Scripts/python.exe).Path
+          $candidatePy = (Resolve-Path .work/sndfile-candidate-env/Scripts/python.exe).Path
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/empty-cwd
+          try {
+            & $candidatePy $mat4 $candidateHash (Join-Path $reports 'mat4-controls.json')
+            & $basePy $script probe baseline '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559' $src $prior (Join-Path $reports 'baseline-wave.json')
+            & $candidatePy $script probe candidate $candidateHash $src $prior (Join-Path $reports 'candidate-wave.json')
+            & $candidatePy $script protected-probe $candidateHash $src $prior (Join-Path $reports 'protected-source.json')
+            & $candidatePy $script compare (Join-Path $reports 'baseline-wave.json') (Join-Path $reports 'candidate-wave.json') (Join-Path $reports 'protected-source.json') (Join-Path $reports 'wave-comparison.json')
+          } finally { Pop-Location }
+      - name: Stage both candidate DLLs into independent normalized trees
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          New-Item -ItemType Directory -Path .work/combined-evidence -Force | Out-Null
+          foreach ($name in @('app','probe')) {
+            foreach ($kind in @('inventory','graph')) {
+              Copy-Item ".work/tt-evidence/$name-ucrt-after-$kind.json" ".work/combined-evidence/$name-ucrt-after-$kind.json"
+            }
+          }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsCombined/stage_candidates.py .work/tt-ucrt-staged .work/tt-combined-staged .work/sndfile-build/candidate-libsndfile_x64.dll .work/lp64-work/source/libscipy_openblas.dll .work/sndfile-evidence/native-comparison.json .work/lp64-evidence/abi-review.json .work/combined-evidence
+      - name: Compare baseline and combined frozen native runtime
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'ucrt-pruned'
+          $env:TT_COMBINED_NATIVE_MODE = 'baseline'
+          $baseExe = (Resolve-Path .work/tt-ucrt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $baseReport = Join-Path (Resolve-Path .work/combined-evidence).Path 'combined-baseline-probe.json'
+          $baseExpected = (Resolve-Path .work/combined-evidence/combined-expected-baseline.json).Path
+          $candidateExe = (Resolve-Path .work/tt-combined-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $candidateReport = Join-Path (Resolve-Path .work/combined-evidence).Path 'combined-candidate-probe.json'
+          $candidateExpected = (Resolve-Path .work/combined-evidence/combined-expected-candidate.json).Path
+          Push-Location .work/empty-cwd
+          try { & $baseExe $baseReport --expected-report $baseExpected } finally { Pop-Location }
+          $env:TT_COMBINED_NATIVE_MODE = 'candidate'
+          Push-Location .work/empty-cwd
+          try { & $candidateExe $candidateReport --expected-report $candidateExpected } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE, Env:TT_COMBINED_NATIVE_MODE -ErrorAction SilentlyContinue }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsCombined/compare_runtime.py $baseReport $candidateReport .work/combined-evidence/combined-runtime-comparison.json
+      - name: Retain allowlisted text only, not executables, wheels or profiles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-combined-native-diagnostic-text
+          path: |
+            .work/sndfile-evidence/runner-selection.json
+            .work/sndfile-evidence/source-toolchain.json
+            .work/sndfile-evidence/source-patch.json
+            .work/sndfile-evidence/static-config.json
+            .work/sndfile-evidence/shared-config.json
+            .work/sndfile-evidence/upstream-tests.xml
+            .work/sndfile-evidence/link-map-review.json
+            .work/sndfile-evidence/libsndfile-link-map.txt
+            .work/sndfile-evidence/mat4-controls.json
+            .work/sndfile-evidence/candidate-identity.json
+            .work/sndfile-evidence/native-comparison.json
+            .work/sndfile-evidence/baseline-wave.json
+            .work/sndfile-evidence/candidate-wave.json
+            .work/sndfile-evidence/protected-source.json
+            .work/sndfile-evidence/wave-comparison.json
+            .work/lp64-evidence/source-inputs.json
+            .work/lp64-evidence/toolchain-inputs.json
+            .work/lp64-evidence/compiler-and-archives.txt
+            .work/lp64-evidence/effective-make-command.txt
+            .work/lp64-evidence/build-log.txt
+            .work/lp64-evidence/output.map
+            .work/lp64-evidence/abi-review.json
+            .work/lp64-evidence/map-review.json
+            .work/lp64-evidence/baseline-probe.json
+            .work/lp64-evidence/candidate-probe.json
+            .work/lp64-evidence/probe-comparison.json
+            .work/combined-evidence/combined-expected-baseline.json
+            .work/combined-evidence/combined-expected-candidate.json
+            .work/combined-evidence/app-combined-inventory.json
+            .work/combined-evidence/probe-combined-inventory.json
+            .work/combined-evidence/app-combined-graph.json
+            .work/combined-evidence/probe-combined-graph.json
+            .work/combined-evidence/app-combined-stage-result.json
+            .work/combined-evidence/probe-combined-stage-result.json
+            .work/combined-evidence/combined-baseline-probe.json
+            .work/combined-evidence/combined-candidate-probe.json
+            .work/combined-evidence/combined-runtime-comparison.json
+            .work/tt-evidence/source.txt
+            .work/tt-evidence/environment.json
+            .work/tt-evidence/source-probe.json
+            .work/tt-evidence/frozen-probe.json
+            .work/tt-evidence/TransTools-inventory.json
+            .work/tt-evidence/TransTools-archive.txt
+            .work/tt-evidence/TransTools-r147-inventory-diff.json
+            .work/tt-evidence/TransToolsProbe-inventory.json
+            .work/tt-evidence/TransTools-portaudio.json
+            .work/tt-evidence/TransToolsProbe-portaudio.json
+            .work/tt-evidence/crt-source-name-leads.json
+            .work/tt-evidence/crt-selected-reference.json
+            .work/tt-evidence/app-crt-before-graph.json
+            .work/tt-evidence/app-crt-baseline-targets.json
+            .work/tt-evidence/app-crt-after-graph.json
+            .work/tt-evidence/app-crt-after-inventory.json
+            .work/tt-evidence/app-crt-stage-result.json
+            .work/tt-evidence/probe-crt-before-graph.json
+            .work/tt-evidence/probe-crt-baseline-targets.json
+            .work/tt-evidence/probe-crt-after-graph.json
+            .work/tt-evidence/probe-crt-after-inventory.json
+            .work/tt-evidence/probe-crt-stage-result.json
+            .work/tt-evidence/crt-candidate-probe.json
+            .work/tt-evidence/crt-probe-comparison.json
+            .work/tt-evidence/app-ucrt-after-graph.json
+            .work/tt-evidence/app-ucrt-after-inventory.json
+            .work/tt-evidence/app-ucrt-stage-result.json
+            .work/tt-evidence/probe-ucrt-after-graph.json
+            .work/tt-evidence/probe-ucrt-after-inventory.json
+            .work/tt-evidence/probe-ucrt-stage-result.json
+            .work/tt-evidence/ucrt-pruned-probe.json
+            .work/tt-evidence/ucrt-probe-comparison.json
+            .work/tt-tool-evidence/requirements.lock.txt
+            .work/tt-tool-evidence/wheel-inventory.json
+          retention-days: 7
+          if-no-files-found: warn
