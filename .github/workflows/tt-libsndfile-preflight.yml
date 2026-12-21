@@ -53,7 +53,7 @@ jobs:
           }
           python preflight/TransToolsFrozen/inspect_freeze.py prepare-resources .work/tt-source
           New-Item -ItemType Directory -Path .work/sndfile-build, .work/sndfile-evidence, .work/sndfile-wheels, .work/sndfile-empty-cwd | Out-Null
-      - name: Build and test exact libsndfile source without external codecs
+      - name: Build and test pinned libsndfile with reviewed patch and no external codecs
         run: |
           & ./preflight/TransToolsAudio/build_candidate.ps1 -Source .work/libsndfile-checkout -Work .work/sndfile-build -Evidence .work/sndfile-evidence
       - name: Reacquire reviewed runtime and PE inspection wheel
@@ -103,6 +103,21 @@ jobs:
               (Get-FileHash $staged -Algorithm SHA256).Hash.ToLowerInvariant() -cne $record.sha256) {
             throw 'Staging did not preserve original/candidate isolation.'
           }
+      - name: Validate small MAT4 controls on the actual candidate DLL
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $script = (Resolve-Path preflight/TransToolsAudio/mat4_probe.py).Path
+          $reports = (Resolve-Path .work/sndfile-evidence).Path
+          $candidateHash = (Get-Content (Join-Path $reports 'candidate-identity.json') -Raw | ConvertFrom-Json).sha256
+          $candidate = (Resolve-Path .work/sndfile-candidate-env/Scripts/python.exe).Path
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/sndfile-empty-cwd
+          try {
+            & $candidate $script $candidateHash (Join-Path $reports 'mat4-controls.json')
+          } finally {
+            Pop-Location
+          }
       - name: Compare exact WAV routes and run existing protected source smoke
         run: |
           $ErrorActionPreference = 'Stop'
@@ -132,6 +147,7 @@ jobs:
           path: |
             .work/sndfile-evidence/runner-selection.json
             .work/sndfile-evidence/source-toolchain.json
+            .work/sndfile-evidence/source-patch.json
             .work/sndfile-evidence/static-config.json
             .work/sndfile-evidence/shared-config.json
             .work/sndfile-evidence/upstream-tests.xml
@@ -139,6 +155,7 @@ jobs:
             .work/sndfile-evidence/libsndfile-link-map.txt
             .work/sndfile-evidence/candidate-identity.json
             .work/sndfile-evidence/native-comparison.json
+            .work/sndfile-evidence/mat4-controls.json
             .work/sndfile-evidence/baseline-wave.json
             .work/sndfile-evidence/candidate-wave.json
             .work/sndfile-evidence/protected-source.json
