@@ -1,0 +1,933 @@
+{
+  "checkpoint": "r166",
+  "scope": "Static projection using prior exact text evidence only. No new binaries, runtime execution, release selection, installed acceptance or legal clearance.",
+  "basis": {
+    "r159": {
+      "artifact_id": 17438077397,
+      "sha256": "96763bd123c41eefa96ecf3571309cd4e43680621b593030cf61eb506ad190cc",
+      "bytes": 86726,
+      "entries": 15
+    },
+    "r163": {
+      "artifact_id": 17441144432,
+      "sha256": "a565f39971de7211f67bed58936aad7860b7a9b04e033dcf2700f525954361bd",
+      "bytes": 1603255,
+      "entries": 34
+    },
+    "r164": {
+      "artifact_id": 17462971241,
+      "sha256": "451d43766bca072f12bc0bf6047fe6a822bf08b2e91b1eebed111f9ba81e30a3",
+      "bytes": 878380,
+      "entries": 11
+    }
+  },
+  "target_paths": {
+    "libsndfile": {
+      "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+      "baseline": {
+        "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+        "bytes": 2364416,
+        "machine": "x64"
+      },
+      "previous_independent_candidate": {
+        "sha256": "1270be829a6826a90dbbda9c55fe1976551d922168859da1b3294f0b879b5187",
+        "bytes": 483328,
+        "machine": "x64"
+      },
+      "identity_policy": "Prior build hashes are evidence, not assumed byte-reproducible. Rebuild only for the combined run; gate actual source/toolchain, configuration, ABI and map/probes, then bind fresh measured SHA-256 to exact staged and loaded bytes.",
+      "normal_import_pairs_before": 118,
+      "normal_import_pairs_after": 75,
+      "added_pairs": [
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "_fdopen"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "_fdsign"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strlen"
+        ]
+      ],
+      "removed_pairs": [
+        [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "atof"
+        ],
+        [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "atoi"
+        ],
+        [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "strtod"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "_dclass"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "atan"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "ceil"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "cos"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "cosf"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "exp"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "ldexp"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "log"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "log10"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "log10f"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "lround"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "powf"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "sin"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "sqrt"
+        ],
+        [
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "tan"
+        ],
+        [
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "_set_abort_behavior"
+        ],
+        [
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "abort"
+        ],
+        [
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "exit"
+        ],
+        [
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "_lseeki64"
+        ],
+        [
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "_read"
+        ],
+        [
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "_wopen"
+        ],
+        [
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "fflush"
+        ],
+        [
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "fopen"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_memccpy"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_strdup"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_stricmp"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_strnicmp"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "strncmp"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "toupper"
+        ],
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "wcsncmp"
+        ],
+        [
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "qsort"
+        ],
+        [
+          "kernel32.dll",
+          "GetCurrentProcess"
+        ],
+        [
+          "kernel32.dll",
+          "IsDebuggerPresent"
+        ],
+        [
+          "kernel32.dll",
+          "RtlCaptureContext"
+        ],
+        [
+          "kernel32.dll",
+          "RtlLookupFunctionEntry"
+        ],
+        [
+          "kernel32.dll",
+          "RtlVirtualUnwind"
+        ],
+        [
+          "kernel32.dll",
+          "SetUnhandledExceptionFilter"
+        ],
+        [
+          "kernel32.dll",
+          "TerminateProcess"
+        ],
+        [
+          "kernel32.dll",
+          "UnhandledExceptionFilter"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsRelativeW"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsUNCW"
+        ],
+        [
+          "vcruntime140.dll",
+          "memmove"
+        ],
+        [
+          "vcruntime140.dll",
+          "strchr"
+        ]
+      ],
+      "candidate_normal_imports": [
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "strtol"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "remove"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "_fdopen",
+            "_fdsign",
+            "floor",
+            "fmod",
+            "frexp",
+            "pow"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "_cexit",
+            "_configure_narrow_argv",
+            "_errno",
+            "_execute_onexit_table",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initterm",
+            "_initterm_e",
+            "_seh_filter_dll",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vsprintf",
+            "__stdio_common_vsscanf",
+            "_close",
+            "_get_osfhandle",
+            "_open",
+            "fclose",
+            "fread",
+            "fseek",
+            "fwrite"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "isdigit",
+            "isprint",
+            "strcmp",
+            "strlen",
+            "strncat",
+            "strncpy",
+            "strnlen",
+            "tolower"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "_gmtime64",
+            "_time64"
+          ]
+        },
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "CloseHandle",
+            "CreateFileW",
+            "DisableThreadLibraryCalls",
+            "FlushFileBuffers",
+            "FormatMessageA",
+            "GetCurrentProcessId",
+            "GetCurrentThreadId",
+            "GetFileSizeEx",
+            "GetFileType",
+            "GetLastError",
+            "GetStdHandle",
+            "GetSystemTimeAsFileTime",
+            "InitializeSListHead",
+            "IsProcessorFeaturePresent",
+            "LocalFree",
+            "MultiByteToWideChar",
+            "QueryPerformanceCounter",
+            "ReadFile",
+            "SetEndOfFile",
+            "SetFilePointerEx",
+            "WideCharToMultiByte",
+            "WriteFile"
+          ]
+        },
+        {
+          "dll": "vcruntime140.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__std_type_info_destroy_list",
+            "memchr",
+            "memcmp",
+            "memcpy",
+            "memset",
+            "strrchr",
+            "strstr"
+          ]
+        }
+      ],
+      "candidate_delay_imports": [],
+      "named_exports_count": 41,
+      "named_exports": [
+        "sf_close",
+        "sf_command",
+        "sf_current_byterate",
+        "sf_error",
+        "sf_error_number",
+        "sf_error_str",
+        "sf_format_check",
+        "sf_get_chunk_data",
+        "sf_get_chunk_iterator",
+        "sf_get_chunk_size",
+        "sf_get_string",
+        "sf_next_chunk_iterator",
+        "sf_open",
+        "sf_open_fd",
+        "sf_open_virtual",
+        "sf_perror",
+        "sf_read_double",
+        "sf_read_float",
+        "sf_read_int",
+        "sf_read_raw",
+        "sf_read_short",
+        "sf_readf_double",
+        "sf_readf_float",
+        "sf_readf_int",
+        "sf_readf_short",
+        "sf_seek",
+        "sf_set_chunk",
+        "sf_set_string",
+        "sf_strerror",
+        "sf_version_string",
+        "sf_wchar_open",
+        "sf_write_double",
+        "sf_write_float",
+        "sf_write_int",
+        "sf_write_raw",
+        "sf_write_short",
+        "sf_write_sync",
+        "sf_writef_double",
+        "sf_writef_float",
+        "sf_writef_int",
+        "sf_writef_short"
+      ]
+    },
+    "lp64": {
+      "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "baseline": {
+        "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+        "bytes": 20262912,
+        "machine": "x64"
+      },
+      "previous_independent_candidate": {
+        "sha256": "0775b70101571ed32667933101d0e327c66d104c4c05232df6f4e81555f117e1",
+        "bytes": 20262912,
+        "machine": "x64"
+      },
+      "identity_policy": "Prior build hashes are evidence, not assumed byte-reproducible. Rebuild only for the combined run; gate actual source/toolchain, configuration, ABI and map/probes, then bind fresh measured SHA-256 to exact staged and loaded bytes.",
+      "normal_import_pairs_before": 153,
+      "normal_import_pairs_after": 153,
+      "added_pairs": [],
+      "removed_pairs": [],
+      "candidate_normal_imports": [
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "AddVectoredExceptionHandler",
+            "CloseHandle",
+            "CreateEventA",
+            "CreateFileA",
+            "CreateSemaphoreA",
+            "CreateThread",
+            "DeleteCriticalSection",
+            "DuplicateHandle",
+            "EnterCriticalSection",
+            "GetCurrentProcess",
+            "GetCurrentProcessId",
+            "GetCurrentThread",
+            "GetCurrentThreadId",
+            "GetEnvironmentVariableA",
+            "GetFileInformationByHandle",
+            "GetHandleInformation",
+            "GetLastError",
+            "GetProcessAffinityMask",
+            "GetProcessTimes",
+            "GetSystemInfo",
+            "GetSystemTimeAsFileTime",
+            "GetTempPathA",
+            "GetThreadContext",
+            "GetThreadPriority",
+            "GetTickCount64",
+            "GetVersion",
+            "InitializeCriticalSection",
+            "IsDebuggerPresent",
+            "LeaveCriticalSection",
+            "OpenProcess",
+            "OutputDebugStringA",
+            "RaiseException",
+            "ReleaseSemaphore",
+            "RemoveVectoredExceptionHandler",
+            "ResetEvent",
+            "ResumeThread",
+            "RtlCaptureContext",
+            "RtlLookupFunctionEntry",
+            "RtlUnwindEx",
+            "RtlVirtualUnwind",
+            "SetEndOfFile",
+            "SetEvent",
+            "SetLastError",
+            "SetProcessAffinityMask",
+            "SetThreadContext",
+            "SetThreadPriority",
+            "Sleep",
+            "SuspendThread",
+            "TerminateThread",
+            "TlsAlloc",
+            "TlsGetValue",
+            "TlsSetValue",
+            "TryEnterCriticalSection",
+            "VirtualAlloc",
+            "VirtualFree",
+            "VirtualProtect",
+            "VirtualQuery",
+            "WaitForMultipleObjects",
+            "WaitForSingleObject"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-conio-l1-1-0.dll",
+          "symbols": [
+            "__conio_common_vcprintf"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "__setusermatherr",
+            "_hypot",
+            "cosh",
+            "frexp",
+            "log10",
+            "sinh"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "_set_new_mode",
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vfwprintf",
+            "__stdio_common_vsprintf",
+            "_close",
+            "_dup",
+            "_get_osfhandle",
+            "_isatty",
+            "_lseeki64",
+            "_open",
+            "_read",
+            "_setmode",
+            "_sopen",
+            "_write",
+            "fflush",
+            "fputc",
+            "fwrite",
+            "puts"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbols": [
+            "bsearch",
+            "rand"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-private-l1-1-0.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__intrinsic_setjmpex",
+            "longjmp",
+            "memcmp",
+            "memcpy",
+            "memmove",
+            "strchr"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "_strdup",
+            "_strnicmp",
+            "isalnum",
+            "memset",
+            "strcat",
+            "strcmp",
+            "strlen",
+            "strncmp",
+            "strncpy",
+            "tolower",
+            "toupper",
+            "wcslen"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "_ultoa",
+            "atoi",
+            "mbrtowc",
+            "wcrtomb"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "__p__environ",
+            "__p__wenviron",
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "symbols": [
+            "localeconv",
+            "setlocale"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "__p___argc",
+            "__p___argv",
+            "__p___wargv",
+            "_assert",
+            "_beginthreadex",
+            "_configure_narrow_argv",
+            "_configure_wide_argv",
+            "_crt_at_quick_exit",
+            "_crt_atexit",
+            "_endthreadex",
+            "_errno",
+            "_execute_onexit_table",
+            "_fpreset",
+            "_getpid",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initialize_wide_environment",
+            "_initterm",
+            "_register_onexit_function",
+            "abort",
+            "exit",
+            "raise",
+            "signal",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "__daylight",
+            "__timezone",
+            "__tzname",
+            "_tzset"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "_fstat64",
+            "_lock_file",
+            "_stat64",
+            "_unlock_file",
+            "remove"
+          ]
+        }
+      ],
+      "candidate_delay_imports": [],
+      "named_exports_count": 9547,
+      "named_exports": null,
+      "named_export_name_ordinal_forwarder_digest": "5ca06820e67c16efcd3c6d88305e46e613a9c677405b7424af7b661e35005e40"
+    }
+  },
+  "trees": {
+    "app": {
+      "entry": "TransTools.exe",
+      "r163_files": 2507,
+      "r163_pe": 282,
+      "r163_total_bytes": 345525269,
+      "projected_files": 2507,
+      "projected_pe_x64": 282,
+      "projected_bytes_if_rebuilt_sizes_match": 343644181,
+      "delta_bytes_if_rebuilt_sizes_match": -1881088,
+      "original_targets": [
+        {
+          "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+          "bytes": 2364416,
+          "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+          "machine": "x64"
+        },
+        {
+          "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "bytes": 20262912,
+          "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+          "machine": "x64"
+        }
+      ],
+      "unchanged_ilp64": {
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "bytes": 20589568,
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "machine": "x64"
+      },
+      "unchanged_portaudio": {
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "bytes": 307712,
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "machine": "x64"
+      },
+      "normal_import_unique_pairs_before": 4866,
+      "normal_import_unique_pairs_projected": 4863,
+      "new_unique_pairs": [],
+      "removed_unique_pairs": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_memccpy"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsRelativeW"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsUNCW"
+        ]
+      ],
+      "prior_crt_api_provider_pairs": 593,
+      "projected_crt_api_provider_pairs": 592,
+      "no_longer_required_crt_api_pairs": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_memccpy"
+        ]
+      ],
+      "lp64_required_unique_names": 1644,
+      "libsndfile_static_consumer_count": 0,
+      "libsndfile_dynamic_load_required": true
+    },
+    "probe": {
+      "entry": "TransToolsProbe.exe",
+      "r163_files": 2507,
+      "r163_pe": 282,
+      "r163_total_bytes": 345545320,
+      "projected_files": 2507,
+      "projected_pe_x64": 282,
+      "projected_bytes_if_rebuilt_sizes_match": 343664232,
+      "delta_bytes_if_rebuilt_sizes_match": -1881088,
+      "original_targets": [
+        {
+          "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+          "bytes": 2364416,
+          "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+          "machine": "x64"
+        },
+        {
+          "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+          "bytes": 20262912,
+          "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+          "machine": "x64"
+        }
+      ],
+      "unchanged_ilp64": {
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "bytes": 20589568,
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "machine": "x64"
+      },
+      "unchanged_portaudio": {
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "bytes": 307712,
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "machine": "x64"
+      },
+      "normal_import_unique_pairs_before": 4862,
+      "normal_import_unique_pairs_projected": 4859,
+      "new_unique_pairs": [],
+      "removed_unique_pairs": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_memccpy"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsRelativeW"
+        ],
+        [
+          "shlwapi.dll",
+          "PathIsUNCW"
+        ]
+      ],
+      "prior_crt_api_provider_pairs": 593,
+      "projected_crt_api_provider_pairs": 592,
+      "no_longer_required_crt_api_pairs": [
+        [
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "_memccpy"
+        ]
+      ],
+      "lp64_required_unique_names": 1644,
+      "libsndfile_static_consumer_count": 0,
+      "libsndfile_dynamic_load_required": true
+    }
+  },
+  "next_gate": [
+    "Reuse exact r163 source/runtime/tool locks and CRT/UCRT staging, preserve both baseline trees, and rebuild the independently validated source candidates only in the same disposable Windows run because no new candidate DLLs were retained.",
+    "Before replacement: recheck candidate hashes, x64, r159/r164 source and patch identities, configuration, ABI, map, MAT4/PCM and direct numerical probes. No download of executable artifacts or public binary upload.",
+    "On both separately copied normalized trees, replace only the two exact original paths. Require exact measured candidate bytes and hashes, no extra/removed paths and every other file byte-identical to its own normalized baseline; verify full PE graph and current-host provider/symbol resolution.",
+    "In the same disposable run compare fresh normalized baseline and combined candidate in separate processes with exact loaded-path/hash, no competing module or host fallback for both replacements, unchanged ILP64/PortAudio, baseline/candidate synthetic numeric, protected history/export/DPAPI, exact fixture-specific quantizer reference and MAT4 controls. Exercise actual SciPy LAPACK/BLAS consumers rather than only direct ctypes calls. Do not equate windowed archive inspection with GUI acceptance.",
+    "If any material mismatch, stop before MSIX; diagnose only the changed stage. Preserve allowlisted text evidence, not private or executable artifacts. Windows 19041, consumer support, actual microphone, GUI, installation, rights/notice/source/relink and publication remain independent gates."
+  ],
+  "shared_lp64_consumers": {
+    "existing_reference_path": "preflight/TransToolsOpenBLAS/lp64-required-exports.json",
+    "reference_git_blob": "dc9eac1d2397d2c34cb3e4dd5f0718b3116e1e5e",
+    "both_trees_exact_match": true,
+    "consumer_count": 15,
+    "required_names_count": 1644,
+    "required_names_sha256": "3da1cd5ab4cdfa60371c08192a1e80f2ab63ab789993f8ee8e0bcf295c7a1857",
+    "consumer_records": [
+      {
+        "path": "_internal/scipy/integrate/_odepack.cp312-win_amd64.pyd",
+        "sha256": "8cec2d7783e804794aa7eecc6eb80e3380b350af35c92bc419b977ef35d901c1",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 4,
+        "symbols_sha256": "356437d1ebe697c009ddd8115ca42324a0b0f79e253e2d7af727d55d8269c873"
+      },
+      {
+        "path": "_internal/scipy/integrate/_vode.cp312-win_amd64.pyd",
+        "sha256": "3b858a16e3408b25b6d3ef03066aa222e3c50f96e0526966d715a5fb93e17e5d",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 12,
+        "symbols_sha256": "10e9f5a4dd6d13f30017cd30bb56ca5b6fbbc99e1a45c49152fa1b1ea1ff8d7d"
+      },
+      {
+        "path": "_internal/scipy/interpolate/_dierckx.cp312-win_amd64.pyd",
+        "sha256": "608680528ee32e54e13316fdd191c6a94e4bf54c64e389bf2b9f59a0ec3f9c2d",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 1,
+        "symbols_sha256": "9a782eccd663e6bacc80b701380de78a30a260fc339d6641d85b04caad662a03"
+      },
+      {
+        "path": "_internal/scipy/linalg/_batched_linalg.cp312-win_amd64.pyd",
+        "sha256": "4ff2e41e64d34a0f34ca4363d48074451e1e9977bfc366bf0b80d4c2f4a50268",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 132,
+        "symbols_sha256": "0b1016cd08bb3e9a90f4c67e6ff0ac9955121cd0edc3acf7c622044cd3359160"
+      },
+      {
+        "path": "_internal/scipy/linalg/_fblas.cp312-win_amd64.pyd",
+        "sha256": "4832bd6d4e8f9ba7317985fdfa8656e8661e98ce952ba757671e3c2d236d9389",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 1644,
+        "symbols_sha256": "3da1cd5ab4cdfa60371c08192a1e80f2ab63ab789993f8ee8e0bcf295c7a1857"
+      },
+      {
+        "path": "_internal/scipy/linalg/_flapack.cp312-win_amd64.pyd",
+        "sha256": "ea9fc3ba84abfb7bc1be930d94a237ae494df9ede89a919602d661b606f55138",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 1638,
+        "symbols_sha256": "44616b46bcb4604f55853c1be420c8ae5f7ced80a69c23a3e05f5510f9481613"
+      },
+      {
+        "path": "_internal/scipy/linalg/_internal_matfuncs.cp312-win_amd64.pyd",
+        "sha256": "ad0ec88336620b15d80f8588a212cade3700b90c329c90b26bb10c5d4b8579c8",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 42,
+        "symbols_sha256": "56c37c50616a4a4bbf6bca74d36285307fe6b010f40888c4643e65af77bb6e86"
+      },
+      {
+        "path": "_internal/scipy/linalg/cython_blas.cp312-win_amd64.pyd",
+        "sha256": "3b74e06f76feab1041954f5b3efedee516bd1259cc97846338d9570ebd39c0a5",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 150,
+        "symbols_sha256": "9ae9297bd2d6194454ff600216c7740fc041c202884ff15aab94f82dbffb8e26"
+      },
+      {
+        "path": "_internal/scipy/linalg/cython_lapack.cp312-win_amd64.pyd",
+        "sha256": "5f9f5128647dc62ebbf518b8f4993061b01497adf19cf26ffa1021f9db88ca5b",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 1500,
+        "symbols_sha256": "9585e3f96948c36dfe0d1b5709e232b7074af8a25f7eb1a873f52e66d0a6bb5e"
+      },
+      {
+        "path": "_internal/scipy/optimize/_lbfgsb.cp312-win_amd64.pyd",
+        "sha256": "3ab8d1a5a2391952c66a4de2126c3f151c7efdaa2e8f340c465bf79b488a2739",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 7,
+        "symbols_sha256": "fb2eb8da09210eda784e00ed51c415b372a3c4ff889ddfa35c56708d17ac8af5"
+      },
+      {
+        "path": "_internal/scipy/optimize/_slsqplib.cp312-win_amd64.pyd",
+        "sha256": "a108ab846bccb35169dc86b37c14e25a2ec4162b0235ea5282ba28ea057ff011",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 17,
+        "symbols_sha256": "8d6e4e868f48c80c382ef6fbf4354e7931e08027372bc0e4b491ddd2b969316c"
+      },
+      {
+        "path": "_internal/scipy/optimize/_trlib/_trlib.cp312-win_amd64.pyd",
+        "sha256": "5a24ca0f7984cfce5ab7b0de61bd4d4f61593d1da1817d4cd168061cee3bc99c",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 9,
+        "symbols_sha256": "d9a47eab232aacd16b2b80d61327e6ac412d9c986da101a08810ff1d3cf0460b"
+      },
+      {
+        "path": "_internal/scipy/sparse/linalg/_dsolve/_superlu.cp312-win_amd64.pyd",
+        "sha256": "44a265b0bf2b4c6e278799a0de9a34fd7cfffd595cb8733736765402781e18bc",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 40,
+        "symbols_sha256": "2c00329e499a455708ecbcbeaf980f8c5a32ef3377e0fb391dab936a95bdc005"
+      },
+      {
+        "path": "_internal/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cp312-win_amd64.pyd",
+        "sha256": "e984176605364e73cc249bbba86424e52da831e6a148b865c1def3690f3a696f",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 92,
+        "symbols_sha256": "09f276cb1027c9f97dcc937b810314fbd68c834dd97f85f863ba687ef6a11e80"
+      },
+      {
+        "path": "_internal/scipy/sparse/linalg/_propack.cp312-win_amd64.pyd",
+        "sha256": "faf5c9659a05df0d712632f44baa6acc6537c3f4177eed2015839c701a1b70b1",
+        "kind": "normal",
+        "provider": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "symbol_count": 36,
+        "symbols_sha256": "022aace04b2e50b4a64cad073d85b5740e938a472ad84d530ead57696d53540e"
+      }
+    ]
+  }
+}
