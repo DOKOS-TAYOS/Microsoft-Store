@@ -8,7 +8,11 @@ from unittest.mock import patch
 import wave
 
 from native_audit import OFF_FLAGS, OPTIONAL_PACKAGES, compare_pe, verify_config, verify_map
-from wave_diagnostic import BASELINE_SHA, compare, pcm_summary, sha256, verify_loaded
+from pcm_reference import GOLDEN, historical_pcm, nearest_pcm, reviewed_pcm_reference
+from wave_diagnostic import (
+    BASELINE_FORMATS, BASELINE_SHA, LOCKED_VERSIONS, REMOVED_FORMATS,
+    compare, pcm_summary, sha256, verify_loaded,
+)
 
 
 def wav_bytes(pcm: bytes, rate: int = 44100) -> bytes:
@@ -22,24 +26,29 @@ def wav_bytes(pcm: bytes, rate: int = 44100) -> bytes:
 
 
 def reports():
-    fixture = pcm_summary(wav_bytes(b"\x00\x00\xff\x7f"), 44100, 2)
+    reference = reviewed_pcm_reference()
     baseline = {
         "role": "baseline",
-        "dll": {"sha256": BASELINE_SHA, "actual_path_verified": True, "competing_named_modules": 0},
-        "versions": {"soundfile": "0.14.0"},
-        "available_formats": ["WAV", "FLAC", "OGG", "MP3"],
-        "fixtures": {name: {"memory": deepcopy(fixture), "file": deepcopy(fixture)}
-                     for name in ("silence", "pcm_boundary", "tone")},
+        "dll": {"sha256": BASELINE_SHA, "actual_path_verified": True, "competing_named_modules": 0,
+                "relative_path": "_soundfile_data/libsndfile_x64.dll", "libsndfile_version": "1.2.2"},
+        "versions": deepcopy(LOCKED_VERSIONS),
+        "available_formats": sorted(BASELINE_FORMATS),
+        "fixtures": {name: {route: deepcopy(model["baseline"]) for route in ("memory", "file")}
+                     for name, model in reference.items()},
         "tone_pitch_hz": 220.0, "tone_rms": 0.12, "microphone_opened": False, "installed": False,
     }
     candidate = deepcopy(baseline)
     candidate["role"] = "candidate"
     candidate["dll"]["sha256"] = "a" * 64
-    candidate["available_formats"] = ["WAV"]
+    candidate["available_formats"] = sorted(BASELINE_FORMATS - REMOVED_FORMATS)
+    candidate["fixtures"] = {name: {route: deepcopy(model["candidate"]) for route in ("memory", "file")}
+                             for name, model in reference.items()}
     protected = {
         "dll": deepcopy(candidate["dll"]),
         "protected_source_probe": {"dpapi_same_user_reopen": True, "microphone_opened": False,
-                                   "installed_app": False, "exports": ["csv", "xlsx", "pdf", "png"]}
+                                   "installed_app": False, "exports": ["csv", "xlsx", "pdf", "png"],
+                                   "mode": "source-diagnostic", "synthetic_pitch_hz": 220.0,
+                                   "synthetic_rms": 0.12}
     }
     return baseline, candidate, protected
 
@@ -58,17 +67,34 @@ class WaveTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             pcm_summary(data, 22050, 5)
 
-    def test_equivalent_candidate(self):
+    def test_exact_reviewed_reference(self):
+        reference = reviewed_pcm_reference()
+        for name, model in reference.items():
+            self.assertEqual(tuple((model[role]["pcm_sha256"], model[role]["container_sha256"])
+                                   for role in ("baseline", "candidate")), GOLDEN[name])
+        self.assertEqual(reference["silence"]["changed_samples"], 0)
+        self.assertEqual(reference["pcm_boundary"]["changed_samples"], 1)
+        self.assertEqual(reference["tone"]["changed_samples"], 44080)
+        self.assertEqual(reference["tone"]["max_delta_lsb"], 1)
+        self.assertEqual(historical_pcm(-1/65536), -1)
+        self.assertEqual(nearest_pcm(-1/65536), 0)
+
+    def test_reviewed_candidate(self):
         result = compare(*reports())
         self.assertTrue(result["pass"])
+        self.assertTrue(result["reviewed_model_match"])
+        self.assertFalse(result["matched_pcm"])
+        self.assertEqual(result["changed_pcm"], ["pcm_boundary/memory", "pcm_boundary/file",
+                                                 "tone/memory", "tone/file"])
+        self.assertEqual(result["changed_containers"], result["changed_pcm"])
         self.assertEqual(result["removed_formats"], ["FLAC", "MP3", "OGG"])
 
-    def test_container_difference_reported_separately(self):
+    def test_container_difference_beyond_model_fails(self):
         a,b,c = reports()
         b["fixtures"]["tone"]["file"]["container_sha256"] = "b" * 64
         result = compare(a,b,c)
-        self.assertTrue(result["pass"])
-        self.assertEqual(result["changed_containers"], ["tone/file"])
+        self.assertFalse(result["pass"])
+        self.assertIn("candidate/tone/file/container_sha256", result["unexpected_differences"])
 
     def test_pcm_or_numeric_mismatch_fails(self):
         a,b,c = reports()
@@ -76,6 +102,29 @@ class WaveTests(unittest.TestCase):
         self.assertFalse(compare(a,b,c)["pass"])
         a,b,c = reports()
         b["tone_pitch_hz"] = 220.01
+        self.assertFalse(compare(a,b,c)["pass"])
+
+    def test_original_digest_in_candidate_does_not_pass_for_changed_fixture(self):
+        a,b,c = reports()
+        b["fixtures"]["tone"]["file"] = deepcopy(a["fixtures"]["tone"]["file"])
+        self.assertFalse(compare(a,b,c)["pass"])
+
+    def test_both_arms_wrong_metadata_fail(self):
+        a,b,c = reports()
+        a["fixtures"]["silence"]["memory"]["sample_rate"] = 22050
+        b["fixtures"]["silence"]["memory"]["sample_rate"] = 22050
+        result = compare(a,b,c)
+        self.assertFalse(result["pass"])
+        self.assertIn("baseline/silence/memory/sample_rate", result["unexpected_differences"])
+
+    def test_original_wrong_pcm_fails(self):
+        a,b,c = reports()
+        a["fixtures"]["tone"]["memory"]["pcm_sha256"] = "b" * 64
+        self.assertFalse(compare(a,b,c)["pass"])
+
+    def test_protected_analysis_mismatch_fails(self):
+        a,b,c = reports()
+        c["protected_source_probe"]["synthetic_rms"] = .121
         self.assertFalse(compare(a,b,c)["pass"])
 
     def test_wrong_library_or_missing_protected_evidence_fails(self):
@@ -88,9 +137,29 @@ class WaveTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             compare(a,b,c)
 
-    def test_external_codec_capability_fails(self):
+    def test_external_codec_or_unapproved_format_change_fails(self):
         a,b,c = reports()
         b["available_formats"].append("MP3")
+        with self.assertRaises(RuntimeError):
+            compare(a,b,c)
+        a,b,c = reports()
+        b["available_formats"].remove("AIFF")
+        with self.assertRaises(RuntimeError):
+            compare(a,b,c)
+        a,b,c = reports()
+        b["available_formats"].append("UNKNOWN")
+        with self.assertRaises(RuntimeError):
+            compare(a,b,c)
+
+    def test_changed_runtime_versions_fail_even_if_both_arms_match(self):
+        a,b,c = reports()
+        a["versions"]["numpy"] = b["versions"]["numpy"] = "2.3.5"
+        with self.assertRaises(RuntimeError):
+            compare(a,b,c)
+
+    def test_missing_route_fails(self):
+        a,b,c = reports()
+        b["fixtures"]["tone"].pop("memory")
         with self.assertRaises(RuntimeError):
             compare(a,b,c)
 

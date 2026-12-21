@@ -21,9 +21,17 @@ import tempfile
 from unittest.mock import patch
 import wave
 
+from pcm_reference import reviewed_pcm_reference
+
 BASELINE_SHA = "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559"
 DLL_NAME = "libsndfile_x64.dll"
 REMOVED_FORMATS = frozenset({"FLAC", "OGG", "MP3"})
+LOCKED_VERSIONS = {"soundfile": "0.14.0", "numpy": "2.5.5", "librosa": "1.0.1"}
+BASELINE_FORMATS = frozenset({
+    "AIFF", "AU", "AVR", "CAF", "FLAC", "HTK", "IRCAM", "MAT4", "MAT5",
+    "MP3", "MPC2K", "NIST", "OGG", "PAF", "PVF", "RAW", "RF64", "SD2",
+    "SDS", "SVX", "VOC", "W64", "WAV", "WAVEX", "WVE", "XI",
+})
 
 
 def require(condition: bool, message: str) -> None:
@@ -166,7 +174,7 @@ def probe(source: Path, frozen_preflight: Path, role: str, expected_sha: str) ->
         from frontend.ui_dialogs import recording_dialog
 
         require(Path(sf.__file__).resolve().parent == site, "Unexpected SoundFile wrapper origin")
-        expected_versions = {"soundfile": "0.14.0", "numpy": "2.5.5", "librosa": "1.0.1"}
+        expected_versions = LOCKED_VERSIONS
         require({name: version(name) for name in expected_versions} == expected_versions,
                 "Unexpected locked runtime version")
         dll = verify_loaded(sf, expected, expected_sha)
@@ -240,45 +248,67 @@ def compare(baseline: dict, candidate: dict, protected: dict) -> dict:
     require(baseline["dll"]["sha256"] == BASELINE_SHA
             and candidate["dll"]["sha256"] != BASELINE_SHA, "Wrong original or candidate identity")
     for report in (baseline, candidate):
-        require(report["dll"]["actual_path_verified"] is True
-                and report["dll"]["competing_named_modules"] == 0, "Unverified module origin")
+        dll = report["dll"]
+        require(dll["actual_path_verified"] is True and dll["competing_named_modules"] == 0
+                and dll["relative_path"] == f"_soundfile_data/{DLL_NAME}"
+                and dll["libsndfile_version"] == "1.2.2"
+                and len(dll["sha256"]) == 64 and all(c in "0123456789abcdef" for c in dll["sha256"]),
+                "Unverified module origin or identity")
         require(report["microphone_opened"] is False and report["installed"] is False,
                 "Unexpected device or installed scope")
-    require(baseline["versions"] == candidate["versions"], "Python runtime changed")
+    require(baseline["versions"] == candidate["versions"] == LOCKED_VERSIONS, "Python runtime changed")
     require(protected["dll"] == candidate["dll"], "Protected process did not use candidate DLL")
     smoke = protected["protected_source_probe"]
-    require(smoke.get("dpapi_same_user_reopen") is True and smoke.get("microphone_opened") is False
+    require(smoke.get("mode") == "source-diagnostic"
+            and smoke.get("dpapi_same_user_reopen") is True and smoke.get("microphone_opened") is False
             and smoke.get("installed_app") is False and set(smoke.get("exports", [])) == {"csv", "xlsx", "pdf", "png"},
             "Missing protected workflow evidence")
-    require(not (REMOVED_FORMATS & set(candidate["available_formats"])), "Candidate formats not reduced")
-    require(set(baseline["fixtures"]) == set(candidate["fixtures"]) == {"silence", "pcm_boundary", "tone"},
-            "Missing expected fixture")
+    baseline_formats = set(baseline["available_formats"])
+    candidate_formats = set(candidate["available_formats"])
+    require(baseline_formats == BASELINE_FORMATS
+            and candidate_formats == BASELINE_FORMATS - REMOVED_FORMATS,
+            "Formats differ beyond the reviewed external codec reduction")
+    reference = reviewed_pcm_reference()
+    require(set(baseline["fixtures"]) == set(candidate["fixtures"]) == set(reference),
+            "Missing or unexpected fixture")
     fields = ("channels", "sample_width", "sample_rate", "frames", "pcm_bytes", "pcm_sha256")
-    changed_pcm, changed_container = [], []
-    for label in sorted(baseline["fixtures"]):
+    changed_pcm, changed_container, unexpected = [], [], []
+    for label, model in sorted(reference.items()):
+        for report in (baseline, candidate):
+            require(set(report["fixtures"][label]) == {"memory", "file"}, "Unexpected fixture routes")
         for route in ("memory", "file"):
             before, after = baseline["fixtures"][label][route], candidate["fixtures"][label][route]
-            if any(before[field] != after[field] for field in fields):
+            if any(before.get(field) != after.get(field) for field in fields):
                 changed_pcm.append(f"{label}/{route}")
-            if (before["container_sha256"], before["container_bytes"]) != (
-                    after["container_sha256"], after["container_bytes"]):
+            if (before.get("container_sha256"), before.get("container_bytes")) != (
+                    after.get("container_sha256"), after.get("container_bytes")):
                 changed_container.append(f"{label}/{route}")
+            for role, observed in (("baseline", before), ("candidate", after)):
+                expected = model[role]
+                for field in sorted(set(observed) | set(expected)):
+                    if field not in observed or field not in expected or observed[field] != expected[field]:
+                        unexpected.append(f"{role}/{label}/{route}/{field}")
+
     require(all(math.isfinite(report[key]) for report in (baseline, candidate)
                 for key in ("tone_pitch_hz", "tone_rms")), "Nonfinite analysis result")
     require(all(abs(report["tone_pitch_hz"] - 220) <= 8 and report["tone_rms"] > 0
                 for report in (baseline, candidate)), "Analysis outside prior bounds")
-    # Same exact scientific runtime, same input and host: report rather than
-    # silently accept any numerical change.
     analysis_match = (baseline["tone_pitch_hz"], baseline["tone_rms"]) == (
-        candidate["tone_pitch_hz"], candidate["tone_rms"])
+        candidate["tone_pitch_hz"], candidate["tone_rms"]) == (
+        smoke.get("synthetic_pitch_hz"), smoke.get("synthetic_rms"))
+    # Not a blanket one-LSB tolerance: every PCM and complete WAV digest must
+    # agree with its specific, independently r157-anchored quantizer model.
     return {
         "matched_pcm": not changed_pcm, "changed_pcm": changed_pcm,
         "changed_containers": changed_container,
-        "removed_formats": sorted(set(baseline["available_formats"]) - set(candidate["available_formats"])),
-        "added_formats": sorted(set(candidate["available_formats"]) - set(baseline["available_formats"])),
+        "reviewed_model_match": not unexpected,
+        "unexpected_differences": unexpected,
+        "reviewed_pcm_reference": reference,
+        "removed_formats": sorted(baseline_formats - candidate_formats),
+        "added_formats": sorted(candidate_formats - baseline_formats),
         "analysis_exact_match": analysis_match,
-        "pass": not changed_pcm and analysis_match,
-        "note": "Container-only differences are reported separately for review, not production approval.",
+        "pass": not unexpected and analysis_match,
+        "note": "Only the owner-reviewed r157 quantizer change is accepted for these exact synthetic fixtures; no general tolerance or production approval.",
     }
 
 
