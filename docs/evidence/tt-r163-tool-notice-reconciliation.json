@@ -1,0 +1,269 @@
+{
+  "scope": "Passive exact-wheel notice coverage of tool-derived components at r163; source wheels not installed or executed. Not proof of full legal notices or code origin for individual archived modules.",
+  "r163_artifact_id": 17441144432,
+  "r163_zip_sha256": "a565f39971de7211f67bed58936aad7860b7a9b04e033dcf2700f525954361bd",
+  "actual_app_archive_sha256": "9ab689f538081f9d359df4137e0b4443e911d7d00ff06a7ac0d9384e5f08bda3",
+  "tool_wheels": [
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "wheel": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "bytes": 1454907,
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "license_file_fields": [
+        "COPYING.txt"
+      ],
+      "notice_members": [
+        {
+          "member": "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt",
+          "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+          "bytes": 32604,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ],
+      "carchive_module_basename_matches": {
+        "pyimod01_archive": [
+          "PyInstaller/loader/pyimod01_archive.py"
+        ],
+        "pyimod02_importers": [
+          "PyInstaller/loader/pyimod02_importers.py"
+        ],
+        "pyimod03_ctypes": [
+          "PyInstaller/loader/pyimod03_ctypes.py"
+        ],
+        "pyimod04_pywin32": [
+          "PyInstaller/loader/pyimod04_pywin32.py"
+        ],
+        "pyi_rth_inspect": [
+          "PyInstaller/hooks/rthooks/pyi_rth_inspect.py"
+        ],
+        "pyi_rth_pkgutil": [
+          "PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py"
+        ],
+        "pyi_rth_multiprocessing": [
+          "PyInstaller/hooks/rthooks/pyi_rth_multiprocessing.py"
+        ],
+        "pyi_rth_mplconfig": [
+          "PyInstaller/hooks/rthooks/pyi_rth_mplconfig.py"
+        ],
+        "pyi_rth_setuptools": [
+          "PyInstaller/hooks/rthooks/pyi_rth_setuptools.py"
+        ],
+        "pyi_rth__tkinter": [
+          "PyInstaller/hooks/rthooks/pyi_rth__tkinter.py"
+        ]
+      },
+      "wheel_native_members": [
+        "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "wheel": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "bytes": 469359,
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_members": [
+        {
+          "member": "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE",
+          "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+          "bytes": 27666,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ],
+      "carchive_module_basename_matches": {
+        "pyi_rth_cryptography_openssl": [
+          "_pyinstaller_hooks_contrib/rthooks/pyi_rth_cryptography_openssl.py"
+        ]
+      },
+      "wheel_native_members": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "wheel": "setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_members": [
+        {
+          "member": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+          "bytes": 10278,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+          "bytes": 1076,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "bytes": 1076,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+          "bytes": 1053,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "bytes": 197,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "bytes": 1344,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "bytes": 1089,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "bytes": 1072,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "bytes": 1107,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "bytes": 1076,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/config/NOTICE",
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+          "bytes": 493,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/config/_validate_pyproject/NOTICE",
+          "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+          "bytes": 18737,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools-84.2.1.dist-info/licenses/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+          "bytes": 7634,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023,
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ],
+      "carchive_module_basename_matches": {},
+      "wheel_native_members": [
+        "setuptools/cli-32.exe",
+        "setuptools/cli-64.exe",
+        "setuptools/cli-arm64.exe",
+        "setuptools/cli.exe",
+        "setuptools/gui-32.exe",
+        "setuptools/gui-64.exe",
+        "setuptools/gui-arm64.exe",
+        "setuptools/gui.exe"
+      ]
+    }
+  ],
+  "summary": {
+    "wheels_verified": 3,
+    "selected_notice_members": 19,
+    "counts": {
+      "not-found": 19
+    },
+    "setuptools_pyz_entries": 132,
+    "distutils_hack_present": true,
+    "setuptools_vendor_prefixes_observed": [
+      "backports",
+      "jaraco",
+      "more_itertools",
+      "packaging",
+      "tomli",
+      "wheel"
+    ],
+    "pyinstaller_runtime_utils_entries": 3,
+    "carchive_runtime_modules": [
+      "pyimod01_archive",
+      "pyimod02_importers",
+      "pyimod03_ctypes",
+      "pyimod04_pywin32",
+      "pyi_rth_inspect",
+      "pyi_rth_pkgutil",
+      "pyi_rth_multiprocessing",
+      "pyi_rth_mplconfig",
+      "pyi_rth_setuptools",
+      "pyi_rth_cryptography_openssl",
+      "pyi_rth__tkinter"
+    ]
+  },
+  "limitations": [
+    "Conservative candidate notice selection by basename or licenses directory, excludes Python modules. Wheel membership and archive names do not prove compiled code equivalence, complete attribution, or applicability of each vendor notice.",
+    "A match elsewhere may concern different component attribution; no separate-file match does not exclude equivalent bundled or embedded text.",
+    "PyInstaller bootloader is modified by freeze/append process, so archived executable cannot be claimed byte-identical to member runw.exe. Hooks from the selected wheels have name correlation only.",
+    "Only the three exact selected tool wheels were examined. Other build-only materials and actual interpreter/native origins remain separate."
+  ]
+}
