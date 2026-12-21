@@ -109,13 +109,13 @@ def verify_config(cache: str, config: str, project: str, shared: bool) -> dict:
         "BUILD_TESTING": "OFF" if shared else "ON",
         "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
         "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
-        "CMAKE_GENERATOR": "Visual Studio 17 2022",
+        "CMAKE_GENERATOR": "Visual Studio 18 2026",
         "CMAKE_GENERATOR_PLATFORM": "x64,version=10.0.26100.0",
     })
     for name, expected_value in expected.items():
         require(values.get(name) == expected_value, f"Unexpected configuration: {name}")
     require(not values.get("CMAKE_TOOLCHAIN_FILE"), "External toolchain unexpectedly active")
-    require(re.fullmatch(r"v143,host=x64,version=14\.44\.\d+", values.get("CMAKE_GENERATOR_TOOLSET", "")) is not None,
+    require(re.fullmatch(r"v145,host=x64,version=14\.52\.\d+", values.get("CMAKE_GENERATOR_TOOLSET", "")) is not None,
             "Unexpected generator toolset")
     for macro in ("HAVE_EXTERNAL_XIPH_LIBS", "HAVE_MPEG"):
         require(re.search(rf"^\s*#define\s+{macro}\s+0\s*$", config, re.MULTILINE) is not None,

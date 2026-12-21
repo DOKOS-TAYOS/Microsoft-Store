@@ -144,9 +144,9 @@ class NativeTests(unittest.TestCase):
         vals.update({"BUILD_SHARED_LIBS":"ON" if shared else "OFF",
                      "BUILD_TESTING":"OFF" if shared else "ON",
                      "CMAKE_MSVC_RUNTIME_LIBRARY":"MultiThreadedDLL","CMAKE_POLICY_DEFAULT_CMP0091":"NEW",
-                     "CMAKE_GENERATOR":"Visual Studio 17 2022",
+                     "CMAKE_GENERATOR":"Visual Studio 18 2026",
                      "CMAKE_GENERATOR_PLATFORM":"x64,version=10.0.26100.0",
-                     "CMAKE_GENERATOR_TOOLSET":"v143,host=x64,version=14.44.35207"})
+                     "CMAKE_GENERATOR_TOOLSET":"v145,host=x64,version=14.52.37029"})
         cache = "\n".join(f"{key}:STRING={value}" for key,value in vals.items())
         config = "#define HAVE_EXTERNAL_XIPH_LIBS 0\n#define HAVE_MPEG 0\n"
         project = """<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">

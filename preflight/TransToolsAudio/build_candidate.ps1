@@ -26,19 +26,26 @@ if (@(git -C $Source ls-tree -r HEAD | Where-Object { $_ -match '^160000 ' }).Co
     throw 'Source closure contains unreviewed Gitlinks.'
 }
 $cmakeVersion = @(& $cmake --version)[0]
-if ($cmakeVersion -cne 'cmake version 3.31.6') {
-    throw "Candidate recipe expects hosted CMake 3.31.6, got $cmakeVersion."
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+$instances = @((& $vswhere -version '[18.0,19.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json | Out-String | ConvertFrom-Json))
+# Retain a diagnostic even if the hosted image changes before compilation.
+[ordered]@{
+    runner_image = $env:ImageVersion
+    windows_version = [Environment]::OSVersion.Version.ToString()
+    cmake = $cmakeVersion
+    visual_studio_versions = @($instances | ForEach-Object { $_.installationVersion })
+} | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $Evidence 'runner-selection.json')
+if ($cmakeVersion -cne 'cmake version 4.5.0') {
+    throw "Candidate recipe expects hosted CMake 4.5.0, got $cmakeVersion."
 }
 & $python -c "import sys,struct,platform; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8 and platform.machine().lower() in ('amd64','x86_64')"
-$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
-$instances = @((& $vswhere -version '[17.0,18.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json | Out-String | ConvertFrom-Json))
-if ($instances.Count -ne 1 -or $instances[0].installationVersion -notmatch '^17\.14\.') {
-    throw 'Expected one VS 2022 17.14 instance.'
+if ($instances.Count -ne 1 -or $instances[0].installationVersion -notmatch '^18\.13\.') {
+    throw 'Expected one VS 2026 18.13 instance.'
 }
 $vs = $instances[0]
 $vsPath = $vs.installationPath
 $toolVersion = (Get-Content (Join-Path $vsPath 'VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt') -Raw).Trim()
-if ($toolVersion -notmatch '^14\.44\.\d+$') { throw "Unexpected MSVC toolset: $toolVersion" }
+if ($toolVersion -notmatch '^14\.52\.\d+$') { throw "Unexpected MSVC toolset: $toolVersion" }
 $toolRoot = Join-Path $vsPath "VC/Tools/MSVC/$toolVersion/bin/Hostx64/x64"
 $cl = Join-Path $toolRoot 'cl.exe'
 $link = Join-Path $toolRoot 'link.exe'
@@ -73,7 +80,7 @@ $sourceRecord = [ordered]@{
     toolset = $toolVersion
     sdk = $sdk
     sdk_windows_h_sha256 = (Get-FileHash $sdkInclude -Algorithm SHA256).Hash.ToLowerInvariant()
-    generator = 'Visual Studio 17 2022'
+    generator = 'Visual Studio 18 2026'
     cmake = $cmakeVersion
     tools = @($toolRows)
     scope = 'hosted diagnostic; toolchain patch captured before build; no artifact redistribution'
@@ -86,7 +93,7 @@ foreach ($name in @('CMAKE_TOOLCHAIN_FILE','CMAKE_PREFIX_PATH','CMAKE_GENERATOR'
     'VCPKG_DEFAULT_TRIPLET','VCPKG_DEFAULT_HOST_TRIPLET','PKG_CONFIG_PATH','PKG_CONFIG_LIBDIR')) {
     Remove-Item "Env:$name" -ErrorAction SilentlyContinue
 }
-$common = @('-G','Visual Studio 17 2022','-A',"x64,version=$sdk",'-T',"v143,host=x64,version=$toolVersion",
+$common = @('-G','Visual Studio 18 2026','-A',"x64,version=$sdk",'-T',"v145,host=x64,version=$toolVersion",
     "-DCMAKE_GENERATOR_INSTANCE=$vsPath",'-DCMAKE_POLICY_DEFAULT_CMP0091=NEW',
     '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL','-DCMAKE_FIND_PACKAGE_PREFER_CONFIG=OFF',
     '-DENABLE_EXTERNAL_LIBS=OFF','-DENABLE_MPEG=OFF','-DENABLE_EXPERIMENTAL=OFF',

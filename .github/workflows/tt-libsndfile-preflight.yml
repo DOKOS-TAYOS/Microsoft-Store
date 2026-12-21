@@ -130,6 +130,7 @@ jobs:
         with:
           name: tt-libsndfile-diagnostic-text
           path: |
+            .work/sndfile-evidence/runner-selection.json
             .work/sndfile-evidence/source-toolchain.json
             .work/sndfile-evidence/static-config.json
             .work/sndfile-evidence/shared-config.json
