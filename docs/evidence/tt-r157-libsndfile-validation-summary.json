@@ -1,0 +1,948 @@
+{
+  "artifact": {
+    "bytes": 84105,
+    "entries": [
+      "runner-selection.json",
+      "source-toolchain.json",
+      "static-config.json",
+      "shared-config.json",
+      "upstream-tests.xml",
+      "link-map-review.json",
+      "libsndfile-link-map.txt",
+      "candidate-identity.json",
+      "native-comparison.json",
+      "baseline-wave.json",
+      "candidate-wave.json",
+      "protected-source.json",
+      "wave-comparison.json"
+    ],
+    "id": 17435509076,
+    "sha256": "bca2a2e798dc263a547640fd5b94ecc37ad33b2bd10d7a95c09a3b093d51a175"
+  },
+  "baseline_wave": {
+    "available_formats": [
+      "AIFF",
+      "AU",
+      "AVR",
+      "CAF",
+      "FLAC",
+      "HTK",
+      "IRCAM",
+      "MAT4",
+      "MAT5",
+      "MP3",
+      "MPC2K",
+      "NIST",
+      "OGG",
+      "PAF",
+      "PVF",
+      "RAW",
+      "RF64",
+      "SD2",
+      "SDS",
+      "SVX",
+      "VOC",
+      "W64",
+      "WAV",
+      "WAVEX",
+      "WVE",
+      "XI"
+    ],
+    "dll": {
+      "actual_path_verified": true,
+      "competing_named_modules": 0,
+      "libsndfile_version": "1.2.2",
+      "relative_path": "_soundfile_data/libsndfile_x64.dll",
+      "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559"
+    },
+    "fixtures": {
+      "pcm_boundary": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 66,
+          "container_sha256": "95fd7a68197cb81e6a0bc59cfcecb03eec5c3a7b43224db98cc8563f00cbe00c",
+          "frames": 11,
+          "pcm_bytes": 22,
+          "pcm_sha256": "4017b149efbbb7bb5678a0bb52ca3299d9633ade9f24a65b38a71a4992643bb8",
+          "sample_rate": 22050,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 66,
+          "container_sha256": "95fd7a68197cb81e6a0bc59cfcecb03eec5c3a7b43224db98cc8563f00cbe00c",
+          "frames": 11,
+          "pcm_bytes": 22,
+          "pcm_sha256": "4017b149efbbb7bb5678a0bb52ca3299d9633ade9f24a65b38a71a4992643bb8",
+          "sample_rate": 22050,
+          "sample_width": 2
+        }
+      },
+      "silence": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 4140,
+          "container_sha256": "5463fcecbaa6a887d2c0ba76b0f93396a42af8f5da96195db08ce7e193739b6b",
+          "frames": 2048,
+          "pcm_bytes": 4096,
+          "pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+          "sample_rate": 44100,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 4140,
+          "container_sha256": "5463fcecbaa6a887d2c0ba76b0f93396a42af8f5da96195db08ce7e193739b6b",
+          "frames": 2048,
+          "pcm_bytes": 4096,
+          "pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+          "sample_rate": 44100,
+          "sample_width": 2
+        }
+      },
+      "tone": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 176444,
+          "container_sha256": "3558b00e8ed88e89d5fe8e8616ed0065a911cb4d431595df8c0156f3cf80a5d6",
+          "frames": 88200,
+          "pcm_bytes": 176400,
+          "pcm_sha256": "d2900463d8a22d4d79c4eb0458c364c965c98e4999a43ad44281a9d5d67ebdbc",
+          "sample_rate": 44100,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 176444,
+          "container_sha256": "3558b00e8ed88e89d5fe8e8616ed0065a911cb4d431595df8c0156f3cf80a5d6",
+          "frames": 88200,
+          "pcm_bytes": 176400,
+          "pcm_sha256": "d2900463d8a22d4d79c4eb0458c364c965c98e4999a43ad44281a9d5d67ebdbc",
+          "sample_rate": 44100,
+          "sample_width": 2
+        }
+      }
+    },
+    "installed": false,
+    "microphone_opened": false,
+    "role": "baseline",
+    "tone_pitch_hz": 220.0292976329868,
+    "tone_rms": 0.12609566748142242,
+    "versions": {
+      "librosa": "1.0.1",
+      "numpy": "2.5.5",
+      "soundfile": "0.14.0"
+    }
+  },
+  "candidate_wave": {
+    "available_formats": [
+      "AIFF",
+      "AU",
+      "AVR",
+      "CAF",
+      "HTK",
+      "IRCAM",
+      "MAT4",
+      "MAT5",
+      "MPC2K",
+      "NIST",
+      "PAF",
+      "PVF",
+      "RAW",
+      "RF64",
+      "SD2",
+      "SDS",
+      "SVX",
+      "VOC",
+      "W64",
+      "WAV",
+      "WAVEX",
+      "WVE",
+      "XI"
+    ],
+    "dll": {
+      "actual_path_verified": true,
+      "competing_named_modules": 0,
+      "libsndfile_version": "1.2.2",
+      "relative_path": "_soundfile_data/libsndfile_x64.dll",
+      "sha256": "40d758cda28c48e207c87e74390b728484128bb1ba0c940dc116a4cf17af7578"
+    },
+    "fixtures": {
+      "pcm_boundary": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 66,
+          "container_sha256": "23dbf45a97b15b378732571f9669db255bd0a570b115e6d06fad2bd86c9cbfa4",
+          "frames": 11,
+          "pcm_bytes": 22,
+          "pcm_sha256": "6c5692089359794089ed5687c6b3b9d4c4f301f134b6121f6dd8d48a42767ca7",
+          "sample_rate": 22050,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 66,
+          "container_sha256": "23dbf45a97b15b378732571f9669db255bd0a570b115e6d06fad2bd86c9cbfa4",
+          "frames": 11,
+          "pcm_bytes": 22,
+          "pcm_sha256": "6c5692089359794089ed5687c6b3b9d4c4f301f134b6121f6dd8d48a42767ca7",
+          "sample_rate": 22050,
+          "sample_width": 2
+        }
+      },
+      "silence": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 4140,
+          "container_sha256": "5463fcecbaa6a887d2c0ba76b0f93396a42af8f5da96195db08ce7e193739b6b",
+          "frames": 2048,
+          "pcm_bytes": 4096,
+          "pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+          "sample_rate": 44100,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 4140,
+          "container_sha256": "5463fcecbaa6a887d2c0ba76b0f93396a42af8f5da96195db08ce7e193739b6b",
+          "frames": 2048,
+          "pcm_bytes": 4096,
+          "pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+          "sample_rate": 44100,
+          "sample_width": 2
+        }
+      },
+      "tone": {
+        "file": {
+          "channels": 1,
+          "container_bytes": 176444,
+          "container_sha256": "4ce8722b009fe5c623f335f955d4616808c3237f02185f46fce610eaa3102689",
+          "frames": 88200,
+          "pcm_bytes": 176400,
+          "pcm_sha256": "38f8b8f570c51d90e3fe7411d1d7f253a6d7bf3d3bf9283ab60192c9a2c79073",
+          "sample_rate": 44100,
+          "sample_width": 2
+        },
+        "memory": {
+          "channels": 1,
+          "container_bytes": 176444,
+          "container_sha256": "4ce8722b009fe5c623f335f955d4616808c3237f02185f46fce610eaa3102689",
+          "frames": 88200,
+          "pcm_bytes": 176400,
+          "pcm_sha256": "38f8b8f570c51d90e3fe7411d1d7f253a6d7bf3d3bf9283ab60192c9a2c79073",
+          "sample_rate": 44100,
+          "sample_width": 2
+        }
+      }
+    },
+    "installed": false,
+    "microphone_opened": false,
+    "role": "candidate",
+    "tone_pitch_hz": 220.0292976329868,
+    "tone_rms": 0.12609566748142242,
+    "versions": {
+      "librosa": "1.0.1",
+      "numpy": "2.5.5",
+      "soundfile": "0.14.0"
+    }
+  },
+  "checkpoint": "r157",
+  "code_head": "57f00e22b863a9530d09526f71ec60290dbd1c6d",
+  "first_run": {
+    "cause": "Hosted image mismatch; CMake 4.5.0 vs expected 3.31.6, before compilation. 12 helper tests passed.",
+    "conclusion": "failure",
+    "id": 50795209115
+  },
+  "link_map_review": {
+    "codec_archive_name_found": false,
+    "note": "Map name check does not establish exact source or complete static-link licensing.",
+    "object_entries": 110
+  },
+  "mapped_internal_codec_object_examples": [
+    "alac_decoder.obj",
+    "g721.obj",
+    "g723_16.obj",
+    "g723_24.obj",
+    "g723_40.obj",
+    "g72x.c.obj",
+    "gsm_create.obj"
+  ],
+  "native_comparison": {
+    "baseline": {
+      "delay_imports": [],
+      "imports": [
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "atof",
+            "atoi",
+            "strtod",
+            "strtol"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "remove"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "_dclass",
+            "atan",
+            "ceil",
+            "cos",
+            "cosf",
+            "exp",
+            "floor",
+            "fmod",
+            "frexp",
+            "ldexp",
+            "log",
+            "log10",
+            "log10f",
+            "lround",
+            "pow",
+            "powf",
+            "sin",
+            "sqrt",
+            "tan"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "_cexit",
+            "_configure_narrow_argv",
+            "_errno",
+            "_execute_onexit_table",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initterm",
+            "_initterm_e",
+            "_seh_filter_dll",
+            "_set_abort_behavior",
+            "abort",
+            "exit",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vsprintf",
+            "__stdio_common_vsscanf",
+            "_close",
+            "_get_osfhandle",
+            "_lseeki64",
+            "_open",
+            "_read",
+            "_wopen",
+            "fclose",
+            "fflush",
+            "fopen",
+            "fread",
+            "fseek",
+            "fwrite"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "_memccpy",
+            "_strdup",
+            "_stricmp",
+            "_strnicmp",
+            "isdigit",
+            "isprint",
+            "strcmp",
+            "strncat",
+            "strncmp",
+            "strncpy",
+            "strnlen",
+            "tolower",
+            "toupper",
+            "wcsncmp"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "_gmtime64",
+            "_time64"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbols": [
+            "qsort"
+          ]
+        },
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "CloseHandle",
+            "CreateFileW",
+            "DisableThreadLibraryCalls",
+            "FlushFileBuffers",
+            "FormatMessageA",
+            "GetCurrentProcess",
+            "GetCurrentProcessId",
+            "GetCurrentThreadId",
+            "GetFileSizeEx",
+            "GetFileType",
+            "GetLastError",
+            "GetStdHandle",
+            "GetSystemTimeAsFileTime",
+            "InitializeSListHead",
+            "IsDebuggerPresent",
+            "IsProcessorFeaturePresent",
+            "LocalFree",
+            "MultiByteToWideChar",
+            "QueryPerformanceCounter",
+            "ReadFile",
+            "RtlCaptureContext",
+            "RtlLookupFunctionEntry",
+            "RtlVirtualUnwind",
+            "SetEndOfFile",
+            "SetFilePointerEx",
+            "SetUnhandledExceptionFilter",
+            "TerminateProcess",
+            "UnhandledExceptionFilter",
+            "WideCharToMultiByte",
+            "WriteFile"
+          ]
+        },
+        {
+          "dll": "shlwapi.dll",
+          "symbols": [
+            "PathIsRelativeW",
+            "PathIsUNCW"
+          ]
+        },
+        {
+          "dll": "vcruntime140.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__std_type_info_destroy_list",
+            "memchr",
+            "memcmp",
+            "memcpy",
+            "memmove",
+            "memset",
+            "strchr",
+            "strrchr",
+            "strstr"
+          ]
+        }
+      ],
+      "machine": "x64",
+      "named_exports": [
+        "sf_close",
+        "sf_command",
+        "sf_current_byterate",
+        "sf_error",
+        "sf_error_number",
+        "sf_error_str",
+        "sf_format_check",
+        "sf_get_chunk_data",
+        "sf_get_chunk_iterator",
+        "sf_get_chunk_size",
+        "sf_get_string",
+        "sf_next_chunk_iterator",
+        "sf_open",
+        "sf_open_fd",
+        "sf_open_virtual",
+        "sf_perror",
+        "sf_read_double",
+        "sf_read_float",
+        "sf_read_int",
+        "sf_read_raw",
+        "sf_read_short",
+        "sf_readf_double",
+        "sf_readf_float",
+        "sf_readf_int",
+        "sf_readf_short",
+        "sf_seek",
+        "sf_set_chunk",
+        "sf_set_string",
+        "sf_strerror",
+        "sf_version_string",
+        "sf_wchar_open",
+        "sf_write_double",
+        "sf_write_float",
+        "sf_write_int",
+        "sf_write_raw",
+        "sf_write_short",
+        "sf_write_sync",
+        "sf_writef_double",
+        "sf_writef_float",
+        "sf_writef_int",
+        "sf_writef_short"
+      ],
+      "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+      "size": 2364416,
+      "unnamed_exports": 0
+    },
+    "baseline_sf_exports": 41,
+    "candidate": {
+      "delay_imports": [],
+      "imports": [
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "strtol"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "remove"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "_fdopen",
+            "_fdsign",
+            "floor",
+            "fmod",
+            "frexp",
+            "pow"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "_cexit",
+            "_configure_narrow_argv",
+            "_errno",
+            "_execute_onexit_table",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initterm",
+            "_initterm_e",
+            "_seh_filter_dll",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vsprintf",
+            "__stdio_common_vsscanf",
+            "_close",
+            "_get_osfhandle",
+            "_open",
+            "fclose",
+            "fread",
+            "fseek",
+            "fwrite"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "isdigit",
+            "isprint",
+            "strcmp",
+            "strlen",
+            "strncat",
+            "strncpy",
+            "strnlen",
+            "tolower"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "_gmtime64",
+            "_time64"
+          ]
+        },
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "CloseHandle",
+            "CreateFileW",
+            "DisableThreadLibraryCalls",
+            "FlushFileBuffers",
+            "FormatMessageA",
+            "GetCurrentProcessId",
+            "GetCurrentThreadId",
+            "GetFileSizeEx",
+            "GetFileType",
+            "GetLastError",
+            "GetStdHandle",
+            "GetSystemTimeAsFileTime",
+            "InitializeSListHead",
+            "IsProcessorFeaturePresent",
+            "LocalFree",
+            "MultiByteToWideChar",
+            "QueryPerformanceCounter",
+            "ReadFile",
+            "SetEndOfFile",
+            "SetFilePointerEx",
+            "WideCharToMultiByte",
+            "WriteFile"
+          ]
+        },
+        {
+          "dll": "vcruntime140.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__std_type_info_destroy_list",
+            "memchr",
+            "memcmp",
+            "memcpy",
+            "memset",
+            "strrchr",
+            "strstr"
+          ]
+        }
+      ],
+      "machine": "x64",
+      "named_exports": [
+        "sf_close",
+        "sf_command",
+        "sf_current_byterate",
+        "sf_error",
+        "sf_error_number",
+        "sf_error_str",
+        "sf_format_check",
+        "sf_get_chunk_data",
+        "sf_get_chunk_iterator",
+        "sf_get_chunk_size",
+        "sf_get_string",
+        "sf_next_chunk_iterator",
+        "sf_open",
+        "sf_open_fd",
+        "sf_open_virtual",
+        "sf_perror",
+        "sf_read_double",
+        "sf_read_float",
+        "sf_read_int",
+        "sf_read_raw",
+        "sf_read_short",
+        "sf_readf_double",
+        "sf_readf_float",
+        "sf_readf_int",
+        "sf_readf_short",
+        "sf_seek",
+        "sf_set_chunk",
+        "sf_set_string",
+        "sf_strerror",
+        "sf_version_string",
+        "sf_wchar_open",
+        "sf_write_double",
+        "sf_write_float",
+        "sf_write_int",
+        "sf_write_raw",
+        "sf_write_short",
+        "sf_write_sync",
+        "sf_writef_double",
+        "sf_writef_float",
+        "sf_writef_int",
+        "sf_writef_short"
+      ],
+      "sha256": "40d758cda28c48e207c87e74390b728484128bb1ba0c940dc116a4cf17af7578",
+      "size": 483328,
+      "unnamed_exports": 0
+    },
+    "missing_sf_exports": [],
+    "note": "Import/export compatibility is only a static gate; static linkage and calls require separate evidence.",
+    "pass": true,
+    "unexpected_candidate_imports": []
+  },
+  "postflight_reconstruction": {
+    "candidate_formula": "clip(rint(float32(x * 32768)), -32768, 32767), little-endian int16",
+    "fixtures": {
+      "pcm_boundary": {
+        "both_routes_match_model": true,
+        "candidate_modeled_pcm": [
+          -32768,
+          -32767,
+          -16384,
+          -1,
+          0,
+          0,
+          0,
+          1,
+          16384,
+          32767,
+          32767
+        ],
+        "candidate_pcm_sha256": "6c5692089359794089ed5687c6b3b9d4c4f301f134b6121f6dd8d48a42767ca7",
+        "modeled_changed_samples": 1,
+        "modeled_delta_rms_lsb": 0.30151134457776363,
+        "modeled_max_delta_lsb": 1,
+        "modeled_min_delta_lsb": 0,
+        "original_modeled_pcm": [
+          -32768,
+          -32767,
+          -16384,
+          -1,
+          -1,
+          0,
+          0,
+          1,
+          16384,
+          32767,
+          32767
+        ],
+        "original_pcm_sha256": "4017b149efbbb7bb5678a0bb52ca3299d9633ade9f24a65b38a71a4992643bb8",
+        "samples": 11
+      },
+      "silence": {
+        "both_routes_match_model": true,
+        "candidate_pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "modeled_changed_samples": 0,
+        "modeled_delta_rms_lsb": 0,
+        "modeled_max_delta_lsb": 0,
+        "modeled_min_delta_lsb": 0,
+        "original_pcm_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "samples": 2048
+      },
+      "tone": {
+        "both_routes_match_model": true,
+        "candidate_pcm_sha256": "38f8b8f570c51d90e3fe7411d1d7f253a6d7bf3d3bf9283ab60192c9a2c79073",
+        "modeled_changed_samples": 44080,
+        "modeled_delta_rms_lsb": 0.7069464213293575,
+        "modeled_max_delta_lsb": 1,
+        "modeled_min_delta_lsb": 0,
+        "original_pcm_sha256": "d2900463d8a22d4d79c4eb0458c364c965c98e4999a43ad44281a9d5d67ebdbc",
+        "samples": 88200
+      }
+    },
+    "limits": "Only digest-backed reconstruction of the deterministic synthetic fixtures, not a byte read of actual WAV artifacts; original DLL exact source attribution remains unresolved. No general tolerance or production selection approved by the diagnostic.",
+    "local_numpy_version": "2.3.5",
+    "old_reference_release_commit": "72f6af15e8f85157bd622ed45b979025828b7001",
+    "original_formula": "clip(rint(float32(x * 2^31)), -2^31, 2^31-1).astype(int64) >> 16, little-endian int16",
+    "upstream_change": "d8c58eeeec106e2fbd590ae4a65cea55b5fcb806",
+    "publisher_approved_scope": "Owner explicitly accepted the documented upstream rounding change in deterministic PCM16 comparison (up to one LSB) on 2026-12-21; no general tolerance or production selection.",
+    "scoped_result": "pass, postflight only; exact digest reconstruction for all six output routes, modeled max one LSB, format metadata and analysis unchanged. Original CI conclusion remains failure."
+  },
+  "pr": 86,
+  "protected_source_probe": {
+    "dll": {
+      "actual_path_verified": true,
+      "competing_named_modules": 0,
+      "libsndfile_version": "1.2.2",
+      "relative_path": "_soundfile_data/libsndfile_x64.dll",
+      "sha256": "40d758cda28c48e207c87e74390b728484128bb1ba0c940dc116a4cf17af7578"
+    },
+    "protected_source_probe": {
+      "dpapi_same_user_reopen": true,
+      "exports": [
+        "csv",
+        "xlsx",
+        "pdf",
+        "png"
+      ],
+      "installed_app": false,
+      "loaded_portaudio_modules": [
+        "libportaudio64bit.dll"
+      ],
+      "microphone_opened": false,
+      "mode": "source-diagnostic",
+      "numba_parallel_backend_initialized": false,
+      "numba_threading_backend": null,
+      "portaudio_name": "libportaudio64bit.dll",
+      "portaudio_sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+      "resource_git_blobs": {
+        "TransTools_logo.png": "62e570d9fda25bbe0c31aaa06b561d4a39c4fda2",
+        "contacts.json": "50d8dd8936285acd1f940934adf6f46ecdf29c10",
+        "en.json": "c7344ceb58e50a3fc28d2c7b7f24dce54ce3295a",
+        "es.json": "c5702ed5427248f67001eea267d3975ac3280360"
+      },
+      "synthetic_pitch_hz": 220.0292976329868,
+      "synthetic_rms": 0.12609566748142242,
+      "tcl_version": "8.6.15"
+    }
+  },
+  "shared_config": {
+    "codec_link_dependencies_found": false,
+    "external_xiph": false,
+    "generator_toolset": "v145,host=x64,version=14.52.37025",
+    "mpeg": false,
+    "release_runtime": "MultiThreadedDLL",
+    "shared": true,
+    "verified_cache": {
+      "BUILD_EXAMPLES": "OFF",
+      "BUILD_PROGRAMS": "OFF",
+      "BUILD_REGTEST": "OFF",
+      "BUILD_SHARED_LIBS": "ON",
+      "BUILD_TESTING": "OFF",
+      "CMAKE_DISABLE_FIND_PACKAGE_FLAC": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Ogg": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Opus": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_SQLite3": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Speex": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Vorbis": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mp3lame": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mpg123": "TRUE",
+      "CMAKE_FIND_PACKAGE_PREFER_CONFIG": "OFF",
+      "CMAKE_GENERATOR": "Visual Studio 18 2026",
+      "CMAKE_GENERATOR_PLATFORM": "x64,version=10.0.26100.0",
+      "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+      "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
+      "ENABLE_CPACK": "OFF",
+      "ENABLE_EXPERIMENTAL": "OFF",
+      "ENABLE_EXTERNAL_LIBS": "OFF",
+      "ENABLE_MPEG": "OFF"
+    }
+  },
+  "source_toolchain": {
+    "cmake": "cmake version 4.5.0",
+    "generator": "Visual Studio 18 2026",
+    "git_version": "git version 2.56.1.windows.2",
+    "license_sha256": "86de22012de4a9dbac1889c20014424d29b6c416bd43a76478eda3bf754c9706",
+    "runner_image": "20261213.340.1",
+    "scope": "hosted diagnostic; toolchain patch captured before build; no artifact redistribution",
+    "sdk": "10.0.26100.0",
+    "sdk_windows_h_sha256": "b337d661d03a4abefb7b86a2742ce1ad5d19b57cd8b858bd13e7bbcc1dbeeaaa",
+    "source_archive_sha256": "68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103",
+    "source_commit": "9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a",
+    "source_tree": "d213b17aa36d1396a8b014fea2916536f08b7acb",
+    "tools": [
+      {
+        "name": "python.exe",
+        "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "version": "3.12.10"
+      },
+      {
+        "name": "cmake.exe",
+        "sha256": "c89a6846728928b703cf93db6028965087b1671e308ebaf3bc267cb6da7ef9f7",
+        "version": "4.5.0"
+      },
+      {
+        "name": "ctest.exe",
+        "sha256": "901e86329409be826725bb72eed363bf15801b71ff03970432d0f9da064413e5",
+        "version": "4.5.0"
+      },
+      {
+        "name": "cl.exe",
+        "sha256": "d8c46a127d398eba987caecda686ec54f8563774535d364a784aaffac7daadee",
+        "version": "19.52.37032.0"
+      },
+      {
+        "name": "link.exe",
+        "sha256": "5aaf9365fabd86eb2a7f3fccd85c835e1453c462a93d44270058ba583414c276",
+        "version": "14.52.37032.0"
+      },
+      {
+        "name": "dumpbin.exe",
+        "sha256": "91fb8a48a31959b2e27a605615fe20a1fac1293a43d2aa5385a190e02363b4da",
+        "version": "14.52.37032.0"
+      }
+    ],
+    "toolset": "14.52.37025",
+    "visual_studio_instance_version": "18.13.12503.80",
+    "windows_version": "10.0.26100.0"
+  },
+  "static_config": {
+    "codec_link_dependencies_found": false,
+    "external_xiph": false,
+    "generator_toolset": "v145,host=x64,version=14.52.37025",
+    "mpeg": false,
+    "release_runtime": "MultiThreadedDLL",
+    "shared": false,
+    "verified_cache": {
+      "BUILD_EXAMPLES": "OFF",
+      "BUILD_PROGRAMS": "OFF",
+      "BUILD_REGTEST": "OFF",
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTING": "ON",
+      "CMAKE_DISABLE_FIND_PACKAGE_FLAC": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Ogg": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Opus": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_SQLite3": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Speex": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Vorbis": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mp3lame": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mpg123": "TRUE",
+      "CMAKE_FIND_PACKAGE_PREFER_CONFIG": "OFF",
+      "CMAKE_GENERATOR": "Visual Studio 18 2026",
+      "CMAKE_GENERATOR_PLATFORM": "x64,version=10.0.26100.0",
+      "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+      "CMAKE_POLICY_DEFAULT_CMP0091": "NEW",
+      "ENABLE_CPACK": "OFF",
+      "ENABLE_EXPERIMENTAL": "OFF",
+      "ENABLE_EXTERNAL_LIBS": "OFF",
+      "ENABLE_MPEG": "OFF"
+    }
+  },
+  "static_tests": {
+    "disabled": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 144
+  },
+  "strict_wave_comparison": {
+    "added_formats": [],
+    "analysis_exact_match": true,
+    "changed_containers": [
+      "pcm_boundary/memory",
+      "pcm_boundary/file",
+      "tone/memory",
+      "tone/file"
+    ],
+    "changed_pcm": [
+      "pcm_boundary/memory",
+      "pcm_boundary/file",
+      "tone/memory",
+      "tone/file"
+    ],
+    "matched_pcm": false,
+    "note": "Container-only differences are reported separately for review, not production approval.",
+    "pass": false,
+    "removed_formats": [
+      "FLAC",
+      "MP3",
+      "OGG"
+    ]
+  },
+  "validated_run": {
+    "conclusion": "failure",
+    "id": 50795648986,
+    "job": 156756746954,
+    "reason": "Strict PCM parity; build, static tests, native, staged runtime, two writer probes and protected source probe completed before final comparison rejected four PCM route hashes."
+  }
+}
