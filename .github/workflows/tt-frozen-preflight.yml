@@ -160,6 +160,24 @@ jobs:
           try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
           $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
           & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/frozen-probe.json .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/crt-probe-comparison.json
+      - name: Stage exact UCRT and API-set exclusions separately
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/stage_ucrt.py . .work/tt-crt-staged .work/tt-ucrt-staged .work/tt-evidence
+      - name: Test UCRT-pruned frozen probe and compare to VC145-only stage
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-ucrt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'ucrt-pruned-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'ucrt-pruned'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/ucrt-pruned-probe.json .work/tt-evidence/ucrt-probe-comparison.json --ucrt-pruned
       - name: Retain allowlisted text only, not executables, wheels or profiles
         if: always()
         uses: actions/upload-artifact@v4
@@ -190,6 +208,14 @@ jobs:
             .work/tt-evidence/probe-crt-stage-result.json
             .work/tt-evidence/crt-candidate-probe.json
             .work/tt-evidence/crt-probe-comparison.json
+            .work/tt-evidence/app-ucrt-after-graph.json
+            .work/tt-evidence/app-ucrt-after-inventory.json
+            .work/tt-evidence/app-ucrt-stage-result.json
+            .work/tt-evidence/probe-ucrt-after-graph.json
+            .work/tt-evidence/probe-ucrt-after-inventory.json
+            .work/tt-evidence/probe-ucrt-stage-result.json
+            .work/tt-evidence/ucrt-pruned-probe.json
+            .work/tt-evidence/ucrt-probe-comparison.json
             .work/tt-tool-evidence/requirements.lock.txt
             .work/tt-tool-evidence/wheel-inventory.json
           retention-days: 7
