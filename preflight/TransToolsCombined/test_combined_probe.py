@@ -36,6 +36,10 @@ class CombinedProbeTests(unittest.TestCase):
                                 "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
                 loaded.append(path.resolve())
             expected = combined_probe.expected_rows({"modules": modules}, root)
+            # A lexical root alias must not cause a false rejection (as on Windows
+            # where tempfile may return a short path while resolve returns long names).
+            alias = root / "_internal" / ".."
+            self.assertEqual(combined_probe.expected_rows({"modules": modules}, alias), expected)
             verified = combined_probe.verify_loaded(expected, loaded, root)
             self.assertTrue(all(row["loaded"] for row in verified.values()))
             self.assertEqual(verified["libsndfile"]["sha256"], modules["libsndfile"]["sha256"])

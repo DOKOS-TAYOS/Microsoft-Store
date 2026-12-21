@@ -56,6 +56,9 @@ def module_inventory() -> list[Path]:
 
 
 def expected_rows(document: dict, root: Path) -> dict[str, dict]:
+    # Windows temporary directories can have a short-name/junction alias.
+    # Canonicalize both sides, then still fail closed on an escaped file.
+    root = root.resolve(strict=True)
     require(set(document) == {"modules"} and isinstance(document["modules"], dict),
             "Expected report must contain only a modules object")
     required = {"libsndfile", "openblas_lp64", "openblas_ilp64", "portaudio"}
@@ -76,6 +79,7 @@ def expected_rows(document: dict, root: Path) -> dict[str, dict]:
 
 
 def verify_loaded(expected: dict[str, dict], loaded: list[Path], root: Path) -> dict:
+    root = root.resolve(strict=True)
     result = {}
     # Match exact expected paths, then reject same-name competing images (especially libsndfile).
     for key, identity in expected.items():
