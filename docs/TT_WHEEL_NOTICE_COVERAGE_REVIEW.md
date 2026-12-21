@@ -1,0 +1,28 @@
+# TransTools exact wheel notice coverage review
+
+2026-12-21. Passive continuation of the r142 locked-wheel audit and r163 current-host normalized diagnostic; independent of the still-running r167 native combination. This is a **file coverage comparison, not a licensing or release clearance**. No wheel, lock, frozen tree, app source or package was changed.
+
+## Evidence and result
+
+Independently reverified the retained r142 text-only artifact 17251173662 (219,612 bytes, SHA-256 `61672ed9b889ec5d8fab2c8e655a9f1ed5fd1f3f3096492f6211970a5516172f`), its 872,707-byte JSON member, and r163 artifact 17441144432 (1,603,255 bytes, SHA-256 `a565f39971de7211f67bed58936aad7860b7a9b04e033dcf2700f525954361bd`). The selected runtime lock remains SHA-256 `2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c`. Both normalized frozen inventories have 2,507 files, 282 x64 PE; apart from the two different executable names and `base_library.zip`, every file identity matches. The actual Store entry archive listing contains 3,042 PYZ entries and shows a module-name prefix corresponding to every one of the 43 audited locked distributions (explicit mapping recorded; no claim that every source member is included).
+
+For all 110 previously audited notice members, compare exact byte count and SHA-256 against **all** separate files in each onedir, not merely names that look like notices. The per-member evidence records both the original expected path (`_internal/` followed by the wheel-relative member) and every actual matching path. Results are identical in both trees.
+
+| Status | Notice members | Sum of source member bytes |
+| --- | ---: | ---: |
+| Exact byte match at original wheel-relative path | 28 | 160,774 |
+| Exact byte match only at another path | 4 | 20,173 |
+| No exact separate-file match anywhere in the inventory | 78 | 508,392 |
+| Total | 110 | 689,339 |
+
+Across 43 wheels, 35 have no exact separate-file notice match at all, and 39 have at least one unmatched member. Examples: all five SciPy notices, all four SoXR notices, the SoundDevice primary notice, both llvmlite notices, both Numba notices and the Matplotlib top-level notice lack a matching separate file; cryptography's three notices and the NumPy top-level notice match at the expected path. NumPy's three repeated member texts match at other NumPy paths; the fourth elsewhere-only hit is pandas' PSF license text at typing-extensions' license path (hence identical bytes do not establish attribution). The SoundFile `_soundfile_data/COPYING` is present, but its original wheel primary notice and `licensing/license_notes.md` have no separate exact match.
+
+The 110 members represent 104 unique byte identities. Reconstructing the retained `utf8_text` values as UTF-8 reproduces **every** original member size and SHA-256, with 689,339 bytes in a separate per-distribution/version/member reference tree. No line-ending conversion, normalization, or missing text was needed. This review-only reconstruction is outside the product and is reproducible from the verified retained input; no source archive, native binary or notice delivery offer was published.
+
+## Proposed later release-specific notice gate (not yet implemented)
+
+1. Reacquire exact locked wheel bytes; validate the original notice list and independent content identities against the [machine-readable reference](evidence/tt-r163-wheel-notice-reconciliation.json). Collect a per-distribution/version/member notice bundle from the actual selected source materials; explicit component links/attribution, not accidental identical content at an unrelated path. Decide content/applicability with the publisher; do not strip an authentic notice only because another file has equal bytes. Avoid treating the original wheel audit's filename selection as a complete notice discovery mechanism.
+2. Separately reconcile embedded native source/notice and actual final candidate differences using [native origin](TT_RUNTIME_NATIVE_ORIGIN_REVIEW.md), [audio/native source reviews](TT_AUDIO_NATIVE_SOURCE_REVIEW.md), and the [original ILP64 publication evidence](TT_OPENBLAS_ILP64_ORIGINAL_PUBLISH_REVIEW.md) once integrated. libsndfile and LP64 candidate inputs require exact changed-source/patch/build/license/notice attribution; retaining the original wheel's generic notice does not establish those candidate obligations. Reuse earlier Python/SoXR/nanobind/PortAudio/zlib/CRT evidence within scope. The 43-wheel reference does not cover the CPython/freezer/runner or every statically linked dependency, Tcl/Tk, OpenSSL, SQLite, VC145 or app license.
+3. Establish the reviewed source/delivery/relink/servicing route and publisher eligibility before selecting production; a complete set of notice hashes alone is not rights, corresponding-source delivery, LGPL compliance or Store-term approval. Make the final product notices meaningfully accessible to its users and verify the actual installed/delivered artifact and exact final source/material set. Fail closed on missing approved notice files or unexplained alignment, and retain actual final manifest/payload identities independently.
+
+No conclusion that the 78 unmatched members necessarily constitute separate violations: the comparison cannot detect equivalent combined notices, encoding changes or files embedded inside a ZIP, and some original wheel notices may not apply to a pruned selected component. It does establish that relying on the freezer's default file selection is not evidence that the locked wheel notice texts are all carried. No production recipe insertion, packaging, build, install or publication in this review.
