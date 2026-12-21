@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "observed_on": "2026-12-21",
+  "scope": "Read-only source, build-recipe and security-advisory review; no DLL read, load, rebuild, or change in r156.",
+  "baseline": {
+    "source_repository": "DOKOS-TAYOS/TransTools",
+    "source_commit": "bf741382ab2c4202d33339acede164f1371d7e9f",
+    "source_tree": "3d07e532fb1b644efd50df9c8ee9725e61236b06",
+    "source_py_files_examined": 69,
+    "baseline_frozen_checkpoint": "r152",
+    "soundfile_version": "0.14.0",
+    "soundfile_wheel_sha256": "299491d3499460fb1b74bb4bd78b57ffc2d243a5fafa7b6ec1b264875c78453e",
+    "libsndfile_relative_path": "_internal/_soundfile_data/libsndfile_x64.dll",
+    "libsndfile_bytes": 2364416,
+    "libsndfile_sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+    "binary_repo_last_change": "1ac5f9412cedaac97667bf5f2c7d4d4fea91999e"
+  },
+  "observed_calls": [
+    {
+      "path": "src/frontend/ui_dialogs/recording_dialog.py",
+      "lines": [
+        46,
+        52,
+        53,
+        60,
+        64
+      ],
+      "behavior": "SoundFile writes .wav on legacy path and explicit WAV/PCM_16 through BytesIO on protected path; only direct SoundFile calls found."
+    },
+    {
+      "path": "src/audio/recorder.py",
+      "lines": [
+        13,
+        68,
+        71,
+        72,
+        76
+      ],
+      "behavior": "44.1 kHz default, mono float32 capture."
+    },
+    {
+      "path": "src/audio/analyzer.py",
+      "lines": [
+        3,
+        31,
+        39,
+        40,
+        41,
+        63
+      ],
+      "behavior": "Array-based resampling, pitch via pYIN, note conversion and RMS; no audio file decode."
+    },
+    {
+      "path": "src/core/protected_repository.py",
+      "lines": [
+        11,
+        104,
+        112
+      ],
+      "behavior": "stdlib wave-based validation of complete bounded PCM data."
+    }
+  ],
+  "dependencies": {
+    "soundfile": {
+      "repository": "bastibe/python-soundfile",
+      "commit": "3162358d0315be769b97f3e4c12545fe18a676bc",
+      "path": "soundfile.py",
+      "default_wav_subtype": "PCM_16",
+      "windows_x64_filename": "libsndfile_x64.dll",
+      "loader_lines": [
+        169,
+        173,
+        187,
+        190,
+        192,
+        194,
+        204,
+        218
+      ],
+      "external_fallback": true
+    },
+    "librosa": {
+      "repository": "librosa/librosa",
+      "commit": "9caf46a4ecaeb8ea24bb541231065c9f761174ae",
+      "path": "librosa/core/audio.py",
+      "import_soundfile_line": 11,
+      "import_soxr_line": 12,
+      "resample_line": 1002
+    }
+  },
+  "candidate": {
+    "repository": "libsndfile/libsndfile",
+    "latest_release_observed": "1.2.2",
+    "latest_release_commit": "72f6af15e8f85157bd622ed45b979025828b7001",
+    "proposed_diagnostic_commit": "9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a",
+    "tree": "d213b17aa36d1396a8b014fea2916536f08b7acb",
+    "cmake_project_version": "1.2.2",
+    "selected_for_release": false,
+    "proposed_flags": {
+      "BUILD_SHARED_LIBS": "ON",
+      "ENABLE_EXTERNAL_LIBS": "OFF",
+      "ENABLE_MPEG": "OFF",
+      "ENABLE_EXPERIMENTAL": "OFF",
+      "BUILD_PROGRAMS": "OFF",
+      "BUILD_EXAMPLES": "OFF",
+      "BUILD_TESTING": "OFF",
+      "BUILD_REGTEST": "OFF",
+      "ENABLE_CPACK": "OFF",
+      "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+      "CMAKE_FIND_PACKAGE_PREFER_CONFIG": "OFF",
+      "CMAKE_DISABLE_FIND_PACKAGE_Ogg": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Vorbis": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_FLAC": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Opus": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mp3lame": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_mpg123": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_Speex": "TRUE",
+      "CMAKE_DISABLE_FIND_PACKAGE_SQLite3": "TRUE"
+    },
+    "note": "Separate static test build required: shared build disables BUILD_TESTING. These flags remove external codecs by intent, not every non-WAV format; verify configure/cache, link map, symbols and actual load.",
+    "build_requires_pinned_python": true
+  },
+  "security_review": [
+    {
+      "cve": "CVE-2026-88386",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88386",
+      "referenced_fix": "474e4d328b1e6240b93ec6ed14efb7c6a44bee57",
+      "candidate_contains_commit": true,
+      "compare_ahead_by": 84,
+      "compare_behind_by": 0
+    },
+    {
+      "cve": "CVE-2026-109828",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-109828",
+      "referenced_fix": "1ccd2a18826722c3aa9ed54122ebff20e3b92b10",
+      "candidate_contains_commit": true,
+      "compare_ahead_by": 72,
+      "compare_behind_by": 0
+    },
+    {
+      "cve": "CVE-2026-88372",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-88372",
+      "related_candidate_commit": "c3faa5bbebd39d58966620e67814af89f6698f31",
+      "candidate_contains_commit": true,
+      "compare_ahead_by": 77,
+      "compare_behind_by": 0,
+      "fix_status": "Related MAT4 hardening; no CVE-specific closure established by this review."
+    }
+  ],
+  "limitations": [
+    "Original wheel DLL exact source, patches, codec versions and vulnerability status remain unknown.",
+    "No complete security assessment of proposed tree; do not treat commit ancestry as successful patch testing.",
+    "Candidate is a proposal; no build or runtime acceptance, no LGPL compliance or Microsoft publisher approval."
+  ]
+}
