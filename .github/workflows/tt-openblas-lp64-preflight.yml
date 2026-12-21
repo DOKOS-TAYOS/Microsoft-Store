@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: MacPython/openblas-libs
-          ref: 7e852506b8b5bbbc36a19e3da4e57b81241b73174
+          ref: 606fd9de93e44edfc20366c9be1a6a2667abdc01
           path: .work/openblas-recipe
           persist-credentials: false
       - uses: actions/setup-python@v7
