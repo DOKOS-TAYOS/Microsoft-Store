@@ -1,0 +1,1790 @@
+{
+  "scope": "Passive original wheel notice-byte coverage in two r163 current-host normalized frozen inventories; not legal sufficiency, notice applicability, final payload or installed acceptance. No binary modifications or execution.",
+  "date": "2026-12-21",
+  "basis": {
+    "r142": {
+      "artifact_id": 17251173662,
+      "zip_bytes": 219612,
+      "zip_sha256": "61672ed9b889ec5d8fab2c8e655a9f1ed5fd1f3f3096492f6211970a5516172f",
+      "member": "locked-wheel-audit.json",
+      "member_sha256": "716847d33756c2bf341ade4a02639bdc44365ab3b7b85a3d05b915592849b0c5",
+      "requirements_sha256": "feca42f4398ad9a628cafe38e8e7c73c996947d88938e6508c71b46ec67e889f",
+      "lock_sha256": "2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c"
+    },
+    "r163": {
+      "artifact_id": 17441144432,
+      "zip_bytes": 1603255,
+      "zip_sha256": "a565f39971de7211f67bed58936aad7860b7a9b04e033dcf2700f525954361bd",
+      "inventory_sha256": {
+        "app": "2a83b86b1f1cec4b5cf16cb7f6b10c12cec53bc459de7f94ef56696feec243e3",
+        "probe": "a24725e43f4d589269933d2e6f3eef424d0e46d070931872418c356169ebb6a0"
+      },
+      "file_count_each": 2507,
+      "x64_pe_count_each": 282,
+      "actual_app_pyz_listing_sha256": "9ab689f538081f9d359df4137e0b4443e911d7d00ff06a7ac0d9384e5f08bda3",
+      "actual_app_pyz_module_entries": 3042
+    }
+  },
+  "definitions": {
+    "expected-path": "Exact digest and bytes at original wheel-relative path under _internal.",
+    "elsewhere-only": "Exact digest/size somewhere else in each frozen tree, not evidence that correct component attribution is visible.",
+    "not-found": "No separate file in the recorded onedir inventory has matching size and SHA-256; does not rule out equivalent legal content embedded in an archive, changed encoding or combined notice.",
+    "pyz_root": "Observed module-name prefix in actual app archive, not per-file full content validation or proof of every wheel file being shipped."
+  },
+  "summary": {
+    "locked_wheels": 43,
+    "all_have_pyz_root": true,
+    "notice_members": 110,
+    "unique_byte_identities": 104,
+    "reference_bytes": 689339,
+    "counts": {
+      "not-found": 78,
+      "expected-path": 28,
+      "elsewhere-only": 4
+    },
+    "byte_counts": {
+      "not-found": 508392,
+      "expected-path": 160774,
+      "elsewhere-only": 20173
+    },
+    "wheels_without_any_exact_notice_file_match": 35,
+    "wheels_with_at_least_one_not_found": 39,
+    "original_wheel_notice_files_reconstructable": 110
+  },
+  "limitations": [
+    "Original source wheel notice members are a conservative exact reference inventory, not an assertion that all notices apply to selected modules or that 78 missing file matches are automatically legal violations.",
+    "Wheel member names and hashes do not establish original code-to-notice or embedded native object attribution. For an altered libsndfile/LP64 payload include candidate-specific exact source/patch/build/license/notice material after review; do not silently relabel original notice.",
+    "CPython, PyInstaller bootloader and collected dependencies from the interpreter/build environment (e.g. Tcl/Tk/zlib/VC145 and native bundled libraries) require separate coverage. App license, source/relink route and Microsoft Store eligibility/terms remain separate.",
+    "Review-only reconstruction from previously retained verified text report; no wheel download/install, source build, onedir modification, MSIX, publication or offer. Final candidate must reacquire exact wheel bytes, verify notices from actual selected distribution and source/build material, establish meaningful customer delivery, and independently re-audit actual payload."
+  ],
+  "distributions": [
+    {
+      "wheel_distribution": "certifi",
+      "version": "2026.11.20",
+      "wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "pyz_root": "certifi",
+      "pyz_entries_with_root": 2,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "certifi-2026.11.20/certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "cffi",
+      "version": "2.1.1",
+      "wheel_sha256": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+      "pyz_root": "cffi",
+      "pyz_entries_with_root": 16,
+      "native_wheel_member_count": 1,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "cffi-2.1.1.dist-info/licenses/LICENSE",
+          "bytes": 1123,
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cffi-2.1.1/cffi-2.1.1.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/cffi-2.1.1.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "charset-normalizer",
+      "version": "3.5.3",
+      "wheel_sha256": "40b2ba91f0851aa864994b3c7022e4d96d09026717e6a72e44410d6fb3a74a13",
+      "pyz_root": "charset_normalizer",
+      "pyz_entries_with_root": 7,
+      "native_wheel_member_count": 2,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "bytes": 1092,
+          "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "charset-normalizer-3.5.3/charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "cloudpickle",
+      "version": "3.1.3",
+      "wheel_sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "pyz_root": "cloudpickle",
+      "pyz_entries_with_root": 3,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "cloudpickle-3.1.3.dist-info/licenses/LICENSE",
+          "bytes": 1754,
+          "sha256": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cloudpickle-3.1.3/cloudpickle-3.1.3.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/cloudpickle-3.1.3.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "contourpy",
+      "version": "1.4.0",
+      "wheel_sha256": "6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c",
+      "pyz_root": "contourpy",
+      "pyz_entries_with_root": 9,
+      "native_wheel_member_count": 2,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "contourpy-1.4.0.dist-info/licenses/LICENSE",
+          "bytes": 1563,
+          "sha256": "0e55e86a8fbf3e9b482ae8dc9e111e1b0dc09a7d300e7f480dda68c1125ed614",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "contourpy-1.4.0/contourpy-1.4.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/contourpy-1.4.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "cryptography",
+      "version": "51.0.1",
+      "wheel_sha256": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
+      "pyz_root": "cryptography",
+      "pyz_entries_with_root": 59,
+      "native_wheel_member_count": 1,
+      "counts": {
+        "expected-path": 3
+      },
+      "notices": [
+        {
+          "wheel_member": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cryptography-51.0.1/cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 11360,
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cryptography-51.0.1/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "expected_frozen_path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE"
+          ]
+        },
+        {
+          "wheel_member": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1532,
+          "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cryptography-51.0.1/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "expected_frozen_path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "cycler",
+      "version": "0.12.1",
+      "wheel_sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "pyz_root": "cycler",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "cycler-0.12.1.dist-info/LICENSE",
+          "bytes": 1497,
+          "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "cycler-0.12.1/cycler-0.12.1.dist-info/LICENSE",
+          "expected_frozen_path": "_internal/cycler-0.12.1.dist-info/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "decorator",
+      "version": "5.3.2",
+      "wheel_sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+      "pyz_root": "decorator",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "decorator-5.3.2.dist-info/licenses/LICENSE.txt",
+          "bytes": 1308,
+          "sha256": "bd12cc51405c10872497c10ca21601f1d4abc50496595cc89e89ab5dad24fb62",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "decorator-5.3.2/decorator-5.3.2.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/decorator-5.3.2.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "et-xmlfile",
+      "version": "2.0.0",
+      "wheel_sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "pyz_root": "et_xmlfile",
+      "pyz_entries_with_root": 3,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 3
+      },
+      "notices": [
+        {
+          "wheel_member": "et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "bytes": 82,
+          "sha256": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "et-xmlfile-2.0.0/et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "expected_frozen_path": "_internal/et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "bytes": 14688,
+          "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "et-xmlfile-2.0.0/et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "expected_frozen_path": "_internal/et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "et-xmlfile-2.0.0/et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "expected_frozen_path": "_internal/et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "fonttools",
+      "version": "4.69.1",
+      "wheel_sha256": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+      "pyz_root": "fontTools",
+      "pyz_entries_with_root": 5,
+      "native_wheel_member_count": 7,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "fonttools-4.69.1.dist-info/licenses/LICENSE",
+          "bytes": 1093,
+          "sha256": "22bef80697ecfaa17f97e62b9a26dfa12820be05583e8dd12ad169b241274c99",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "fonttools-4.69.1/fonttools-4.69.1.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/fonttools-4.69.1.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+          "bytes": 20410,
+          "sha256": "b082a5f86775b2641f01bccb8b9c82908481de5f502bb254b1e13bfc2a9f303d",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "fonttools-4.69.1/fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+          "expected_frozen_path": "_internal/fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "idna",
+      "version": "3.22",
+      "wheel_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "pyz_root": "idna",
+      "pyz_entries_with_root": 6,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "idna-3.22.dist-info/licenses/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "idna-3.22/idna-3.22.dist-info/licenses/LICENSE.md",
+          "expected_frozen_path": "_internal/idna-3.22.dist-info/licenses/LICENSE.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "joblib",
+      "version": "1.6.0",
+      "wheel_sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "pyz_root": "joblib",
+      "pyz_entries_with_root": 43,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "joblib-1.6.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1527,
+          "sha256": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "joblib-1.6.0/joblib-1.6.0.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/joblib-1.6.0.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "kiwisolver",
+      "version": "1.5.1",
+      "wheel_sha256": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+      "pyz_root": "kiwisolver",
+      "pyz_entries_with_root": 2,
+      "native_wheel_member_count": 1,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+          "bytes": 3360,
+          "sha256": "b24c2bf6185f31a124ad6bacccae3071bdc7ad7882de00b00110aa62abb76a15",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "kiwisolver-1.5.1/kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "lazy-loader",
+      "version": "0.6",
+      "wheel_sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+      "pyz_root": "lazy_loader",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "lazy_loader-0.6.dist-info/licenses/LICENSE.md",
+          "bytes": 1539,
+          "sha256": "797b6937a4f976836efbbbb3ae333d7866ddc3eb3cb152972b2be348d3529372",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "lazy-loader-0.6/lazy_loader-0.6.dist-info/licenses/LICENSE.md",
+          "expected_frozen_path": "_internal/lazy_loader-0.6.dist-info/licenses/LICENSE.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "librosa",
+      "version": "1.0.1",
+      "wheel_sha256": "bc26f947ca08307c5ff116b219560372aa340213d7f3cc2cf1f3f02b4e251147",
+      "pyz_root": "librosa",
+      "pyz_entries_with_root": 39,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "expected-path": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "librosa-1.0.1.dist-info/licenses/LICENSE.md",
+          "bytes": 766,
+          "sha256": "79aa4a8086d51ac89f9a7322f546670cdef73e758c67f04587b7af8afafd6df8",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "librosa-1.0.1/librosa-1.0.1.dist-info/licenses/LICENSE.md",
+          "expected_frozen_path": "_internal/librosa-1.0.1.dist-info/licenses/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/librosa-1.0.1.dist-info/licenses/LICENSE.md"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "llvmlite",
+      "version": "0.50.0",
+      "wheel_sha256": "c20595cc3a76e3c85140fdafbf9246c732ddf8e0e646ba2f4e4881f87567300d",
+      "pyz_root": "llvmlite",
+      "pyz_entries_with_root": 30,
+      "native_wheel_member_count": 2,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "llvmlite-0.50.0.dist-info/licenses/LICENSE",
+          "bytes": 1309,
+          "sha256": "7d6aa93e52a7ae9a995ff6a40c0ea5628311cdf1bd8dcd29c8ce9181f4af3a81",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "llvmlite-0.50.0/llvmlite-0.50.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/llvmlite-0.50.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty",
+          "bytes": 12786,
+          "sha256": "7b564c7af9ab446d245ba66adc8cda2f61d1d162f842899557499e80b715993a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "llvmlite-0.50.0/llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty",
+          "expected_frozen_path": "_internal/llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "matplotlib",
+      "version": "3.11.2",
+      "wheel_sha256": "c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43",
+      "pyz_root": "matplotlib",
+      "pyz_entries_with_root": 97,
+      "native_wheel_member_count": 8,
+      "counts": {
+        "not-found": 1,
+        "expected-path": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "matplotlib-3.11.2.dist-info/LICENSE",
+          "bytes": 63442,
+          "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "matplotlib-3.11.2/matplotlib-3.11.2.dist-info/LICENSE",
+          "expected_frozen_path": "_internal/matplotlib-3.11.2.dist-info/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "bytes": 4816,
+          "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "matplotlib-3.11.2/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "expected_frozen_path": "_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU"
+          ]
+        },
+        {
+          "wheel_member": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+          "bytes": 5476,
+          "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "matplotlib-3.11.2/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+          "expected_frozen_path": "_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "msgpack",
+      "version": "1.2.4",
+      "wheel_sha256": "6e38b123681df22373d545520f54bbeddc4706d9235a1161061f12bd6648497d",
+      "pyz_root": "msgpack",
+      "pyz_entries_with_root": 4,
+      "native_wheel_member_count": 1,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "msgpack-1.2.4.dist-info/licenses/COPYING",
+          "bytes": 628,
+          "sha256": "4fbdff42eba4593c16f7a7ea7078883b2b734870a1e2b636284ce2dce62bf4f7",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "msgpack-1.2.4/msgpack-1.2.4.dist-info/licenses/COPYING",
+          "expected_frozen_path": "_internal/msgpack-1.2.4.dist-info/licenses/COPYING",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "narwhals",
+      "version": "2.31.0",
+      "wheel_sha256": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+      "pyz_root": "narwhals",
+      "pyz_entries_with_root": 161,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "narwhals-2.31.0.dist-info/licenses/LICENSE.md",
+          "bytes": 1082,
+          "sha256": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "narwhals-2.31.0/narwhals-2.31.0.dist-info/licenses/LICENSE.md",
+          "expected_frozen_path": "_internal/narwhals-2.31.0.dist-info/licenses/LICENSE.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "numba",
+      "version": "0.68.1",
+      "wheel_sha256": "6d115039768cc2eb3cc99b32355ca507e1bbc653eca5492c83ab6399f218df27",
+      "pyz_root": "numba",
+      "pyz_entries_with_root": 307,
+      "native_wheel_member_count": 14,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "numba-0.68.1.dist-info/licenses/LICENSE",
+          "bytes": 1310,
+          "sha256": "5f7ae5e48a0a107a9d86a9ef6c18dcce68e55959855d39380050deaea366631c",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numba-0.68.1/numba-0.68.1.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/numba-0.68.1.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "numba-0.68.1.dist-info/licenses/LICENSES.third-party",
+          "bytes": 26891,
+          "sha256": "e5ea3f50f1c1aa518a86903b85dfd40c4765589998eb683b9382d111d91bb9ee",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numba-0.68.1/numba-0.68.1.dist-info/licenses/LICENSES.third-party",
+          "expected_frozen_path": "_internal/numba-0.68.1.dist-info/licenses/LICENSES.third-party",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "numpy",
+      "version": "2.5.5",
+      "wheel_sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "pyz_root": "numpy",
+      "pyz_entries_with_root": 141,
+      "native_wheel_member_count": 42,
+      "counts": {
+        "expected-path": 17,
+        "elsewhere-only": 3
+      },
+      "notices": [
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "bytes": 45831,
+          "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/LICENSE.txt"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "bytes": 1039,
+          "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "bytes": 704,
+          "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "bytes": 21155,
+          "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "bytes": 1441,
+          "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "bytes": 1542,
+          "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "bytes": 1573,
+          "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "bytes": 1523,
+          "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "bytes": 2314,
+          "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "bytes": 1616,
+          "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "bytes": 3582,
+          "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "bytes": 2805,
+          "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "bytes": 2986,
+          "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "bytes": 1176,
+          "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "bytes": 1540,
+          "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "bytes": 1253,
+          "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "bytes": 340,
+          "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+          ]
+        },
+        {
+          "wheel_member": "numpy/_core/include/numpy/random/LICENSE.txt",
+          "bytes": 1039,
+          "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy/_core/include/numpy/random/LICENSE.txt",
+          "expected_frozen_path": "_internal/numpy/_core/include/numpy/random/LICENSE.txt",
+          "status": "elsewhere-only",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt"
+          ]
+        },
+        {
+          "wheel_member": "numpy/ma/LICENSE",
+          "bytes": 1616,
+          "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy/ma/LICENSE",
+          "expected_frozen_path": "_internal/numpy/ma/LICENSE",
+          "status": "elsewhere-only",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "numpy/random/LICENSE.md",
+          "bytes": 3582,
+          "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "numpy-2.5.5/numpy/random/LICENSE.md",
+          "expected_frozen_path": "_internal/numpy/random/LICENSE.md",
+          "status": "elsewhere-only",
+          "matching_paths_each_tree": [
+            "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "openpyxl",
+      "version": "3.1.5",
+      "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "pyz_root": "openpyxl",
+      "pyz_entries_with_root": 176,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "openpyxl-3.1.5/openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "expected_frozen_path": "_internal/openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "openpyxl/comments/author.py",
+          "bytes": 388,
+          "sha256": "3d907f7e342a8849bc05d1c36e56dfcc1d20ce416f1025aae62d6348778965ca",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "openpyxl-3.1.5/openpyxl/comments/author.py",
+          "expected_frozen_path": "_internal/openpyxl/comments/author.py",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "packaging",
+      "version": "26.4",
+      "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "pyz_root": "packaging",
+      "pyz_entries_with_root": 16,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 5
+      },
+      "notices": [
+        {
+          "wheel_member": "packaging-26.4.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/packaging-26.4.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "expected_frozen_path": "_internal/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "expected_frozen_path": "_internal/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "packaging/licenses/__init__.py",
+          "bytes": 8414,
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "packaging-26.4/packaging/licenses/__init__.py",
+          "expected_frozen_path": "_internal/packaging/licenses/__init__.py",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "packaging/licenses/_spdx.py",
+          "bytes": 51121,
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "packaging-26.4/packaging/licenses/_spdx.py",
+          "expected_frozen_path": "_internal/packaging/licenses/_spdx.py",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "pandas",
+      "version": "3.1.2",
+      "wheel_sha256": "32a1b598e148b8c1ea028f3dc1324dd0d8f4d2850e968151638edf6efd31c276",
+      "pyz_root": "pandas",
+      "pyz_entries_with_root": 291,
+      "native_wheel_member_count": 91,
+      "counts": {
+        "not-found": 18,
+        "elsewhere-only": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSE",
+          "bytes": 1634,
+          "sha256": "9850f6b5bdef7346503065807b878deb8058b976c5c329f4c4d23bf4796ce9ae",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+          "bytes": 1360,
+          "sha256": "053a90e30580f5d9d79817add1567f88b4a3eeb11bcded9ecf74619d17768066",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+          "bytes": 2889,
+          "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+          "bytes": 1099,
+          "sha256": "48216b40b3d1b19452923dd6fd74655bf5c0df9d76b51eb0efade7e0b88bfbcc",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+          "bytes": 1264,
+          "sha256": "87217d0a79195441ab615a3abb3ab6777502e57804ea83f973df975a67ebd720",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+          "bytes": 1104,
+          "sha256": "7463172c3a23321c1838896eba437f70a6de80ac5a840b2960966c8c5444abf1",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+          "bytes": 6203,
+          "sha256": "50a343c1ce9e27cd6c58023f13b91d2cd679861fe7fb6bbbbfbec3dcafc3583f",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+          "bytes": 1542,
+          "sha256": "81d42da02a56b611c35abc83d2241564b46bec3a5b1960b395d55cebca68fb6f",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+          "bytes": 11519,
+          "sha256": "1871330068a18f1f07c3f147a41c008e59f367f217041ca6eb20b0298639a128",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+          "status": "elsewhere-only",
+          "matching_paths_each_tree": [
+            "_internal/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+          "bytes": 1486,
+          "sha256": "eafcd440e3570c6bc7b77dcec15dec398d13bc9b5e897336b221ff81ff19f345",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+          "bytes": 1058,
+          "sha256": "70aedcd6928272bd176e4fdc3384af22ee759d006fb15105d994756e4f2d1b7a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+          "bytes": 1059,
+          "sha256": "458d5fd4175825440ad32d6bf6af45d1a19d4adb316b557d869c6560b6692e00",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+          "bytes": 1249,
+          "sha256": "f371ccf0fb892a4cd9f2e550c4b8cf4362793d17028dc642ad55c1e01a41dfe1",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+          "bytes": 5974,
+          "sha256": "2bfbb5bb8ec66d136ec62d836ddc0c0019d44ef4d9389f1f6cab1c1109d774a2",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+          "bytes": 1606,
+          "sha256": "501352acba62cc54e8e3d293754d606f919c9b425b962193c211f9fa29cd9940",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+          "bytes": 10767,
+          "sha256": "097a889aa954d04e088b790b10a4014d6189561d0a6013935a73ce3d4ddaaf06",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+          "bytes": 1337,
+          "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT",
+          "bytes": 1079,
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pandas-3.1.2/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT",
+          "expected_frozen_path": "_internal/pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "pillow",
+      "version": "13.0.0",
+      "wheel_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "pyz_root": "PIL",
+      "pyz_entries_with_root": 75,
+      "native_wheel_member_count": 8,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "pillow-13.0.0.dist-info/licenses/LICENSE",
+          "bytes": 78481,
+          "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pillow-13.0.0/pillow-13.0.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/pillow-13.0.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "platformdirs",
+      "version": "4.16.0",
+      "wheel_sha256": "b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18",
+      "pyz_root": "platformdirs",
+      "pyz_entries_with_root": 12,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "platformdirs-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "platformdirs-4.16.0/platformdirs-4.16.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/platformdirs-4.16.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "pooch",
+      "version": "1.9.0",
+      "wheel_sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+      "pyz_root": "pooch",
+      "pyz_entries_with_root": 8,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "pooch-1.9.0.dist-info/licenses/AUTHORS.md",
+          "bytes": 3225,
+          "sha256": "6400dc5b23d3c56c955ab82c44fe49db242d4d9a6d9b80f5575d8b9ccdbc4631",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pooch-1.9.0/pooch-1.9.0.dist-info/licenses/AUTHORS.md",
+          "expected_frozen_path": "_internal/pooch-1.9.0.dist-info/licenses/AUTHORS.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "pooch-1.9.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1496,
+          "sha256": "af0482d59fc7a9d68d9f64682c74ce6e8a4684406bb3a21a191ae329950916b4",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pooch-1.9.0/pooch-1.9.0.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/pooch-1.9.0.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "pycparser",
+      "version": "3.12",
+      "wheel_sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "pyz_root": "pycparser",
+      "pyz_entries_with_root": 5,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "pycparser-3.12.dist-info/licenses/LICENSE",
+          "bytes": 1543,
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pycparser-3.12/pycparser-3.12.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/pycparser-3.12.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "pyparsing",
+      "version": "3.3.4",
+      "wheel_sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+      "pyz_root": "pyparsing",
+      "pyz_entries_with_root": 12,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "pyparsing-3.3.4.dist-info/licenses/LICENSE",
+          "bytes": 1062,
+          "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "pyparsing-3.3.4/pyparsing-3.3.4.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/pyparsing-3.3.4.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "python-dateutil",
+      "version": "4.0.0",
+      "wheel_sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "pyz_root": "dateutil",
+      "pyz_entries_with_root": 17,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+          "bytes": 7031,
+          "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "python-dateutil-4.0.0/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+          "expected_frozen_path": "_internal/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+          "bytes": 2889,
+          "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "python-dateutil-4.0.0/python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "python-dotenv",
+      "version": "1.2.4",
+      "wheel_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "pyz_root": "dotenv",
+      "pyz_entries_with_root": 5,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+          "bytes": 1556,
+          "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "python-dotenv-1.2.4/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "reportlab",
+      "version": "5.1.3",
+      "wheel_sha256": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372",
+      "pyz_root": "reportlab",
+      "pyz_entries_with_root": 97,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "reportlab-5.1.3.dist-info/licenses/LICENSE",
+          "bytes": 1707,
+          "sha256": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "reportlab-5.1.3/reportlab-5.1.3.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/reportlab-5.1.3.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "requests",
+      "version": "2.34.2",
+      "wheel_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "pyz_root": "requests",
+      "pyz_entries_with_root": 18,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "requests-2.34.2.dist-info/licenses/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "requests-2.34.2/requests-2.34.2.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/requests-2.34.2.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "requests-2.34.2.dist-info/licenses/NOTICE",
+          "bytes": 38,
+          "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "requests-2.34.2/requests-2.34.2.dist-info/licenses/NOTICE",
+          "expected_frozen_path": "_internal/requests-2.34.2.dist-info/licenses/NOTICE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "scikit-learn",
+      "version": "1.10.0",
+      "wheel_sha256": "3b5d917bf6bb63e5734b090b9a6b24ff686d04a220888c8de9e0dcf4c9af956e",
+      "pyz_root": "sklearn",
+      "pyz_entries_with_root": 261,
+      "native_wheel_member_count": 138,
+      "counts": {
+        "not-found": 1,
+        "expected-path": 3
+      },
+      "notices": [
+        {
+          "wheel_member": "scikit_learn-1.10.0.dist-info/licenses/COPYING",
+          "bytes": 2629,
+          "sha256": "014b1b1ad74cf00997f7081a1635c3c203cd70c08f39c13d9a39347fcd464979",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scikit-learn-1.10.0/scikit_learn-1.10.0.dist-info/licenses/COPYING",
+          "expected_frozen_path": "_internal/scikit_learn-1.10.0.dist-info/licenses/COPYING",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "sklearn/externals/array_api_compat/LICENSE",
+          "bytes": 1118,
+          "sha256": "464569596b7e6162762669e4e4d1fe8d2618c03901ca7ba36e2603415fb6865d",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scikit-learn-1.10.0/sklearn/externals/array_api_compat/LICENSE",
+          "expected_frozen_path": "_internal/sklearn/externals/array_api_compat/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/sklearn/externals/array_api_compat/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "sklearn/externals/array_api_extra/LICENSE",
+          "bytes": 1118,
+          "sha256": "8b2e8a4aa8a98ed811f17be2807b1eb90dcb021c1e5a0304d784d0a24f4ee907",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scikit-learn-1.10.0/sklearn/externals/array_api_extra/LICENSE",
+          "expected_frozen_path": "_internal/sklearn/externals/array_api_extra/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/sklearn/externals/array_api_extra/LICENSE"
+          ]
+        },
+        {
+          "wheel_member": "sklearn/svm/src/liblinear/COPYRIGHT",
+          "bytes": 1517,
+          "sha256": "5e6d496ace27b9b277e2311f894c8100660e8c95ce909c1c1f1abb4702946415",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scikit-learn-1.10.0/sklearn/svm/src/liblinear/COPYRIGHT",
+          "expected_frozen_path": "_internal/sklearn/svm/src/liblinear/COPYRIGHT",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/sklearn/svm/src/liblinear/COPYRIGHT"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "scipy",
+      "version": "1.18.1",
+      "wheel_sha256": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+      "pyz_root": "scipy",
+      "pyz_entries_with_root": 506,
+      "native_wheel_member_count": 213,
+      "counts": {
+        "not-found": 5
+      },
+      "notices": [
+        {
+          "wheel_member": "scipy-1.18.1.dist-info/LICENSE.txt",
+          "bytes": 45881,
+          "sha256": "f0f5c56b298ec9795df1199edc328a987242716d14a1bde6813112e22dc15f99",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scipy-1.18.1/scipy-1.18.1.dist-info/LICENSE.txt",
+          "expected_frozen_path": "_internal/scipy-1.18.1.dist-info/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "scipy/_lib/_uarray/LICENSE",
+          "bytes": 1543,
+          "sha256": "e4c4acc31e8287066d7c995d26e3ef902ca1977ee187b260b11c278366503811",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scipy-1.18.1/scipy/_lib/_uarray/LICENSE",
+          "expected_frozen_path": "_internal/scipy/_lib/_uarray/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "scipy/fft/_duccfft/LICENSE.md",
+          "bytes": 1523,
+          "sha256": "c04661685cff9d8035fe1c4c3ab357e7f7633cafc06a73e9d90c3c5fede8a86a",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scipy-1.18.1/scipy/fft/_duccfft/LICENSE.md",
+          "expected_frozen_path": "_internal/scipy/fft/_duccfft/LICENSE.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "scipy/integrate/LICENSE_DOP",
+          "bytes": 3648,
+          "sha256": "6cc2ed6e35b8f376ff3d8f86aeef4e0c34c2309bd6f4a0565936d577839ba023",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scipy-1.18.1/scipy/integrate/LICENSE_DOP",
+          "expected_frozen_path": "_internal/scipy/integrate/LICENSE_DOP",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "bytes": 1759,
+          "sha256": "2a6ebb495e26dd5f88cbc40c593733da6edb27b64936f70409cd5a1acafb1c32",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "scipy-1.18.1/scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "expected_frozen_path": "_internal/scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "sounddevice",
+      "version": "0.5.6",
+      "wheel_sha256": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4",
+      "pyz_root": "sounddevice",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 7,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "sounddevice-0.5.6.dist-info/licenses/LICENSE",
+          "bytes": 1063,
+          "sha256": "b6eea21bbafbaf7a2177e492f1be6b5efc6f4e708b1980773de51cdaa52f8211",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "sounddevice-0.5.6/sounddevice-0.5.6.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/sounddevice-0.5.6.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "soundfile",
+      "version": "0.14.0",
+      "wheel_sha256": "299491d3499460fb1b74bb4bd78b57ffc2d243a5fafa7b6ec1b264875c78453e",
+      "pyz_root": "soundfile",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 1,
+      "counts": {
+        "expected-path": 1,
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "_soundfile_data/COPYING",
+          "bytes": 26518,
+          "sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soundfile-0.14.0/_soundfile_data/COPYING",
+          "expected_frozen_path": "_internal/_soundfile_data/COPYING",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/_soundfile_data/COPYING"
+          ]
+        },
+        {
+          "wheel_member": "licensing/license_notes.md",
+          "bytes": 2631,
+          "sha256": "35630e1f59b5c54b0bcbe2ec173bcf5a63b727a6e2f7834ca6d35a1af91a2b5f",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soundfile-0.14.0/licensing/license_notes.md",
+          "expected_frozen_path": "_internal/licensing/license_notes.md",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "soundfile-0.14.0.dist-info/LICENSE",
+          "bytes": 1512,
+          "sha256": "0dd2e411fed553ba891845077e5a32c5b726d1bbc46ff31a2118ae1ccf816752",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soundfile-0.14.0/soundfile-0.14.0.dist-info/LICENSE",
+          "expected_frozen_path": "_internal/soundfile-0.14.0.dist-info/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "soxr",
+      "version": "1.2.0",
+      "wheel_sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+      "pyz_root": "soxr",
+      "pyz_entries_with_root": 2,
+      "native_wheel_member_count": 2,
+      "counts": {
+        "not-found": 4
+      },
+      "notices": [
+        {
+          "wheel_member": "soxr-1.2.0.dist-info/licenses/COPYING.LGPL",
+          "bytes": 26920,
+          "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soxr-1.2.0/soxr-1.2.0.dist-info/licenses/COPYING.LGPL",
+          "expected_frozen_path": "_internal/soxr-1.2.0.dist-info/licenses/COPYING.LGPL",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "soxr-1.2.0.dist-info/licenses/LICENSE-PFFFT.txt",
+          "bytes": 2174,
+          "sha256": "7847a2f45a0da613240a7e542980677c16613b1c8258190c15f8bf275032bb2d",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soxr-1.2.0/soxr-1.2.0.dist-info/licenses/LICENSE-PFFFT.txt",
+          "expected_frozen_path": "_internal/soxr-1.2.0.dist-info/licenses/LICENSE-PFFFT.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "soxr-1.2.0.dist-info/licenses/LICENSE-libsoxr.txt",
+          "bytes": 1047,
+          "sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soxr-1.2.0/soxr-1.2.0.dist-info/licenses/LICENSE-libsoxr.txt",
+          "expected_frozen_path": "_internal/soxr-1.2.0.dist-info/licenses/LICENSE-libsoxr.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "soxr-1.2.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 728,
+          "sha256": "16ce7f03077f25fac6a9b89fdf6136927595f6b85db9197381ee99c1ecba357b",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "soxr-1.2.0/soxr-1.2.0.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/soxr-1.2.0.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "threadpoolctl",
+      "version": "3.8.0",
+      "wheel_sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "pyz_root": "threadpoolctl",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "threadpoolctl-3.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1508,
+          "sha256": "ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "threadpoolctl-3.8.0/threadpoolctl-3.8.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/threadpoolctl-3.8.0.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "typing-extensions",
+      "version": "4.16.0",
+      "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "pyz_root": "typing_extensions",
+      "pyz_entries_with_root": 1,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "expected-path": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "typing-extensions-4.16.0/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "status": "expected-path",
+          "matching_paths_each_tree": [
+            "_internal/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+          ]
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "tzdata",
+      "version": "2026.6",
+      "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "pyz_root": "tzdata",
+      "pyz_entries_with_root": 22,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 2
+      },
+      "notices": [
+        {
+          "wheel_member": "tzdata-2026.6.dist-info/licenses/LICENSE",
+          "bytes": 625,
+          "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "tzdata-2026.6/tzdata-2026.6.dist-info/licenses/LICENSE",
+          "expected_frozen_path": "_internal/tzdata-2026.6.dist-info/licenses/LICENSE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        },
+        {
+          "wheel_member": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "tzdata-2026.6/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "expected_frozen_path": "_internal/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "urllib3",
+      "version": "2.8.1",
+      "wheel_sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "pyz_root": "urllib3",
+      "pyz_entries_with_root": 36,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "urllib3-2.8.1.dist-info/licenses/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "urllib3-2.8.1/urllib3-2.8.1.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/urllib3-2.8.1.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    },
+    {
+      "wheel_distribution": "xlsxwriter",
+      "version": "3.3.6",
+      "wheel_sha256": "685797489e0a88470efa96c433ff463e0991edd136ca85f99811f549947efe0b",
+      "pyz_root": "xlsxwriter",
+      "pyz_entries_with_root": 44,
+      "native_wheel_member_count": 0,
+      "counts": {
+        "not-found": 1
+      },
+      "notices": [
+        {
+          "wheel_member": "xlsxwriter-3.3.6.dist-info/licenses/LICENSE.txt",
+          "bytes": 1349,
+          "sha256": "79cd3a88b65ecd9996f4bbfb7f3adf0a75df366aa1d3bbb7fe150b9e43d5b4c7",
+          "reconstructed_original_utf8_bytes_exact": true,
+          "reference_path": "xlsxwriter-3.3.6/xlsxwriter-3.3.6.dist-info/licenses/LICENSE.txt",
+          "expected_frozen_path": "_internal/xlsxwriter-3.3.6.dist-info/licenses/LICENSE.txt",
+          "status": "not-found",
+          "matching_paths_each_tree": []
+        }
+      ]
+    }
+  ]
+}

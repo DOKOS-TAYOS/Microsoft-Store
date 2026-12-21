@@ -1,0 +1,365 @@
+{
+  "scope": "Passive original artifact comparison; exact publication/build relation, not linked-object attribution, rights or release acceptance. No install or execution.",
+  "pypi": {
+    "release": "https://pypi.org/project/scipy-openblas64/0.3.34.237.2/",
+    "wheel": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+    "sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d",
+    "publisher": "MacPython/openblas-libs",
+    "publishing_commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+    "publish_workflow": ".github/workflows/publish.yml",
+    "publishing_run_id": 39048610721,
+    "attestation_type": "PyPI Publish, signed by GitHub Actions and verified by PyPI on 2026-10-17 (public details observed 2026-12-21)",
+    "reviewed_source_commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b"
+  },
+  "artifacts": [
+    {
+      "role": "separate push workflow",
+      "run_id": 39024290214,
+      "job_id": 117372102528,
+      "job_conclusion": "success (GitHub API)",
+      "artifact_id": 12098549446,
+      "artifact_name": "wheels-x64-1",
+      "artifact_bytes": 6941003,
+      "artifact_sha256": "5f410726ea6e201ccf8c7871212b45fef93599b7343c914c60e32854cbcc0dfb",
+      "archive_crc_verified": true,
+      "wheel": {
+        "member": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+        "bytes": 7026865,
+        "sha256": "9d82d066a874eb67f137ebd527bbe796274a541d31af30b1bb98f5483646ff4c",
+        "matches_pypi": false
+      },
+      "dll": {
+        "member": "scipy_openblas64/lib/libscipy_openblas64_.dll",
+        "bytes": 20589568,
+        "sha256": "e6490d025a13887f074d5326c1cd0fc4196a7d7a2cca2f078bd0bad455af463e",
+        "matches_r152": false,
+        "pe": {
+          "machine": "x64",
+          "PE32_plus": true,
+          "certificate_directory": [
+            0,
+            0
+          ],
+          "fields": {
+            "coff_timestamp": {
+              "offset": 136,
+              "u32": 1792234795
+            },
+            "optional_header_checksum": {
+              "offset": 216,
+              "u32": 20643837
+            },
+            "export_directory_timestamp": {
+              "offset": 20273668,
+              "u32": 1792234794
+            }
+          },
+          "sections": [
+            {
+              "name": ".text",
+              "virtual_size": 19897992,
+              "virtual_address": 4096,
+              "raw_offset": 1024,
+              "raw_bytes": 19898368,
+              "raw_sha256": "424b1fb19f6a729dd598048f7c45bb5a2585ba30d072165553bc3cd7b6dce198"
+            },
+            {
+              "name": ".data",
+              "virtual_size": 34096,
+              "virtual_address": 19902464,
+              "raw_offset": 19899392,
+              "raw_bytes": 34304,
+              "raw_sha256": "6862d332d7090b3f8e0d018fa3b26fc7d126eed95284f9c68aaa7ca2e0912802"
+            },
+            {
+              "name": ".rdata",
+              "virtual_size": 321504,
+              "virtual_address": 19939328,
+              "raw_offset": 19933696,
+              "raw_bytes": 321536,
+              "raw_sha256": "e73392182dbe61240b7db321e62cfe5ca3fc84566875ad0447f2cee6d233043c"
+            },
+            {
+              "name": ".pdata",
+              "virtual_size": 9144,
+              "virtual_address": 20262912,
+              "raw_offset": 20255232,
+              "raw_bytes": 9216,
+              "raw_sha256": "9b5b1318d54898c1d9116b6b798ab41d3e2b2d47cfb9967387a8b02be3278388"
+            },
+            {
+              "name": ".xdata",
+              "virtual_size": 8752,
+              "virtual_address": 20275200,
+              "raw_offset": 20264448,
+              "raw_bytes": 9216,
+              "raw_sha256": "c66b5e7ed0adb176f86abf3397d337a016d11d962444419b48f020c86c80a75a"
+            },
+            {
+              "name": ".bss",
+              "virtual_size": 9088,
+              "virtual_address": 20287488,
+              "raw_offset": 0,
+              "raw_bytes": 0,
+              "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "name": ".edata",
+              "virtual_size": 295053,
+              "virtual_address": 20299776,
+              "raw_offset": 20273664,
+              "raw_bytes": 295424,
+              "raw_sha256": "5dfa38fe981daa88098d222f67f9650553e1f57e970cdea97bc2bfb7f30128a6"
+            },
+            {
+              "name": ".idata",
+              "virtual_size": 6600,
+              "virtual_address": 20598784,
+              "raw_offset": 20569088,
+              "raw_bytes": 6656,
+              "raw_sha256": "b35ee49049ee3bf4980de687d7a178299ef82cb9d25d1c01a22f030112f56fc9"
+            },
+            {
+              "name": ".CRT",
+              "virtual_size": 96,
+              "virtual_address": 20606976,
+              "raw_offset": 20575744,
+              "raw_bytes": 512,
+              "raw_sha256": "b7e9bc7a6d299afd901844532bf6f07b7968571cff60a00ad2badfb15c2324b4"
+            },
+            {
+              "name": ".tls",
+              "virtual_size": 16,
+              "virtual_address": 20611072,
+              "raw_offset": 20576256,
+              "raw_bytes": 512,
+              "raw_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+            },
+            {
+              "name": ".reloc",
+              "virtual_size": 12512,
+              "virtual_address": 20615168,
+              "raw_offset": 20576768,
+              "raw_bytes": 12800,
+              "raw_sha256": "d1c6ac97d89a7636bbdc823c489e06573bcfc0e01b060c9bded8ab50896eab05"
+            }
+          ],
+          "normalized_sha256": "3fcf9cec4394388fc892140ed0077b67b14aedb781cacb25874d9db2a8ff78f1"
+        }
+      },
+      "license": {
+        "member": "scipy_openblas64-0.3.34.237.2.dist-info/licenses/LICENSE.txt",
+        "bytes": 46462,
+        "sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
+      }
+    },
+    {
+      "role": "attested publish workflow",
+      "run_id": 39048610721,
+      "job_id": 117442314762,
+      "job_conclusion": "success (GitHub API)",
+      "artifact_id": 12107349095,
+      "artifact_name": "wheels-x64-1",
+      "artifact_bytes": 6942661,
+      "artifact_sha256": "1cd30cbb83bb621fb0e08354aa0b6015cdf950222e1826d2780a658693aba0e3",
+      "archive_crc_verified": true,
+      "wheel": {
+        "member": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+        "bytes": 7027394,
+        "sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d",
+        "matches_pypi": true
+      },
+      "dll": {
+        "member": "scipy_openblas64/lib/libscipy_openblas64_.dll",
+        "bytes": 20589568,
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "matches_r152": true,
+        "pe": {
+          "machine": "x64",
+          "PE32_plus": true,
+          "certificate_directory": [
+            0,
+            0
+          ],
+          "fields": {
+            "coff_timestamp": {
+              "offset": 136,
+              "u32": 1792255691
+            },
+            "optional_header_checksum": {
+              "offset": 216,
+              "u32": 20620095
+            },
+            "export_directory_timestamp": {
+              "offset": 20273668,
+              "u32": 1792255691
+            }
+          },
+          "sections": [
+            {
+              "name": ".text",
+              "virtual_size": 19897992,
+              "virtual_address": 4096,
+              "raw_offset": 1024,
+              "raw_bytes": 19898368,
+              "raw_sha256": "424b1fb19f6a729dd598048f7c45bb5a2585ba30d072165553bc3cd7b6dce198"
+            },
+            {
+              "name": ".data",
+              "virtual_size": 34096,
+              "virtual_address": 19902464,
+              "raw_offset": 19899392,
+              "raw_bytes": 34304,
+              "raw_sha256": "6862d332d7090b3f8e0d018fa3b26fc7d126eed95284f9c68aaa7ca2e0912802"
+            },
+            {
+              "name": ".rdata",
+              "virtual_size": 321504,
+              "virtual_address": 19939328,
+              "raw_offset": 19933696,
+              "raw_bytes": 321536,
+              "raw_sha256": "e73392182dbe61240b7db321e62cfe5ca3fc84566875ad0447f2cee6d233043c"
+            },
+            {
+              "name": ".pdata",
+              "virtual_size": 9144,
+              "virtual_address": 20262912,
+              "raw_offset": 20255232,
+              "raw_bytes": 9216,
+              "raw_sha256": "9b5b1318d54898c1d9116b6b798ab41d3e2b2d47cfb9967387a8b02be3278388"
+            },
+            {
+              "name": ".xdata",
+              "virtual_size": 8752,
+              "virtual_address": 20275200,
+              "raw_offset": 20264448,
+              "raw_bytes": 9216,
+              "raw_sha256": "c66b5e7ed0adb176f86abf3397d337a016d11d962444419b48f020c86c80a75a"
+            },
+            {
+              "name": ".bss",
+              "virtual_size": 9088,
+              "virtual_address": 20287488,
+              "raw_offset": 0,
+              "raw_bytes": 0,
+              "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "name": ".edata",
+              "virtual_size": 295053,
+              "virtual_address": 20299776,
+              "raw_offset": 20273664,
+              "raw_bytes": 295424,
+              "raw_sha256": "d44b4273db64b1cdbd7169309947d81433d9d0245daa178ea01661c3d3ec8f45"
+            },
+            {
+              "name": ".idata",
+              "virtual_size": 6600,
+              "virtual_address": 20598784,
+              "raw_offset": 20569088,
+              "raw_bytes": 6656,
+              "raw_sha256": "b35ee49049ee3bf4980de687d7a178299ef82cb9d25d1c01a22f030112f56fc9"
+            },
+            {
+              "name": ".CRT",
+              "virtual_size": 96,
+              "virtual_address": 20606976,
+              "raw_offset": 20575744,
+              "raw_bytes": 512,
+              "raw_sha256": "b7e9bc7a6d299afd901844532bf6f07b7968571cff60a00ad2badfb15c2324b4"
+            },
+            {
+              "name": ".tls",
+              "virtual_size": 16,
+              "virtual_address": 20611072,
+              "raw_offset": 20576256,
+              "raw_bytes": 512,
+              "raw_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+            },
+            {
+              "name": ".reloc",
+              "virtual_size": 12512,
+              "virtual_address": 20615168,
+              "raw_offset": 20576768,
+              "raw_bytes": 12800,
+              "raw_sha256": "d1c6ac97d89a7636bbdc823c489e06573bcfc0e01b060c9bded8ab50896eab05"
+            }
+          ],
+          "normalized_sha256": "3fcf9cec4394388fc892140ed0077b67b14aedb781cacb25874d9db2a8ff78f1"
+        }
+      },
+      "license": {
+        "member": "scipy_openblas64-0.3.34.237.2.dist-info/licenses/LICENSE.txt",
+        "bytes": 46462,
+        "sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
+      }
+    }
+  ],
+  "normalized_comparison": {
+    "identical_after_zeroing_width_4_fields": true,
+    "normalized_sha256": "3fcf9cec4394388fc892140ed0077b67b14aedb781cacb25874d9db2a8ff78f1",
+    "byte_differences": [
+      {
+        "offset": 136,
+        "push_byte": 43,
+        "publish_byte": 203,
+        "field": "coff_timestamp"
+      },
+      {
+        "offset": 137,
+        "push_byte": 85,
+        "publish_byte": 166,
+        "field": "coff_timestamp"
+      },
+      {
+        "offset": 216,
+        "push_byte": 253,
+        "publish_byte": 63,
+        "field": "optional_header_checksum"
+      },
+      {
+        "offset": 217,
+        "push_byte": 255,
+        "publish_byte": 163,
+        "field": "optional_header_checksum"
+      },
+      {
+        "offset": 20273668,
+        "push_byte": 42,
+        "publish_byte": 203,
+        "field": "export_directory_timestamp"
+      },
+      {
+        "offset": 20273669,
+        "push_byte": 85,
+        "publish_byte": 166,
+        "field": "export_directory_timestamp"
+      }
+    ],
+    "explanation": "Only these six bytes differ; fields are COFF TimeDateStamp, PE optional header CheckSum and export-directory TimeDateStamp. No signature directory present in either. All remaining PE bytes equal, not a general normalization or assertion about arbitrary related builds."
+  },
+  "r163_normalized_inventory": {
+    "artifact_id": 17441144432,
+    "rows": [
+      {
+        "tree": "app",
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "bytes": 20589568,
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "machine": "x64"
+      },
+      {
+        "tree": "probe",
+        "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "bytes": 20589568,
+        "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+        "machine": "x64"
+      }
+    ]
+  },
+  "limitations": [
+    "Artifact contains only the wheel; no original link map or compiler stdout.",
+    "Exact publication build job and its 64-bit wheel test completed successfully; job-log retrieval returned transport closed, so compiler/map output was not observed directly.",
+    "No legal conclusion about compiler exception, runtime archive member/source coverage, servicing or redistribution. No binary committed or redistributed."
+  ]
+}
