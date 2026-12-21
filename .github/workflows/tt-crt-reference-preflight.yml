@@ -1,0 +1,65 @@
+# Read-only hosted VC145 reference review, no application build or package.
+name: TransTools VC145 reference preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsCRT/**'
+      - '.github/workflows/tt-crt-reference-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-crt-reference-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crt-reference:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Validate portable reference helpers
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m unittest discover -s preflight/TransToolsCRT -p 'test_*.py' -v
+      - name: Reacquire only the existing hash-pinned PE inspection wheel
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          New-Item -ItemType Directory -Path .work/tt-crt-reference, .work/tt-crt-reference/wheels, .work/tt-crt-reference/evidence | Out-Null
+          python -c "import pathlib,subprocess; pathlib.Path('.work/tt-crt-reference/tool-source.lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt']))"
+          if ((Get-FileHash .work/tt-crt-reference/tool-source.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') { throw 'Unexpected tooling lock.' }
+          $pe = @(Get-Content .work/tt-crt-reference/tool-source.lock.txt | Where-Object { $_ -clike 'pefile==*' })
+          if ($pe.Count -ne 1 -or $pe[0] -cne 'pefile==2024.8.26 --hash=sha256:76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f') { throw 'Unexpected pefile tool.' }
+          $pe[0] | Set-Content -Encoding utf8 .work/tt-crt-reference/pe.lock.txt
+          $env:PIP_CONFIG_FILE = 'NUL'
+          python -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-crt-reference/wheels --index-url https://pypi.org/simple -r .work/tt-crt-reference/pe.lock.txt
+      - name: Select and inspect signed x64 VC145 references in VS REDIST
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          & ./preflight/TransToolsCRT/select_reference.ps1 -Output .work/tt-crt-reference/selection-input.json
+          $wheel = @(Get-ChildItem -LiteralPath .work/tt-crt-reference/wheels -File)
+          if ($wheel.Count -ne 1 -or $wheel[0].Name -cne 'pefile-2024.8.26-py3-none-any.whl') { throw 'Unexpected PE tool wheel.' }
+          python preflight/TransToolsCRT/review_reference.py preflight/TransToolsCRT/requirements.json .work/tt-crt-reference/selection-input.json $wheel[0].FullName .work/tt-crt-reference/evidence/reference-review.json
+      - name: Retain allowlisted text evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-crt-reference-text
+          path: .work/tt-crt-reference/evidence/reference-review.json
+          retention-days: 7
+          if-no-files-found: warn
