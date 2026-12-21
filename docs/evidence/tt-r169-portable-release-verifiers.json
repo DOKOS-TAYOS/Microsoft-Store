@@ -1,0 +1,125 @@
+{
+  "schema": "tt-r169-preparation-verification-v1",
+  "base_commit": "bcf53ceedaef8a4d575d4a7a294d0b397543508d",
+  "scope": "Portable read-only verifier promotion, no production candidate, no Windows run. Independent synthetic and historical text-only evidence.",
+  "python": "Python 3.12.16",
+  "platform": "Linux",
+  "command": "python -m unittest discover -s release/TransTools -p \"test_*.py\" -v",
+  "passed": 123,
+  "failed": 0,
+  "suite_counts": {
+    "test_final_file_ledger": 14,
+    "test_manifest_contract": 23,
+    "test_notice_bundle": 18,
+    "test_package_postflight": 25,
+    "test_review_candidate": 15,
+    "test_sbom_aliases": 9,
+    "test_source_materials": 19
+  },
+  "files": [
+    {
+      "path": "release/TransTools/README.md",
+      "bytes": 8245,
+      "sha256": "ee96cf68a8a5570d1d1979cfd6e6c82f355998c326ffd3d56dbf856048088683"
+    },
+    {
+      "path": "release/TransTools/final_file_ledger.py",
+      "bytes": 10606,
+      "sha256": "a84a211593614e810656b8a42c775b544444737a01762e79d92dc041f64258f0"
+    },
+    {
+      "path": "release/TransTools/manifest_contract.py",
+      "bytes": 16227,
+      "sha256": "4d08bda7ae5029876c4f48c5866da0f8bf2e379a61141e7bd2c14795b0cd0f60"
+    },
+    {
+      "path": "release/TransTools/notice_bundle.py",
+      "bytes": 10999,
+      "sha256": "2fc8e2058db7c94e88afd0eb88c536535d78a94878690cce47fda69efaaf6188"
+    },
+    {
+      "path": "release/TransTools/package_postflight.py",
+      "bytes": 17412,
+      "sha256": "09d3ba300a505ff73f81531891552b3ab1ef2eb99ca249c2445649018bcd26e1"
+    },
+    {
+      "path": "release/TransTools/review_candidate.py",
+      "bytes": 9608,
+      "sha256": "de952b4f148815846b62541f667d4d1cb131856537f0d349aa4a2b5e395a017e"
+    },
+    {
+      "path": "release/TransTools/sbom_aliases.py",
+      "bytes": 12449,
+      "sha256": "db565aa9bf1fdf18d0c3f1dec6ffc6f0354c61967784c96ba32634486166523c"
+    },
+    {
+      "path": "release/TransTools/source_materials.py",
+      "bytes": 11901,
+      "sha256": "95af88a84e2b923e7b1010ef156afafc3608e1bb305b8d0887ae5f4e491008f9"
+    },
+    {
+      "path": "release/TransTools/test_final_file_ledger.py",
+      "bytes": 10927,
+      "sha256": "37b24a3be3a71bc1f60302210a18a278a42251e9d9f334c572b8b6d3f9d83181"
+    },
+    {
+      "path": "release/TransTools/test_manifest_contract.py",
+      "bytes": 16110,
+      "sha256": "65988780c2929f861e6c11d1b2bd3458cea6a443f5e6ad9c644ea14bba56701a"
+    },
+    {
+      "path": "release/TransTools/test_notice_bundle.py",
+      "bytes": 15163,
+      "sha256": "dab22d3647604800b1aa1f985dc36ce30a3f4515d1a4fac94ee67d4fcf3a5593"
+    },
+    {
+      "path": "release/TransTools/test_package_postflight.py",
+      "bytes": 15866,
+      "sha256": "594b14b671ec96ef1132a839f9e0f08c65ab3b9b30142941ab8d2d8f9018d181"
+    },
+    {
+      "path": "release/TransTools/test_review_candidate.py",
+      "bytes": 12133,
+      "sha256": "cb1d3b65d38ac57163eb3569a0a9162018c32ae523604797a6829b2c6f3e3ab3"
+    },
+    {
+      "path": "release/TransTools/test_sbom_aliases.py",
+      "bytes": 8891,
+      "sha256": "31bffdfae3f428ba80ac4449b0c1852fca6a6c9ee18d24f12210aa42f9bb46db"
+    },
+    {
+      "path": "release/TransTools/test_source_materials.py",
+      "bytes": 10350,
+      "sha256": "28360fec6f82b5de2a078b07bc1a202b94b06a1bbfd58788e7bbcd84130cc0d9"
+    }
+  ],
+  "historical_text_only_projection": {
+    "run": 50906830201,
+    "artifact": 17486751344,
+    "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "ledger_sha256": "959ab693c8345cb403e0d9462952143a860c40c3140eb4d1e0b428310a3bf024",
+    "files": 2507,
+    "native_paths": 282,
+    "unique_native_digests": 280,
+    "actual_tree_checked": false,
+    "sbom": "synthetic native identity projection only"
+  },
+  "review_findings_addressed": [
+    "Case and Unicode path conflicts; strict empty-directory closure and bounded raw JSON.",
+    "SBOM raw digest/full inventory join and flat reference restrictions.",
+    "Exact notice-prefix projection and source-record roster; disjoint private roots and direct byte overlap rejection across composed stage.",
+    "Manifest deterministic XML; independent freeze and asset contract pins; nonoverlap.",
+    "Exact composition required at unsigned postflight; local and central ZIP header and closed layout checks.",
+    "Independent live PE classification; exact selected PortAudio among all files including non-PE; no console probe.",
+    "Integrated test initially rejected an extra empty directory earlier in shared ledger than fixture expected; assertion updated to verify shared rejection."
+  ],
+  "not_performed": [
+    "Windows build or rerun",
+    "actual final candidate live tree",
+    "MSIX or SDK/WACK",
+    "authentic rights/legal review",
+    "minimum OS or installed/device test",
+    "upstream TransTools changes",
+    "portal or distribution"
+  ]
+}
