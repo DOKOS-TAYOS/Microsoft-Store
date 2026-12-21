@@ -1,0 +1,748 @@
+{
+  "source_commit": "9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a",
+  "source_tree": "d213b17aa36d1396a8b014fea2916536f08b7acb",
+  "scope": "Exact source notice blob bytes and leading 35-line license statements in all 78 LGPL-marked r157 target inputs; name-only linkage assessment, not legal clearance or complete object/source coverage.",
+  "source_tree_notice_paths": [
+    {
+      "path": "COPYING",
+      "git_blob": "c396169eea80f1b63a8029b12a61cee06154761e"
+    },
+    {
+      "path": "src/ALAC/LICENSE",
+      "git_blob": "7d8595490d13c2aa337f4180b3b184a1482826a5"
+    },
+    {
+      "path": "src/GSM610/COPYRIGHT",
+      "git_blob": "eba0e523bb3935639746305a09e260e0edd27490"
+    }
+  ],
+  "notice_and_reference_blob_identities": [
+    {
+      "path": "COPYING",
+      "git_blob": "c396169eea80f1b63a8029b12a61cee06154761e",
+      "size_bytes": 26518,
+      "sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140"
+    },
+    {
+      "path": "src/ALAC/LICENSE",
+      "git_blob": "7d8595490d13c2aa337f4180b3b184a1482826a5",
+      "size_bytes": 9112,
+      "sha256": "232efbd83786e157286b0b96c68ebb673541b69b33036287bf1e5ec5067a49d9"
+    },
+    {
+      "path": "src/GSM610/COPYRIGHT",
+      "git_blob": "eba0e523bb3935639746305a09e260e0edd27490",
+      "size_bytes": 690,
+      "sha256": "1bbe7119b1bcd1489e0f36cb95b8902f7f0ceec9a2f3a67394bc9f4709a4e0a7"
+    },
+    {
+      "path": "include/sndfile.hh",
+      "marker": "BSD-style three-condition notice",
+      "git_blob": "0b14382555d2bd523905717bf1ba29dc00abc82a",
+      "size_bytes": 13516,
+      "sha256": "91512ca22ce40799823107041aafc788472bcd4041b9115e5fae5fde9e1269c2"
+    },
+    {
+      "path": "src/ALAC/ag_dec.c",
+      "marker": "ALAC/Apache",
+      "git_blob": "2098350012f80606da1e421dc91848c3c531e423",
+      "size_bytes": 8048,
+      "sha256": "47c16eeaf0852d472a117d71e106a5c9862844f13008cf66f92070a6e3e36d4d"
+    },
+    {
+      "path": "src/G72x/g721.c",
+      "marker": "G72x/Sun",
+      "git_blob": "826d42c49daab75ead884496d8255e4c8bc6e362",
+      "size_bytes": 4894,
+      "sha256": "6289d8356918fffa28e15eed8bd1914126dd205f4522bc4e7f6ea16703b2877e"
+    },
+    {
+      "path": "src/G72x/g723_16.c",
+      "marker": "G72x/Sun",
+      "git_blob": "c377e63198ad820bc391610fd28aa39851cd31e3",
+      "size_bytes": 4868,
+      "sha256": "7a1ae72ccb9290c28170df79698825898ad4dc331215bd74ecfc5a852f484b7f"
+    },
+    {
+      "path": "src/G72x/g723_24.c",
+      "marker": "G72x/Sun",
+      "git_blob": "9cc2f6d5029ec2ceaf961abe88c5755d50df6c96",
+      "size_bytes": 4225,
+      "sha256": "10ea0351ea0503aedb96a0c360128ee27804baa55d283323bb8fe04b9b26b534"
+    },
+    {
+      "path": "src/G72x/g723_40.c",
+      "marker": "G72x/Sun",
+      "git_blob": "f7f8f74275b8a9022db8bcf53ec4381dce6f2f60",
+      "size_bytes": 5098,
+      "sha256": "b8b15ebc243e80f230f53d30150be66c578dac85efc5ab8afca1ac0f350fc434"
+    },
+    {
+      "path": "src/G72x/g72x_priv.h",
+      "marker": "G72x/Sun",
+      "git_blob": "6a194ec3f03faf28e349a5714d6a4bb5a9ad878a",
+      "size_bytes": 4488,
+      "sha256": "a01fa966323cb1f5931a2acd40fa4cd1fbf2ab43a372034f2b63129c378469ee"
+    },
+    {
+      "path": "src/G72x/g72x.c",
+      "marker": "G72x/Sun",
+      "git_blob": "2d6469cf1506823dd5270b14282b3acbbf4837da",
+      "size_bytes": 17192,
+      "sha256": "bde63a43cb6165fe27a802ba53eb59b973e2099934d111de9742753cf77a3f43"
+    },
+    {
+      "path": "src/G72x/g72x.h",
+      "marker": "LGPL header, Sun attribution reference",
+      "git_blob": "d7631e6d8e8bc328e21df675ea22e14bc7ecc6a6",
+      "size_bytes": 3395,
+      "sha256": "72fb32959842e7b69135ddb27951ee15a59e4f04b8811a6c14b39e3e98960593"
+    },
+    {
+      "path": "src/GSM610/gsm_create.c",
+      "marker": "GSM/TU Berlin",
+      "git_blob": "05425dd7a966c48f3d31e5dccd2dcddbc6c73987",
+      "size_bytes": 675,
+      "sha256": "0dd1bb3f1be73eb0c9cf6f05c9ff2760ea78bf72f417b7748a7bab422f4b17d2"
+    },
+    {
+      "path": "src/pcm.c",
+      "marker": "LGPL header",
+      "git_blob": "3174154a1952d308077cc76840d3448d8d5a39af",
+      "size_bytes": 78653,
+      "sha256": "340f1e638e76df6f6f2e1512264cf2403cbf4a27661233465e6cba0040461636"
+    }
+  ],
+  "checkout_copying": {
+    "raw_blob_lf_sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140",
+    "raw_size_bytes": 26518,
+    "crlf_size_bytes": 27021,
+    "crlf_sha256": "86de22012de4a9dbac1889c20014424d29b6c416bd43a76478eda3bf754c9706",
+    "r157_windows_checkout_sha256": "86de22012de4a9dbac1889c20014424d29b6c416bd43a76478eda3bf754c9706",
+    "exact_crlf_match": true
+  },
+  "lgpl_header_check": {
+    "total": 78,
+    "lgpl_2_1_or_later": 76,
+    "lgpl_version_2_or_later": 2,
+    "entries": [
+      {
+        "path": "include/sndfile.h",
+        "git_blob": "3838863be2005eb7d8a08df4b9e5c40e93a26017",
+        "checked_blob": "3838863be2005eb7d8a08df4b9e5c40e93a26017",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/aiff.c",
+        "git_blob": "a99332769cac0d3d5c6b90d7bcdc99c35de6544c",
+        "checked_blob": "a99332769cac0d3d5c6b90d7bcdc99c35de6544c",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/alac.c",
+        "git_blob": "a627534effa67976727cf61b8b8ecb80cdb51452",
+        "checked_blob": "a627534effa67976727cf61b8b8ecb80cdb51452",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ALAC/shift.h",
+        "git_blob": "bce404d2455b52047637d85e6cfb8a0be0460d72",
+        "checked_blob": "bce404d2455b52047637d85e6cfb8a0be0460d72",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/alaw.c",
+        "git_blob": "88ca7f88afebad7ab7b0b99947b6624c928a8870",
+        "checked_blob": "88ca7f88afebad7ab7b0b99947b6624c928a8870",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/au.c",
+        "git_blob": "d9a149748c7aeb43a9aa5eacf31b8d2e3b1610f5",
+        "checked_blob": "d9a149748c7aeb43a9aa5eacf31b8d2e3b1610f5",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/audio_detect.c",
+        "git_blob": "b2671e8d82e10b6691c330532414aed248cc1457",
+        "checked_blob": "b2671e8d82e10b6691c330532414aed248cc1457",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/avr.c",
+        "git_blob": "11d3974e74131575200dffc567d4a00e270bad15",
+        "checked_blob": "11d3974e74131575200dffc567d4a00e270bad15",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/broadcast.c",
+        "git_blob": "9323d1aa96a31a09261f731ff5b9e23af0744cdd",
+        "checked_blob": "9323d1aa96a31a09261f731ff5b9e23af0744cdd",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/caf.c",
+        "git_blob": "d38cabdc05194894b3538790bff6197de2a622a6",
+        "checked_blob": "d38cabdc05194894b3538790bff6197de2a622a6",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/cart.c",
+        "git_blob": "f219ce9407cc79c2256b80739460c103e72efdcc",
+        "checked_blob": "f219ce9407cc79c2256b80739460c103e72efdcc",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/chanmap.c",
+        "git_blob": "c06702ca0b71916cb3a9aadae9c38dbb5a99d4e6",
+        "checked_blob": "c06702ca0b71916cb3a9aadae9c38dbb5a99d4e6",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/chanmap.h",
+        "git_blob": "8af409dbac9de7c2cf7f59b1e1f60a78af7c30b3",
+        "checked_blob": "8af409dbac9de7c2cf7f59b1e1f60a78af7c30b3",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/chunk.c",
+        "git_blob": "0110098cb98baaaeb77bdeb55eeea04eceb387d3",
+        "checked_blob": "0110098cb98baaaeb77bdeb55eeea04eceb387d3",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/command.c",
+        "git_blob": "d4837dab642857de21f206f3a2bb657c81f8b6ca",
+        "checked_blob": "d4837dab642857de21f206f3a2bb657c81f8b6ca",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/common.c",
+        "git_blob": "59e90a94f8b5bd5d540286659eff1a7184bfc4fe",
+        "checked_blob": "59e90a94f8b5bd5d540286659eff1a7184bfc4fe",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/common.h",
+        "git_blob": "57c380ed34cce1bf6a6ba2ab8882548c61e74779",
+        "checked_blob": "57c380ed34cce1bf6a6ba2ab8882548c61e74779",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/dither.c",
+        "git_blob": "b0ef7311a2f9a4b02e5b43dfd4a052a5233ddd4d",
+        "checked_blob": "b0ef7311a2f9a4b02e5b43dfd4a052a5233ddd4d",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/double64.c",
+        "git_blob": "61336686b45fb07d42a316e107d6c7cf3d392bac",
+        "checked_blob": "61336686b45fb07d42a316e107d6c7cf3d392bac",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/dwd.c",
+        "git_blob": "a15750d4fbd09b0b30fafaab233c576379247f98",
+        "checked_blob": "a15750d4fbd09b0b30fafaab233c576379247f98",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/dwvw.c",
+        "git_blob": "3edb20b3269aeed2bae8bca1957f50ebcfd5c545",
+        "checked_blob": "3edb20b3269aeed2bae8bca1957f50ebcfd5c545",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/file_io.c",
+        "git_blob": "e4d817b37c827f4994c75d171dd901a836ef0823",
+        "checked_blob": "e4d817b37c827f4994c75d171dd901a836ef0823",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/flac.c",
+        "git_blob": "67090f85d8e77b3b0b418913a23f6d99d354d1f1",
+        "checked_blob": "67090f85d8e77b3b0b418913a23f6d99d354d1f1",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/float32.c",
+        "git_blob": "f4ed3ba8adee578828e47166cfdf4211209d529d",
+        "checked_blob": "f4ed3ba8adee578828e47166cfdf4211209d529d",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/g72x.c",
+        "git_blob": "62e4005139b7fdb1dfae41e591a24f8603f38674",
+        "checked_blob": "62e4005139b7fdb1dfae41e591a24f8603f38674",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/G72x/g72x.h",
+        "git_blob": "d7631e6d8e8bc328e21df675ea22e14bc7ecc6a6",
+        "checked_blob": "d7631e6d8e8bc328e21df675ea22e14bc7ecc6a6",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/gsm610.c",
+        "git_blob": "933f03f0aa227f0a2e3496abebe27e70f5c2c1b8",
+        "checked_blob": "933f03f0aa227f0a2e3496abebe27e70f5c2c1b8",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/htk.c",
+        "git_blob": "a3623d879dc879a505e1d2f98eb1a8b9c1a26c70",
+        "checked_blob": "a3623d879dc879a505e1d2f98eb1a8b9c1a26c70",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/id3.c",
+        "git_blob": "775d144afb4f30dc0a83bfa11b3f58127a582e27",
+        "checked_blob": "775d144afb4f30dc0a83bfa11b3f58127a582e27",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/id3.h",
+        "git_blob": "4f54c4fca32007a174146f28facef73088869dcf",
+        "checked_blob": "4f54c4fca32007a174146f28facef73088869dcf",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ima_adpcm.c",
+        "git_blob": "618e7dfc90f3657bc4714aac46ae421a70e582bd",
+        "checked_blob": "618e7dfc90f3657bc4714aac46ae421a70e582bd",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ima_oki_adpcm.c",
+        "git_blob": "25321600967d57e11055edf0c0779ebf946f69ef",
+        "checked_blob": "25321600967d57e11055edf0c0779ebf946f69ef",
+        "header_claim": "LGPL version 2 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ima_oki_adpcm.h",
+        "git_blob": "86241e7a2c3e49c671412cb292bd90ea67885bcf",
+        "checked_blob": "86241e7a2c3e49c671412cb292bd90ea67885bcf",
+        "header_claim": "LGPL version 2 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/interleave.c",
+        "git_blob": "5f799444c64023ba18be10bd3acfa95c401d7af0",
+        "checked_blob": "5f799444c64023ba18be10bd3acfa95c401d7af0",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ircam.c",
+        "git_blob": "d0780d8a1c5278df37cc74c5ab608b8b651c4c97",
+        "checked_blob": "d0780d8a1c5278df37cc74c5ab608b8b651c4c97",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/macos.c",
+        "git_blob": "5f6c53191c921f551f1da0a363de9d2c172732e6",
+        "checked_blob": "5f6c53191c921f551f1da0a363de9d2c172732e6",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mat4.c",
+        "git_blob": "0a34704f294f0fad6ab86241e0518a9484e4ad2a",
+        "checked_blob": "0a34704f294f0fad6ab86241e0518a9484e4ad2a",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mat5.c",
+        "git_blob": "20f0ea64ba7f0455050f021a085bfa26230d48a2",
+        "checked_blob": "20f0ea64ba7f0455050f021a085bfa26230d48a2",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mpc2k.c",
+        "git_blob": "730fdc87142347183d633a795d57d72600cf296a",
+        "checked_blob": "730fdc87142347183d633a795d57d72600cf296a",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mpeg_decode.c",
+        "git_blob": "073134f74f03003a73f47c770b2eab3964ae0cf0",
+        "checked_blob": "073134f74f03003a73f47c770b2eab3964ae0cf0",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mpeg_l3_encode.c",
+        "git_blob": "c712e6e71f0c9577c9d05b0b6103dcc78ae9bcf4",
+        "checked_blob": "c712e6e71f0c9577c9d05b0b6103dcc78ae9bcf4",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/mpeg.c",
+        "git_blob": "44db0adfb3df4b0d1978bb40b1b24dc55f99d317",
+        "checked_blob": "44db0adfb3df4b0d1978bb40b1b24dc55f99d317",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ms_adpcm.c",
+        "git_blob": "0e05181ab06b1f4192c206a44421598ac2b88dbe",
+        "checked_blob": "0e05181ab06b1f4192c206a44421598ac2b88dbe",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/nist.c",
+        "git_blob": "d494b466dd10cbab806edfdba522cfabfd7284fd",
+        "checked_blob": "d494b466dd10cbab806edfdba522cfabfd7284fd",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/nms_adpcm.c",
+        "git_blob": "1b5d67649bb6c837d54a60534716177ca020e2b1",
+        "checked_blob": "1b5d67649bb6c837d54a60534716177ca020e2b1",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_opus.c",
+        "git_blob": "569fe3aff44e898a6e437ab641ec715e7ba7ee64",
+        "checked_blob": "569fe3aff44e898a6e437ab641ec715e7ba7ee64",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_pcm.c",
+        "git_blob": "ac246645810a1a8fa7fe74193b1ee1ed25cd495c",
+        "checked_blob": "ac246645810a1a8fa7fe74193b1ee1ed25cd495c",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_speex.c",
+        "git_blob": "43f6fc2edd99a097083b3a18df1f65f873790b6f",
+        "checked_blob": "43f6fc2edd99a097083b3a18df1f65f873790b6f",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_vcomment.c",
+        "git_blob": "e115aa299fa238c3011a6a39b9d725fd35c85092",
+        "checked_blob": "e115aa299fa238c3011a6a39b9d725fd35c85092",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_vcomment.h",
+        "git_blob": "c25d900f68a1653fcedf6ba394016f302b265feb",
+        "checked_blob": "c25d900f68a1653fcedf6ba394016f302b265feb",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg_vorbis.c",
+        "git_blob": "264d21c7763459113168715e1bf404b44354fd10",
+        "checked_blob": "264d21c7763459113168715e1bf404b44354fd10",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg.c",
+        "git_blob": "e2d679d418296b9c79e4794bc25e927d3059d46a",
+        "checked_blob": "e2d679d418296b9c79e4794bc25e927d3059d46a",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ogg.h",
+        "git_blob": "87b7f4df51fbc699dc250b1e53cb4118d4d3b4ae",
+        "checked_blob": "87b7f4df51fbc699dc250b1e53cb4118d4d3b4ae",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/paf.c",
+        "git_blob": "57e0d9907fd46d001a828a8068a2b204b403ba26",
+        "checked_blob": "57e0d9907fd46d001a828a8068a2b204b403ba26",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/pcm.c",
+        "git_blob": "3174154a1952d308077cc76840d3448d8d5a39af",
+        "checked_blob": "3174154a1952d308077cc76840d3448d8d5a39af",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/pvf.c",
+        "git_blob": "bbbfab8ded1ebbfd83afc3824815d045b0f5d34f",
+        "checked_blob": "bbbfab8ded1ebbfd83afc3824815d045b0f5d34f",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/raw.c",
+        "git_blob": "c2ea5cafa1c55230a0a43dad83755cc1442ef5bd",
+        "checked_blob": "c2ea5cafa1c55230a0a43dad83755cc1442ef5bd",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/rf64.c",
+        "git_blob": "e9c22e48defcbcf0dcd51959355a8dba76593a7a",
+        "checked_blob": "e9c22e48defcbcf0dcd51959355a8dba76593a7a",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/rx2.c",
+        "git_blob": "0a730480e7361a86283597738b4af5c9e751cf14",
+        "checked_blob": "0a730480e7361a86283597738b4af5c9e751cf14",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sd2.c",
+        "git_blob": "b503dd328912fc7405e21a9551fdb0682d977572",
+        "checked_blob": "b503dd328912fc7405e21a9551fdb0682d977572",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sds.c",
+        "git_blob": "c74991e2d45c5e3f85593513f093e1d1a92eab74",
+        "checked_blob": "c74991e2d45c5e3f85593513f093e1d1a92eab74",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sf_unistd.h",
+        "git_blob": "698eff21cd61f074ab70d80681fff74933dca9e9",
+        "checked_blob": "698eff21cd61f074ab70d80681fff74933dca9e9",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sfconfig.h",
+        "git_blob": "f9e56efd47c7dd191ce90d4ac8a0fab8fe1fdfce",
+        "checked_blob": "f9e56efd47c7dd191ce90d4ac8a0fab8fe1fdfce",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sfendian.h",
+        "git_blob": "2724a4b00532ae8f02d64e53c0a2126171a9451a",
+        "checked_blob": "2724a4b00532ae8f02d64e53c0a2126171a9451a",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/sndfile.c",
+        "git_blob": "b4e8104cb0e065a9ca80fd0b57b56991330f4413",
+        "checked_blob": "b4e8104cb0e065a9ca80fd0b57b56991330f4413",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/strings.c",
+        "git_blob": "3dfe5de8badfd558ff7f06e8a7bcd74988dc612b",
+        "checked_blob": "3dfe5de8badfd558ff7f06e8a7bcd74988dc612b",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/svx.c",
+        "git_blob": "8ac73e481a2e1739e0ed441f6b032d81509242e7",
+        "checked_blob": "8ac73e481a2e1739e0ed441f6b032d81509242e7",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/txw.c",
+        "git_blob": "45877a5c63e832486c709575c7d6bade7a6febc3",
+        "checked_blob": "45877a5c63e832486c709575c7d6bade7a6febc3",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/ulaw.c",
+        "git_blob": "2b8818c93a9e41e4f337fc4a61caca44cec90f63",
+        "checked_blob": "2b8818c93a9e41e4f337fc4a61caca44cec90f63",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/voc.c",
+        "git_blob": "2b83beda7b884159e8ff1eeedd032e365df3302c",
+        "checked_blob": "2b83beda7b884159e8ff1eeedd032e365df3302c",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/vox_adpcm.c",
+        "git_blob": "3bb4abc6a988408eb34c972b1eb28cc14b67d92d",
+        "checked_blob": "3bb4abc6a988408eb34c972b1eb28cc14b67d92d",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/w64.c",
+        "git_blob": "501e4a772291f76b575017da41bd7e953570d917",
+        "checked_blob": "501e4a772291f76b575017da41bd7e953570d917",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/wav.c",
+        "git_blob": "a6259f924fe968c01a88a76aa32b8624fedc2fbc",
+        "checked_blob": "a6259f924fe968c01a88a76aa32b8624fedc2fbc",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/wavlike.c",
+        "git_blob": "3748dbcff6f50ec653120115032de5299c92b280",
+        "checked_blob": "3748dbcff6f50ec653120115032de5299c92b280",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/wavlike.h",
+        "git_blob": "3601e2075e567baea7e3ee2e34ec69ad0fc2dd0e",
+        "checked_blob": "3601e2075e567baea7e3ee2e34ec69ad0fc2dd0e",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/windows.c",
+        "git_blob": "44ce53aca1620c4ce142aee9e06a08de9d91e6e7",
+        "checked_blob": "44ce53aca1620c4ce142aee9e06a08de9d91e6e7",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/wve.c",
+        "git_blob": "2fbc91807ce43d73f59961c9e96368413eb36b67",
+        "checked_blob": "2fbc91807ce43d73f59961c9e96368413eb36b67",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      },
+      {
+        "path": "src/xi.c",
+        "git_blob": "ee254d5e9be3762525fa8e8a232274a699e4e0dd",
+        "checked_blob": "ee254d5e9be3762525fa8e8a232274a699e4e0dd",
+        "header_claim": "LGPL 2.1 or later",
+        "or_later": true
+      }
+    ]
+  },
+  "r157_map": {
+    "artifact_id": 17435509076,
+    "map_sha256": "a0ab175ebc53d73c1ff390ac2b6a4daebc0ab1cf38e4027e2a2858b222542e9a",
+    "distinct_object_entry_strings": 110,
+    "internal_codec_object_names": {
+      "ALAC": [
+        "ALACBitUtilities.obj",
+        "ag_dec.obj",
+        "ag_enc.obj",
+        "alac_decoder.obj",
+        "alac_encoder.obj",
+        "dp_dec.obj",
+        "dp_enc.obj",
+        "matrix_dec.obj",
+        "matrix_enc.obj"
+      ],
+      "GSM610": [
+        "add.obj",
+        "code.obj",
+        "decode.obj",
+        "gsm_create.obj",
+        "gsm_decode.obj",
+        "gsm_destroy.obj",
+        "gsm_encode.obj",
+        "gsm_option.obj",
+        "long_term.obj",
+        "lpc.obj",
+        "preprocess.obj",
+        "rpe.obj",
+        "short_term.obj",
+        "table.obj"
+      ],
+      "G72x": [
+        "g721.obj",
+        "g723_16.obj",
+        "g723_24.obj",
+        "g723_40.obj",
+        "g72x.c.obj"
+      ]
+    },
+    "compiler_runtime_object_names": [
+      "MSVCRT:amdsecgs.obj",
+      "MSVCRT:argv_mode.obj",
+      "MSVCRT:chkstk.obj",
+      "MSVCRT:cpu_disp.obj",
+      "MSVCRT:default_local_stdio_options.obj",
+      "MSVCRT:dll_dllmain.obj",
+      "MSVCRT:dll_dllmain_stub.obj",
+      "MSVCRT:dyn_tls_init.obj",
+      "MSVCRT:fltused.obj",
+      "MSVCRT:gs_cookie.obj",
+      "MSVCRT:gs_report.obj",
+      "MSVCRT:gs_support.obj",
+      "MSVCRT:gshandler.obj",
+      "MSVCRT:guard_dispatch.obj",
+      "MSVCRT:guard_support.obj",
+      "MSVCRT:guard_xfg_dispatch.obj",
+      "MSVCRT:initializers.obj",
+      "MSVCRT:initsect.obj",
+      "MSVCRT:loadcfg.obj",
+      "MSVCRT:processor_features.obj",
+      "MSVCRT:tncleanup.obj",
+      "MSVCRT:ucrt_detection.obj",
+      "MSVCRT:ucrt_stubs.obj",
+      "MSVCRT:utility.obj",
+      "MSVCRT:utility_desktop.obj",
+      "vcruntime:softmemtag.obj"
+    ],
+    "limitations": "Basenames and archive labels in map are not unique source paths or proof of all per-file rights; g72x.c.obj name alone cannot disambiguate both g72x.c sources, and map alone does not prove header usage."
+  },
+  "status": "notice inputs pinned, all actual candidate licensing/redistribution and compliance-route choices remain open"
+}
