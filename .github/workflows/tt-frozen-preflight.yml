@@ -138,8 +138,46 @@ jobs:
           $exe = (Resolve-Path .work/tt-dist/TransToolsProbe/TransToolsProbe.exe).Path
           $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'frozen-probe.json'
           Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'baseline'
           Push-Location .work/empty-cwd
-          try { & $exe $report } finally { Pop-Location }
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+      - name: Inspect complete actual graph and stage isolated CRT-only copies
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          & ./preflight/TransToolsCRT/select_reference.ps1 -Output .work/tt-crt-selection-input.json
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/stage_crt.py . .work/tt-dist .work/tt-crt-staged .work/tt-evidence .work/tt-crt-selection-input.json .work/tt-lock.txt .work/tt-source/src
+      - name: Run CRT-only staged frozen probe and compare all synthetic results
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-crt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'crt-candidate-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'candidate'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/frozen-probe.json .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/crt-probe-comparison.json
+      - name: Stage exact UCRT and API-set exclusions separately
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/stage_ucrt.py . .work/tt-crt-staged .work/tt-ucrt-staged .work/tt-evidence
+      - name: Test UCRT-pruned frozen probe and compare to VC145-only stage
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $exe = (Resolve-Path .work/tt-ucrt-staged/TransToolsProbe/TransToolsProbe.exe).Path
+          $report = Join-Path (Resolve-Path .work/tt-evidence).Path 'ucrt-pruned-probe.json'
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          $env:TT_CRT_PROBE_MODE = 'ucrt-pruned'
+          Push-Location .work/empty-cwd
+          try { & $exe $report } finally { Pop-Location; Remove-Item Env:TT_CRT_PROBE_MODE }
+          $py = (Resolve-Path .work/tt-env/Scripts/python.exe).Path
+          & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/ucrt-pruned-probe.json .work/tt-evidence/ucrt-probe-comparison.json --ucrt-pruned
       - name: Retain allowlisted text only, not executables, wheels or profiles
         if: always()
         uses: actions/upload-artifact@v4
@@ -156,6 +194,28 @@ jobs:
             .work/tt-evidence/TransToolsProbe-inventory.json
             .work/tt-evidence/TransTools-portaudio.json
             .work/tt-evidence/TransToolsProbe-portaudio.json
+            .work/tt-evidence/crt-source-name-leads.json
+            .work/tt-evidence/crt-selected-reference.json
+            .work/tt-evidence/app-crt-before-graph.json
+            .work/tt-evidence/app-crt-baseline-targets.json
+            .work/tt-evidence/app-crt-after-graph.json
+            .work/tt-evidence/app-crt-after-inventory.json
+            .work/tt-evidence/app-crt-stage-result.json
+            .work/tt-evidence/probe-crt-before-graph.json
+            .work/tt-evidence/probe-crt-baseline-targets.json
+            .work/tt-evidence/probe-crt-after-graph.json
+            .work/tt-evidence/probe-crt-after-inventory.json
+            .work/tt-evidence/probe-crt-stage-result.json
+            .work/tt-evidence/crt-candidate-probe.json
+            .work/tt-evidence/crt-probe-comparison.json
+            .work/tt-evidence/app-ucrt-after-graph.json
+            .work/tt-evidence/app-ucrt-after-inventory.json
+            .work/tt-evidence/app-ucrt-stage-result.json
+            .work/tt-evidence/probe-ucrt-after-graph.json
+            .work/tt-evidence/probe-ucrt-after-inventory.json
+            .work/tt-evidence/probe-ucrt-stage-result.json
+            .work/tt-evidence/ucrt-pruned-probe.json
+            .work/tt-evidence/ucrt-probe-comparison.json
             .work/tt-tool-evidence/requirements.lock.txt
             .work/tt-tool-evidence/wheel-inventory.json
           retention-days: 7
