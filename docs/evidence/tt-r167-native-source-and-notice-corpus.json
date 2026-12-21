@@ -1,0 +1,263 @@
+{
+  "scope": "Exact source reference recovery and private notice-candidate corpus; not a selected final binary, licence or source-offer decision. No Windows build or install executed for this work.",
+  "libsndfile": {
+    "source_commit": "9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a",
+    "source_tree": "d213b17aa36d1396a8b014fea2916536f08b7acb",
+    "codeload_archive": {
+      "name": "libsndfile-9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a.tar.gz",
+      "bytes": 711345,
+      "sha256": "3784a6f97411cef36883a7f9533a881d79523f9efe359e11f1a913813350ac92",
+      "url": "https://codeload.github.com/libsndfile/libsndfile/tar.gz/9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a",
+      "pax_commit_comment": "9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a"
+    },
+    "files_from_codeload": 358,
+    "export_ignored_exact_blobs": [
+      ".gitattributes",
+      ".github/workflows/action.yml",
+      ".github/workflows/cifuzz.yml",
+      ".gitignore",
+      "ossfuzz/.gitignore"
+    ],
+    "total_blobs": 363,
+    "tree_objects_including_root": 23,
+    "gitlinks": 0,
+    "all_git_tree_objects_match": true,
+    "expected_r167_git_archive_sha256": "68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103",
+    "exact_commit_object_reconstructed": true,
+    "exact_reconstructed_tar": {
+      "filename": "libsndfile-source-r167-exact.tar",
+      "bytes": 3840000,
+      "sha256": "68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103"
+    },
+    "patch_evidence": {
+      "scope": "exact archive restoration and isolated source patch application only; no build or execution",
+      "r167_partial_artifact_sha256": "60c755c855fdeb003de1e7e54822c15fe0977c270821bb730c15a4117dd742f0",
+      "cases": [
+        {
+          "form": "LF",
+          "archive_sha256": "6f99182478bb9f532935c85ef49d4e13f47ada926b2e4406ac60eb53a0c99d7f",
+          "source_file_count": 358,
+          "changed_paths": [
+            "src/mat4.c"
+          ],
+          "copying_sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140",
+          "patch_evidence": {
+            "date": "2026-12-21",
+            "patch_line_endings": "LF",
+            "patch_path": "mat4-negative-frames.patch",
+            "patch_sha256_actual": "3094f954b46ff48d3c63c9bd277e24e5442856e582c9767cd2ab80d5778a6e29",
+            "patch_sha256_lf": "3094f954b46ff48d3c63c9bd277e24e5442856e582c9767cd2ab80d5778a6e29",
+            "patched_blob_lf": "3d8ac3f23633802e6ea876d618226aace8e5b30b",
+            "patched_sha256_lf": "2cb978a3062f7bbf05b81fdd64b458fe40b351882e9d119e45682b659c128d24",
+            "retained_hardening": "c3faa5bbebd39d58966620e67814af89f6698f31",
+            "scope": "isolated diagnostic, one source file only; not security or redistribution clearance",
+            "source_blob_lf": "0a34704f294f0fad6ab86241e0518a9484e4ad2a",
+            "source_line_endings": "LF",
+            "source_path": "src/mat4.c",
+            "source_sha256_actual_after": "2cb978a3062f7bbf05b81fdd64b458fe40b351882e9d119e45682b659c128d24",
+            "source_sha256_actual_before": "59a4327f63401d17e65d0e4d883a428e9f3043fc2b346a092b7abc0749d7aeec",
+            "source_sha256_lf": "59a4327f63401d17e65d0e4d883a428e9f3043fc2b346a092b7abc0749d7aeec",
+            "upstream_reference": "b2fc0c9deec009849386ca6c0619ffca78ec3e81"
+          },
+          "matches_r167_source_patch_exactly": false
+        },
+        {
+          "form": "CRLF",
+          "archive_sha256": "68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103",
+          "source_file_count": 358,
+          "changed_paths": [
+            "src/mat4.c"
+          ],
+          "copying_sha256": "86de22012de4a9dbac1889c20014424d29b6c416bd43a76478eda3bf754c9706",
+          "patch_evidence": {
+            "date": "2026-12-21",
+            "patch_line_endings": "LF",
+            "patch_path": "mat4-negative-frames.patch",
+            "patch_sha256_actual": "3094f954b46ff48d3c63c9bd277e24e5442856e582c9767cd2ab80d5778a6e29",
+            "patch_sha256_lf": "3094f954b46ff48d3c63c9bd277e24e5442856e582c9767cd2ab80d5778a6e29",
+            "patched_blob_lf": "3d8ac3f23633802e6ea876d618226aace8e5b30b",
+            "patched_sha256_lf": "2cb978a3062f7bbf05b81fdd64b458fe40b351882e9d119e45682b659c128d24",
+            "retained_hardening": "c3faa5bbebd39d58966620e67814af89f6698f31",
+            "scope": "isolated diagnostic, one source file only; not security or redistribution clearance",
+            "source_blob_lf": "0a34704f294f0fad6ab86241e0518a9484e4ad2a",
+            "source_line_endings": "CRLF",
+            "source_path": "src/mat4.c",
+            "source_sha256_actual_after": "ed91a66c1a11ce20a70f5f3d86b354b4c23be22cf20e44f4832123c1f6c671d5",
+            "source_sha256_actual_before": "21a1e5cfb732644c8afbc0268810d12a18369613cc894f5cccb08f78bd7f8fe0",
+            "source_sha256_lf": "59a4327f63401d17e65d0e4d883a428e9f3043fc2b346a092b7abc0749d7aeec",
+            "upstream_reference": "b2fc0c9deec009849386ca6c0619ffca78ec3e81"
+          },
+          "matches_r167_source_patch_exactly": true
+        }
+      ]
+    },
+    "private_wrapper": {
+      "filename": "tt-r167-libsndfile-complete-source-materials.zip",
+      "bytes": 2303201,
+      "sha256": "7457727e7db805fbca87fd1491f4a96c8a1dc16be33aa4c4735b03b0fcc12b2e"
+    },
+    "private_full_tree_evidence": {
+      "filename": "source-retrieval-verification.json",
+      "bytes": 104468,
+      "sha256": "47ec0e1db7b70803be7f92d29e43d5559c3ddb69e1b0950becf35c816a561f14"
+    },
+    "private_patch_evidence": {
+      "filename": "source-patch-verification.json",
+      "bytes": 3375,
+      "sha256": "0356df137b769d9cb65c13fabf0ff482f683033cbd73834be02db4166af39f4c"
+    },
+    "recipe_and_source_replay": "passed in clean temporary folder from private wrapper, using cached materials, no Windows or native compilation"
+  },
+  "openblas_lp64": {
+    "source": {
+      "archive": {
+        "filename": "OpenBLAS-5ffbf38b41a1fe494d038efcb09cf22f4d527c22.tar.gz",
+        "bytes": 25268137,
+        "sha256": "51257fb2f0aa7b4c23d9cf0302500b817dc82c0022ee681b24f9ab82dfd10312",
+        "same_retained_codeload_envelope": true,
+        "source_url": "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/5ffbf38b41a1fe494d038efcb09cf22f4d527c22"
+      },
+      "source_commit": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+      "source_tree": "e516cf1a43009760c60dbf0cb6254c83bb6afa1c",
+      "reconstructed_git_tree_sha1": "e516cf1a43009760c60dbf0cb6254c83bb6afa1c",
+      "regular_file_count": 12550,
+      "explicit_archive_directories_including_root": 118,
+      "regular_file_bytes": 183689785,
+      "git_mode_counts": {
+        "100644": 12510,
+        "100755": 40
+      },
+      "prior_r164_raw_member_manifest_sha256": "476e5c3086abc6e85aaf72f637f8c5c191a13ae89f1d6fbdb5016c24fc053e72",
+      "reconstructed_raw_git_member_manifest_sha256": "476e5c3086abc6e85aaf72f637f8c5c191a13ae89f1d6fbdb5016c24fc053e72",
+      "mode_byte_identity_manifest_sha256": "9e726532e55bb1b435e71234b8cabe3c0350b41a07def4bcccedc608a82a8eb1"
+    },
+    "source_license_references": [
+      {
+        "path": "LICENSE",
+        "git_blob": "22745000fc9132da66655b83e0a1659155db4f51",
+        "bytes": 1548,
+        "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+      },
+      {
+        "path": "lapack-netlib/LICENSE",
+        "git_blob": "96b04c9885751071d9513ee9871b400d75379ea8",
+        "bytes": 2266,
+        "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e"
+      }
+    ],
+    "guarded_patch": {
+      "only_modified": "exports/Makefile",
+      "before_sha256": "2aef9e82d7c5c4c45de15d85bb0805919ec6332127e7438290e36c0af2db485f",
+      "after_sha256": "a71f8411561f998118ebe65ce17e0e829af21c29fd094a94351603f72c942158",
+      "local_prior_bytes_equal": true
+    },
+    "prior_evidence": {
+      "r164": {
+        "artifact_id": 17462971241,
+        "bytes": 878380,
+        "sha256": "451d43766bca072f12bc0bf6047fe6a822bf08b2e91b1eebed111f9ba81e30a3",
+        "candidate_DLL_sha256": "0775b70101571ed32667933101d0e327c66d104c4c05232df6f4e81555f117e1"
+      },
+      "r167": {
+        "artifact_id": 17483083209,
+        "bytes": 2816779,
+        "sha256": "60c755c855fdeb003de1e7e54822c15fe0977c270821bb730c15a4117dd742f0",
+        "candidate_DLL_sha256": "1b29d52e6867c1b57da80e072460ab03704e76e6604b2c4ba6582aae8c407e07",
+        "incomplete_combined": true
+      },
+      "members_compared": [
+        {
+          "name": "source-inputs.json",
+          "r164_sha256": "422fde82a042b7ad79e437f6c97e68bdaaad5d79f8ebe7062ed6989c7d928366",
+          "r167_sha256": "422fde82a042b7ad79e437f6c97e68bdaaad5d79f8ebe7062ed6989c7d928366",
+          "identical_bytes": true
+        },
+        {
+          "name": "effective-make-command.txt",
+          "r164_sha256": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c",
+          "r167_sha256": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c",
+          "identical_bytes": true
+        },
+        {
+          "name": "toolchain-inputs.json",
+          "r164_sha256": "ed0818aed542a89123891d84da21ca1829883011cd5bd708efb008abe9d8ba29",
+          "r167_sha256": "ed0818aed542a89123891d84da21ca1829883011cd5bd708efb008abe9d8ba29",
+          "identical_bytes": true
+        },
+        {
+          "name": "compiler-and-archives.txt",
+          "r164_sha256": "829c00af8ef00ead4f30771a8a017355c85084f67a760fec5c47bb90271e360e",
+          "r167_sha256": "829c00af8ef00ead4f30771a8a017355c85084f67a760fec5c47bb90271e360e",
+          "identical_bytes": true
+        },
+        {
+          "name": "map-review.json",
+          "r164_sha256": "2bf20693469ded8be475a581b6e0cad5c7059cbbf37cc0f2c5a8a2673085b36d",
+          "r167_sha256": "2bf20693469ded8be475a581b6e0cad5c7059cbbf37cc0f2c5a8a2673085b36d",
+          "identical_bytes": true
+        },
+        {
+          "name": "output.map",
+          "r164_sha256": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2",
+          "r167_sha256": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2",
+          "identical_bytes": true
+        },
+        {
+          "name": "probe-comparison.json",
+          "r164_sha256": "d9b935a58ea54697ad57bccd72e70ca0c30809cb84a456ff451cb2895debd950",
+          "r167_sha256": "9180b4ba196418fb1692a178445a8a11cb8493fe7d5a480433fb5d04c2383787",
+          "identical_bytes": false
+        }
+      ]
+    },
+    "private_wrapper": {
+      "filename": "tt-r167-lp64-selected-source-materials-private.zip",
+      "bytes": 26578766,
+      "sha256": "895c143c25dfeff4d6b5122dbd54d086f30e1ac1361ac1e050c9d36ff3a30cdf"
+    },
+    "private_full_evidence": {
+      "filename": "tt-r167-lp64-source-materials.json",
+      "bytes": 14003,
+      "sha256": "23386789f0ef5a6b3930399aa4d3317e1146f5e0384e598016d95b11528b0789"
+    }
+  },
+  "notice_corpus": {
+    "summary": {
+      "attribution_rows": 236,
+      "distinct_text_identities": 174,
+      "distinct_component_labels": 100,
+      "reference_text_bytes": 1094589,
+      "rows_matching_separate_partial_files": 37,
+      "rows_without_separate_partial_file_match": 199,
+      "by_reference_role": {
+        "exact-published-source-archive": 1,
+        "exact-runtime-distribution": 1,
+        "exact-upstream-text": 17,
+        "lp64-map-attribution-reference": 8,
+        "observed-tool-derived-candidate": 19,
+        "original-runtime-wheel": 110,
+        "rust-sbom-excluded": 13,
+        "rust-sbom-required": 51,
+        "rust-workspace-root": 3,
+        "selected-native-source-reference": 11,
+        "static-source-reference": 2
+      }
+    },
+    "all_applicability_unreviewed": true,
+    "index": {
+      "filename": "tt-r167-notice-reference-index.json",
+      "bytes": 183802,
+      "sha256": "41d7fcd8aca87b495ce18e21db6f5b250c430ae5992c9284492316a4a25b7b9e"
+    },
+    "archive": {
+      "filename": "tt-r167-notice-reference-corpus.zip",
+      "bytes": 454307,
+      "sha256": "fa319735292fef81ef08b2e1ae3dd003309891db551414a28ab81decf7e49546"
+    }
+  },
+  "limitations": [
+    "The libsndfile TAR matches the historical r167 source input, not a byte-reproducible candidate DLL; generated build inputs/objects and selected final package remain separate.",
+    "LP64 raw content/tree equivalence uses different archive transport, not original wheel origin or complete toolchain attribution.",
+    "The notice corpus includes historical original wheel, build-only, optional, and full source reference texts; deduplication only in private storage, not merged component obligations. It is not a production notice bundle. No entitlement, legal sufficiency or publication approval."
+  ]
+}
