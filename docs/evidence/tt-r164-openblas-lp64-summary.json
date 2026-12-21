@@ -1,0 +1,1242 @@
+{
+  "artifact": {
+    "filename": "tt-r164-openblas-lp64-text.zip",
+    "bytes": 878380,
+    "sha256": "451d43766bca072f12bc0bf6047fe6a822bf08b2e91b1eebed111f9ba81e30a3",
+    "entries": [
+      {
+        "name": "source-inputs.json",
+        "bytes": 1484,
+        "sha256": "422fde82a042b7ad79e437f6c97e68bdaaad5d79f8ebe7062ed6989c7d928366"
+      },
+      {
+        "name": "compiler-and-archives.txt",
+        "bytes": 4748,
+        "sha256": "829c00af8ef00ead4f30771a8a017355c85084f67a760fec5c47bb90271e360e"
+      },
+      {
+        "name": "toolchain-inputs.json",
+        "bytes": 137733,
+        "sha256": "ed0818aed542a89123891d84da21ca1829883011cd5bd708efb008abe9d8ba29"
+      },
+      {
+        "name": "effective-make-command.txt",
+        "bytes": 643,
+        "sha256": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c"
+      },
+      {
+        "name": "build-log.txt",
+        "bytes": 10562395,
+        "sha256": "52b39a93bf1a7c84c843e974682fd262d02f2079e86f9a242be704d16a974852"
+      },
+      {
+        "name": "output.map",
+        "bytes": 6238204,
+        "sha256": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2"
+      },
+      {
+        "name": "abi-review.json",
+        "bytes": 1685595,
+        "sha256": "f6ff834e12f4527bca148d3624ba217e0c6d5cba9aa09f7c43459e14d0c2a62b"
+      },
+      {
+        "name": "map-review.json",
+        "bytes": 598171,
+        "sha256": "2bf20693469ded8be475a581b6e0cad5c7059cbbf37cc0f2c5a8a2673085b36d"
+      },
+      {
+        "name": "baseline-probe.json",
+        "bytes": 606,
+        "sha256": "c46f2a48af9bcdf6df6df60e0b629748ef872c96efd88c95d22190311b61bd67"
+      },
+      {
+        "name": "candidate-probe.json",
+        "bytes": 606,
+        "sha256": "6fe12c2b21b8a799b46a3c3003af7e5bf595c34ab852050a73c51263e8a08c37"
+      },
+      {
+        "name": "probe-comparison.json",
+        "bytes": 773,
+        "sha256": "d9b935a58ea54697ad57bccd72e70ca0c30809cb84a456ff451cb2895debd950"
+      }
+    ],
+    "crc_verified": true,
+    "id": 17462971241,
+    "retained_privately": true
+  },
+  "missing_entries": [],
+  "source": {
+    "source_commit": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+    "source_tree": "e516cf1a43009760c60dbf0cb6254c83bb6afa1c",
+    "recipe_commit": "606fd9de93e44edfc20366c9be1a6a2667abdc01",
+    "recipe_tree": "88357b2e68ecdb80e294029af01196c745fe950d",
+    "source_files_verified": 12550,
+    "raw_git_blob_materialization": true,
+    "source_member_manifest_sha256": "476e5c3086abc6e85aaf72f637f8c5c191a13ae89f1d6fbdb5016c24fc053e72",
+    "recipe_blobs": {
+      "patches-windows/openblas-make-libs.patch": {
+        "git_blob": "1e4d4aeb2772badd8244399303e583fcfec30941",
+        "sha256": "d77d006b8f58267c2b416738fbd31e1a9e4ff629e82cccf8ca8565de182ecc17"
+      },
+      "tools/build_steps_windows.sh": {
+        "git_blob": "5ae3cc36786d544b1fa4e679ca7deca03bde7dfe",
+        "sha256": "5e84ede0520887ef264d3abed7998ba7540b539f2c89c4a7a95846091be10714"
+      },
+      ".github/workflows/windows.yml": {
+        "git_blob": "c2b34608aaa48d251281a5cc635316863d97660e",
+        "sha256": "327725fe358971efd9f5016f7b23e7a1b08fc038cb5f93c84a676e71f5a1af4f"
+      }
+    },
+    "modified_only": "exports/Makefile",
+    "original_make_sha256": "2aef9e82d7c5c4c45de15d85bb0805919ec6332127e7438290e36c0af2db485f",
+    "patched_make_sha256": "a71f8411561f998118ebe65ce17e0e829af21c29fd094a94351603f72c942158",
+    "patch_application": "Two exact guarded line edits; equals locally reviewed upstream patch application (offset 3, fuzz 1).",
+    "scope": "Candidate recipe, not authenticated original wheel build or production selection."
+  },
+  "toolchain": {
+    "archive_bytes": 218808742,
+    "archive_sha256": "a44c6bf6099c5ed18e2feba5dd1fdc4a62a5fd1dc06683e39ca0f0d720af9a6a",
+    "archive_hash_basis": "Publisher-observed r115 archive hash, independently matched here, not an official release digest.",
+    "tool_identity": {
+      "ucrt64/bin/gcc.exe": {
+        "bytes": 2250838,
+        "sha256": "8d5253f85fe6ac73a32ae4ff45256e92237222342e5f079f6293c30138a5ee99"
+      },
+      "ucrt64/bin/gfortran.exe": {
+        "bytes": 2253910,
+        "sha256": "bf84aad364395e7765d81a74be00f0b8f13f5f4df638365e79c08ba97aaac685"
+      },
+      "ucrt64/bin/ld.exe": {
+        "bytes": 2868224,
+        "sha256": "4f6faa1083c2e7366ddf75d7f08f6cbaa068b7b1c98d61da40a87a64f2e94807"
+      },
+      "ucrt64/bin/as.exe": {
+        "bytes": 2891264,
+        "sha256": "c6fcd070dd1828b340cb79fb28e1718ff8944b0ac1b8350e3beed3abc0cdf723"
+      },
+      "ucrt64/bin/ar.exe": {
+        "bytes": 2274816,
+        "sha256": "a3440395964334d1e5cc5fa0497075a135b0c8c4a3473f102bd9fff96feccf36"
+      },
+      "ucrt64/bin/ranlib.exe": {
+        "bytes": 2274816,
+        "sha256": "52426959ae9ebf92b78cb2633ee6a63f7deba121d186da56c0437200ccfee680"
+      },
+      "ucrt64/bin/dlltool.exe": {
+        "bytes": 2305024,
+        "sha256": "ec2517f57aa4e3f70094c68a91047d6f35835c2e43c368428914d598d3e6b80f"
+      },
+      "ucrt64/bin/objdump.exe": {
+        "bytes": 3427840,
+        "sha256": "dc2d8b5dea249e86666a37284d4394fd392251c71d94ebfa3db383142b750891"
+      },
+      "usr/bin/make.exe": {
+        "bytes": 207780,
+        "sha256": "317832267a02c6c70e689f1267c7a8e32e817ec391e6f0705c952a69e7359f91"
+      },
+      "usr/bin/bash.exe": {
+        "bytes": 2201842,
+        "sha256": "cbd7b5076347ec1a51da7dc3e6af696775229c86aff741ae2bbd4410e64284ef"
+      },
+      "usr/bin/sha256sum.exe": {
+        "bytes": 56252,
+        "sha256": "2c165b5e531182a3a250cbc8dba42e0cf3c2a4517ce5f0bca73a16aea2ab2b04"
+      }
+    },
+    "package_count": 123,
+    "packages": {
+      "mingw-w64-ucrt-x86_64-gcc": {
+        "version": "10.3.0-9804",
+        "descriptor_sha256": "4218ca1b5f2fed2c766a430f9659b789643105d5412cd1a7bfe054ff3c90a668",
+        "descriptor": {
+          "NAME": [
+            "mingw-w64-ucrt-x86_64-gcc"
+          ],
+          "VERSION": [
+            "10.3.0-9804"
+          ],
+          "BASE": [
+            "mingw-w64-gcc"
+          ],
+          "DESC": [
+            "GNU Compiler Collection (C,C++,OpenMP) for MinGW-w64"
+          ],
+          "URL": [
+            "https://gcc.gnu.org"
+          ],
+          "ARCH": [
+            "any"
+          ],
+          "BUILDDATE": [
+            "1643323021"
+          ],
+          "INSTALLDATE": [
+            "1644181250"
+          ],
+          "PACKAGER": [
+            "Unknown Packager"
+          ],
+          "SIZE": [
+            "144350669"
+          ],
+          "REASON": [
+            "1"
+          ],
+          "GROUPS": [
+            "mingw-w64-ucrt-x86_64-toolchain"
+          ],
+          "LICENSE": [
+            "GPL",
+            "LGPL",
+            "FDL",
+            "custom"
+          ],
+          "VALIDATION": [
+            "sha256"
+          ],
+          "DEPENDS": [
+            "mingw-w64-ucrt-x86_64-binutils",
+            "mingw-w64-ucrt-x86_64-crt",
+            "mingw-w64-ucrt-x86_64-headers",
+            "mingw-w64-ucrt-x86_64-isl",
+            "mingw-w64-ucrt-x86_64-libiconv",
+            "mingw-w64-ucrt-x86_64-mpc",
+            "mingw-w64-ucrt-x86_64-windows-default-manifest",
+            "mingw-w64-ucrt-x86_64-winpthreads",
+            "mingw-w64-ucrt-x86_64-zlib",
+            "mingw-w64-ucrt-x86_64-zstd"
+          ],
+          "CONFLICTS": [
+            "mingw-w64-ucrt-x86_64-gcc-base"
+          ],
+          "PROVIDES": [
+            "mingw-w64-ucrt-x86_64-gcc-base"
+          ]
+        }
+      },
+      "mingw-w64-ucrt-x86_64-gcc-fortran": {
+        "version": "10.3.0-9804",
+        "descriptor_sha256": "d5a590e004962b64bebab6709bf9380fe2aa0dabe203dd9f75e186c5ce4c1d7e",
+        "descriptor": {
+          "NAME": [
+            "mingw-w64-ucrt-x86_64-gcc-fortran"
+          ],
+          "VERSION": [
+            "10.3.0-9804"
+          ],
+          "BASE": [
+            "mingw-w64-gcc"
+          ],
+          "DESC": [
+            "GNU Compiler Collection (Fortran) for MinGW-w64"
+          ],
+          "URL": [
+            "https://gcc.gnu.org"
+          ],
+          "ARCH": [
+            "any"
+          ],
+          "BUILDDATE": [
+            "1643323021"
+          ],
+          "INSTALLDATE": [
+            "1644181251"
+          ],
+          "PACKAGER": [
+            "Unknown Packager"
+          ],
+          "SIZE": [
+            "39074380"
+          ],
+          "GROUPS": [
+            "mingw-w64-ucrt-x86_64-toolchain"
+          ],
+          "LICENSE": [
+            "GPL",
+            "LGPL",
+            "FDL",
+            "custom"
+          ],
+          "VALIDATION": [
+            "sha256"
+          ],
+          "DEPENDS": [
+            "mingw-w64-ucrt-x86_64-gcc=10.3.0-9804"
+          ]
+        }
+      }
+    }
+  },
+  "compiler_and_archives": "Historical toolchain diagnostics (not original publisher job):\nUsing built-in specs.\r\nCOLLECT_GCC=D:\\a\\Microsoft-Store\\Microsoft-Store\\.work\\lp64-work\\rtools-extracted\\rtools40\\ucrt64\\bin\\gcc.exe\r\nCOLLECT_LTO_WRAPPER=D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/lto-wrapper.exe\r\nTarget: x86_64-w64-mingw32\r\nConfigured with: ../gcc-10.3.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/x86_64-w64-mingw32/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=x86-64 --with-tune=generic --enable-languages=c,lto,c++,fortran --disable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts=yes --enable-libstdcxx-time=yes --disable-libstdcxx-pch --disable-libstdcxx-debug --enable-lto --enable-libgomp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Built by Jeroen for the R-project' --with-bugurl=https://github.com/r-windows/rtools-packages/issues --with-gnu-as --with-gnu-ld\r\nThread model: posix\r\nSupported LTO compression algorithms: zlib zstd\r\ngcc version 10.3.0 (Built by Jeroen for the R-project) \r\nUsing built-in specs.\r\nCOLLECT_GCC=D:\\a\\Microsoft-Store\\Microsoft-Store\\.work\\lp64-work\\rtools-extracted\\rtools40\\ucrt64\\bin\\gfortran.exe\r\nCOLLECT_LTO_WRAPPER=D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/lto-wrapper.exe\r\nTarget: x86_64-w64-mingw32\r\nConfigured with: ../gcc-10.3.0/configure --prefix=/ucrt64 --with-local-prefix=/ucrt64/local --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --with-native-system-header-dir=/ucrt64/x86_64-w64-mingw32/include --libexecdir=/ucrt64/lib --enable-bootstrap --enable-checking=release --with-arch=x86-64 --with-tune=generic --enable-languages=c,lto,c++,fortran --disable-shared --enable-static --enable-libatomic --enable-threads=posix --enable-graphite --enable-fully-dynamic-string --enable-libstdcxx-filesystem-ts=yes --enable-libstdcxx-time=yes --disable-libstdcxx-pch --disable-libstdcxx-debug --enable-lto --enable-libgomp --disable-multilib --disable-rpath --disable-win32-registry --disable-nls --disable-werror --disable-symvers --with-libiconv --with-system-zlib --with-gmp=/ucrt64 --with-mpfr=/ucrt64 --with-mpc=/ucrt64 --with-isl=/ucrt64 --with-pkgversion='Built by Jeroen for the R-project' --with-bugurl=https://github.com/r-windows/rtools-packages/issues --with-gnu-as --with-gnu-ld\r\nThread model: posix\r\nSupported LTO compression algorithms: zlib zstd\r\ngcc version 10.3.0 (Built by Jeroen for the R-project) \r\nGNU ld (GNU Binutils) 2.36.1\r\nCopyright (C) 2021 Free Software Foundation, Inc.\r\nThis program is free software; you may redistribute it under the terms of\r\nthe GNU General Public License version 3 or (at your option) a later version.\r\nThis program has absolutely no warranty.\r\nGNU Make 4.3\nBuilt for x86_64-pc-msys\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\nGNU ar (GNU Binutils) 2.36.1\r\nCopyright (C) 2021 Free Software Foundation, Inc.\r\nThis program is free software; you may redistribute it under the terms of\r\nthe GNU General Public License version 3 or (at your option) any later version.\r\nThis program has absolutely no warranty.\r\nGNU objdump (GNU Binutils) 2.36.1\r\nCopyright (C) 2021 Free Software Foundation, Inc.\r\nThis program is free software; you may redistribute it under the terms of\r\nthe GNU General Public License version 3 or (at your option) any later version.\r\nThis program has absolutely no warranty.\r\nc33856387b9a71daec266a634c69c73f1191370f04582a0598e059df711e8df5 */ucrt64/lib/gcc/x86_64-w64-mingw32/10.3.0/libgfortran.a\n19fce36aa2c9731e9007664d3bd1819fadd6c2071406b8f092c88f9b2eda4362 */ucrt64/lib/gcc/x86_64-w64-mingw32/10.3.0/libgcc.a\ndc0f43f9a4a696e79ffa7987a8c4247a56932227f3dfaa9ab4f611ce76528d32 */ucrt64/lib/gcc/x86_64-w64-mingw32/10.3.0/libgcc_eh.a\n1990c9c06f7407ec1be387d88872251557cf9a4df198df24ba49cf4c7b3c4c1f */ucrt64/lib/gcc/x86_64-w64-mingw32/10.3.0/libquadmath.a\n2d41b60fb87a2be20a481746fe2551962d3b4da6dab4585e2f97bc33809cf9d6 */ucrt64/x86_64-w64-mingw32/lib/libwinpthread.a\n",
+  "make_command": "CFLAGS=-fvisibility=protected\\ -fno-ident\nmake -j4 BINARY=64 DYNAMIC_ARCH=1 USE_THREAD=1 USE_OPENMP=0 NUM_THREADS=24 NO_WARMUP=1 NO_AFFINITY=1 CONSISTENT_FPCSR=1 BUILD_LAPACK_DEPRECATED=1 TARGET=PRESCOTT BUFFERSIZE=20 LDFLAGS=-lucrt\\ -static\\ -static-libgcc\\ -Wl\\,--defsym\\,quadmath_snprintf=snprintf DYNAMIC_LIST=PRESCOTT\\ NEHALEM\\ SANDYBRIDGE\\ HASWELL\\ SKYLAKEX COMMON_OPT=-O2\\ -march=x86-64\\ -mtune=generic\\ -fno-asynchronous-unwind-tables FCOMMON_OPT=-O2\\ -march=x86-64\\ -mtune=generic\\ -fno-asynchronous-unwind-tables\\ -frecursive\\ -ffpe-summary=invalid\\,zero MAX_STACK_ALLOC=2048 SYMBOLPREFIX=scipy_ LIBNAMEPREFIX=scipy_ FIXED_LIBNAME=1\n",
+  "abi": {
+    "baseline": {
+      "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+      "bytes": 20262912,
+      "machine": "x64",
+      "normal_imports": [
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "AddVectoredExceptionHandler",
+            "CloseHandle",
+            "CreateEventA",
+            "CreateFileA",
+            "CreateSemaphoreA",
+            "CreateThread",
+            "DeleteCriticalSection",
+            "DuplicateHandle",
+            "EnterCriticalSection",
+            "GetCurrentProcess",
+            "GetCurrentProcessId",
+            "GetCurrentThread",
+            "GetCurrentThreadId",
+            "GetEnvironmentVariableA",
+            "GetFileInformationByHandle",
+            "GetHandleInformation",
+            "GetLastError",
+            "GetProcessAffinityMask",
+            "GetProcessTimes",
+            "GetSystemInfo",
+            "GetSystemTimeAsFileTime",
+            "GetTempPathA",
+            "GetThreadContext",
+            "GetThreadPriority",
+            "GetTickCount64",
+            "GetVersion",
+            "InitializeCriticalSection",
+            "IsDebuggerPresent",
+            "LeaveCriticalSection",
+            "OpenProcess",
+            "OutputDebugStringA",
+            "RaiseException",
+            "ReleaseSemaphore",
+            "RemoveVectoredExceptionHandler",
+            "ResetEvent",
+            "ResumeThread",
+            "RtlCaptureContext",
+            "RtlLookupFunctionEntry",
+            "RtlUnwindEx",
+            "RtlVirtualUnwind",
+            "SetEndOfFile",
+            "SetEvent",
+            "SetLastError",
+            "SetProcessAffinityMask",
+            "SetThreadContext",
+            "SetThreadPriority",
+            "Sleep",
+            "SuspendThread",
+            "TerminateThread",
+            "TlsAlloc",
+            "TlsGetValue",
+            "TlsSetValue",
+            "TryEnterCriticalSection",
+            "VirtualAlloc",
+            "VirtualFree",
+            "VirtualProtect",
+            "VirtualQuery",
+            "WaitForMultipleObjects",
+            "WaitForSingleObject"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-conio-l1-1-0.dll",
+          "symbols": [
+            "__conio_common_vcprintf"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "__setusermatherr",
+            "_hypot",
+            "cosh",
+            "frexp",
+            "log10",
+            "sinh"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "_set_new_mode",
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vfwprintf",
+            "__stdio_common_vsprintf",
+            "_close",
+            "_dup",
+            "_get_osfhandle",
+            "_isatty",
+            "_lseeki64",
+            "_open",
+            "_read",
+            "_setmode",
+            "_sopen",
+            "_write",
+            "fflush",
+            "fputc",
+            "fwrite",
+            "puts"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbols": [
+            "bsearch",
+            "rand"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-private-l1-1-0.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__intrinsic_setjmpex",
+            "longjmp",
+            "memcmp",
+            "memcpy",
+            "memmove",
+            "strchr"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "_strdup",
+            "_strnicmp",
+            "isalnum",
+            "memset",
+            "strcat",
+            "strcmp",
+            "strlen",
+            "strncmp",
+            "strncpy",
+            "tolower",
+            "toupper",
+            "wcslen"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "_ultoa",
+            "atoi",
+            "mbrtowc",
+            "wcrtomb"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "__p__environ",
+            "__p__wenviron",
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "symbols": [
+            "localeconv",
+            "setlocale"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "__p___argc",
+            "__p___argv",
+            "__p___wargv",
+            "_assert",
+            "_beginthreadex",
+            "_configure_narrow_argv",
+            "_configure_wide_argv",
+            "_crt_at_quick_exit",
+            "_crt_atexit",
+            "_endthreadex",
+            "_errno",
+            "_execute_onexit_table",
+            "_fpreset",
+            "_getpid",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initialize_wide_environment",
+            "_initterm",
+            "_register_onexit_function",
+            "abort",
+            "exit",
+            "raise",
+            "signal",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "__daylight",
+            "__timezone",
+            "__tzname",
+            "_tzset"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "_fstat64",
+            "_lock_file",
+            "_stat64",
+            "_unlock_file",
+            "remove"
+          ]
+        }
+      ],
+      "delay_imports": [],
+      "warnings": [],
+      "unnamed_export_ordinals": []
+    },
+    "candidate": {
+      "sha256": "0775b70101571ed32667933101d0e327c66d104c4c05232df6f4e81555f117e1",
+      "bytes": 20262912,
+      "machine": "x64",
+      "normal_imports": [
+        {
+          "dll": "kernel32.dll",
+          "symbols": [
+            "AddVectoredExceptionHandler",
+            "CloseHandle",
+            "CreateEventA",
+            "CreateFileA",
+            "CreateSemaphoreA",
+            "CreateThread",
+            "DeleteCriticalSection",
+            "DuplicateHandle",
+            "EnterCriticalSection",
+            "GetCurrentProcess",
+            "GetCurrentProcessId",
+            "GetCurrentThread",
+            "GetCurrentThreadId",
+            "GetEnvironmentVariableA",
+            "GetFileInformationByHandle",
+            "GetHandleInformation",
+            "GetLastError",
+            "GetProcessAffinityMask",
+            "GetProcessTimes",
+            "GetSystemInfo",
+            "GetSystemTimeAsFileTime",
+            "GetTempPathA",
+            "GetThreadContext",
+            "GetThreadPriority",
+            "GetTickCount64",
+            "GetVersion",
+            "InitializeCriticalSection",
+            "IsDebuggerPresent",
+            "LeaveCriticalSection",
+            "OpenProcess",
+            "OutputDebugStringA",
+            "RaiseException",
+            "ReleaseSemaphore",
+            "RemoveVectoredExceptionHandler",
+            "ResetEvent",
+            "ResumeThread",
+            "RtlCaptureContext",
+            "RtlLookupFunctionEntry",
+            "RtlUnwindEx",
+            "RtlVirtualUnwind",
+            "SetEndOfFile",
+            "SetEvent",
+            "SetLastError",
+            "SetProcessAffinityMask",
+            "SetThreadContext",
+            "SetThreadPriority",
+            "Sleep",
+            "SuspendThread",
+            "TerminateThread",
+            "TlsAlloc",
+            "TlsGetValue",
+            "TlsSetValue",
+            "TryEnterCriticalSection",
+            "VirtualAlloc",
+            "VirtualFree",
+            "VirtualProtect",
+            "VirtualQuery",
+            "WaitForMultipleObjects",
+            "WaitForSingleObject"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-conio-l1-1-0.dll",
+          "symbols": [
+            "__conio_common_vcprintf"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "__setusermatherr",
+            "_hypot",
+            "cosh",
+            "frexp",
+            "log10",
+            "sinh"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "_set_new_mode",
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vfwprintf",
+            "__stdio_common_vsprintf",
+            "_close",
+            "_dup",
+            "_get_osfhandle",
+            "_isatty",
+            "_lseeki64",
+            "_open",
+            "_read",
+            "_setmode",
+            "_sopen",
+            "_write",
+            "fflush",
+            "fputc",
+            "fwrite",
+            "puts"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbols": [
+            "bsearch",
+            "rand"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-private-l1-1-0.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__intrinsic_setjmpex",
+            "longjmp",
+            "memcmp",
+            "memcpy",
+            "memmove",
+            "strchr"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "_strdup",
+            "_strnicmp",
+            "isalnum",
+            "memset",
+            "strcat",
+            "strcmp",
+            "strlen",
+            "strncmp",
+            "strncpy",
+            "tolower",
+            "toupper",
+            "wcslen"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "_ultoa",
+            "atoi",
+            "mbrtowc",
+            "wcrtomb"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "__p__environ",
+            "__p__wenviron",
+            "getenv"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+          "symbols": [
+            "localeconv",
+            "setlocale"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "__p___argc",
+            "__p___argv",
+            "__p___wargv",
+            "_assert",
+            "_beginthreadex",
+            "_configure_narrow_argv",
+            "_configure_wide_argv",
+            "_crt_at_quick_exit",
+            "_crt_atexit",
+            "_endthreadex",
+            "_errno",
+            "_execute_onexit_table",
+            "_fpreset",
+            "_getpid",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initialize_wide_environment",
+            "_initterm",
+            "_register_onexit_function",
+            "abort",
+            "exit",
+            "raise",
+            "signal",
+            "strerror"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "__daylight",
+            "__timezone",
+            "__tzname",
+            "_tzset"
+          ]
+        },
+        {
+          "dll": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "_fstat64",
+            "_lock_file",
+            "_stat64",
+            "_unlock_file",
+            "remove"
+          ]
+        }
+      ],
+      "delay_imports": [],
+      "warnings": [],
+      "unnamed_export_ordinals": []
+    },
+    "original_named_count": 9547,
+    "candidate_named_count": 9547,
+    "original_named_sha256": "82abc88a4f7a9b3d301ed13d4b651b117022b889bab1be2181e2b76f7361ceff",
+    "candidate_named_sha256": "82abc88a4f7a9b3d301ed13d4b651b117022b889bab1be2181e2b76f7361ceff",
+    "required_names": 1644,
+    "differences": {
+      "missing_original_named_exports": [],
+      "additional_candidate_named_exports": [],
+      "missing_original_required_exports": [],
+      "missing_candidate_required_exports": [],
+      "candidate_required_forwarders": [],
+      "different_shared_export_ordinals": 0,
+      "new_import_dlls": [],
+      "candidate_delay_imports": []
+    },
+    "passed": true
+  },
+  "map": {
+    "map_bytes": 6238204,
+    "map_sha256": "8a5e7f6563ab77cd8887d4938984624f114b3dad6c4c8aab5af8b441e8168dd2",
+    "included_pair_count": 9731,
+    "all_reference_pair_count": 9821,
+    "quadmath_member_mentions": 0,
+    "included_libgfortran": true,
+    "scope": "Archive inclusion records and all map references; discarded sections may mean not all included bytes survived.",
+    "archive_inclusion_counts": [
+      {
+        "path": "../libscipy_openblas.a",
+        "basename": "libscipy_openblas.a",
+        "count": 9417
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libkernel32.a",
+        "basename": "libkernel32.a",
+        "count": 61
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmingw32.a",
+        "basename": "libmingw32.a",
+        "count": 13
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmingwex.a",
+        "basename": "libmingwex.a",
+        "count": 58
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmsvcrt.a",
+        "basename": "libmsvcrt.a",
+        "count": 90
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libpthread.a",
+        "basename": "libpthread.a",
+        "count": 7
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libucrt.a",
+        "basename": "libucrt.a",
+        "count": 35
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/libgcc.a",
+        "basename": "libgcc.a",
+        "count": 18
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/libgfortran.a",
+        "basename": "libgfortran.a",
+        "count": 32
+      }
+    ],
+    "runtime_archive_inclusion_members": [
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libkernel32.a",
+        "basename": "libkernel32.a",
+        "count": 61,
+        "members": [
+          "dqokh.o",
+          "dqoks00019.o",
+          "dqoks00140.o",
+          "dqoks00196.o",
+          "dqoks00203.o",
+          "dqoks00242.o",
+          "dqoks00251.o",
+          "dqoks00282.o",
+          "dqoks00312.o",
+          "dqoks00318.o",
+          "dqoks00551.o",
+          "dqoks00552.o",
+          "dqoks00555.o",
+          "dqoks00556.o",
+          "dqoks00587.o",
+          "dqoks00604.o",
+          "dqoks00626.o",
+          "dqoks00629.o",
+          "dqoks00710.o",
+          "dqoks00725.o",
+          "dqoks00762.o",
+          "dqoks00768.o",
+          "dqoks00780.o",
+          "dqoks00782.o",
+          "dqoks00792.o",
+          "dqoks00799.o",
+          "dqoks00818.o",
+          "dqoks00891.o",
+          "dqoks00919.o",
+          "dqoks00983.o",
+          "dqoks01068.o",
+          "dqoks01077.o",
+          "dqoks01152.o",
+          "dqoks01195.o",
+          "dqoks01206.o",
+          "dqoks01213.o",
+          "dqoks01220.o",
+          "dqoks01222.o",
+          "dqoks01229.o",
+          "dqoks01235.o",
+          "dqoks01236.o",
+          "dqoks01299.o",
+          "dqoks01305.o",
+          "dqoks01333.o",
+          "dqoks01344.o",
+          "dqoks01367.o",
+          "dqoks01377.o",
+          "dqoks01409.o",
+          "dqoks01417.o",
+          "dqoks01425.o",
+          "dqoks01442.o",
+          "dqoks01444.o",
+          "dqoks01445.o",
+          "dqoks01451.o",
+          "dqoks01485.o",
+          "dqoks01488.o",
+          "dqoks01491.o",
+          "dqoks01493.o",
+          "dqoks01500.o",
+          "dqoks01502.o",
+          "dqokt.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmingw32.a",
+        "basename": "libmingw32.a",
+        "count": 13,
+        "members": [
+          "lib64_libmingw32_a-CRT_fp10.o",
+          "lib64_libmingw32_a-cinitexe.o",
+          "lib64_libmingw32_a-crt_handler.o",
+          "lib64_libmingw32_a-gccmain.o",
+          "lib64_libmingw32_a-mingw_helpers.o",
+          "lib64_libmingw32_a-natstart.o",
+          "lib64_libmingw32_a-pesect.o",
+          "lib64_libmingw32_a-pseudo-reloc-list.o",
+          "lib64_libmingw32_a-pseudo-reloc.o",
+          "lib64_libmingw32_a-tlsmcrt.o",
+          "lib64_libmingw32_a-tlssup.o",
+          "lib64_libmingw32_a-tlsthrd.o",
+          "lib64_libmingw32_a-usermatherr.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmingwex.a",
+        "basename": "libmingwex.a",
+        "count": 58,
+        "members": [
+          "lib64_libmingwex_a-atan2.o",
+          "lib64_libmingwex_a-atan2f.o",
+          "lib64_libmingwex_a-cabs.o",
+          "lib64_libmingwex_a-cabsf.o",
+          "lib64_libmingwex_a-cexp.o",
+          "lib64_libmingwex_a-cexpf.o",
+          "lib64_libmingwex_a-cos.o",
+          "lib64_libmingwex_a-cosf.o",
+          "lib64_libmingwex_a-cosl_internal.o",
+          "lib64_libmingwex_a-cossin.o",
+          "lib64_libmingwex_a-csin.o",
+          "lib64_libmingwex_a-csinf.o",
+          "lib64_libmingwex_a-csqrt.o",
+          "lib64_libmingwex_a-csqrtf.o",
+          "lib64_libmingwex_a-dllentry.o",
+          "lib64_libmingwex_a-dmisc.o",
+          "lib64_libmingwex_a-exp.o",
+          "lib64_libmingwex_a-exp2l.o",
+          "lib64_libmingwex_a-expf.o",
+          "lib64_libmingwex_a-frexpf.o",
+          "lib64_libmingwex_a-gdtoa.o",
+          "lib64_libmingwex_a-gethex.o",
+          "lib64_libmingwex_a-gmisc.o",
+          "lib64_libmingwex_a-hd_init.o",
+          "lib64_libmingwex_a-hexnan.o",
+          "lib64_libmingwex_a-hypot.o",
+          "lib64_libmingwex_a-internal_logl.o",
+          "lib64_libmingwex_a-ldexp.o",
+          "lib64_libmingwex_a-log.o",
+          "lib64_libmingwex_a-log10f.o",
+          "lib64_libmingwex_a-log2l.o",
+          "lib64_libmingwex_a-logf.o",
+          "lib64_libmingwex_a-lround.o",
+          "lib64_libmingwex_a-lroundf.o",
+          "lib64_libmingwex_a-lseek64.o",
+          "lib64_libmingwex_a-mingw_pformat.o",
+          "lib64_libmingwex_a-mingw_snprintf.o",
+          "lib64_libmingwex_a-mingw_vfprintf.o",
+          "lib64_libmingwex_a-mingw_vsnprintf.o",
+          "lib64_libmingwex_a-mingw_vsprintf.o",
+          "lib64_libmingwex_a-misc.o",
+          "lib64_libmingwex_a-mkstemp.o",
+          "lib64_libmingwex_a-pow.o",
+          "lib64_libmingwex_a-powf.o",
+          "lib64_libmingwex_a-powi.o",
+          "lib64_libmingwex_a-sin.o",
+          "lib64_libmingwex_a-sinf.o",
+          "lib64_libmingwex_a-sinl_internal.o",
+          "lib64_libmingwex_a-smisc.o",
+          "lib64_libmingwex_a-sqrt.o",
+          "lib64_libmingwex_a-sqrtf.o",
+          "lib64_libmingwex_a-strnlen.o",
+          "lib64_libmingwex_a-strtodg.o",
+          "lib64_libmingwex_a-strtodnrp.o",
+          "lib64_libmingwex_a-strtof.o",
+          "lib64_libmingwex_a-strtopx.o",
+          "lib64_libmingwex_a-sum.o",
+          "lib64_libmingwex_a-wcsnlen.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libmsvcrt.a",
+        "basename": "libmsvcrt.a",
+        "count": 90,
+        "members": [
+          "dekkh.o",
+          "dekks00000.o",
+          "dekkt.o",
+          "deueh.o",
+          "deues00009.o",
+          "deues00050.o",
+          "deues00158.o",
+          "deues00215.o",
+          "deues00232.o",
+          "deues00289.o",
+          "deuet.o",
+          "diafs00024.o",
+          "diafs00025.o",
+          "diafs00026.o",
+          "diafs00027.o",
+          "diwhs00013.o",
+          "diwhs00028.o",
+          "diwhs00030.o",
+          "diwhs00067.o",
+          "diwhs00081.o",
+          "diwhs00086.o",
+          "diwhs00092.o",
+          "diwhs00105.o",
+          "diwhs00111.o",
+          "diwhs00113.o",
+          "diwhs00137.o",
+          "diwhs00149.o",
+          "diwhs00157.o",
+          "diwhs00168.o",
+          "diwhs00177.o",
+          "dkjkh.o",
+          "dkjks00019.o",
+          "dkjks00030.o",
+          "dkjkt.o",
+          "dkvih.o",
+          "dkvis00015.o",
+          "dkvis00039.o",
+          "dkvis01140.o",
+          "dkvis01142.o",
+          "dkvis01143.o",
+          "dkvis01144.o",
+          "dkvis01147.o",
+          "dkvit.o",
+          "dmmih.o",
+          "dmmis00051.o",
+          "dmmis00064.o",
+          "dmmis00128.o",
+          "dmmis00159.o",
+          "dmmis00160.o",
+          "dmmis00162.o",
+          "dmmis00167.o",
+          "dmmis00170.o",
+          "dmmis00171.o",
+          "dmmis00178.o",
+          "dmmis00179.o",
+          "dmmis00190.o",
+          "dmmit.o",
+          "dmyeh.o",
+          "dmyes00054.o",
+          "dmyes00086.o",
+          "dmyes00094.o",
+          "dmyes00109.o",
+          "dmyet.o",
+          "dugcs00018.o",
+          "duijh.o",
+          "duijs00019.o",
+          "duijs00020.o",
+          "duijt.o",
+          "dwbis00018.o",
+          "dwbis00020.o",
+          "dwbis00033.o",
+          "dwbis00034.o",
+          "dwbis00038.o",
+          "dwbis00052.o",
+          "dwbis00087.o",
+          "dwbis00088.o",
+          "dwbis00100.o",
+          "dwbis00102.o",
+          "dwbis00103.o",
+          "dyyjh.o",
+          "dyyjs00002.o",
+          "dyyjs00021.o",
+          "dyyjs00027.o",
+          "dyyjs00038.o",
+          "dyyjs00044.o",
+          "dyyjs00072.o",
+          "dyyjt.o",
+          "lib64_libucrt_extra_a-ucrt_printf.o",
+          "lib64_libucrt_extra_a-ucrt_snprintf.o",
+          "lib64_libucrt_extra_a-ucrt_vfprintf.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libpthread.a",
+        "basename": "libpthread.a",
+        "count": 7,
+        "members": [
+          "libwinpthread_la-cond.o",
+          "libwinpthread_la-misc.o",
+          "libwinpthread_la-mutex.o",
+          "libwinpthread_la-rwlock.o",
+          "libwinpthread_la-sched.o",
+          "libwinpthread_la-spinlock.o",
+          "libwinpthread_la-thread.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/../../../../x86_64-w64-mingw32/lib/../lib/libucrt.a",
+        "basename": "libucrt.a",
+        "count": 35,
+        "members": [
+          "diafh.o",
+          "diafs00023.o",
+          "diaft.o",
+          "diwhh.o",
+          "diwhs00000.o",
+          "diwhs00003.o",
+          "diwhs00007.o",
+          "diwht.o",
+          "dugch.o",
+          "dugcs00000.o",
+          "dugcs00001.o",
+          "dugct.o",
+          "dwbih.o",
+          "dwbis00004.o",
+          "dwbis00005.o",
+          "dwbis00006.o",
+          "dwbis00024.o",
+          "dwbis00025.o",
+          "dwbis00029.o",
+          "dwbis00030.o",
+          "dwbis00035.o",
+          "dwbis00053.o",
+          "dwbis00054.o",
+          "dwbis00055.o",
+          "dwbis00056.o",
+          "dwbis00062.o",
+          "dwbit.o",
+          "dwjkh.o",
+          "dwjks00009.o",
+          "dwjks00011.o",
+          "dwjks00012.o",
+          "dwjks00053.o",
+          "dwjkt.o",
+          "lib64_libucrt_extra_a-ucrt_fprintf.o",
+          "lib64_libucrt_extra_a-ucrtbase_compat.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/libgcc.a",
+        "basename": "libgcc.a",
+        "count": 18,
+        "members": [
+          "_chkstk_ms.o",
+          "_ctors.o",
+          "_divdi3.o",
+          "_moddi3.o",
+          "_powidf2.o",
+          "_powisf2.o",
+          "_udivdi3.o",
+          "_umoddi3.o",
+          "divtf3.o",
+          "emutls.o",
+          "eqtf2.o",
+          "getf2.o",
+          "letf2.o",
+          "multf3.o",
+          "sfp-exceptions.o",
+          "subtf3.o",
+          "unordtf2.o",
+          "unwind-seh.o"
+        ]
+      },
+      {
+        "path": "D:/a/Microsoft-Store/Microsoft-Store/.work/lp64-work/rtools-extracted/rtools40/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/10.3.0/libgfortran.a",
+        "basename": "libgfortran.a",
+        "count": 32,
+        "members": [
+          "alloc.o",
+          "async.o",
+          "backtrace.o",
+          "compile_options.o",
+          "dwarf.o",
+          "environ.o",
+          "error.o",
+          "etime.o",
+          "fbuf.o",
+          "fileline.o",
+          "format.o",
+          "fpu.o",
+          "list_read.o",
+          "lock.o",
+          "lt1-backtrace.o",
+          "lt2-read.o",
+          "main.o",
+          "memory.o",
+          "open.o",
+          "pecoff.o",
+          "posix.o",
+          "read.o",
+          "simple.o",
+          "size_from_kind.o",
+          "sort.o",
+          "state.o",
+          "string.o",
+          "string_intrinsics.o",
+          "transfer.o",
+          "unit.o",
+          "unix.o",
+          "write.o"
+        ]
+      }
+    ]
+  },
+  "probe_comparison": {
+    "passed": true,
+    "exact_numerical_equality": true,
+    "baseline_sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+    "candidate_sha256": "0775b70101571ed32667933101d0e327c66d104c4c05232df6f4e81555f117e1",
+    "baseline_config": "OpenBLAS 0.3.31.dev DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "candidate_config": "OpenBLAS 0.3.31.dev DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "numerical": {
+      "dgemm": [
+        19,
+        43,
+        22,
+        50
+      ],
+      "dgesv": [
+        2,
+        3
+      ],
+      "dgesv_pivot": [
+        2,
+        2
+      ],
+      "dgesv_info": 0,
+      "daxpy": [
+        7,
+        -1
+      ],
+      "ddot": 12.5
+    },
+    "scope": "Four direct synthetic native calls, not SciPy frozen/installed acceptance."
+  },
+  "checkpoint": "r164",
+  "validation": {
+    "pr": 98,
+    "head": "15f53708aaa62df610befc2d7deab01627742bde",
+    "tree": "547eb35603e554e5c5d5eaf7b34537d58020f7dd",
+    "run_id": 50852852293,
+    "job_id": 156954141407,
+    "attempt": 1,
+    "conclusion": "success",
+    "all_steps_success": true,
+    "portable_tests": 7,
+    "merge_sha": "ca089f13e05a7d837221fd6c78dba35f4a1be656",
+    "merged_tree_exact": true,
+    "prior_failures": [
+      {
+        "run_id": 50851922564,
+        "stage": "recipe checkout",
+        "reason": "invalid 41-hex historical reference, no tests/compile"
+      },
+      {
+        "run_id": 50852401708,
+        "stage": "source verification",
+        "reason": "archive .cirrus.yml differed from exact Git blob; six portable tests passed, no compile"
+      }
+    ]
+  },
+  "scope": "Independent candidate LP64 source build and direct native ABI diagnostic; no original artifact identity, production selection, combined SciPy/frozen/installed acceptance, rights decision or binary retention."
+}
