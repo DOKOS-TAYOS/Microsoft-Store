@@ -1,0 +1,146 @@
+# Ephemeral source-library diagnostic. No production binary, freeze, package or distribution.
+name: TransTools libsndfile source preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsAudio/**'
+      - '.github/workflows/tt-libsndfile-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-libsndfile-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  libsndfile-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: libsndfile/libsndfile
+          ref: 9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a
+          path: .work/libsndfile-checkout
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DOKOS-TAYOS/TransTools
+          ref: bf741382ab2c4202d33339acede164f1371d7e9f
+          path: .work/tt-source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Validate diagnostic helpers and exact source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m unittest discover -s preflight/TransToolsAudio -p 'test_*.py' -v
+          if ((git -C .work/tt-source rev-parse HEAD) -cne 'bf741382ab2c4202d33339acede164f1371d7e9f' -or
+              (git -C .work/tt-source rev-parse 'HEAD^{tree}') -cne '3d07e532fb1b644efd50df9c8ee9725e61236b06') {
+            throw 'Unexpected app source.'
+          }
+          python preflight/TransToolsFrozen/inspect_freeze.py prepare-resources .work/tt-source
+          New-Item -ItemType Directory -Path .work/sndfile-build, .work/sndfile-evidence, .work/sndfile-wheels, .work/sndfile-empty-cwd | Out-Null
+      - name: Build and test exact libsndfile source without external codecs
+        run: |
+          & ./preflight/TransToolsAudio/build_candidate.ps1 -Source .work/libsndfile-checkout -Work .work/sndfile-build -Evidence .work/sndfile-evidence
+      - name: Reacquire reviewed runtime and PE inspection wheel
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          # Exact retained Git blobs, independent of Windows line endings.
+          python -c "import pathlib,subprocess; pathlib.Path('.work/sndfile-runtime.lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'])); pathlib.Path('.work/sndfile-tool-source.lock.txt').write_bytes(subprocess.check_output(['git','show','HEAD:preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt']))"
+          if ((Get-FileHash .work/sndfile-runtime.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c' -or
+              (Get-FileHash .work/sndfile-tool-source.lock.txt -Algorithm SHA256).Hash.ToLowerInvariant() -cne '6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6') {
+            throw 'Unexpected existing runtime or tooling lock.'
+          }
+          $peLine = @(Get-Content .work/sndfile-tool-source.lock.txt | Where-Object { $_ -clike 'pefile==*' })
+          if ($peLine.Count -ne 1 -or $peLine[0] -cne 'pefile==2024.8.26 --hash=sha256:76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f') {
+            throw 'Unexpected PE inspection tool.'
+          }
+          $peLine[0] | Set-Content -Encoding utf8 .work/sndfile-pe.lock.txt
+          $env:PIP_CONFIG_FILE = 'NUL'
+          python -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/sndfile-wheels --index-url https://pypi.org/simple -r .work/sndfile-runtime.lock.txt -r .work/sndfile-pe.lock.txt
+          foreach ($kind in @('baseline','candidate')) {
+            python -m venv ".work/sndfile-$kind-env"
+            $py = (Resolve-Path ".work/sndfile-$kind-env/Scripts/python.exe").Path
+            & $py -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/sndfile-wheels -r .work/sndfile-runtime.lock.txt
+            & $py -m pip --isolated --disable-pip-version-check check
+          }
+          python -m venv .work/sndfile-pe-env
+          $pe = (Resolve-Path .work/sndfile-pe-env/Scripts/python.exe).Path
+          & $pe -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --no-deps --require-hashes --find-links .work/sndfile-wheels -r .work/sndfile-pe.lock.txt
+      - name: Verify native identities and stage only the isolated candidate
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $original = '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559'
+          $base = (Resolve-Path .work/sndfile-baseline-env/Lib/site-packages/_soundfile_data/libsndfile_x64.dll).Path
+          $staged = (Resolve-Path .work/sndfile-candidate-env/Lib/site-packages/_soundfile_data/libsndfile_x64.dll).Path
+          $candidate = (Resolve-Path .work/sndfile-build/candidate-libsndfile_x64.dll).Path
+          $record = Get-Content .work/sndfile-evidence/candidate-identity.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash $base -Algorithm SHA256).Hash.ToLowerInvariant() -cne $original -or
+              (Get-FileHash $staged -Algorithm SHA256).Hash.ToLowerInvariant() -cne $original -or
+              (Get-FileHash $candidate -Algorithm SHA256).Hash.ToLowerInvariant() -cne $record.sha256) {
+            throw 'Unexpected baseline or candidate DLL bytes.'
+          }
+          $pe = (Resolve-Path .work/sndfile-pe-env/Scripts/python.exe).Path
+          & $pe preflight/TransToolsAudio/native_audit.py pe $base $candidate .work/sndfile-evidence/native-comparison.json
+          Copy-Item $candidate -Destination $staged -Force
+          if ((Get-FileHash $base -Algorithm SHA256).Hash.ToLowerInvariant() -cne $original -or
+              (Get-FileHash $staged -Algorithm SHA256).Hash.ToLowerInvariant() -cne $record.sha256) {
+            throw 'Staging did not preserve original/candidate isolation.'
+          }
+      - name: Compare exact WAV routes and run existing protected source smoke
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $source = (Resolve-Path .work/tt-source).Path
+          $prior = (Resolve-Path preflight/TransToolsFrozen).Path
+          $script = (Resolve-Path preflight/TransToolsAudio/wave_diagnostic.py).Path
+          $reports = (Resolve-Path .work/sndfile-evidence).Path
+          $candidateHash = (Get-Content (Join-Path $reports 'candidate-identity.json') -Raw | ConvertFrom-Json).sha256
+          $baseline = (Resolve-Path .work/sndfile-baseline-env/Scripts/python.exe).Path
+          $candidate = (Resolve-Path .work/sndfile-candidate-env/Scripts/python.exe).Path
+          Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+          Push-Location .work/sndfile-empty-cwd
+          try {
+            & $baseline $script probe baseline '22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559' $source $prior (Join-Path $reports 'baseline-wave.json')
+            & $candidate $script probe candidate $candidateHash $source $prior (Join-Path $reports 'candidate-wave.json')
+            & $candidate $script protected-probe $candidateHash $source $prior (Join-Path $reports 'protected-source.json')
+            & $candidate $script compare (Join-Path $reports 'baseline-wave.json') (Join-Path $reports 'candidate-wave.json') (Join-Path $reports 'protected-source.json') (Join-Path $reports 'wave-comparison.json')
+          } finally {
+            Pop-Location
+          }
+      - name: Retain allowlisted text only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-libsndfile-diagnostic-text
+          path: |
+            .work/sndfile-evidence/source-toolchain.json
+            .work/sndfile-evidence/static-config.json
+            .work/sndfile-evidence/shared-config.json
+            .work/sndfile-evidence/upstream-tests.xml
+            .work/sndfile-evidence/link-map-review.json
+            .work/sndfile-evidence/libsndfile-link-map.txt
+            .work/sndfile-evidence/candidate-identity.json
+            .work/sndfile-evidence/native-comparison.json
+            .work/sndfile-evidence/baseline-wave.json
+            .work/sndfile-evidence/candidate-wave.json
+            .work/sndfile-evidence/protected-source.json
+            .work/sndfile-evidence/wave-comparison.json
+          retention-days: 7
+          if-no-files-found: warn
