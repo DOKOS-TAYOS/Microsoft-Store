@@ -86,6 +86,12 @@ $sourceRecord = [ordered]@{
     scope = 'hosted diagnostic; toolchain patch captured before build; no artifact redistribution'
 }
 $sourceRecord | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 (Join-Path $Evidence 'source-toolchain.json')
+# The checkout and archive identity remain the original upstream; change only
+# its disposable extracted copy, verifying both exact content identities.
+$patchEvidence = Join-Path $Evidence 'source-patch.json'
+& $python (Join-Path $PSScriptRoot 'apply_source_patch.py') $Source $patchEvidence
+$sourceRecord['diagnostic_source_patch'] = Get-Content $patchEvidence -Raw | ConvertFrom-Json
+$sourceRecord | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $Evidence 'source-toolchain.json')
 Remove-Item $archive
 # Clear only this subprocess's build discovery variables; never touch runner or host config.
 foreach ($name in @('CMAKE_TOOLCHAIN_FILE','CMAKE_PREFIX_PATH','CMAKE_GENERATOR','CMAKE_GENERATOR_PLATFORM',
@@ -148,4 +154,6 @@ Copy-Item $dlls[0].FullName -Destination $candidate
     original_build_name = $dlls[0].Name
     source_commit = $sha
     source_license_sha256 = $sourceRecord.license_sha256
+    source_patch_sha256_lf = $sourceRecord.diagnostic_source_patch.patch_sha256_lf
+    patched_source_sha256_lf = $sourceRecord.diagnostic_source_patch.patched_sha256_lf
 } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $Evidence 'candidate-identity.json')

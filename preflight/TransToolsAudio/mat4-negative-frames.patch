@@ -1,0 +1,16 @@
+--- a/src/mat4.c
++++ b/src/mat4.c
+@@ -286,6 +286,13 @@
+ 		return SFE_CHANNEL_COUNT ;
+ 		} ;
+ 
++	/* Modified 2026-12-21: adapt upstream b2fc0c9deec0 negative-dimension
++	** validation while retaining c3faa5b payload-size hardening. */
++	if (cols < 0)
++	{	psf_log_printf (psf, "*** Error : negative frame count %d.\n", cols) ;
++		return SFE_CHANNEL_COUNT_BAD ;
++		} ;
++
+ 	psf->sf.channels	= rows ;
+ 	psf->sf.frames		= cols ;
+ 
