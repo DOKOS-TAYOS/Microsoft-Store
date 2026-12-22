@@ -1,0 +1,57 @@
+{
+  "consumers": [
+    {
+      "bytes": 27691165,
+      "machine": "x64",
+      "name": "comctl32.dll",
+      "path": "TransTools.exe",
+      "sha256": "7ded406cb704f474e38593967a6a21f2843c1eaa47de56956314701f2e8f877a",
+      "symbols": [
+        "#380"
+      ],
+      "type": "normal"
+    },
+    {
+      "bytes": 201216,
+      "machine": "x64",
+      "name": "comctl32.dll",
+      "path": "_internal/matplotlib/backends/_tkagg.cp312-win_amd64.pyd",
+      "sha256": "0a2fc79b1a69763266cb417c504a5886d1d181fcc3854579d68f28aaf3188414",
+      "symbols": [
+        "#410",
+        "#412",
+        "#413"
+      ],
+      "type": "normal"
+    },
+    {
+      "bytes": 1590776,
+      "machine": "x64",
+      "name": "comctl32.dll",
+      "path": "_internal/tk86t.dll",
+      "sha256": "3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939",
+      "symbols": [
+        "InitCommonControlsEx"
+      ],
+      "type": "normal"
+    }
+  ],
+  "dll": "comctl32.dll",
+  "historical_graph_only": true,
+  "inputs": {
+    "artifact_bytes": 3086399,
+    "artifact_id": 17486751344,
+    "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "graph_sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006",
+    "inventory_sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1",
+    "run_id": 50906830201
+  },
+  "schema": "tt-r174-historical-common-controls-scope-v1",
+  "symbols": [
+    "#380",
+    "#410",
+    "#412",
+    "#413",
+    "InitCommonControlsEx"
+  ]
+}

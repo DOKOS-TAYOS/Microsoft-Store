@@ -1,0 +1,60 @@
+{
+  "archive_member": "python-3.12.10-amd64.exe",
+  "archive_sha256": "17e4ee587e0ecee4674040da8b248e151475ff65becae18fe0ec81f8312b5035",
+  "bootstrap_blocks_verified": 30,
+  "bootstrap_cab_offset": 556544,
+  "burn_cab_members": [
+    "a12",
+    "a13"
+  ],
+  "burn_payload_ids": [
+    "tcltk_AllUsers",
+    "tcltk_JustForMe"
+  ],
+  "derived_wrapper_bytes": 1500483,
+  "derived_wrapper_folder_entries_read": 68,
+  "derived_wrapper_sha256": "6ac5801f98b32cf1e81cc1bf86e4564cdb5405030a14302a27ba3ddef5362fac",
+  "embedded_cab_offset": 899696,
+  "inner_cab_blocks_verified": 393,
+  "inner_cab_bytes": 3229431,
+  "inner_cab_members": 1470,
+  "inner_cab_sha256": "fbde258c31aee62a329c152102ef05461e0b84d1d4a13b4a035b314cfdfbf7e6",
+  "inner_cab_target_folder_blocks_verified": 131,
+  "inner_cab_target_folder_index": 12,
+  "inner_cab_target_folder_original_offset": 1731639,
+  "inner_cab_target_folder_unchanged_compressed_sha256": "6e17c8d18b202d2a6e63228d4412da6bb4c4847703bd4acf8d04325d9ecbc590",
+  "matches": [
+    {
+      "bytes": 1841896,
+      "cab_member": "tcl86t.dll",
+      "historical_path": "_internal/tcl86t.dll",
+      "machine": "x64",
+      "sha256": "b894e0c9a7d2b56f9f202de5044221cfc0938cbd9ffaca6b6793bba486e28081",
+      "target": "tcl86t.dll"
+    },
+    {
+      "bytes": 1590776,
+      "cab_member": "tk86t.dll",
+      "historical_path": "_internal/tk86t.dll",
+      "machine": "x64",
+      "sha256": "3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939",
+      "target": "tk86t.dll"
+    },
+    {
+      "bytes": 148336,
+      "cab_member": "zlib1.dll",
+      "historical_path": "_internal/zlib1.dll",
+      "machine": "x64",
+      "sha256": "a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f",
+      "target": "zlib1.dll"
+    }
+  ],
+  "msi_bytes": 3584000,
+  "msi_cfb_stream": "cab1.cab",
+  "msi_manifest_sha1": "e2e45681b5ea99beca387c5c37a60b0be7ed898f",
+  "msi_sha256": "55c96ffad69b1c834aa52e11b9ce41637a178ba6ad6607e83956044834276e2a",
+  "scope": "passive retained authoritative installer archive extraction; no installation or native target DLL execution; archive exact SHA256 and ZIP CRC validated, WiX Burn MSZIP bootstrap and target folder CFDATA checksums all validated; MSI manifest SHA1 exact; CFB bounded FAT stream read; embedded LZX CAB all CFDATA checksums validated then libarchive decompression; no checksum waived.",
+  "target_folder_blocks_verified": 110,
+  "target_folder_index": 6,
+  "wrapper_metadata_transform": "one-folder in-memory CAB wrapper preserves original compressed CFDATA records/checksums byte-for-byte; original CFFILE records retained except normalized iFolder index; no original archive, MSI, or DLL modified"
+}
