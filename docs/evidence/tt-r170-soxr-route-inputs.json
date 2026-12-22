@@ -1,0 +1,181 @@
+{
+  "scope": "passive known source/wheel/marker/alias reference checks only; no build or runtime",
+  "inputs": {
+    "sdist": {
+      "path": "r159-work/soxr-1.2.0.tar.gz",
+      "bytes": 175870,
+      "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef"
+    },
+    "wheel": {
+      "path": "r160-work/wheels/soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "bytes": 394527,
+      "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c"
+    },
+    "log": {
+      "path": "r159-work/soxr-upstream-windows-build-log.txt",
+      "bytes": 298094,
+      "sha256": "bbeb3992aa81d98ad081ca8bdccc758d9e87030b209f7dce059dfae5d3c1b77e"
+    },
+    "nanobind_sdist": {
+      "path": "r160-work/nanobind-3.1.0.tar.gz",
+      "bytes": 1145390,
+      "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3"
+    },
+    "nanobind_wheel": {
+      "path": "r160-work/nanobind-3.1.0-py3-none-any.whl",
+      "bytes": 316917,
+      "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d"
+    },
+    "numpy_wheel": {
+      "path": "r160-work/wheels/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "bytes": 12580189,
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30"
+    },
+    "nanobind_notice": {
+      "path": "r160-work/nanobind-LICENSE.txt",
+      "bytes": 1521,
+      "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836"
+    },
+    "robin_map_notice": {
+      "path": "r160-work/robin-map-LICENSE.txt",
+      "bytes": 1102,
+      "sha256": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5"
+    }
+  },
+  "source_commit": "79bf70d5085be6085bd1559b226352da26655949",
+  "libsoxr_commit": "88eeb1a20a1854b47af268e972b2a8122110a924",
+  "nanobind_commit": "68480a9e6883bb1bf65e1925423321e2a89d07f9",
+  "robin_map_commit": "4ec1bf19c6a96125ea22062f38c2cf5b958e448e",
+  "sdist_regular_files": 167,
+  "sdist_known_relative_symlink": [
+    {
+      "path": "libsoxr/inst-check-soxr-lsr",
+      "target": "inst-check-soxr",
+      "target_sha256": "92b7e00d0dec30c01458386c7080ec74a5084a1cf4e15a7703fd079bd19b383a"
+    }
+  ],
+  "guarded_patch": {
+    "member": "libsoxr/src/soxr.c",
+    "before_sha256": "d32d67ebb4858d0a90ecb9d891ce16d219ac5c41cdc7a05507374ae87fed160c",
+    "after_sha256": "c353d5e7a62ca34c656fc97de6b1eda02880f23e52fe52c4bce81bc4d680f558",
+    "patch_sha256": "65a8fbe84c8c1d268c758aca9542efa196a1b5f60d5a6b6cf52d1ee06efef732",
+    "marker": "tt-r170-user-recombined-libsoxr",
+    "scope": "one metadata-only function source edit, independent of version-generated wrapper; not for distribution"
+  },
+  "actual_call_chain": [
+    "ResampleStream._csoxr.engine()",
+    "soxr_ext.CSoxr::engine()",
+    "libsoxr soxr_engine()"
+  ],
+  "generated_version_member_hashes": {
+    "src/csoxr_ver_vcs.cpp": "07ea7cd7d54a5909afa3a8e33bb6d908996c30072d3b4d10147775ee45d57a43",
+    "src/soxr/_version.py": "cb105f59a8b1d12f1eb0ebd84454488b30abee8d2916aa34f5776b215c5acd5a",
+    "PKG-INFO": "9de3c66eafd727d572d447afde8d7c8e6deefabdf00eeeab2c23356973132ca9"
+  },
+  "source_file_hashes": {
+    "CMakeLists.txt": "29fbadfaa85b4b73a3e54ac2ab19e0e8108f07ba908958ff110077007d37c2b2",
+    "pyproject.toml": "0766964bd94fe94e3c3a2db5344e6ecc779c9d5b1d07e55612951cebc0cc6276",
+    "BUILDING.md": "3a15de1ce6b6cbf176ffb782fc0409ef0e30746dcab08e38f7317bab2eebd9a1",
+    "libsoxr/CMakeLists.txt": "4c92c88aab7c5b3d7f676f35d2a2dbd760939c12ad04aed4f7c090ecd90013fb",
+    "libsoxr/src/CMakeLists.txt": "d1f80e4bda7d92b8c680f2f70cca67ecd1d6721cd42f11b4924ab8e1826070bd",
+    "libsoxr/cmake/Modules/FindSIMD64.cmake": "04260db256a6fa2e114c0283672062a40ebe4b50a6d6f3c01c6724ba7f24388d",
+    "cmake/versioning.cmake": "007803765bdb2dc2ec2c250cf23e76515ed1d6cd788a7c8a7afd9080cf27a126",
+    "src/soxr_ext.cpp": "41ece1fc83623ed3306605cd0bdafd44ffd2d81f1ed174367e6f7679860e33b2",
+    "src/soxr/__init__.py": "55447506895080a51ed67efcad3b86ec1789b682c5d2a47343f86e3997dd5e8c",
+    "tests/conftest.py": "4b0479b751f4f89abec59d18a3474c57ccab2ba59062210945ffbfd14ff1bc84"
+  },
+  "upstream_cp312_log_line_references": {
+    "build_command": {
+      "line": 1660,
+      "contains": "+ python -m build"
+    },
+    "nanobind_version": {
+      "line": 1672,
+      "contains": "nanobind==3.1.0"
+    },
+    "scikit_build_core": {
+      "line": 1673,
+      "contains": "scikit-build-core==1.1.2"
+    },
+    "setuptools_version": {
+      "line": 1674,
+      "contains": "setuptools==84.2.1"
+    },
+    "setuptools_scm": {
+      "line": 1675,
+      "contains": "setuptools-scm==10.3.4"
+    },
+    "cmake": {
+      "line": 1677,
+      "contains": "using CMake 4.5.0"
+    },
+    "compiler": {
+      "line": 1681,
+      "contains": "MSVC 19.52.37029.0"
+    },
+    "static_nanobind": {
+      "line": 1743,
+      "contains": "nanobind-static-abi3.vcxproj ->"
+    },
+    "static_soxr": {
+      "line": 1777,
+      "contains": "soxr.vcxproj ->"
+    },
+    "simd": {
+      "line": 1711,
+      "contains": "Found SIMD64: /arch:AVX"
+    },
+    "numpy": {
+      "line": 1973,
+      "contains": "Successfully installed colorama-0.4.6 iniconfig-2.3.1 numpy-2.5.5"
+    },
+    "hq_engine": {
+      "line": 1979,
+      "contains": "hq_engine = 'cr32s'"
+    },
+    "vhq_engine": {
+      "line": 1980,
+      "contains": "vhq_engine = 'cr64s'"
+    },
+    "tests": {
+      "line": 2000,
+      "contains": "390 passed"
+    },
+    "java_alias": {
+      "line": 1829,
+      "contains": "copying C:\\hostedtoolcache\\windows\\Java_Temurin"
+    }
+  },
+  "exact_normalized_reference": {
+    "alias_record": {
+      "path": "_internal/soxr/soxr_ext.pyd",
+      "before_sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b",
+      "hypothetical_after_sha256": "918ef705fe64480030e07691f8a6b86c8518c30bd385c497360a125c80865b49",
+      "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "new_import": "msvcp140.dll",
+      "import_name_offset": 398168,
+      "original_name_bytes": 45,
+      "changed_bytes": 37,
+      "residual_alias_string_occurrences": 0,
+      "normal_and_delay_imports_match_except_name": true,
+      "unrelated_delay_imports": [],
+      "timestamp": 0,
+      "certificate_bound_directories_absent": true,
+      "alias_delay_import_absent": true,
+      "size_unchanged": true
+    },
+    "r168_path": {
+      "path": "_internal/soxr/soxr_ext.pyd",
+      "bytes": 422912,
+      "sha256": "918ef705fe64480030e07691f8a6b86c8518c30bd385c497360a125c80865b49",
+      "machine": "x64"
+    },
+    "msvcp140_entry": {
+      "path": "_internal/MSVCP140.dll",
+      "bytes": 652136,
+      "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+      "machine": "x64"
+    }
+  },
+  "limitations": "No binary persisted or loaded. Source and material retention evidence, not proof of original linked object identity or selected future output."
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "tt-r170-preparation-verification-v1",
+  "base_commit": "6425865edb838a66899127797fd95f7cf8e6fc03",
+  "scope": "Portable private staging and provider gate preparation only; no real app staging or Windows DLL load.",
+  "python": "Python 3.12.16",
+  "platform": "Linux",
+  "command": "python -m unittest discover -s release/TransTools -p \"test_*.py\" -v",
+  "passed": 141,
+  "failed": 0,
+  "suite_counts": {
+    "test_final_file_ledger": 14,
+    "test_manifest_contract": 23,
+    "test_notice_bundle": 18,
+    "test_package_postflight": 25,
+    "test_review_candidate": 15,
+    "test_sbom_aliases": 9,
+    "test_source_materials": 19,
+    "test_stage_private": 7,
+    "test_system_provider_gate": 11
+  },
+  "new_tests": 18,
+  "file_identities": [
+    {
+      "path": "release/TransTools/README.md",
+      "bytes": 12234,
+      "sha256": "2eeee8c72098c6f41fb8daa75f346b67988a56235a192d8dfa67949744a5e11f"
+    },
+    {
+      "path": "release/TransTools/system_provider_gate.py",
+      "bytes": 19213,
+      "sha256": "f9fce59a43b022714040cdc43ff4c3080fe2d1286a5c113c315bfa5bedd8609b"
+    },
+    {
+      "path": "release/TransTools/test_system_provider_gate.py",
+      "bytes": 8597,
+      "sha256": "16b0425bcf9cd4b1e3ce174bd0a0191dd9ff67368bd169acac3b310a5709d941"
+    },
+    {
+      "path": "release/TransTools/stage_private.py",
+      "bytes": 6023,
+      "sha256": "d805e70a7a16800ba67b93a3440e9d07050d7729a0c63052945912aac7339b20"
+    },
+    {
+      "path": "release/TransTools/test_stage_private.py",
+      "bytes": 4082,
+      "sha256": "34060df02ccd2b1e3e21154984a45ceeafac544c2a7fc1196fe17920be464022"
+    }
+  ],
+  "historic_graph_projection": {
+    "run": 50906830201,
+    "artifact": 17486751344,
+    "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "inventory_sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1",
+    "graph_sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006",
+    "ledger_sha256": "959ab693c8345cb403e0d9462952143a860c40c3140eb4d1e0b428310a3bf024",
+    "files": 2507,
+    "native_paths": 282,
+    "external_dll_names": 42,
+    "external_pairs": 1293,
+    "system32_pairs": 1267,
+    "activation_context_pending": 5,
+    "optional_feature_pending": 21,
+    "packaged_basename_pairs": 3573,
+    "system32_names": [
+      "advapi32.dll",
+      "api-ms-win-core-path-l1-1-0.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "api-ms-win-crt-conio-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-process-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "comdlg32.dll",
+      "crypt32.dll",
+      "gdi32.dll",
+      "imm32.dll",
+      "iphlpapi.dll",
+      "kernel32.dll",
+      "msvcrt.dll",
+      "netapi32.dll",
+      "ntdll.dll",
+      "ole32.dll",
+      "oleaut32.dll",
+      "propsys.dll",
+      "psapi.dll",
+      "rpcrt4.dll",
+      "setupapi.dll",
+      "shell32.dll",
+      "user32.dll",
+      "userenv.dll",
+      "version.dll",
+      "winmm.dll",
+      "ws2_32.dll"
+    ],
+    "historical_tbb_symbol_roster_sha256": "ac69ef5c7315830a0ee9cdc83e47238250aa329ada6bd68884e50d631a0cc668",
+    "policy": "synthetic classification only; no actual selected OS or reviewed provider policy",
+    "windows_probe_performed": false
+  },
+  "not_performed": [
+    "real candidate stage or pack",
+    "actual Windows resolver or selected minimum host",
+    "source-build or SoXR recombination run",
+    "production build",
+    "rights or component approvals",
+    "Store portal/install/distribution",
+    "upstream TransTools changes"
+  ]
+}

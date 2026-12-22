@@ -1,0 +1,121 @@
+{
+  "diagnostic_files": [
+    {
+      "bytes": 14722,
+      "path": "preflight/TransToolsSystemProviders/historical_system_probe.py",
+      "sha256": "1465e6b22337c548daae04110d339587f32ffe34f2772221379ccf221e7a7f98"
+    },
+    {
+      "bytes": 6946,
+      "path": "preflight/TransToolsSystemProviders/test_historical_system_probe.py",
+      "sha256": "20ee0beec2e133a85da2f9e1012ee5db2461bb210c081fbb485bab34edba753a"
+    },
+    {
+      "bytes": 758,
+      "path": "preflight/TransToolsSystemProviders/derive_historical_roster.py",
+      "sha256": "b5aa059b8268ca1589766bd52535c5483f0bbb165e5d6bd2edcabe44b31f8af4"
+    }
+  ],
+  "inputs": {
+    "exact_r170_release_source_commit": "fb97aee25872eddbd6c3fd79991d055b1e982f77",
+    "graph_member": {
+      "bytes": 1872762,
+      "name": "combined-evidence/app-combined-graph.json",
+      "sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006"
+    },
+    "historical_ledger": {
+      "bytes": 365457,
+      "sha256": "959ab693c8345cb403e0d9462952143a860c40c3140eb4d1e0b428310a3bf024"
+    },
+    "inventory_member": {
+      "bytes": 470658,
+      "name": "combined-evidence/app-combined-inventory.json",
+      "sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1"
+    },
+    "r168_artifact": {
+      "bytes": 3086399,
+      "id": 17486751344,
+      "run_id": 50906830201,
+      "sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9"
+    },
+    "source_modules": [
+      {
+        "bytes": 10606,
+        "git_blob": "b6258778a54a33991604f9efc66cbce54a928f2c",
+        "path": "release/TransTools/final_file_ledger.py",
+        "sha256": "a84a211593614e810656b8a42c775b544444737a01762e79d92dc041f64258f0"
+      },
+      {
+        "bytes": 12449,
+        "git_blob": "8dc0cc7ef1ce817a6b59590fffe772ea957f057c",
+        "path": "release/TransTools/sbom_aliases.py",
+        "sha256": "db565aa9bf1fdf18d0c3f1dec6ffc6f0354c61967784c96ba32634486166523c"
+      },
+      {
+        "bytes": 16227,
+        "git_blob": "c23d61012d9e152a57d0f8a76b06d4497425807e",
+        "path": "release/TransTools/manifest_contract.py",
+        "sha256": "4d08bda7ae5029876c4f48c5866da0f8bf2e379a61141e7bd2c14795b0cd0f60"
+      },
+      {
+        "bytes": 10999,
+        "git_blob": "3a0ab1c2d019eea0ddbcce8f473da9ade5da9655",
+        "path": "release/TransTools/notice_bundle.py",
+        "sha256": "2fc8e2058db7c94e88afd0eb88c536535d78a94878690cce47fda69efaaf6188"
+      },
+      {
+        "bytes": 11901,
+        "git_blob": "8c87ace9166125d4c44ea8b0d611f5cb9155c07b",
+        "path": "release/TransTools/source_materials.py",
+        "sha256": "95af88a84e2b923e7b1010ef156afafc3608e1bb305b8d0887ae5f4e491008f9"
+      },
+      {
+        "bytes": 17412,
+        "git_blob": "1451c2b2ce7134ac7e7f3abbd9819d688c07e3b4",
+        "path": "release/TransTools/package_postflight.py",
+        "sha256": "09d3ba300a505ff73f81531891552b3ab1ef2eb99ca249c2445649018bcd26e1"
+      },
+      {
+        "bytes": 9608,
+        "git_blob": "b282975d0283be9d66cbdb2fcd6b9c12bb231372",
+        "path": "release/TransTools/review_candidate.py",
+        "sha256": "de952b4f148815846b62541f667d4d1cb131856537f0d349aa4a2b5e395a017e"
+      },
+      {
+        "bytes": 19213,
+        "git_blob": "7885da5f089f3b27900885ad7e26af45eb2a5005",
+        "path": "release/TransTools/system_provider_gate.py",
+        "sha256": "f9fce59a43b022714040cdc43ff4c3080fe2d1286a5c113c315bfa5bedd8609b"
+      }
+    ]
+  },
+  "limitations": [
+    "No native Windows API or DLL load in these tests.",
+    "Projection binds historical text evidence only, not a live final app tree, transitive loader path, actual Common Controls activation, optional TBB behavior or minimum Windows.",
+    "A future host run must report exact host version, servicing revision, direct resolution outcomes and all pending categories separately."
+  ],
+  "output_roster": {
+    "activation_context_pending": 5,
+    "bytes": 51869,
+    "external_pairs": 1293,
+    "optional_feature_pending": 21,
+    "packaged_basename_pairs_not_probed": {
+      "compact_pairs_sha256": "3bd7e2dc4a1bec18e147b3ca939108ba32e30fa2cbaab180e2a30aa3d276aac1",
+      "count": 3573
+    },
+    "path": "preflight/TransToolsSystemProviders/historical-r168-system-roster.json",
+    "reproduced_byte_exact": true,
+    "sha256": "34e98940feab11c0be1c993f3ef9a8439e9a6b8a332a76e291acc174e58e8b4e",
+    "system32_names": 40,
+    "system32_pairs": 1267
+  },
+  "portable_tests": {
+    "failed": 0,
+    "passed": 10,
+    "platform": "Linux",
+    "python": "3.12.16",
+    "test_file": "test_historical_system_probe.py"
+  },
+  "schema": "tt-r173-historical-provider-derivation-v1",
+  "scope": "Historical compact import-pair projection and portable controls only; no native Windows resolver result."
+}

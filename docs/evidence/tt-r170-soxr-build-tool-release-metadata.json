@@ -1,0 +1,55 @@
+[
+  {
+    "name": "scikit-build-core",
+    "version": "1.1.2",
+    "metadata_url": "https://pypi.org/pypi/scikit-build-core/1.1.2/json",
+    "requires_dist": [
+      "exceptiongroup>=1.0; python_version < \"3.11\"",
+      "packaging>=23.2",
+      "pathspec>=0.12.0",
+      "tomli>=1.2.2; python_version < \"3.11\"",
+      "typing-extensions>=4; python_version < \"3.11\"",
+      "hatchling>=1.24; extra == \"hatchling\"",
+      "setuptools>=45; python_version == \"3.9\" and extra == \"setuptools\"",
+      "setuptools>=49; (python_version >= \"3.10\" and python_version < \"3.12\") and extra == \"setuptools\"",
+      "setuptools>=66.1; python_version >= \"3.12\" and extra == \"setuptools\"",
+      "setuptools>=70.1; extra == \"wheel-free-setuptools\"",
+      "cmake!=4.4.0; sys_platform == \"win32\" and extra == \"wheels\"",
+      "cmake; sys_platform != \"win32\" and extra == \"wheels\"",
+      "ninja; sys_platform != \"win32\" and extra == \"wheels\""
+    ],
+    "requires_python": ">=3.9",
+    "universal_wheels": [
+      {
+        "filename": "scikit_build_core-1.1.2-py3-none-any.whl",
+        "sha256": "7f4f959a467692db50bdd1ea7ce1507f2c7972e6023b753ee302d169bc4cec85",
+        "url": "https://files.pythonhosted.org/packages/cb/8e/f13e5d7dc75fc979464d5bcc1bc762b07133df3d09d667c34727dfd8b0e8/scikit_build_core-1.1.2-py3-none-any.whl",
+        "size": 295520,
+        "yanked": false
+      }
+    ]
+  },
+  {
+    "name": "setuptools-scm",
+    "version": "10.3.4",
+    "metadata_url": "https://pypi.org/pypi/setuptools-scm/10.3.4/json",
+    "requires_dist": [
+      "vcs-versioning<3,>=2.5.0.dev0",
+      "packaging>=20",
+      "setuptools",
+      "tomli>=1; python_version < \"3.11\"",
+      "typing-extensions>=4.1; python_version < \"3.11\"",
+      "rich>=13; extra == \"rich\""
+    ],
+    "requires_python": ">=3.8",
+    "universal_wheels": [
+      {
+        "filename": "setuptools_scm-10.3.4-py3-none-any.whl",
+        "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+        "url": "https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl",
+        "size": 33366,
+        "yanked": false
+      }
+    ]
+  }
+]

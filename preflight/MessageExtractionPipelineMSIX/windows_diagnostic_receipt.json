@@ -1,0 +1,20 @@
+{
+  "status": "maintainer-reported private Windows diagnostic; not independently rehashed by the repository coordinator",
+  "date": "2026-12-22",
+  "source_commit": "6d3a7bbec274a7387b9f2326e51d3e0ddfb9680b",
+  "source_tree": "6663e2fa687aa582a1ee244cb3395571d7934e01",
+  "hub_commit": "3b467e397931df2c82b5e34e04292ff4928a3e24",
+  "python": "3.12.10",
+  "freezer": "6.22.3",
+  "frozen_files": 1660,
+  "frozen_dlls": 54,
+  "sha256": {
+    "frozen_executable": "34fc3d2c5b9f5dc97c6c1a8a81cddbc2cbd3c0965fb6d22b3e0b791e48f2afca",
+    "frozen_inventory": "73c6a47c19165194de2f6b8854cf88c2c519af7b9683a0f556925e5fe1142f5e",
+    "wheel_lock": "8281de057062f71dbab0e32445114068966a5156c947f53e9758c088fc6f4b4c",
+    "wheel_inventory": "cbe418a3dbed6b3ce24c67f6ef006f0370451006954d385a1430fad6642de89e",
+    "installed_versions": "11b299d6f55994aa432a45019baec1f018c3ae41d607efcd5b229cc23fc7b1ba",
+    "plan": "82f22e873149b74a2233219e703e76f17f9f1c6c2793dc3af4d3009b7b66c6f4",
+    "pip_inspect": "adc4afd4e14232dba9831815fead4e8899fd439c2a964e073eceb03e0c6bfa43"
+  }
+}

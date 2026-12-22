@@ -1,6 +1,6 @@
 # TransTools — actual static OS-provider coverage before minimum-Windows acceptance
 
-2026-12-21. Read-only static extension of the **partial** r167 validation, not a passed combined diagnostic or a selected/passed product OS floor. The original run 50896367430 failed in its app-copy provider lookup; the corrected run 50906830201 is separate. This report does not load DLLs, modify a tree, execute Windows, generate MSIX, or establish support or distribution rights.
+2026-12-21 (historical r167 static review; later r173 direct host result below). Read-only static extension of the **partial** r167 validation, not a passed combined diagnostic or a selected/passed product OS floor. The original run 50896367430 failed in its app-copy provider lookup; the corrected run 50906830201 is separate. This report does not load DLLs, modify a tree, execute Windows, generate MSIX, or establish support or distribution rights.
 
 ## Exact basis and outcome
 
@@ -31,3 +31,20 @@ The 11 additional names outside the existing resolver allowlist: bcryptprimitive
 4. Only after the actual final candidate and the clean selected-floor environment exist, run the reviewed OS test and actual installed-app acceptance (launch/onboarding/cancellation, locale/assets, real authorized microphone/device failure, protected lifecycle/backup/import/export, relevant network/log behavior, restart/update/uninstall). A static provider check is additive evidence and must not be used as substitute for these functional tests or a support/Store claim.
 
 Nine portable synthetic tests passed for static classification, strict PE identity/roster, relative paths, duplicate JSON/symbol and case collision rejection, distinct normal/delay sets, alias preservation, existing-vs-new names and optional TBB constraints. No Windows execution occurred. The candidate itself, final full provider set, selected minimum and installed acceptance remain pending.
+
+## r173 historical graph-current host direct resolution (2026-12-22)
+
+[PR #114](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/114) / [run 51049277701](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51049277701) executed a new bounded diagnostic on the immutable r168 **historical** graph. The compact [roster and derivation](../preflight/TransToolsSystemProviders/README.md) independently replayed byte-exact from the retained r168 text archive, graph, inventory and ledger projection using eight exact pinned r170 verifier source modules. Run checkout matched the reviewed PR head; all 10 guards and all nine job steps passed. The [exact raw report](evidence/tt-r173-historical-provider-report.json) and [independent audit](evidence/tt-r173-historical-provider-audit.json) retain the entire ordered pair results and artifact/member identities. The 11,521-byte ZIP (artifact 17542991494) contains one JSON with SHA-256 `7c9c0634eb38e1979d88f75a28498cda46ebfa3f684fb52b4359d50246f26405`.
+
+| Historical scope | r173 direct result |
+|---|---:|
+| Named external System32 or API-set pairs, 40 import names | 1,267/1,267 resolved, zero failures |
+| Previously scoped direct/targeted r168 pairs | Exact subset of 523 |
+| Additional direct pairs outside previous scoped reports | 744 resolved |
+| Common Controls activation-context pairs | 5 pending |
+| Optional TBB pairs | 21 pending |
+| Packaged-basename pairs (separate) | 3,573 not probed |
+
+Fresh isolated CPython 3.12.10 on native AMD64 Windows 10.0.26100.34034 actually resolved each named pair with the restricted r170 System32Resolver, verified concrete module and export owner path and separately recorded host build and servicing revision. API-set contracts are virtual; for example, 443 observed requests resolved to UCRTBASE (loaded module and export owner), not local API-set files. The audit independently confirms all pair sequences match the pinned roster; no missing, duplicate or reordered row. The 523 previously scoped explicit pairs are included; 744 additional direct pairs now checked, so the five Common Controls activation-context pairs from the prior 749 outside report remain unresolved by this probe. The four ordinal requirements are not guessed or accepted by non-null function address alone.
+
+**Scope boundary:** no actual r168 frozen tree was retained or used in r173, no app or packaged DLL loaded, no expansion of `release/TransTools/system_provider_gate.py:run_windows_probe`'s actual-tree and clean minimum host requirements. The new result is not transitive/dynamic load resolution (including the PortAudio dynamic leads in r172), Common Controls side-by-side/activation or optional TBB activation, package install/GUI/device behavior, final candidate support or the proposed Windows 19041 minimum. A final reviewed candidate still requires its own live exact tree, actual graph, packaged and system providers, approved clean minimum OS and functional/installed checks. No change in rights or release authority.

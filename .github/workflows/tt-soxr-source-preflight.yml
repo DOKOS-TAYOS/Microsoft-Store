@@ -1,0 +1,68 @@
+# Ephemeral SoXR source/recombination diagnostic only; no binary artifact.
+name: TransTools SoXR controlled source preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsSoXR/**'
+      - '.github/workflows/tt-soxr-source-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-soxr-source-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Portable source and comparison guards
+        run: python -m unittest discover -s preflight/TransToolsSoXR -p 'test_*.py' -v
+      - name: Rebuild and exercise isolated baseline and modified libsoxr
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -I preflight/TransToolsSoXR/run_diagnostic.py --root (Join-Path $env:RUNNER_TEMP 'tt-soxr-r171')
+      - name: Retain text-only diagnostic records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-soxr-r171-text
+          path: |
+            ${{ runner.temp }}/tt-soxr-r171/evidence/inputs-verified.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/crt-reference.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/reference-wheel.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/reference-normalized.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-prepared.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-prepared.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/source-comparison.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-wheel.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-wheel.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-materials.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-materials.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-tools.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-tools.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/reference-probe.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-probe.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-probe.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/reference-regression.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/baseline-regression.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/marker-regression.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/comparison.json
+            ${{ runner.temp }}/tt-soxr-r171/evidence/execution.json
+          retention-days: 7
+          if-no-files-found: warn

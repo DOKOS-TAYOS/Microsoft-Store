@@ -1,0 +1,367 @@
+# TT private Windows build runbook — adaptation outline, **not executable authorization**
+
+Scope: r170 preparation. This maps the actual successful combined diagnostic at
+`4e811c6b672bc8890623a7fa6b24d992ee385b58` (run 50906830201, validated workflow
+Git blob `be5ac50cfbaa0fc3a5eb2ff73e5e7ded8080611e`) onto a future explicitly
+approved **private** retained candidate. It is not a new build workflow or a
+complete release recipe. Do not run these steps now. No production build,
+upload, signing, install, certification, or publishing is authorized. No new
+artwork, OS minimum or native redistribution strategy is chosen. Do not rerun
+the hosted diagnostic merely to obtain a new result: it discarded its binaries.
+
+The accompanying [private build step manifest](evidence/tt-r170-private-build-step-manifest.json) is an ordered map to exact
+workflow step names/line ranges, not a workflow. Source paths and Git blobs
+refer to the validated r168 head (which was integrated as squash
+`27921523e59080faccce2ed0d278410bceb93dbb`). r169 verifier APIs are separately
+in `release/TransTools`. Record the reviewed actual recipe commit/tree and all
+delta blobs before use. Never invoke TNE scripts with TT inputs.
+
+## 0. Stop before a build: confirm the reviewed route and retention
+
+Required explicit decisions before constructing a private production recipe:
+
+- Permission and place to perform **one retained private build** on a trusted
+  nonconcurrent Windows x64 builder, local private disk outside publicly
+  shared/synchronized repo paths. No public binary artifacts, CI upload,
+  customer data, personal profile dumps, credentials, or signing secrets.
+- Exact final app/source and native recipes, including the actual license and
+  source/relink/servicing route for libsndfile (incl. ALAC), SoXR, ILP64/LP64 and
+  GCC runtime, MSVC 2026 REDIST eligibility and any other shipped component.
+  Prior exact reference identities and technical diagnostics do not settle
+  these choices. Neither SoXR nor ILP64 is newly built by r168; do not silently
+  promise their object files or source closure. The later r171 [isolated SoXR
+  diagnostic](TT_SOXR_CONTROLLED_SOURCE_PREPARATION.md#r171-execution-outcome-2026-12-22)
+  passed but retained identities only, not emitted binary/object bytes. If
+  a controlled SoXR route is selected, adapt and review the separate r171
+  recipe for actual private retention and final candidate revalidation; never
+  use the marked diagnostic extension in the release. Resolve a route needing any
+  missing material before build authorization. A different native recipe or
+  altered lock requires review and tailored validation, not a bypass.
+- Selected reservation/version, metadata and real executable file/icon version
+  policy, resources/languages, manifest capability including actual microphone
+  policy, privacy/product and licensing text, approved square artwork, intended
+  Windows floor and servicing. `1.0.0.0` and 19041 are proposals only. The actual
+  minimum must be tested on a matching clean OS; do not record the build host
+  as minimum support evidence. Select supported OS scope separately.
+- A reviewed retention plan resolving which artifacts are generated/material
+  sources, object/relink inputs and review records, and who will retain and
+  review them. Verify available disk and write permissions before bootstrapping;
+  no destructive cleanup during acquisition/build/verification.
+
+Use a new private work tree with the same relative `.work` names as the tested
+blocks where possible; distinct immutable/retained selected app root, asset
+root, private-source-material root, evidence files, staging and unsigned-package
+root. Never put source retention or diagnostic evidence inside the app. Avoid
+copying third-party compiler/toolchain binaries into distributable materials;
+private storage of relevant permitted material and identities is separate from
+license permission to distribute it. Record any path normalization, environment
+and actual tool preflights. A change to this retention/adaptation code is a
+reviewed recipe change, not the previously validated binary recipe.
+
+## 1. Acquire and pin inputs before compilation
+
+Use exact checkout/object inputs from workflow lines 26–56 and exact source /
+offline-wheel acquisition block 57–79, using a local reviewed checkout rather
+than GitHub Actions runner actions. Require clean checkouts and verify raw Git
+commit/tree and blob bytes, not Windows CRLF-transformed locks; no public run.
+
+| Input | Existing r168 identity to recheck (not release approval) |
+|---|---|
+| TT upstream source | `bf741382ab2c4202d33339acede164f1371d7e9f`, tree `3d07e532fb1b644efd50df9c8ee9725e61236b06`, upstream 0.2.2 |
+| TT source requirements | SHA-256 `feca42f4398ad9a628cafe38e8e7c73c996947d88938e6508c71b46ec67e889f` |
+| Runtime lock (raw Git bytes) | `preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt`, SHA-256 `2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c` |
+| Tool lock (raw Git bytes) | `preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt`, SHA-256 `6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6`; PyInstaller 6.22.3 |
+| CPython | exact 3.12.10 x64; record actual installer/distribution and tool identity |
+| libsndfile | commit `9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a`, tree `d213b17aa36d1396a8b014fea2916536f08b7acb`; r168 emitted TAR SHA-256 `68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103` |
+| LP64 OpenBLAS | source commit `5ffbf38b41a1fe494d038efcb09cf22f4d527c22`, tree `e516cf1a43009760c60dbf0cb6254c83bb6afa1c`; historical recipe commit `606fd9de93e44edfc20366c9be1a6a2667abdc01`, tree `88357b2e68ecdb80e294029af01196c745fe950d` |
+| Historical Rtools archive | `rtools40-x86_64.7z`, 218,808,742 bytes, SHA-256 `a44c6bf6099c5ed18e2feba5dd1fdc4a62a5fd1dc06683e39ca0f0d720af9a6a`; GCC/GFortran 10.3.0 x86_64/UCRT64 packages 10.3.0-9804 |
+| Observed native toolchain | r168 Windows image 20261213.340.1, OS 10.0.26100.0; CMake/CTest 4.5.0, Visual Studio 18.13.12503.80, toolset 14.52.37025, compiler/linker 19.52.37032.0/14.52.37032.0, SDK 10.0.26100.0; exact executable/SDK header hashes in retained `source-toolchain.json`. Script permits a narrow VS 18.13/v145 family, not every patch automatically approved for release. |
+
+Restore exact contacts JSON, ES/EN locale JSONs and original wide
+`images/TransTools_logo.png` with `inspect_freeze.py prepare-resources`
+(r168 block 57–79). Record hashes of raw preserved source and actual input
+resources. Acquire runtime and tool wheels with `pip --isolated ... download
+--require-hashes --no-deps --only-binary=:all:`, install via `--no-index
+--find-links ... --require-hashes --no-deps`. Use the separate lock consistency,
+record_wheelhouse and environment checks in lines 149–169; do not install
+unpinned dependencies online. Retain all exact wheels, original locks, installed
+environment inventory and input source/notice/metadata witnesses privately.
+Tool lock and wheel records do not alone identify shipped components.
+
+Execute the targeted synthetic test blocks 80–91 once as part of this approved
+candidate's build to exercise the actual chosen code, not as a separate
+equivalent hosted rerun. Run r169's portable tests if the verifier/adapter code
+has changed:
+
+```powershell
+python -m unittest discover -s release/TransTools -p "test_*.py" -v
+```
+
+## 2. Build approved native replacements **once** and retain actual materials
+
+Conditional: only if the publisher-approved route uses these exact r168
+recipes. No substituted historical binaries from text evidence. Reuse build
+and checks from workflow 82–148, adapting retention before execution. Use
+`$ErrorActionPreference='Stop'` and
+`$PSNativeCommandUseErrorActionPreference=$true` for PowerShell blocks;
+preserve the Bash isolated environment flags and fail on mismatches.
+
+### libsndfile: indispensable pre-deletion retention hook
+
+Existing exact entry:
+```powershell
+& ./preflight/TransToolsAudio/build_candidate.ps1 -Source .work/libsndfile-checkout -Work .work/sndfile-build -Evidence .work/sndfile-evidence
+```
+
+Do not invoke the unchanged disposable script as the final retention recipe:
+**it explicitly executes `Remove-Item $archive`** after archive extraction /
+MAT4 patch and before CMake configuration. Private adapter must retain the
+*actual emitted* `.work/sndfile-build/libsndfile-source.tar` bytes before this
+line (copy/hash or remove the destructive action within a reviewed private
+variant). Record its actual hash and expected input identity, not merely a
+reconstructed tar from another job. Preserve the pristine source, exact patch
+and actual patched `source-tree` including line-endings, patch application
+record and a prebuild tree identity. Use the existing static Release build
+(`BUILD_SHARED_LIBS=OFF`, tests ON) then shared Release target sndfile
+(`BUILD_SHARED_LIBS=ON`, tests OFF, /MAP). Existing flags disable external
+libs/MPEG/experimental, explicitly select CMake VS 18 2026 x64/SDK/v145,
+MultiThreadedDLL CRT and reviewed find-package exclusions. Do not hand-edit
+these after review.
+
+Retain before cleanup: complete actual `.work/sndfile-build/static` and
+`shared` generated trees as permitted, especially CMakeCache/config, generated
+headers/sources/project/link commands, linked objects, static/import libs,
+raw map with actual paths, normalized review map, build and test outputs,
+actual DLL at original build location and
+`.work/sndfile-build/candidate-libsndfile_x64.dll`.
+`source-toolchain.json`, `source-patch.json`, `static-config.json`,
+`shared-config.json`, `upstream-tests.xml`, link-map-review/map and fresh
+candidate-identity bind those bytes. The raw map must be retained privately
+even though the diagnostic text artifact normalizes paths. Preserve the
+actual tool identity/configuration and relevant permitted relink inputs;
+objects/maps alone are **not a legal sufficiency/relink guarantee**. The
+validated result had 144 static upstream tests; exercise actual DLL below.
+
+### LP64 OpenBLAS: preserve exact prebuild/patched source and generated inputs
+
+Existing exact preparer:
+```powershell
+python preflight/TransToolsOpenBLAS/prepare.py source .work/openblas-checkout .work/openblas-recipe .work/lp64-work .work/lp64-evidence
+```
+It verifies 12,550 raw Git blobs, then guards exactly `exports/Makefile`
+patch bytes. Retain raw upstream commit/tree/recipe closure, original
+`exports/Makefile`, recipe patch/script/workflow blobs and actual patched
+full `.work/lp64-work/source` snapshot **before** make; source-inputs.json
+binds manifest, original and patched hashes. Recover original raw tree from
+the validated checkout, not from built objects. Acquire exact LP64 baseline
+and tool wheels (95–105), verify archive before extracting (106–121), record
+actual historical compiler/package/archive identities. Persist chosen local
+`TT_RTOOLS_ROOT` rather than using the Actions-only `GITHUB_ENV` channel.
+Retain approved Rtools archive/derived tool evidence privately. Build once
+with exact LF script materialized by `git show` and path/environment settings
+from 123–135, using pinned historical Bash/GCC/GFortran and actual
+`effective-make-command.txt`. Do not execute upstream clean/network/package
+steps. Reuse `review.py review` and baseline/candidate/compare probes 136–148.
+
+Retain **before any cleanup** the actual generated LP64 source/build tree,
+compiled objects/archives, runtime archives or permitted acquisition
+identities, build and link commands, generated config/interface files, raw
+`exports/output.map`, library/import libs and
+`.work/lp64-work/source/libscipy_openblas.dll` itself. Preserve build-log,
+toolchain-inputs, compiler-and-archives, ABI/map review and probe comparisons.
+The map's included-object roster and no-libquadmath.a result are specific to
+the observed run; require same-run gates on fresh output, not historical
+equality of candidate DLL hashes. If the actual chosen license/recombination
+route requires additional source/build/relink material, that requirement
+must have been resolved at step 0; merely keeping the output tree does not
+satisfy it automatically.
+
+## 3. Build real windowed onedir and pair diagnostics; never package the probe
+
+Use exact line blocks 149–219 (tool closure, source probe, actual onedir and
+console probe). Reuse tested common PyInstaller arguments and paths, actual
+`.work/tt-source/src/store_main.py`, windowed name TransTools and separate
+console TransToolsProbe. The probe exists only for isolated same-run validation.
+If approved release executable icon/version resources or executable metadata
+differ, record reviewed precise additions to the PyInstaller recipe before
+its one fresh build; do not silently fill defaults from package identity.
+Retain actual app and probe specs, work output/TOC/analysis/archive lists,
+input runtime hooks, original staged resources and exact unmodified .work/tt-dist
+parents. `--clean` is scoped to fresh trees; no second freeze that invalidates
+material evidence. Verify archive contains exact `store_portaudio` and
+`store_portaudio_hook`; review actual entry `store_main`, resource paths,
+metadata contents and tool-derived shipped modules against actual archive.
+Use `prune-portaudio` on each fresh tree as tested; selected sole non-ASIO
+x64 DLL must be 307,712 bytes /
+`ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481`.
+Retain prune reports and inventories. r168 historical path/size/hash and
+count comparison is a diagnostic drift signal, never the final release pin.
+
+Use exact frozen-probe block 220–229 from the unrelated empty CWD with
+`PYTHONPATH` removed and explicit baseline mode; no real user profile,
+microphone opening or production install.
+
+## 4. Normalize staged copies and gate actual candidate in one run
+
+Use the approved CRT/UCRT/native normalization route only. Keep the preceding
+trees immutable or verified against their own pre-transformation inventory.
+Map exact blocks 230–336:
+
+1. `select_reference.ps1` selects signed complete VC145 x64 REDIST at floor
+   14.52.37025.0 with exact local references; verify actual chosen file hashes,
+   versions, signature and reviewed release eligibility. Do not substitute
+   System32 files for redist. Record actual source paths privately; keep exact
+   reference material/identity and ownership decision. r168 selected directory
+   14.52.37025 and four exact reference identities in
+   `crt-selected-reference.json`.
+2. Run `stage_crt.py` from .work/tt-dist to .work/tt-crt-staged, retaining
+   before/after inventories, full actual graph and targeted provider report.
+   Compare CRT-only frozen probe with baseline (237–248).
+3. Run `stage_ucrt.py` to .work/tt-ucrt-staged, exact exclusions and paired
+   comparison (249–266). API sets/UCRT resolution is current-host scoped;
+   no declaration of validated Windows 19041.
+4. Existing standalone wave/MAT4/protected-source gates (267–304): separate
+   baseline/candidate offline virtual envs, exact baseline DLL hash, freshly
+   built candidate hash checked before replacing isolated venv copy; use
+   unchanged r157/r158 fixture acceptance model, no blanket 1-LSB tolerance.
+   Actual MAT4 and protected synthetic-data checks must pass.
+5. Copy actual app/probe UCRT stage records to combined evidence, run
+   `stage_candidates.py` (305–316), creating fresh .work/tt-combined-staged
+   with actual fresh libsndfile and LP64. Require complete same-run PE graph,
+   no unreviewed adds/removals/changes or import regressions, correct selected
+   CRT/system provider scopes and retained ILP64/PortAudio. Review direct
+   provider symbols and exact staged hashes against the newly emitted outputs;
+   never use prior ephemeral DLL hashes as expected new output identities.
+6. Re-run paired baseline/combined frozen probe (317–336) with explicit
+   approved expected report paths, then compare_runtime.py. Keep all report
+   evidence; preserve app's actual full graph separately from probe. App GUI,
+   current-host vs minimum-OS compatibility, actual physical device, installed
+   lifecycle and privacy are still separate tests.
+
+**Retention checkpoint before any cleanup:** keep exact complete
+`.work/tt-combined-staged/TransTools` app bytes, separate probes/parents,
+actual source & recipe commit/tree/raw source, locks/wheels, native generated
+materials, actual tool identities, specs/build trees, sanitized and raw maps,
+fresh replacement binary identities, actual full app and probe inventory /
+graphs, all gate results and private material/reference decision records.
+If any stage fails, quarantine privately, record failure and stop; no repeat
+to obtain nicer hashes or public binary artifact. Do not use the workflow's
+last step 337+ upload-artifact; its deliberate text-only ephemeral semantics
+are unsuitable for retained candidate release.
+
+## 5. Finalize only reviewed payload changes, bind r169 gates
+
+The combined-stage app is not yet a final app: choose actual reviewed notice
+bytes and paths, metadata treatment, possible approved resource adjustments
+etc. Apply them only to a **separate retained candidate** copied from exact
+gated actual app, with before/after transformation ledger; exclude all console
+probe, build and private-source material. Review actual final PE/entry/resource
+and package-manager metadata/archive; no blind RECORD rewrite. Record full
+final native import graph and rebind scoped regression/system-provider evidence
+to actual final file identities. If any binary or material behavior changed
+outside previous gates, review the tailored tests needed before selecting it,
+not a blanket diagnostic rerun. Actual deployment minimum and functional
+acceptance remain separate. Include only approved notices in the reviewed
+root. Need no TNE source/identity/icon: those patterns are separate.
+
+Final observation commands (under private reviewed recipe, all paths chosen
+by operator, root app only):
+
+```powershell
+& $py preflight/TransToolsFrozen/inspect_freeze.py inventory $finalApp TransTools.exe $nativeInventory
+```
+
+Use `release/TransTools/final_file_ledger.capture_tree` + `encode_ledger`
+to record canonical sorted file ledger. Reconcile inventory/ledger (including
+notices) and complete PE path/hash aliases; retain actual provenance,
+component/runtime data and full CycloneDX schema review separately from
+r169's flat native coverage. Assemble the independently reviewed raw inputs
+with exact bytes and trusted digests, in separate evidence storage:
+
+- freeze_ledger; native_inventory;
+- manifest_contract (reservation, reviewed version, exact actual entry, OS
+  min/max, runFullTrust and explicit mic decision, languages, metadata, approved
+  asset PNG byte identities; disjoint asset directory);
+- notice_manifest and independent notice_components roster, single reviewed
+  notice-root spelling in actual freeze; attributed notices and decisions;
+- source_manifest (bound to **this actual freeze ledger SHA-256**, exact
+  privately retained files/records and reviewed decision IDs; closed private
+  source root excludes public delivery notices);
+- sbom (actual component/native identities, aliases, dependency/material
+  attribution and full format reviewed separately).
+
+Use `encode_plan` from review_candidate to serialize the exact seven raw
+evidence digests + independently reviewed notice_root. The pins are reviewed
+separately by the authorized reviewer, not taken as trust simply because the
+candidate generated them. Then call existing r169 modules in Python:
+
+```python
+# 'evidence' mapping contains exactly the seven separately reviewed raw byte objects.
+# 'plan_raw' and 'trusted_plan_sha256' come from independent review.
+from review_candidate import verify_candidate
+from package_postflight import staged_ledger
+review = verify_candidate(plan_raw=plan_raw, trusted_plan_sha256=trusted_plan_sha256,
+                          evidence=evidence, frozen=final_app, assets=approved_assets,
+                          private_sources=private_materials)
+# pins below are the checked independent plan's pins, not guessed constants.
+stage_raw = staged_ledger(evidence["freeze_ledger"], pins["freeze_ledger"],
+                         evidence["manifest_contract"], pins["manifest_contract"])
+```
+
+This is read-only. Actual review must validate independently selected plan and
+exact artifact hashes, not manufacture approval using observed digest.
+Retain the complete report with `sdk_validated`, `minimum_windows_validated`,
+`installed`, legal clearance and distribution authorizations left as
+reported (false/not assessed). The r170 `stage_private` module now supplies the guarded copy/stage operation; it is not a pack driver and has only synthetic test evidence.
+
+## 6. Conditional private staging/unsigned pack only with separate authorization
+
+Follow TNE's safety pattern in `prepare_msix.py:stage` and
+`pack_private.py:pack` (source blobs in step manifest), **not their product
+hardcoded paths, assets, pins, or commands calling those scripts**. The r170 `release/TransTools/stage_private.py:stage_reviewed_inputs` now
+copies only the reviewed full app ledger and approved asset rows into a fresh
+disjoint directory and writes the deterministic manifest last, after first
+rechecking the same review plan and independently pinned composed ledger.
+It verifies the resulting closed tree and rechecks input file/asset coverage;
+failures can leave an unaccepted partial directory and must never be treated
+as permission to pack. Actual Windows filesystem and SDK validation are still
+needed. Derive expected stage ledger via `staged_ledger`; require independently
+reviewed raw bytes/digest and `verify_tree` of actual stage before **and after**
+packing. If PRI/localized resource or additional artwork/metadata is chosen,
+review changes to allowed staging/schema and needed SDK operation; no
+unsupported default. Current strict r169 postflight only covers narrow ZIP32
+and base block-map; inspect actual MakeAppx representation and review any
+needed narrow enhancement. Never disable a gate simply to make actual output
+pass.
+
+Once approved, exact SDK x64 MakeAppx tool path/version/hash and output identity
+are recorded (TNE pattern verifies actual tool/path); run one actual private
+unsigned command, with the reviewed stage:
+
+```powershell
+& $makeappx pack /d $stage /p $unsignedPackage
+```
+
+No skip-validation options, signing, upload/submission or packaging of a
+probe. Independently record/review actual retained package bytes/size/SHA,
+stage digest and SDK output. Verify the retained file without a repack using
+`review_candidate.verify_candidate_and_unsigned_package` with the same trusted
+plan/evidence/app/assets/private roots, exact package path/size/independent
+digest and stage raw/independent digest. This rechecks inputs and all exact
+staged/logical ZIP parts, base block map and strict supported physical subset,
+not full SDK or signing validation. Retain the package and reviewed report
+privately. WACK/SDK checks and actual clean supported OS/minimum/install and
+user-device acceptance are separate gates; no install or portal action now.
+TNE approval/draft-only authorization does not transfer to TT.
+
+## Cleanup rule
+
+Do not delete work, source archives, objects, wheels, DLLs, retained candidate,
+stage or package simply because test/pack completed. Confirm exact independent
+receipt and durable private copies with reviewed file-ledger/material
+identities and all required decision records before any eventual authorized
+cleanup; retain the exact approved final app and source/relink/servicing
+materials for later review and acceptance. Cleanup/retention durations and
+access policy require owner decision. No public artifact uploads, no private
+absolute paths/objects/raw environment dumped into public repo, no new
+workflow or remote operation here.

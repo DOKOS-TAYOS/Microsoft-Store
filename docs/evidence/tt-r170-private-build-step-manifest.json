@@ -1,0 +1,322 @@
+{
+  "schema": "tt-private-build-step-map-v1",
+  "status": "preparation_only_not_authorized",
+  "scope": "Reference map, not executable workflow. Do not start a build or change repository. Only the matching explicitly approved private recipe can implement these steps.",
+  "validated_diagnostic": {
+    "head": "4e811c6b672bc8890623a7fa6b24d992ee385b58",
+    "merge": "27921523e59080faccce2ed0d278410bceb93dbb",
+    "run_id": 50906830201,
+    "workflow": ".github/workflows/tt-combined-native-preflight.yml",
+    "git_blob": "be5ac50cfbaa0fc3a5eb2ff73e5e7ded8080611e",
+    "artifact_id": 17486751344,
+    "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "all_artifacts_retained_binary": false
+  },
+  "reference_blobs": {
+    ".github/workflows/tt-combined-native-preflight.yml": "be5ac50cfbaa0fc3a5eb2ff73e5e7ded8080611e",
+    "preflight/TransToolsAudio/build_candidate.ps1": "fc7ab69669af6d7cfd24b4887b75578c9647b0e2",
+    "preflight/TransToolsOpenBLAS/build.sh": "ff51bd8bea77b0ca0e5ffdc96fd9c4b91e6cde8c",
+    "preflight/TransToolsOpenBLAS/prepare.py": "1741f28a247c77266f383eb9417920a26c580f8c",
+    "preflight/TensorNetworkEditorMSIX/prepare_msix.py": "de8a0ef7b3a286f2a0baf79d9606187d428a75de",
+    "preflight/TensorNetworkEditorMSIX/pack_private.py": "fc7bf5b852f6f82013ba627444e0f7cc99486af7",
+    "docs/TT_RELEASE_RECIPE_PREPARATION.md": "7b443a4fc03372b248b84ecc0bdf485f2b1c4239",
+    "preflight/TransToolsCRT/select_reference.ps1": "062a87aa3ef6e54c4b099cc6c812fac955c582fb",
+    "preflight/TransToolsMSIX/freeze_source_pin.json": "fda0fc1211a2f4256c698112803ef6a6dda61169",
+    "preflight/TransToolsMSIX/runtime_pin.json": "3ff87732831c56cae9632540220b3e612d2db6c6",
+    "preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt": "0ea973785e639748c79d5e4b8f67f3d11242fab1",
+    "preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt": "70bbf4f35c7efcd10aa083d35357997ce269bdd2",
+    "preflight/TransToolsFrozen/inspect_freeze.py": "3705e55bb528da624756c239251529ae19831818",
+    "preflight/TransToolsFrozen/stage_crt.py": "b8266509bc02823a889e986fbcb8cba0539d9bf7",
+    "preflight/TransToolsFrozen/stage_ucrt.py": "7ea0ac07b0bbfc7d076b2abd3c03c19ee0746165",
+    "preflight/TransToolsCombined/stage_candidates.py": "532a8d2456079a328323ca8e8ab00b7c79df7f64",
+    "preflight/TransToolsCombined/combined_probe.py": "e7eb406f67474dffa59943f58bc06af5d0f42f82",
+    "preflight/TransToolsCombined/compare_runtime.py": "d2bd65794a771a1442f29c66e20710dad3adcefa",
+    "preflight/TransToolsFrozen/store_portaudio.py": "315c1e4ef6093af3ee2455ba06a47e907caf0d06",
+    "preflight/TransToolsFrozen/store_portaudio_hook.py": "2c6ee2afc86b7ec331a5b624303724d86c0cd4b1"
+  },
+  "required_decisions_before_execution": [
+    "authorized private Windows x64 builder and retention boundary",
+    "approved final source/native recipe/material/redistribution and source/relink/servicing route; no silent ILP64/SoXR assumptions",
+    "approved selected app/version/metadata/languages/rights/terms/privacy/device/asset and actual support floor decisions",
+    "reviewed private recipe commit/tree, exact input/toolchain/locks and retention mechanism"
+  ],
+  "steps": [
+    {
+      "id": "01-private-checkout-runtime",
+      "phase": "acquire",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            26,
+            56
+          ],
+          "workflow_step": "actions/checkout@v7"
+        },
+        {
+          "workflow_line_range": [
+            57,
+            79
+          ],
+          "workflow_step": "Validate exact source and reacquire reviewed runtime"
+        }
+      ],
+      "reuse": "Raw source and exact checkout/tree/requirements/lock validation; runtime offline/hash-pinned wheel acquisition and install; prepare-resources",
+      "adapt": "Local explicit checkouts and selected Python, not checkout/setup-python Actions. Preserve original sources, locks, wheelhouse, CPython/tool identities and clean env evidence."
+    },
+    {
+      "id": "02-targeted-preflight",
+      "phase": "validate",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            80,
+            81
+          ],
+          "workflow_step": "Test Store PortAudio selection with synthetic imports"
+        },
+        {
+          "workflow_line_range": [
+            82,
+            91
+          ],
+          "workflow_step": "Prepare both pinned native source candidates"
+        }
+      ],
+      "reuse": "Existing targeted synthetic unittest invocations",
+      "adapt": "Once in the same approved private build path, no new independent equivalent hosted diagnostic."
+    },
+    {
+      "id": "03-libsndfile-preserved",
+      "phase": "build",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            82,
+            94
+          ],
+          "workflow_step": "Prepare both pinned native source candidates"
+        }
+      ],
+      "reuse": "build_candidate.ps1 existing CMake static/shared and guarded source/MAT4 patch sequence",
+      "required_change": "Before Remove-Item $archive, exact emitted libsndfile-source.tar must be copied/hash-retained or delete disabled by reviewed private adapter. Capture prebuild patched tree and final authentic raw and normalized map and actual generated build/source/config/object/lib/tool evidence."
+    },
+    {
+      "id": "04-lp64-materials-and-baseline",
+      "phase": "acquire",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            82,
+            94
+          ],
+          "workflow_step": "Prepare both pinned native source candidates"
+        },
+        {
+          "workflow_line_range": [
+            95,
+            105
+          ],
+          "workflow_step": "Reacquire exact LP64 baseline and build tool input"
+        },
+        {
+          "workflow_line_range": [
+            106,
+            122
+          ],
+          "workflow_step": "Verify and execute pinned historical LP64 toolchain"
+        }
+      ],
+      "reuse": "prepare.py source/archive/toolchain and baseline/tool lock acquisition + review.py extract",
+      "adapt": "Preserve verified raw commit/tree plus actual patched pre-build full source; retain Rtools archive exact identity and permitted tool material. Replace Actions GITHUB_ENV communication by private session TT_RTOOLS_ROOT."
+    },
+    {
+      "id": "05-lp64-build-once",
+      "phase": "build",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            123,
+            148
+          ],
+          "workflow_step": "Build LP64 candidate once and gate both native candidates"
+        }
+      ],
+      "reuse": "Exact LF build.sh from git show, historical isolated Bash, native review and probe run/compare",
+      "retain": "Actual generated source/build/config/objects/archives/link inputs, raw output.map, library/import libs, actual fresh DLL, compiler/archives/effective command/build log/ABI map/probe reports."
+    },
+    {
+      "id": "06-tool-lock-source-probe",
+      "phase": "freeze",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            149,
+            169
+          ],
+          "workflow_step": "Reacquire separate exact build tool closure"
+        },
+        {
+          "workflow_line_range": [
+            170,
+            179
+          ],
+          "workflow_step": "Run source diagnostic with synthetic data only"
+        }
+      ],
+      "reuse": "Separate exact tool lock/wheel acquisition, overlap check, inspect_freeze environment, synthetic source probe",
+      "retain": "Tool wheels and original input lock evidence plus observed environment and probe report."
+    },
+    {
+      "id": "07-real-app-and-isolated-probe",
+      "phase": "freeze",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            180,
+            219
+          ],
+          "workflow_step": "Build diagnostic and actual Store entry onedir in ephemeral runner"
+        },
+        {
+          "workflow_line_range": [
+            220,
+            229
+          ],
+          "workflow_step": "Run frozen probe from unrelated directory with no source on path"
+        }
+      ],
+      "reuse": "Exact PyInstaller CLI common arguments, source store_main.py/windowed real entry and console-only diagnostic, relative resource/hook paths, prune-portaudio, inventory/archive gates",
+      "adapt": "Final reviewed executable icon/version choice only; preserve exact specs/work/TOC/analysis/archive lists, baseline app and separately isolated probe. Actual app not probe is sole future package payload."
+    },
+    {
+      "id": "08-crt-and-ucrt-copies",
+      "phase": "normalize",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            230,
+            236
+          ],
+          "workflow_step": "Inspect complete actual graph and stage isolated CRT-only copies"
+        },
+        {
+          "workflow_line_range": [
+            237,
+            248
+          ],
+          "workflow_step": "Run CRT-only staged frozen probe and compare all synthetic results"
+        },
+        {
+          "workflow_line_range": [
+            249,
+            254
+          ],
+          "workflow_step": "Stage exact UCRT and API-set exclusions separately"
+        },
+        {
+          "workflow_line_range": [
+            255,
+            266
+          ],
+          "workflow_step": "Test UCRT-pruned frozen probe and compare to VC145-only stage"
+        }
+      ],
+      "reuse": "Signed VC145 selection and staged CRT/UCRT-only copy/graph/probe gates",
+      "retain": "Actual reference file identities/signatures and permitted material, prior stage parent/child inventories, provider evidence and scoped results. Min Windows not established."
+    },
+    {
+      "id": "09-standalone-audio",
+      "phase": "validate",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            267,
+            304
+          ],
+          "workflow_step": "Run exact libsndfile standalone PCM, MAT4 and protected source gates"
+        }
+      ],
+      "reuse": "Isolated baseline/candidate envs and exact MAT4, waveform, protected-source and comparison gates",
+      "retain": "Fresh output pins and synthetic reports; exact approved rounding policy, not blanket tolerance."
+    },
+    {
+      "id": "10-combined-candidate",
+      "phase": "normalize",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            305,
+            316
+          ],
+          "workflow_step": "Stage both candidate DLLs into independent normalized trees"
+        },
+        {
+          "workflow_line_range": [
+            317,
+            336
+          ],
+          "workflow_step": "Compare baseline and combined frozen native runtime"
+        }
+      ],
+      "reuse": "Stage fresh libsndfile and LP64 into separate normalized app/probe then paired combined probe",
+      "retain": "Exact actual .work/tt-combined-staged/TransTools bytes and all same-run stage/report/provenance evidence before cleanup; probe remains separate."
+    },
+    {
+      "id": "11-private-retention-barrier",
+      "phase": "retain",
+      "blocks": [
+        {
+          "workflow_line_range": [
+            337,
+            416
+          ],
+          "workflow_step": "Retain allowlisted text only, not executables, wheels or profiles"
+        }
+      ],
+      "reuse": "None: actual diagnostic final step deliberately uploads text only",
+      "required_change": "Never execute upload-artifact. Close private retention receipt and identity ledger for actual app candidate, current source/config/objects/build inputs/output DLLs, maps, full private evidence and approved material records before cleanup. Quarantine failures; no equivalent rerun."
+    },
+    {
+      "id": "12-final-review-evidence",
+      "phase": "verify",
+      "implementation": "release/TransTools read-only APIs, approved private adaptation still required",
+      "required_change": "Apply reviewed final notices/metadata only on separate retained work copy; rebind final actual native/closed file ledger and provenance. Independent candidate review plan pins seven evidence objects. Call verify_candidate, then derive staged_ledger."
+    },
+    {
+      "id": "13-conditional-private-pack",
+      "phase": "pack",
+      "reference": "TNE prepare_msix.py:stage; pack_private.py:pack (patterns only)",
+      "required_change": "Use r170 stage_private.stage_reviewed_inputs only after independent authorization, reviewed plan and exact composed stage pin; actual Windows filesystem/SDK checks remain. Use actual SDK MakeAppx path/tool identity only after separate authorization and verify tree before/after pack. Retain unsigned archive bytes exact digest/size. Call verify_candidate_and_unsigned_package on independently reviewed stage/archive without repack. No SDK/WACK/installed acceptance implied."
+    },
+    {
+      "id": "14-cleanup",
+      "phase": "retain",
+      "required_change": "No cleanup until durable private exact receipts of selected app, source/build/relink/servicing materials and chosen unsigned package, review record and later authorizations. No sign/install/portal/public release."
+    }
+  ],
+  "verification_gates": {
+    "module_prefix": "release/TransTools",
+    "tests": "python -m unittest discover -s release/TransTools -p \"test_*.py\" -v",
+    "plan_schema": "tt-candidate-review-v1",
+    "seven_evidence": [
+      "freeze_ledger",
+      "native_inventory",
+      "manifest_contract",
+      "notice_manifest",
+      "notice_components",
+      "source_manifest",
+      "sbom"
+    ],
+    "independent_review_required": true,
+    "stage_driver": "stage_private.stage_reviewed_inputs (portable synthetic tests only)"
+  },
+  "reserved_operations": {
+    "build_now": false,
+    "new_ci": false,
+    "binary_upload": false,
+    "sign": false,
+    "install": false,
+    "portal": false,
+    "publish": false
+  }
+}

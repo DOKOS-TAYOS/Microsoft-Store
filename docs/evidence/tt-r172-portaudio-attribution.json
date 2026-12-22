@@ -1,0 +1,1632 @@
+{
+  "binary_publication": {
+    "changed_paths": [
+      "libportaudio.dylib",
+      "libportaudio32bit-asio.dll",
+      "libportaudio32bit.dll",
+      "libportaudio64bit-asio.dll",
+      "libportaudio64bit.dll"
+    ],
+    "commit": "bf2681cd2c6c88c2ad83341049b2420d805d5353",
+    "commit_message": "Update binaries",
+    "committer_name": "github-actions[bot]",
+    "date": "2025-11-14T05:05:44Z",
+    "historical_run_query": {
+      "conclusion": "historical execution/material linkage not recovered; no attestation inferred",
+      "event": "push",
+      "head": "ae20f69314e2d6bf002873c826787d01b6e39f57",
+      "runs_returned": 0
+    },
+    "parent_commit": "ae20f69314e2d6bf002873c826787d01b6e39f57",
+    "parent_tree": "939ac79ddca8e93b6e2ae85a76c7d2299fe58073",
+    "recipe_member": {
+      "bytes": 4035,
+      "exact_wheel_commit_and_parent_tree_blob_match": true,
+      "git_blob": "a2b670e513d037f0194e758b8cdd060c8c0ef5f1",
+      "path": ".github/workflows/build-libs.yml",
+      "sha256": "a82d8497e8a33091b17689b44934c330b9c827bb1ffef5ee7ad492ced2c354db"
+    },
+    "recipe_readings": {
+      "LDFLAGS": "/Brepro",
+      "configuration": "Release",
+      "configure_PA_USE_ASIO": "OFF",
+      "matrix_asio": "",
+      "matrix_platform": "x64",
+      "portaudio_source_tag": "v19.7.0",
+      "runner": "windows-2022"
+    },
+    "repo": "spatialaudio/portaudio-binaries",
+    "selected_member": {
+      "bytes": 307712,
+      "exact_raw_github_blob_byte_match": true,
+      "git_blob": "dc64d34c6dd6dad6c9af92c8adb4a5aecf040f1c",
+      "path": "libportaudio64bit.dll",
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+    },
+    "tree": "0ace96ba25a9a9a8c1b0d097ad6dd2db817d7193",
+    "tree_git_hashes_recomputed": true
+  },
+  "open": [
+    "No historical build log, CMakeCache, exact compiler/Windows SDK/CRT object list, generated sources or authentic attestation recovered. Exact wheel/tag/submodule/build-recipe/PE match is strong source-route evidence, but not proof that all objects were compiled from that tag; embedded revision is explicitly unknown.",
+    "Static MSVC runtime/SDK material and actual terms/attributions require reviewer assessment separate from app-local REDIST DLL selection. No dynamic real-device provider/servicing validation.",
+    "No repeated Windows diagnostic, no binary execution, no final notice selection, no redistribution/rights decision."
+  ],
+  "pe": {
+    "certificate_directory_present": false,
+    "coff_stamp_hex": "5fb30f3a",
+    "debug_types": [
+      "CoffGrp",
+      "Repro"
+    ],
+    "delay_import_directory_present": false,
+    "dynamic_name_signals": {
+      "avrt.dll": "ASCII/UTF-16 literal and source LoadLibrary/LoadLibraryA (WDM/KS and WASAPI)",
+      "dsound.dll": "ASCII literal and explicit source LoadLibraryA (DirectSound)",
+      "ksuser.dll": "UTF-16 literal and source LoadLibrary (WDM/KS)",
+      "mscoree.dll": "UTF-16 literal only; attribution/provider need not established"
+    },
+    "embedded_version_text": "PortAudio V19.7.0-devel, revision unknown",
+    "exports_asio_symbols_found": false,
+    "host_api_string_signals": [
+      "Windows DirectSound",
+      "Windows WASAPI",
+      "Windows WDM-KS",
+      "MME (ASCII string present)"
+    ],
+    "linker_version": [
+      14,
+      44
+    ],
+    "machine": "x64",
+    "normal_import_names": [
+      "ADVAPI32.dll",
+      "KERNEL32.dll",
+      "ole32.dll",
+      "SETUPAPI.dll",
+      "USER32.dll",
+      "WINMM.dll"
+    ],
+    "normal_import_names_and_symbols_exact_r168": true,
+    "normal_import_symbols_total": 154,
+    "repro_debug_directory": true,
+    "static_crt_candidate": "recipe source default PA_DLL_LINK_WITH_STATIC_RUNTIME=ON on Windows/MSVC, /MD rewritten to /MT; observed import set contains no named VCRUNTIME/MSVCP/UCRT contract imports. Exact runtime library objects and redistribution terms remain open.",
+    "version_resource_present": false,
+    "wasapi_export_marker": "PaWasapi_GetAudioClient"
+  },
+  "portaudio_source": {
+    "archive_bytes": 1463329,
+    "archive_sha256": "95457b809ce60d4d4790f84bb692e271f644e59d8adf96feb988c89ab52a506a",
+    "archive_url": "https://codeload.github.com/PortAudio/portaudio/tar.gz/147dd722548358763a8b649b3e4b41dfffbcfbb6",
+    "byte_exact_archive_git_blobs": 333,
+    "candidate_local_headers": [
+      "include/pa_win_ds.h",
+      "include/pa_win_wasapi.h",
+      "include/pa_win_waveformat.h",
+      "include/pa_win_wdmks.h",
+      "include/pa_win_wmme.h",
+      "include/portaudio.h",
+      "src/common/pa_allocation.h",
+      "src/common/pa_converters.h",
+      "src/common/pa_cpuload.h",
+      "src/common/pa_debugprint.h",
+      "src/common/pa_dither.h",
+      "src/common/pa_endianness.h",
+      "src/common/pa_gitrevision.h",
+      "src/common/pa_hostapi.h",
+      "src/common/pa_memorybarrier.h",
+      "src/common/pa_process.h",
+      "src/common/pa_ringbuffer.h",
+      "src/common/pa_stream.h",
+      "src/common/pa_trace.h",
+      "src/common/pa_types.h",
+      "src/common/pa_util.h",
+      "src/hostapi/dsound/pa_win_ds_dynlink.h",
+      "src/os/win/pa_win_coinitialize.h",
+      "src/os/win/pa_win_wdmks_utils.h",
+      "src/os/win/pa_x86_plain_converters.h"
+    ],
+    "cmake": {
+      "bytes": 22101,
+      "git_blob": "122fe932f8a9e435a50c028a84be012f8001c0a3",
+      "path": "CMakeLists.txt",
+      "sha256": "1673e4dc1b24aa478573248d6d4e9204578cc1a187e1a3ea00d9f7ec7471b24d"
+    },
+    "cmake_recipe_expected_c_sources": [
+      "src/common/pa_allocation.c",
+      "src/common/pa_converters.c",
+      "src/common/pa_cpuload.c",
+      "src/common/pa_debugprint.c",
+      "src/common/pa_dither.c",
+      "src/common/pa_front.c",
+      "src/common/pa_process.c",
+      "src/common/pa_ringbuffer.c",
+      "src/common/pa_stream.c",
+      "src/common/pa_trace.c",
+      "src/hostapi/dsound/pa_win_ds.c",
+      "src/hostapi/dsound/pa_win_ds_dynlink.c",
+      "src/hostapi/skeleton/pa_hostapi_skeleton.c",
+      "src/hostapi/wasapi/pa_win_wasapi.c",
+      "src/hostapi/wdmks/pa_win_wdmks.c",
+      "src/hostapi/wmme/pa_win_wmme.c",
+      "src/os/win/pa_win_coinitialize.c",
+      "src/os/win/pa_win_hostapis.c",
+      "src/os/win/pa_win_util.c",
+      "src/os/win/pa_win_waveformat.c",
+      "src/os/win/pa_win_wdmks_utils.c",
+      "src/os/win/pa_x86_plain_converters.c"
+    ],
+    "commit": "147dd722548358763a8b649b3e4b41dfffbcfbb6",
+    "exact_tree_directories": 66,
+    "gitattributes": {
+      "bytes": 839,
+      "git_blob": "95d5134a79aaa76e1952449c13d13f445fa7016b",
+      "path": ".gitattributes",
+      "sha256": "129870bb7b16eef8ede44d081925ef86504bc04485400d102082125ca7a60df8"
+    },
+    "header_condition": "MSVC branches link Windows SDK headers for WASAPI/WDM-KS (not the bundled MinGW-only fallback/ASIO SDK); actual preprocessor/link inputs were not retained.",
+    "line_ending_conversions": [
+      {
+        "archive": {
+          "bytes": 8174,
+          "git_blob": "e9805737abaec33bc72b62696a94d5462fec9588",
+          "sha256": "d307ddce93420550eaa79ec13baf10120f6aa2dde38bd362bd34245d56361e22"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/devs_example.dsp",
+        "reconstructed_git_blob": {
+          "bytes": 7926,
+          "git_blob": "f2778d3d62b5d15d8089248effb35fe4e34739d9",
+          "sha256": "78495be833317bfd8485dcb2db519b8e58dbb0581486452a674e8b757f68d1cc"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 849,
+          "git_blob": "480c4d54e92171ec9641bda6e3872b93ecdc6165",
+          "sha256": "4b485706dc30a21c621d9ff10955117b98bcb5c445d8110d665d0c37542e620e"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/devs_example.dsw",
+        "reconstructed_git_blob": {
+          "bytes": 805,
+          "git_blob": "6c3bc6da9575bba88023eb9b98dff734e650b85e",
+          "sha256": "cb86c87015482ff0d900057fe2b562d4383282b833eb11c0544dee758f264d7f"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 8273,
+          "git_blob": "4e7bba185ef79f4dde7378131212dac2b3aa7c16",
+          "sha256": "5b3d8addb202b4dda48059f3d36a37c6284d38a1184a5d9625bf696cda934cfd"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/sine_example.dsp",
+        "reconstructed_git_blob": {
+          "bytes": 8021,
+          "git_blob": "2c4dbeb49c377ebdffadf319660d511982ecd471",
+          "sha256": "a12226ddbcd2e2f782c3e34c2efd87350f8b130b95bab08d0ace2e20d482c43c"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 849,
+          "git_blob": "04c4714c80518e1c043d63b376e10eded92afb26",
+          "sha256": "8df79c3a5ede9a25b284b558bd6c4c5c5692def789f5d3bc63f98c95138c3c78"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/sine_example.dsw",
+        "reconstructed_git_blob": {
+          "bytes": 805,
+          "git_blob": "d3c2b62ba3cfd5f1d605601c0354e7693992024e",
+          "sha256": "7ea0b69d28bb7e070856a49c4b0a43b6d7bca8f87f644f61b32e222fcf240095"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 9089,
+          "git_blob": "d33ba9fe995514efade3ceae2c8545ab0e954a11",
+          "sha256": "108b4e10eea536d1579727162c9afec8c3ae7bcfe39fc0ac43efcc4e236b3952"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/static_library.dsp",
+        "reconstructed_git_blob": {
+          "bytes": 8694,
+          "git_blob": "4e9ded3d0fb315dcb6d0d472af503503597b0c7f",
+          "sha256": "a2ffeb1efa0ee2ccfb5959224cbb87704c54dec34157c77fc628f62f051b8b03"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 553,
+          "git_blob": "cb9d09054513a5d22fc1618ee4c3acde12d8e54e",
+          "sha256": "9c6f1a48e4d7a944c32dcf78f60bea7823fd53246da5d8cf9f91b68b0fbf2ca9"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc6/static_library.dsw",
+        "reconstructed_git_blob": {
+          "bytes": 524,
+          "git_blob": "0aff3f5a72c583665b4e2c20f70defc190fee50c",
+          "sha256": "57f239721b4f6a1b5fede1e13ce0c420c882608dcfeca7919fb62e532c4bc938"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 1509,
+          "git_blob": "c443bce5b17f4915a0b0c8da707404e4e5391801",
+          "sha256": "d0c25215ae324de6b0a1bba88fdcf05fafa84cb51dedee07a82ee3c806f1f9c8"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/devs_example.sln",
+        "reconstructed_git_blob": {
+          "bytes": 1479,
+          "git_blob": "ef1181171fdd70b0dbe2774b0525ab98036885e4",
+          "sha256": "a15bd05d7afeb392066eae79d3052cb3c8ad0056cd47eb58a2b784d12d258592"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 5408,
+          "git_blob": "d32cf7d550d9115488e6dcc9abb437cbcb2a2e91",
+          "sha256": "e77ff6b95460844764b1263f1535b2b03584a56e5cd0b674a561d10c7f77dcb9"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/devs_example.vcproj",
+        "reconstructed_git_blob": {
+          "bytes": 5213,
+          "git_blob": "b4095e45700d01826ef7b56dec46fc376e8db475",
+          "sha256": "7b45b6168a2517290241ed50089dc54f07dae83e9d3fea7297acfa8daf4e3f25"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 1509,
+          "git_blob": "7be7c583c847e77613daa8a8fdc488bbb0284ad0",
+          "sha256": "d758309a6d303bef1c68c5743165c7048a4309d40cde3ec45ea9bfbc61456248"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/sine_example.sln",
+        "reconstructed_git_blob": {
+          "bytes": 1479,
+          "git_blob": "b3c9b2938437e8a99646841c89e2e08819c437c5",
+          "sha256": "b7296402c8659085df79b314497548e32573f45ab4fde62ed941ce7800ef1f2e"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 9148,
+          "git_blob": "f50458d094e54b239bed11975b45fa741d3249c4",
+          "sha256": "06921be8e5a03758e1f3d895133936174f2f402102f86fc73b81d7a93bdc84b9"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/sine_example.vcproj",
+        "reconstructed_git_blob": {
+          "bytes": 8821,
+          "git_blob": "656393df2a039e04bb63378ae5d29c612f25d977",
+          "sha256": "021d77c94d93c63fab4f0edd4db788ccfbbf8f3d3af18e7d3905e9de2db381b3"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 917,
+          "git_blob": "36f2ac1a4fa2f467fb1135663fb27f139162aa65",
+          "sha256": "54f11e590d47a8e35f3c59c8b5cc9d96d093c22ec85703f0c873a8638d4bbc33"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/static_library.sln",
+        "reconstructed_git_blob": {
+          "bytes": 896,
+          "git_blob": "4ec0b6bd7060e18212a8c2ac9e7622fc72d6f6ae",
+          "sha256": "d34e37af82d05e3d844a01cfbd53df01808c906e80ce5bdeb1058a4fdf8bab64"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 6097,
+          "git_blob": "d67324ead4d94ddf98d2978e05108840a4eb6b46",
+          "sha256": "a1a10841a98d9a67815676643ad288ee9d8c1c6a646c00b80371dd1eacfe5344"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/cpp/build/vc7_1/static_library.vcproj",
+        "reconstructed_git_blob": {
+          "bytes": 5879,
+          "git_blob": "1b060ce4784a5775801cd074ab85c2162f500832",
+          "sha256": "9e9a7b6eff0d170864c4175eeb1d4038aa9972c0781a9b567a064ac80c83e583"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 1244,
+          "git_blob": "829bd67fef7d04ccbc12ab739220ddf819fa8314",
+          "sha256": "4c89c0c3f02c6d4453375ddf03d887921baea0d3108a32229de0d55e353f97e6"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/java/c/build/vs2010/PortAudioJNI/PortAudioJNI.sln",
+        "reconstructed_git_blob": {
+          "bytes": 1218,
+          "git_blob": "6f8ef5f887a2f5a5dac672f41d1968feb87f7aa5",
+          "sha256": "145663c7445d915f7c2f570664ce3690e49790badec6805db08b1de8a0e003a5"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 4206,
+          "git_blob": "e66cd5615e018637b05e83e553f9ebf4390ff93d",
+          "sha256": "ca425ee3c93738bec75a4a9fc41102d67816860ba986d5a2fa0f3b533a982519"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/java/c/build/vs2010/PortAudioJNI/PortAudioJNI.vcproj",
+        "reconstructed_git_blob": {
+          "bytes": 4008,
+          "git_blob": "ce8326458b7e59b85871e59a0dd033cd8b56909a",
+          "sha256": "2d6b7c1e7ffd42f1c2b3a16781c8e3e3752619f463638eb1ac5f62bcd49812aa"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 189,
+          "git_blob": "14fa280603c018f22ecf67488913c766c5f3e4d4",
+          "sha256": "205b4f1156be2256633b5dc7eedd06da8038726039280ecf91a91541edf77333"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "bindings/java/scripts/make_header.bat",
+        "reconstructed_git_blob": {
+          "bytes": 185,
+          "git_blob": "3c4f58a891fda086338f54a19565e0fc21f2d90f",
+          "sha256": "fd6cb3731b118816673735360e4bd1cb739e52da6d33e3e54ea65c3f810f88fe"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 2277,
+          "git_blob": "3b7fd7ec1cbe0cc001c3a50421704a14b2fb7f2f",
+          "sha256": "9fcdb30755e058ca4772c76357fa386bace2ff1b180e6a72d74fe78974e948e9"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "build/msvc/portaudio.def",
+        "reconstructed_git_blob": {
+          "bytes": 2219,
+          "git_blob": "6ecb142d4e3baea958e31a180f6edaf26668cbc3",
+          "sha256": "21d0ff73b4ea2f464b2c487a24f886442d638511cc974c32e6750aac8691b5eb"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 8771,
+          "git_blob": "9a1bb2dc9e38175e38f8412e6a5c8ce73c767727",
+          "sha256": "8babe94f20c728f92f09cacd51a996cbc954b4de149cbc69ea44c220c2633875"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "build/msvc/portaudio.dsp",
+        "reconstructed_git_blob": {
+          "bytes": 8502,
+          "git_blob": "44fdd30847dfbdbb25407f140f2af428a27997c3",
+          "sha256": "de90818333ccf0f11d8fa0bf29f09c8205d8afc82bfa2b6f3490bd9f33d2bb87"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 543,
+          "git_blob": "6af88f43a8204a390e785ad05a3c7f32b0541d21",
+          "sha256": "9361e2bf4fd0ee6a18544bd51fe81e24497248744fbf49da4aade177c69af5f1"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "build/msvc/portaudio.dsw",
+        "reconstructed_git_blob": {
+          "bytes": 514,
+          "git_blob": "58d0ea9fb1c87cbe95efae572f669862f713e31d",
+          "sha256": "808bb2a66a15187d2fef05351d30022d64476b02d3c6f316048f5b2f20a496b0"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 1770,
+          "git_blob": "7933517a722c56b5a47d6b02535e6f4f4d585bd1",
+          "sha256": "599c48e658e3839db423baf38d630aa529bd458953df70c99b626fd35a3e2d62"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "build/msvc/portaudio.sln",
+        "reconstructed_git_blob": {
+          "bytes": 1738,
+          "git_blob": "ef9456e066f04627da235b6dc64fff4457c21fd4",
+          "sha256": "bb122673f96edd36bf7de34895b10d631ae14a3df58136f6fc1594cf06d997d2"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 52523,
+          "git_blob": "abdb8ff21c942c7826bd9165f17f292fc1f8acd2",
+          "sha256": "2eef31864c40a75483fa7e4dd1f5d440b310d125a84d7f1b51c5a8a16a30aa46"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "build/msvc/portaudio.vcproj",
+        "reconstructed_git_blob": {
+          "bytes": 50591,
+          "git_blob": "e5a648bd14a121f43be1cdbabb1f5a09643692ad",
+          "sha256": "1e86370b64e9c1850d2e98871384a6157d54aabe54f36f1fb8cd4b3da5b94b43"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 2879,
+          "git_blob": "768716da9343b73a61c66e8e98ab2d1b19d06f6d",
+          "sha256": "feaaf630898a568826f7161c413ed3783413d957f2bdcf164ffc00a6d632f81b"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "cmake_support/template_portaudio.def",
+        "reconstructed_git_blob": {
+          "bytes": 2818,
+          "git_blob": "9cf0dc3fb00b21a0e0432650febbe8c8213fa6f5",
+          "sha256": "195d9e0dcbfe2a341a6e1895e2a69f482974a3a8dad5b83097e8dc6c4c7895ce"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 1080,
+          "git_blob": "36af739341f0b5ee5ad9d59656a8efe54d6de317",
+          "sha256": "6500fed735f58164444962ccad2cca52b61ab419727f5ff47e55becbb047773d"
+        },
+        "normalization": "CRLF to LF only",
+        "path": "pablio/pablio.def",
+        "reconstructed_git_blob": {
+          "bytes": 1045,
+          "git_blob": "a10f95291575fdabbc2a688d103658e851fc93d5",
+          "sha256": "2df1b1be2e36284e00aacbae19bd1515f3831baa7d81800cfbfe8a3b3477f75f"
+        }
+      }
+    ],
+    "regular_git_blobs_verified_after_disclosed_conversion": 355,
+    "repo": "PortAudio/portaudio",
+    "root_license": {
+      "bytes": 3524,
+      "git_blob": "e0ac4e8a0c0188cece03c15e956b800f34e1c449",
+      "note": "Template with implementation author placeholder; per-file notices needed for actual attribution",
+      "path": "LICENSE.txt",
+      "sha256": "ec52a1952d701f94e5135719a47376da4ee0b4a0201f1cafb49f61db6480ac3d"
+    },
+    "source_notice_references": [
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1776,
+          "end_byte_exclusive": 1776,
+          "sha256": "5e191d22c5d070592b6dc3e46aef610421e68af67ec08dbb02612e69c0510006",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_allocation.c",
+        "source": {
+          "bytes": 6839,
+          "git_blob": "7e3298a539031b98129cf2a2af65431e39bfeda7",
+          "sha256": "409a7d958fb9b4fe07cb68fb49b3b97223e7a51b91c7d9c01a3905bb4beafd9f"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1714,
+          "end_byte_exclusive": 1714,
+          "sha256": "7a70f02039aa7e8a29a3b770e44a7e132a346d7244cc9ca4a27fe3c2155eab66",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_converters.c",
+        "source": {
+          "bytes": 68889,
+          "git_blob": "93e44a36492923d66de7fcb94fc08524a9c31b6d",
+          "sha256": "cf8ceeefed4a937b3453ae0f0deea878350c5fab18f950a771b3131fe2639411"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2002 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1744,
+          "end_byte_exclusive": 1744,
+          "sha256": "254216b9f3ec68ed08b43f2826e24ec193d86dbc81dbcbce06bdf67aa6ad3b72",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_cpuload.c",
+        "source": {
+          "bytes": 3818,
+          "git_blob": "de57db26ab281e5af9f5d0370cc5dc24bc247ba6",
+          "sha256": "2eb5c46ba5e3d21b6703fe8b9fe76fbe503b1b15e47784bfdc247826fab06be6"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2006 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1785,
+          "end_byte_exclusive": 1785,
+          "sha256": "11ac61da35d2f5282b3e49d410ec88915c0b8ae7896d0a7dd23a937275fe90df",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_debugprint.c",
+        "source": {
+          "bytes": 3971,
+          "git_blob": "3e4024c48fd26883a1ddcbfb9c3a1f4718f001e1",
+          "sha256": "5d88d5ca9a8198ca92fe4987bceab66449bb5fe9948283734493aedf23066fff"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1714,
+          "end_byte_exclusive": 1714,
+          "sha256": "b722c6a3eb8824250050f489ce68f4ac36c87daba1be5dda93c26f52666a6c0d",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_dither.c",
+        "source": {
+          "bytes": 7045,
+          "git_blob": "0d1666a774137169fdca6cc8705e773a27d3c3d1",
+          "sha256": "45d8282ab863872117996a459b6012596ebdbb080c63b7353fe32760764412d6"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1774,
+          "end_byte_exclusive": 1774,
+          "sha256": "09c78d29e4dfa8852f057286301e969f2ddc3085325586a0bdb3169d07d010b5",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_front.c",
+        "source": {
+          "bytes": 56522,
+          "git_blob": "65a656fef1ac7e31c23376766379227a73a893e0",
+          "sha256": "10940593239e9691ce2096792b50e09a8f7453ec5f32db651d4b9039de96d8c5"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1739,
+          "end_byte_exclusive": 1739,
+          "sha256": "b19cabed581ee24f1c7d7738a52bc56d81352834f15b5c8bc817547d58d8f5e6",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_process.c",
+        "source": {
+          "bytes": 67764,
+          "git_blob": "084cabbdd1453e6e7be98d9526b934c935501e64",
+          "sha256": "742aec8125e62fc7af659181b3dee5c781673c9886b60405f70fd1c0048e7825"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 2126,
+          "end_byte_exclusive": 2126,
+          "sha256": "e38a2b0db204b30590f89ece9eecd13583f541d318035eed0c8f96991a49e9dc",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_ringbuffer.c",
+        "source": {
+          "bytes": 9393,
+          "git_blob": "b978d54f195c3a898b5fab79159072b28d6a1a1b",
+          "sha256": "b37c4fabbdaf3656268fb3ad4508ed34ca2f28fccaa181327ebd6b946dff5d8b"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2008 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1690,
+          "end_byte_exclusive": 1690,
+          "sha256": "56c469abf44abea4edd2b4be4f965a8a298a4da6bd49d646b1dae68a960081df",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_stream.c",
+        "source": {
+          "bytes": 5311,
+          "git_blob": "ffbf5303237322a2ab45f23ba502c659af787c42",
+          "sha256": "52db804c6fe9448108d34b822aa48b03adbccc7289f2f489b844c4331c8a0348"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1747,
+          "end_byte_exclusive": 1747,
+          "sha256": "1f1eb058a7d070da56d907731b900db4b1220ead032554afc6bbae6518aa8d4a",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_trace.c",
+        "source": {
+          "bytes": 7230,
+          "git_blob": "6763dfacff401e5b4543725728cb30eab41d03b9",
+          "sha256": "3c2294b2897415ebe3e08f53d37e1bec87deb9980cb5a80ea06469a68937415c"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2007 Ross Bencina, Phil Burk, Robert Marsanyi"
+        ],
+        "license_comment": {
+          "bytes": 1784,
+          "end_byte_exclusive": 1784,
+          "sha256": "de74b3a5c47df6ca06301df6c82f019a49de625247051c05ba2a2ae2d8ace5e1",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/dsound/pa_win_ds.c",
+        "source": {
+          "bytes": 124886,
+          "git_blob": "2ccb4f8489e1399ca9b73a71d115b4f04f94932a",
+          "sha256": "863a4d5f1972ce43f9f7f318437b06984ef62e27cc5394b3a86119edf72b5a17"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2006 Phil Burk, Robert Marsanyi and Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1896,
+          "end_byte_exclusive": 1896,
+          "sha256": "2e6164468a829f95c147e66ae010b3b4e0799af8a402cc574584210d1e9a8d23",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/dsound/pa_win_ds_dynlink.c",
+        "source": {
+          "bytes": 9998,
+          "git_blob": "e54df99720a726fe7c99039b2e4947de80625bd7",
+          "sha256": "ab836b225fcdc20df1e431cefda8147165be0de9e2a530aa36bd670e4e0f2de1"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1797,
+          "end_byte_exclusive": 1797,
+          "sha256": "6a68b51cc8b22a759a2374de62af450f1de37fd82742813502465afc18d33559",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/skeleton/pa_hostapi_skeleton.c",
+        "source": {
+          "bytes": 28103,
+          "git_blob": "46808d2f26f97527e78c8e3df48c7381bcf34e1a",
+          "sha256": "adaffa1da29454a7644fc41bad5c52e64ccc4cc2eef112a56efaba4f81e174ca"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2006-2010 David Viens",
+          "Copyright (c) 2010-2019 Dmitry Kostjuchenko",
+          "Copyright (c) 1999-2019 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1786,
+          "end_byte_exclusive": 1786,
+          "sha256": "269e502ad07beb9368ea291a6a91e7c4f329bdfafd26035a1e81440af3b7ce29",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/wasapi/pa_win_wasapi.c",
+        "source": {
+          "bytes": 240857,
+          "git_blob": "c76f302e68c8b35c5f3fa598a438e4c5a28497f1",
+          "sha256": "059ef9c9f749f12a83200cd9070af5f2f9d3bb1a3daedac2cfed689e09131dbe"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2004 Andrew Baldwin, Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1725,
+          "end_byte_exclusive": 1725,
+          "sha256": "b31d7464aa0035dc9c3d00dc5b14fb790f7b01b48131df88bf4de9d8367fa16d",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/wdmks/pa_win_wdmks.c",
+        "source": {
+          "bytes": 239759,
+          "git_blob": "161c2646cff549b3a1514e8ece3505b108b15738",
+          "sha256": "927ca907bb663d1851cfba8a80898314ea3b795f224ab033941940089c616442"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1826,
+          "end_byte_exclusive": 1826,
+          "sha256": "b298b1e532cf99921e60357160fe6d37b72dc7915ba471cc847373c3d5a0d9db",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/wmme/pa_win_wmme.c",
+        "source": {
+          "bytes": 156082,
+          "git_blob": "f8b1d7e4ec958210551020bd09630521c7027259",
+          "sha256": "94f8c84ad3d7d67c03e812bd48492dfd2f8c9ed0a1b7a26bc380aa2015445743"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2011 Ross Bencina, Dmitry Kostjuchenko",
+          "Copyright (c) 1999-2011 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1750,
+          "end_byte_exclusive": 1750,
+          "sha256": "acbb4ac83f3f36a687c393efb9f8cf20a32073e9faa8a3636e0afbd6e8f90d88",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_coinitialize.c",
+        "source": {
+          "bytes": 5295,
+          "git_blob": "cdb1fb970a3fb4ee6e8e0b936fe90af6ed2ed799",
+          "sha256": "762ad9fd05ed2e244605ec3bf194503e7319a7c1135ac31484866a292e69593a"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1715,
+          "end_byte_exclusive": 1715,
+          "sha256": "8079317a12e75d6fa791cadd1c8bee5f72611e54e8c941dac234bd6ca021de83",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_hostapis.c",
+        "source": {
+          "bytes": 3205,
+          "git_blob": "f8a46514f0e1a3a5d40b385cf7290875c9e162c2",
+          "sha256": "9953cd2a6b7b984d9be21f90348ade00d956957c1ca16ccfa428cbf709a7ed67"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1720,
+          "end_byte_exclusive": 1720,
+          "sha256": "a82271389eb27cbbe9362cbb8340135d18b8c9fa381c1144901a9c0991afa4c4",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_util.c",
+        "source": {
+          "bytes": 4290,
+          "git_blob": "b86f7afab5a85bafa1d3c67a24f8f46e1a0a046b",
+          "sha256": "d8e89c90e07a2aada289feccc714e98a3d0bd9b9af36adc1685831e48b8f0869"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2007 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1721,
+          "end_byte_exclusive": 1721,
+          "sha256": "f3e22a7ca7e915a97862fa772ff6fe6c5fb841802bcbb7ff7fde2d1d73125ff8",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_waveformat.c",
+        "source": {
+          "bytes": 6584,
+          "git_blob": "0436a399ba564993204afd9bef29c11864cc8488",
+          "sha256": "60d3af993fe0e49e024e6bbc00978a88798bbad981d97a493cbf011abfa5f57a"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999 - 2007 Andrew Baldwin, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1672,
+          "end_byte_exclusive": 1672,
+          "sha256": "aaa0089e1353c18ca067c466b11d64e8a9ec465201d6f14ba36e8af1fd63d7a3",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_wdmks_utils.c",
+        "source": {
+          "bytes": 11495,
+          "git_blob": "33731469389fbcdcefca9692195eef0e9a2a23c4",
+          "sha256": "a2e6b64ef9ae730b11cab6f8064b18f9e37eb39c6ef476cb20d9987292032f53"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1674,
+          "end_byte_exclusive": 1674,
+          "sha256": "b96f46d5a609457ca36e439f842dc995c5f9090f5e8d9467a796d3724ad4e295",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_x86_plain_converters.c",
+        "source": {
+          "bytes": 39866,
+          "git_blob": "109699427237c58b0b13dc31050aca605276a153",
+          "sha256": "bb2f41b64dd0b5fdc0a440898cce2be831e99b0c23d551a61f405cb295e39ab1"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2007 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1686,
+          "end_byte_exclusive": 1726,
+          "sha256": "16ff2ce58d9c5f318681fc425c54ed0746c71f725d7852524185decede389161",
+          "start_byte": 40
+        },
+        "path": "include/pa_win_ds.h",
+        "source": {
+          "bytes": 3382,
+          "git_blob": "8081abd30363553b0825d8aa078f51d661290b17",
+          "sha256": "229360dd5a9b8c49449a44e70dbd6888b815f61f36efc16a2e9f69a9fa5d2d33"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2018 Ross Bencina and Phil Burk",
+          "Copyright (c) 2006-2010 David Viens",
+          "Copyright (c) 2010-2018 Dmitry Kostjuchenko"
+        ],
+        "license_comment": {
+          "bytes": 1767,
+          "end_byte_exclusive": 1815,
+          "sha256": "36d5012681cfa652effeb45087e957fb054392459e63dc16ab2471ad82061f12",
+          "start_byte": 48
+        },
+        "path": "include/pa_win_wasapi.h",
+        "source": {
+          "bytes": 27960,
+          "git_blob": "c046afd709e26429540ab3a23aa5c4a37382c9db",
+          "sha256": "d432700ce6aa1c98d485663e3e3dd17a0b5bc251c483b2b2e4f4c9b68cfb920f"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2007 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1721,
+          "end_byte_exclusive": 1778,
+          "sha256": "f3e22a7ca7e915a97862fa772ff6fe6c5fb841802bcbb7ff7fde2d1d73125ff8",
+          "start_byte": 57
+        },
+        "path": "include/pa_win_waveformat.h",
+        "source": {
+          "bytes": 9774,
+          "git_blob": "251562d0fb68d4ca7668e90578122e9a9f234ce9",
+          "sha256": "bf6153f7912b8c8ece7c6c607ff7630529a7126919e64547ffa62e4f39d9b125"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2007 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1678,
+          "end_byte_exclusive": 1724,
+          "sha256": "ac986aafbc30d7014d927b52c6fa0a7d79ad0d23fe15d8add2a8fe80927899e9",
+          "start_byte": 46
+        },
+        "path": "include/pa_win_wdmks.h",
+        "source": {
+          "bytes": 4853,
+          "git_blob": "bc2f6897c5712be184813ffcfa06244810e66090",
+          "sha256": "b1fa3bb297dd0338c24ae8dba75f8e88419e091d0edc9d7f6c7fc3ffd5cbaed5"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1675,
+          "end_byte_exclusive": 1719,
+          "sha256": "2a2926f03ca5e9f0cd5ea2833b64f5e7eca3b3a6ac3983f7f258abb4a0e6e00b",
+          "start_byte": 44
+        },
+        "path": "include/pa_win_wmme.h",
+        "source": {
+          "bytes": 6802,
+          "git_blob": "814022b1eacd27053184ef7c2d4d898f2ceaca13",
+          "sha256": "ddb6f6436fd58bd5b94ee99196e47fc9793403a514b4b035e6985309c7254422"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1735,
+          "end_byte_exclusive": 1775,
+          "sha256": "e9b34baac3a35c458b5a4dd88c59e0d251a2e17c17996c8fdb5242ccbaa218cb",
+          "start_byte": 40
+        },
+        "path": "include/portaudio.h",
+        "source": {
+          "bytes": 47766,
+          "git_blob": "5d847314ae9ba0e57468cccf4cfd52f9e100cf45",
+          "sha256": "0e2d81de9cd89fb93bfd7f5dc1807627884cc7fe8a5483107328215e7bd447e5"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1772,
+          "end_byte_exclusive": 1820,
+          "sha256": "3dd2f192c65dfc56ab9d50a4bbf2482c485ee11dd2f77cb43a0568d06fb80fff",
+          "start_byte": 48
+        },
+        "path": "src/common/pa_allocation.h",
+        "source": {
+          "bytes": 3809,
+          "git_blob": "5c3cf5309cd9f367d948a4003e8f111a7f304063",
+          "sha256": "b870617c53ea6835cdac0262c2871ba7f07b43496a573794ebea58dff4c5e120"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1714,
+          "end_byte_exclusive": 1762,
+          "sha256": "7a70f02039aa7e8a29a3b770e44a7e132a346d7244cc9ca4a27fe3c2155eab66",
+          "start_byte": 48
+        },
+        "path": "src/common/pa_converters.h",
+        "source": {
+          "bytes": 10160,
+          "git_blob": "96edf1c92cf4cb4e61b50a9d3cbf4a0577ffbeba",
+          "sha256": "b35dc510132659bbeae57e940860389f30b4d11035680bc8d6b9fab0a9307dd7"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 2002 Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1744,
+          "end_byte_exclusive": 1786,
+          "sha256": "254216b9f3ec68ed08b43f2826e24ec193d86dbc81dbcbce06bdf67aa6ad3b72",
+          "start_byte": 42
+        },
+        "path": "src/common/pa_cpuload.h",
+        "source": {
+          "bytes": 2664,
+          "git_blob": "8d3f618701a72f518ace613bad09810b575e638f",
+          "sha256": "940a3ff065559ed88d4bf832ca8c2c46147eec5c429b3a6d6001b9426475d6e9"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2006 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1620,
+          "end_byte_exclusive": 1654,
+          "sha256": "a5aac025bd665ecd075c74924f679a448942b9b1f18b4206cd4df4e922005d14",
+          "start_byte": 34
+        },
+        "path": "src/common/pa_debugprint.h",
+        "source": {
+          "bytes": 4905,
+          "git_blob": "ca81724005319c60005cd6dd1a8cbcb046b3ddcb",
+          "sha256": "df6cb76f0b2921d5e822d600e5427d07c5db89009827e7155e8388dee0742e27"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1714,
+          "end_byte_exclusive": 1754,
+          "sha256": "b722c6a3eb8824250050f489ce68f4ac36c87daba1be5dda93c26f52666a6c0d",
+          "start_byte": 40
+        },
+        "path": "src/common/pa_dither.h",
+        "source": {
+          "bytes": 3530,
+          "git_blob": "4f81123016891886e6bcd53151835e29d2046200",
+          "sha256": "d3a59ebb146efaab5c6fd47acda726342ab1445d585001bb1c0335c142bdb573"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1721,
+          "end_byte_exclusive": 1769,
+          "sha256": "c7a92c31c193d2901f5e3098808ed571bd488ba3883590f85218eca26a3bb922",
+          "start_byte": 48
+        },
+        "path": "src/common/pa_endianness.h",
+        "source": {
+          "bytes": 5479,
+          "git_blob": "e0748369242683f5311d0b894c291a870eff167a",
+          "sha256": "8e9e4fd85fedaa38e5a4d9d6c1ef7d20a59c3361572164a9d56d794424678da6"
+        }
+      },
+      {
+        "license_comment": null,
+        "note": "Version fallback macro only",
+        "path": "src/common/pa_gitrevision.h",
+        "source": {
+          "bytes": 32,
+          "git_blob": "7d47425c71d156affa7d6adc1d2694a30c175fc1",
+          "sha256": "e716815af4bc86fd266d61f9ad0db915d36c7febeb1d226516959008c3021be7"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1713,
+          "end_byte_exclusive": 1755,
+          "sha256": "860ba698d5f3ee7c41f6da21243eaa05143036d17251198bef2898f06d28b20c",
+          "start_byte": 42
+        },
+        "path": "src/common/pa_hostapi.h",
+        "source": {
+          "bytes": 13229,
+          "git_blob": "4ac3ab60e9299f32e5ec78912fc199d6cfdfbdf3",
+          "sha256": "edfdd5a298c6f8ded2c85d70b2302edfdfb58189085055ede336cb04c159175a"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1872,
+          "end_byte_exclusive": 1872,
+          "sha256": "afd25050e1450cc6eca9f6b7e2caee5185fbd7361bceb72c20f42f429ce62c45",
+          "start_byte": 0
+        },
+        "path": "src/common/pa_memorybarrier.h",
+        "source": {
+          "bytes": 6007,
+          "git_blob": "0dca6aa42fae6937dc31fed7c29d641e5db5845d",
+          "sha256": "76b3ea596eae86dc8558bdd55232c33951a2005210f02c0fc63b49c020a0fbfc"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Phil Burk, Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1722,
+          "end_byte_exclusive": 1764,
+          "sha256": "3021abdb417d90eb934c337090cc869f5d38e022c804fb4be7a1a283d3fdaaf8",
+          "start_byte": 42
+        },
+        "path": "src/common/pa_process.h",
+        "source": {
+          "bytes": 31994,
+          "git_blob": "444bdf54513758e849cbda67f6c2e3e190438dc4",
+          "sha256": "12148ea1c6ebae3292ead1ec565089be7fb4231d33d8e602050d1c93e01943ad"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Ross Bencina and Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 2085,
+          "end_byte_exclusive": 2133,
+          "sha256": "6b1577be1fda81cfcc79e6855093866a35efb32ced61d0242da731c924289a4b",
+          "start_byte": 48
+        },
+        "path": "src/common/pa_ringbuffer.h",
+        "source": {
+          "bytes": 8839,
+          "git_blob": "400aaac659b33134378a316288979f27d25b929f",
+          "sha256": "6458666c4100e596d4fa7667063c3add386701442cae50976321323e3594b3f7"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1706,
+          "end_byte_exclusive": 1746,
+          "sha256": "f9f0c7e460ab448f055fd1890b20759e3b4fb9672b7718c4969e9b1df7d1859b",
+          "start_byte": 40
+        },
+        "path": "src/common/pa_stream.h",
+        "source": {
+          "bytes": 7232,
+          "git_blob": "4afda399b1e1a52c1e9f52184e3cc75c237b298b",
+          "sha256": "ee2c4e8ba9e00fd02b8963286aac9b2569c46f57c383b315abb31ef8b7d67e15"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2000 Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1747,
+          "end_byte_exclusive": 1785,
+          "sha256": "1f1eb058a7d070da56d907731b900db4b1220ead032554afc6bbae6518aa8d4a",
+          "start_byte": 38
+        },
+        "path": "src/common/pa_trace.h",
+        "source": {
+          "bytes": 4104,
+          "git_blob": "7827766bc7fec66220f876f9a374dd7ea81e9b3a",
+          "sha256": "28532d331725270d8f6cab75d5ce8fbfddc6bfc8d46ab81eb53582809b9c62bf"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2006 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1706,
+          "end_byte_exclusive": 1745,
+          "sha256": "3210d222327f1c19c6642eb2a63348cbd723ed35dfcddcc60e55fe338cdbaa95",
+          "start_byte": 39
+        },
+        "path": "src/common/pa_types.h",
+        "source": {
+          "bytes": 3796,
+          "git_blob": "f628783adf8333122fbdf08b3572e1959e49b78f",
+          "sha256": "498c801e59d0779c2f006128d09ab99bec3a0b3f88762bdac1382a33c0dc4bc2"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2008 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1768,
+          "end_byte_exclusive": 1804,
+          "sha256": "a95eea1b40fae87a90d0cb6e37233ac0cf116cdfbab0b60e569e20f15f5727d1",
+          "start_byte": 36
+        },
+        "path": "src/common/pa_util.h",
+        "source": {
+          "bytes": 5465,
+          "git_blob": "08dc0ec64859f0c5467b53cdc7948e0d233f53f3",
+          "sha256": "5c0a6ee2134f8019231b5c08ac5174878afb751faa52fea271ad89e144489d6a"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2006 Phil Burk, Robert Marsanyi and Ross Bencina"
+        ],
+        "license_comment": {
+          "bytes": 1896,
+          "end_byte_exclusive": 1896,
+          "sha256": "2e6164468a829f95c147e66ae010b3b4e0799af8a402cc574584210d1e9a8d23",
+          "start_byte": 0
+        },
+        "path": "src/hostapi/dsound/pa_win_ds_dynlink.h",
+        "source": {
+          "bytes": 3694,
+          "git_blob": "2cdf6f032d7e03498734a0b2acc12610c0896126",
+          "sha256": "0bbd38d87b0139158f23285829c0fe8cc3c1a26204207cfec13fa03abd1bf344"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2011 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1629,
+          "end_byte_exclusive": 1629,
+          "sha256": "a777312fe8cf4aa407cb402cbaa90e9dc43d8467c793748d270c5264772359db",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_win_coinitialize.h",
+        "source": {
+          "bytes": 3482,
+          "git_blob": "deb60c326a08c62527103337a578efc8c7cca0f7",
+          "sha256": "ce04a2267bb35d6b808d42bed3e309c6a510585284a5b8f0e27ae282a4fa6960"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999 - 2007 Ross Bencina, Andrew Baldwin"
+        ],
+        "license_comment": {
+          "bytes": 1672,
+          "end_byte_exclusive": 1731,
+          "sha256": "827a75c865dab6d9a05d42c43a10c9d82ed9a323d562d5a654f12ec89989a674",
+          "start_byte": 59
+        },
+        "path": "src/os/win/pa_win_wdmks_utils.h",
+        "source": {
+          "bytes": 2436,
+          "git_blob": "f524cf7f3c7c0fb23318f0813c9f5345e0e9957c",
+          "sha256": "461d9f160047a7f39a4adbd16c3bff37a2cc664f4fd1613a02b5482d64de02bd"
+        }
+      },
+      {
+        "copyright_lines": [
+          "Copyright (c) 1999-2002 Ross Bencina, Phil Burk"
+        ],
+        "license_comment": {
+          "bytes": 1674,
+          "end_byte_exclusive": 1674,
+          "sha256": "b96f46d5a609457ca36e439f842dc995c5f9090f5e8d9467a796d3724ad4e295",
+          "start_byte": 0
+        },
+        "path": "src/os/win/pa_x86_plain_converters.h",
+        "source": {
+          "bytes": 2154,
+          "git_blob": "8914ed1382d0c1cf163c58c27557fdaea2073824",
+          "sha256": "16992c48d20e30d653cb77bc213ce28d02ba762b9754c5f1322bb368e014ccfe"
+        }
+      }
+    ],
+    "tag": "v19.7.0",
+    "tree": "fb5c10d0bac582b828f6330cbb16b9c4a1e11d1b",
+    "tree_git_hashes_recomputed": true,
+    "upstream_source_version_fallback": {
+      "bytes": 32,
+      "git_blob": "7d47425c71d156affa7d6adc1d2694a30c175fc1",
+      "path": "src/common/pa_gitrevision.h",
+      "sha256": "e716815af4bc86fd266d61f9ad0db915d36c7febeb1d226516959008c3021be7"
+    }
+  },
+  "r168_final_inventory_and_graph": {
+    "imports": [
+      {
+        "name": "advapi32.dll",
+        "symbols": [
+          "RegCloseKey",
+          "RegQueryValueExW"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "kernel32.dll",
+        "symbols": [
+          "CancelWaitableTimer",
+          "CloseHandle",
+          "CreateEventW",
+          "CreateFileW",
+          "CreateThread",
+          "CreateWaitableTimerW",
+          "DeleteCriticalSection",
+          "DeviceIoControl",
+          "EncodePointer",
+          "EnterCriticalSection",
+          "ExitProcess",
+          "ExitThread",
+          "FindClose",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "FlsAlloc",
+          "FlsFree",
+          "FlsGetValue",
+          "FlsSetValue",
+          "FlushFileBuffers",
+          "FormatMessageW",
+          "FreeEnvironmentStringsW",
+          "FreeLibrary",
+          "FreeLibraryAndExitThread",
+          "GetACP",
+          "GetCPInfo",
+          "GetCommandLineA",
+          "GetCommandLineW",
+          "GetConsoleMode",
+          "GetConsoleOutputCP",
+          "GetCurrentProcess",
+          "GetCurrentProcessId",
+          "GetCurrentThread",
+          "GetCurrentThreadId",
+          "GetEnvironmentStringsW",
+          "GetEnvironmentVariableA",
+          "GetExitCodeThread",
+          "GetFileType",
+          "GetLastError",
+          "GetModuleFileNameW",
+          "GetModuleHandleA",
+          "GetModuleHandleExW",
+          "GetModuleHandleW",
+          "GetOEMCP",
+          "GetPriorityClass",
+          "GetProcAddress",
+          "GetProcessHeap",
+          "GetStartupInfoW",
+          "GetStdHandle",
+          "GetStringTypeW",
+          "GetSystemTimeAsFileTime",
+          "GetThreadPriority",
+          "GetVersionExW",
+          "GlobalAlloc",
+          "GlobalFree",
+          "HeapAlloc",
+          "HeapFree",
+          "HeapReAlloc",
+          "HeapSize",
+          "InitializeCriticalSectionAndSpinCount",
+          "InitializeCriticalSectionEx",
+          "InitializeSListHead",
+          "InterlockedFlushSList",
+          "IsDebuggerPresent",
+          "IsProcessorFeaturePresent",
+          "IsValidCodePage",
+          "LCMapStringW",
+          "LeaveCriticalSection",
+          "LoadLibraryA",
+          "LoadLibraryExW",
+          "LoadLibraryW",
+          "LocalAlloc",
+          "LocalFree",
+          "MultiByteToWideChar",
+          "QueryPerformanceCounter",
+          "QueryPerformanceFrequency",
+          "RaiseException",
+          "ResetEvent",
+          "ResumeThread",
+          "RtlCaptureContext",
+          "RtlLookupFunctionEntry",
+          "RtlPcToFileHeader",
+          "RtlUnwindEx",
+          "RtlVirtualUnwind",
+          "SetEvent",
+          "SetFilePointerEx",
+          "SetLastError",
+          "SetStdHandle",
+          "SetThreadPriority",
+          "SetUnhandledExceptionFilter",
+          "SetWaitableTimer",
+          "SignalObjectAndWait",
+          "Sleep",
+          "TerminateProcess",
+          "TerminateThread",
+          "TlsAlloc",
+          "TlsFree",
+          "TlsGetValue",
+          "TlsSetValue",
+          "UnhandledExceptionFilter",
+          "VirtualProtect",
+          "WaitForMultipleObjects",
+          "WaitForMultipleObjectsEx",
+          "WaitForSingleObject",
+          "WaitForSingleObjectEx",
+          "WideCharToMultiByte",
+          "WriteConsoleW",
+          "WriteFile"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "ole32.dll",
+        "symbols": [
+          "CoCreateInstance",
+          "CoGetInterfaceAndReleaseStream",
+          "CoInitialize",
+          "CoInitializeEx",
+          "CoMarshalInterThreadInterfaceInStream",
+          "CoTaskMemFree",
+          "CoUninitialize",
+          "PropVariantClear"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "setupapi.dll",
+        "symbols": [
+          "SetupDiDestroyDeviceInfoList",
+          "SetupDiEnumDeviceInterfaces",
+          "SetupDiGetClassDevsW",
+          "SetupDiGetDeviceInterfaceAlias",
+          "SetupDiGetDeviceInterfaceDetailW",
+          "SetupDiGetDeviceRegistryPropertyW",
+          "SetupDiOpenDeviceInterfaceRegKey"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "user32.dll",
+        "symbols": [
+          "GetDesktopWindow"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "winmm.dll",
+        "symbols": [
+          "timeBeginPeriod",
+          "timeEndPeriod",
+          "timeGetDevCaps",
+          "timeGetTime",
+          "waveInAddBuffer",
+          "waveInClose",
+          "waveInGetDevCapsW",
+          "waveInGetErrorTextW",
+          "waveInGetNumDevs",
+          "waveInMessage",
+          "waveInOpen",
+          "waveInPrepareHeader",
+          "waveInReset",
+          "waveInStart",
+          "waveInUnprepareHeader",
+          "waveOutClose",
+          "waveOutGetDevCapsW",
+          "waveOutGetErrorTextW",
+          "waveOutGetNumDevs",
+          "waveOutGetPosition",
+          "waveOutMessage",
+          "waveOutOpen",
+          "waveOutPause",
+          "waveOutPrepareHeader",
+          "waveOutReset",
+          "waveOutRestart",
+          "waveOutUnprepareHeader",
+          "waveOutWrite"
+        ],
+        "type": "normal"
+      }
+    ],
+    "roles": [
+      {
+        "bound_directory_present": false,
+        "bytes": 307712,
+        "certificate_directory_present": false,
+        "linker_version": [
+          14,
+          44
+        ],
+        "machine": "x64",
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "role": "app",
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "warnings": []
+      },
+      {
+        "bound_directory_present": false,
+        "bytes": 307712,
+        "certificate_directory_present": false,
+        "linker_version": [
+          14,
+          44
+        ],
+        "machine": "x64",
+        "path": "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+        "role": "probe",
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+        "warnings": []
+      }
+    ],
+    "same_import_roster_verified": true
+  },
+  "scope": "passive attribution of exact r168 selected x64 non-ASIO PortAudio; technical, not redistribution authorization or complete historical linked-object proof",
+  "sounddevice_source": {
+    "annotated_tag": "7a9ac3d6d4d0acd97b813e2bdea630598f575eb9",
+    "commit": "bd3f0dfe325a45506eea8d97d91949cc4e9dbb4f",
+    "gitlink_commit": "bf2681cd2c6c88c2ad83341049b2420d805d5353",
+    "gitlink_path": "src/_sounddevice_data/portaudio-binaries",
+    "repo": "spatialaudio/python-sounddevice",
+    "tag": "0.5.6",
+    "tree": "8c24cb3c2878522060550a77e032b526b7f2c88c",
+    "tree_git_hashes_recomputed": true
+  },
+  "wheel": {
+    "bytes": 1009630,
+    "filename": "sounddevice-0.5.6-py3-none-win_amd64.whl",
+    "nested_binary_repo_members_checked": [
+      {
+        "bytes": 974,
+        "git_blob": "acbe5f504a3cc97bc2f1444badce9adc578824fe",
+        "path": "README.md",
+        "sha256": "b3cb053566b6f38c38bdf4822e53f8f8a2a377e05c503fdd69c52e5d1c6c104c"
+      },
+      {
+        "bytes": 236064,
+        "git_blob": "cd510cdd12f68cf7e2af017f863d01e519b3ad11",
+        "path": "libportaudio.dylib",
+        "sha256": "f48bedb7f4f79c0ca050776afe943458555db7341e0dae00511d109ccde907c0"
+      },
+      {
+        "bytes": 280576,
+        "git_blob": "e028ba4da0e587cb83f53f49fa311d3bc22a01f6",
+        "path": "libportaudio32bit-asio.dll",
+        "sha256": "b96d817debe1747d8ca3a5e5b57d1021bf0207ebbd907242331357b97c65e6d7"
+      },
+      {
+        "bytes": 260608,
+        "git_blob": "35413a3c484615b14d5f9946c3a8eb72b966ba14",
+        "path": "libportaudio32bit.dll",
+        "sha256": "3d27383a00397dae64b266189791ac20f84a19820778724e05705c2f6012dfd9"
+      },
+      {
+        "bytes": 343040,
+        "git_blob": "09af55ad4a2df40aff871745269ed78b6ecb61ff",
+        "path": "libportaudio64bit-asio.dll",
+        "sha256": "e38618a0cb83a0287bee3b8bd68a710ae0d34178217ef4fa21ed56f765111943"
+      },
+      {
+        "bytes": 307712,
+        "git_blob": "dc64d34c6dd6dad6c9af92c8adb4a5aecf040f1c",
+        "path": "libportaudio64bit.dll",
+        "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+      },
+      {
+        "bytes": 316416,
+        "git_blob": "672067acc0ae9e2c43418a446b052e242881a519",
+        "path": "libportaudioarm64-asio.dll",
+        "sha256": "57b7826fd3883daabbb8951814655a4ec253acb822c0ff6ce4002da9463064f5"
+      },
+      {
+        "bytes": 293888,
+        "git_blob": "1c8235ad63f72abe30aaad2f5ba7282fcef06ba3",
+        "path": "libportaudioarm64.dll",
+        "sha256": "e39e95e95c0cb262c70ca4e676e440cf34be5643fe5a31cdfe23e8ab6f1422cb"
+      },
+      {
+        "bytes": 118,
+        "git_blob": "5ace4600a1f26e6892982f3e2f069ebfab108d87",
+        "path": ".github/dependabot.yml",
+        "sha256": "883b95e3be554fbadd92b315e4a8c6ea6ca688b64924e22dd61222b07f683507"
+      },
+      {
+        "bytes": 4035,
+        "git_blob": "a2b670e513d037f0194e758b8cdd060c8c0ef5f1",
+        "path": ".github/workflows/build-libs.yml",
+        "sha256": "a82d8497e8a33091b17689b44934c330b9c827bb1ffef5ee7ad492ced2c354db"
+      }
+    ],
+    "pypi_digest_checked": true,
+    "pypi_upload_time": "2026-08-17T07:55:02.088618Z",
+    "pypi_url": "https://files.pythonhosted.org/packages/8d/3e/cbc593c31a5f0d817b3fe97e64aa8461bd0f55cb07b67ce1b776296ae336/sounddevice-0.5.6-py3-none-win_amd64.whl",
+    "record_all_members_verified": 18,
+    "sha256": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4",
+    "wrapper_notice": {
+      "bytes": 1063,
+      "git_blob": "4afca0686f4a27a3d657a498e316e141dbc18e92",
+      "matches_prior_corpus": true,
+      "member": "sounddevice-0.5.6.dist-info/licenses/LICENSE",
+      "sha256": "b6eea21bbafbaf7a2177e492f1be6b5efc6f4e708b1980773de51cdaa52f8211"
+    },
+    "wrapper_source_member_matches": [
+      {
+        "bytes": 111712,
+        "git_blob": "a47e1e370e6add1b17e4ffb29de0021aaec60686",
+        "sha256": "d77bf40ba945491538dd6a93b5fb8f45d051c10689f0e10c0b928ef89f172891",
+        "source_path": "src/sounddevice.py",
+        "wheel_path": "sounddevice.py"
+      },
+      {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_path": "src/_sounddevice_data/__init__.py",
+        "wheel_path": "_sounddevice_data/__init__.py"
+      },
+      {
+        "bytes": 1063,
+        "git_blob": "4afca0686f4a27a3d657a498e316e141dbc18e92",
+        "sha256": "b6eea21bbafbaf7a2177e492f1be6b5efc6f4e708b1980773de51cdaa52f8211",
+        "source_path": "LICENSE",
+        "wheel_path": "sounddevice-0.5.6.dist-info/licenses/LICENSE"
+      }
+    ]
+  }
+}
