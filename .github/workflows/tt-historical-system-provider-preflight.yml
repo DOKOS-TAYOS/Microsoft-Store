@@ -1,0 +1,54 @@
+# Current-host direct symbol resolution of immutable historical r168 graph only.
+name: TransTools historical System32 provider preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsSystemProviders/**'
+      - '.github/workflows/tt-historical-system-provider-preflight.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-historical-system-provider-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  historical-provider-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Portable historical scope guards
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Remove-Item Env:TT_PROVIDER_TEST_MODULES -ErrorAction SilentlyContinue
+          python -B -m unittest discover -s preflight/TransToolsSystemProviders -p 'test_*.py' -v
+      - name: Direct System32 resolution for historical r168 graph
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $out = Join-Path $env:RUNNER_TEMP 'tt-r173-historical-providers'
+          if (Test-Path -LiteralPath $out) { throw 'Diagnostic output already exists.' }
+          New-Item -ItemType Directory -Path $out | Out-Null
+          python -I preflight/TransToolsSystemProviders/historical_system_probe.py --roster preflight/TransToolsSystemProviders/historical-r168-system-roster.json --report (Join-Path $out 'historical-provider-report.json')
+      - name: Retain diagnostic text report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tt-r173-historical-provider-text
+          path: ${{ runner.temp }}/tt-r173-historical-providers/historical-provider-report.json
+          retention-days: 7
+          if-no-files-found: warn
