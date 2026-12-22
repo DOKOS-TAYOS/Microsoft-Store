@@ -1,0 +1,146 @@
+{
+  "files": [
+    {
+      "bytes": 1951159,
+      "filename": "pip-26.3.1-py3-none-any.whl",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 316917,
+      "filename": "nanobind-3.1.0-py3-none-any.whl",
+      "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 295520,
+      "filename": "scikit_build_core-1.1.2-py3-none-any.whl",
+      "sha256": "7f4f959a467692db50bdd1ea7ce1507f2c7972e6023b753ee302d169bc4cec85",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 876263,
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 33366,
+      "filename": "setuptools_scm-10.3.4-py3-none-any.whl",
+      "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 140049,
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 57328,
+      "filename": "pathspec-1.1.1-py3-none-any.whl",
+      "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 123154,
+      "filename": "vcs_versioning-2.6.0-py3-none-any.whl",
+      "sha256": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 43911938,
+      "filename": "cmake-4.5.1-py3-none-win_amd64.whl",
+      "sha256": "0ed06e4d5cee956328663a33ad6b76f0ec36a8df611dba8b212c282776263fdb",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 12580189,
+      "filename": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 411776,
+      "filename": "pytest-9.2.0-py3-none-any.whl",
+      "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 27082,
+      "filename": "pluggy-1.7.0-py3-none-any.whl",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 25335,
+      "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 7552,
+      "filename": "iniconfig-2.3.1-py3-none-any.whl",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 1250147,
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 394527,
+      "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+      "status": "downloaded or previously retained bytes verified",
+      "wheel_metadata_requires_dist_match": true
+    },
+    {
+      "bytes": 175870,
+      "filename": "soxr-1.2.0.tar.gz",
+      "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef",
+      "status": "downloaded or previously retained bytes verified"
+    },
+    {
+      "bytes": 1145390,
+      "filename": "nanobind-3.1.0.tar.gz",
+      "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3",
+      "status": "downloaded or previously retained bytes verified"
+    }
+  ],
+  "sdist_pyproject": {
+    "active_requirements_satisfied": true,
+    "backend": "scikit_build_core.build",
+    "build_requires": [
+      "scikit-build-core >=0.11, <2",
+      "nanobind >=2, <4",
+      "setuptools >=45",
+      "setuptools_scm[toml] >=6.2",
+      "typing-extensions; python_version < '3.11'"
+    ],
+    "runtime_requires": [
+      "numpy"
+    ],
+    "test_command": "pytest --durations=5 {project}/tests",
+    "test_extra": [
+      "pytest"
+    ]
+  }
+}
