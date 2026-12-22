@@ -90,7 +90,7 @@ def build_command(source: Path, output: Path) -> list[str]:
         "--noupx", "--name", NAME, "--paths", str(source),
         "--distpath", str(output / "dist"), "--workpath", str(output / "work"),
         "--specpath", str(output / "spec"), "--contents-directory", "_internal",
-        "--collect-data", "tzdata",
+        "--collect-data", "tzdata", "--collect-submodules", "tzdata",
     ]
     for module in HIDDEN_IMPORTS:
         command.extend(["--hidden-import", module])

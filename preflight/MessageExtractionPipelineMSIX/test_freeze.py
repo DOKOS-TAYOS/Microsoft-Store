@@ -78,6 +78,7 @@ class PreflightTests(unittest.TestCase):
         self.assertIn("--onedir", command)
         self.assertIn("--windowed", command)
         self.assertNotIn("--onefile", command)
+        self.assertEqual(command[command.index("--collect-submodules") + 1], "tzdata")
         added = [command[i + 1] for i, x in enumerate(command) if x == "--add-data"]
         self.assertEqual(len(added), len(freeze.RESOURCES))
         self.assertIn(f"{self.source / 'app/audio_worker.py'}:app", added)
