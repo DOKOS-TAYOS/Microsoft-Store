@@ -1,0 +1,219 @@
+{
+  "activation_context_pending": [
+    [
+      "comctl32.dll",
+      "#380"
+    ],
+    [
+      "comctl32.dll",
+      "#410"
+    ],
+    [
+      "comctl32.dll",
+      "#412"
+    ],
+    [
+      "comctl32.dll",
+      "#413"
+    ],
+    [
+      "comctl32.dll",
+      "InitCommonControlsEx"
+    ]
+  ],
+  "all_9_job_steps_success": true,
+  "artifact": {
+    "bytes": 11521,
+    "crc_verified": true,
+    "id": 17542991494,
+    "member_bytes": 201947,
+    "member_sha256": "7c9c0634eb38e1979d88f75a28498cda46ebfa3f684fb52b4359d50246f26405",
+    "sha256": "7bf37291011dd5e209547e4ddc7e01d8c680cebfb8930216fde47840b48c09ec",
+    "sole_member": "historical-provider-report.json"
+  },
+  "base": "d0ee8cfda629fd5fb75ee4614a87bdca363191b4",
+  "checkout_file_differences_from_head": 0,
+  "direct_pairs_checked_resolved_failed": [
+    1267,
+    1267,
+    0
+  ],
+  "exact_roster_sha256": "34e98940feab11c0be1c993f3ef9a8439e9a6b8a332a76e291acc174e58e8b4e",
+  "export_owner_counts": {
+    "advapi32.dll": 41,
+    "bcrypt.dll": 1,
+    "bcryptprimitives.dll": 1,
+    "combase.dll": 10,
+    "comdlg32.dll": 5,
+    "crypt32.dll": 10,
+    "gdi32.dll": 89,
+    "imm32.dll": 4,
+    "iphlpapi.dll": 5,
+    "kernel32.dll": 311,
+    "kernelbase.dll": 16,
+    "logoncli.dll": 1,
+    "msvcrt.dll": 32,
+    "netutils.dll": 1,
+    "ntdll.dll": 47,
+    "ole32.dll": 1,
+    "oleaut32.dll": 6,
+    "propsys.dll": 1,
+    "psapi.dll": 1,
+    "rpcrt4.dll": 4,
+    "samcli.dll": 1,
+    "setupapi.dll": 7,
+    "shell32.dll": 8,
+    "ucrtbase.dll": 443,
+    "user32.dll": 138,
+    "userenv.dll": 2,
+    "version.dll": 3,
+    "winmm.dll": 28,
+    "ws2_32.dll": 50
+  },
+  "integrated_squash": "f212067cec14090cee6ddf60dec4f880b0c3af44",
+  "job": 157616963782,
+  "loaded_module_counts": {
+    "advapi32.dll": 41,
+    "bcrypt.dll": 1,
+    "bcryptprimitives.dll": 1,
+    "comdlg32.dll": 5,
+    "crypt32.dll": 10,
+    "gdi32.dll": 89,
+    "imm32.dll": 4,
+    "iphlpapi.dll": 5,
+    "kernel32.dll": 361,
+    "kernelbase.dll": 5,
+    "msvcrt.dll": 32,
+    "netapi32.dll": 3,
+    "ntdll.dll": 6,
+    "ole32.dll": 11,
+    "oleaut32.dll": 6,
+    "propsys.dll": 1,
+    "psapi.dll": 1,
+    "rpcrt4.dll": 4,
+    "setupapi.dll": 7,
+    "shell32.dll": 8,
+    "ucrtbase.dll": 443,
+    "user32.dll": 140,
+    "userenv.dll": 2,
+    "version.dll": 3,
+    "winmm.dll": 28,
+    "ws2_32.dll": 50
+  },
+  "native_amd64_verified": true,
+  "optional_feature_pending": [
+    [
+      "tbb12.dll",
+      "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_K@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_KAEBUexecution_data@523@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?cancel_group_execution@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_KAEBUexecution_data@523@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?destroy@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?execute@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@AEAVdelegate_base@523@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?execute_and_wait@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@AEAVwait_context@523@1@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?execution_slot@r1@detail@tbb@@YAGPEBUexecution_data@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?finalize@r1@detail@tbb@@YA_NAEAVtask_scheduler_handle@d1@23@_J@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?get@r1@detail@tbb@@YAXAEAVtask_scheduler_handle@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?initialize@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?initialize@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?is_group_execution_cancelled@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?max_concurrency@r1@detail@tbb@@YAHPEBVtask_arena_base@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?notify_waiters@r1@detail@tbb@@YAX_K@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?observe@r1@detail@tbb@@YAXAEAVtask_scheduler_observer@d1@23@_N@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?reset@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?terminate@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?throw_exception@r1@detail@tbb@@YAXW4exception_id@d0@23@@Z"
+    ],
+    [
+      "tbb12.dll",
+      "?wait@r1@detail@tbb@@YAXAEAVwait_context@d1@23@AEAVtask_group_context@523@@Z"
+    ]
+  ],
+  "packaged_basename_pairs_not_probed": {
+    "compact_pairs_sha256": "3bd7e2dc4a1bec18e147b3ca939108ba32e30fa2cbaab180e2a30aa3d276aac1",
+    "count": 3573
+  },
+  "portable_tests_windows": 10,
+  "pr": 114,
+  "prior_r168_scoped_report": {
+    "additional_direct_pairs": 744,
+    "previous_distinct_pairs": 523,
+    "previous_subset_of_r173_direct": true,
+    "remaining_external_non_tbb_not_covered_by_this_direct_probe": 5,
+    "sha256": "f9f53cddf9d3ed234032a28c6ee8be6d1059b81d61bc814bf75dc496df2cdfa4"
+  },
+  "python": [
+    3,
+    12,
+    10
+  ],
+  "report_pairs_exactly_match_roster_in_order": true,
+  "run": 51049277701,
+  "runner_checkout": "6ceb8b82cd20a02ab508dd2e586eddc7d2fbddc4",
+  "scope": "Exact historical r168 direct System32 roster-current host only. No app/frozen PE or packaged providers loaded; no minimum/final candidate/installation, no full transitive/dynamic resolution.",
+  "validated_head": "a75a0f22d89825882eec2a041185592dabd20fac",
+  "windows_host": [
+    10,
+    0,
+    26100
+  ],
+  "windows_servicing_revision": 34034
+}
