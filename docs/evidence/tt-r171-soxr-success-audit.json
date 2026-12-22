@@ -1,0 +1,877 @@
+{
+  "all_18_inputs_match_locked_rows": true,
+  "all_job_steps_success": true,
+  "all_raw_synthetic_outputs_decoded_rehashed_and_cross_role_exact": true,
+  "artifact": {
+    "all_crc_verified": true,
+    "bytes": 1263481,
+    "exact_21_json_member_roster": true,
+    "id": 17541143297,
+    "members": {
+      "baseline-materials.json": {
+        "bytes": 89210,
+        "sha256": "07cad82b53477dfd078c4ed94b25e1e1a63b95e481cbe82408a0ba6fa6ea02d6"
+      },
+      "baseline-prepared.json": {
+        "bytes": 24981,
+        "sha256": "356f24d6d6862406fdacd3576600e60f18677d29d3b65307fb16136498295fff"
+      },
+      "baseline-probe.json": {
+        "bytes": 766080,
+        "sha256": "993c6812c526c19eaceb50f5a3c17929206e94aec1b79788d9bb40542a60c9d6"
+      },
+      "baseline-regression.json": {
+        "bytes": 907,
+        "sha256": "54020e08f1194c3b3aea0c08196293ca9b56a8e93a31b091294d678d5abe9f66"
+      },
+      "baseline-tools.json": {
+        "bytes": 1134,
+        "sha256": "29f6d4c60244220430b4d9782eb729988b5abd990266dc7628097538ec9029ee"
+      },
+      "baseline-wheel.json": {
+        "bytes": 29913,
+        "sha256": "5edf729aca36be09c8c936b184369f7b60b7872da038b693d4b262315795be1b"
+      },
+      "comparison.json": {
+        "bytes": 10507,
+        "sha256": "08617c9feb245451f73cda4189265f62265c03e265c10696391c2e75735c11b7"
+      },
+      "crt-reference.json": {
+        "bytes": 3498,
+        "sha256": "0893aaa6380716afc3a93b9390663de222a8e93ed998003c658c206928de76fe"
+      },
+      "execution.json": {
+        "bytes": 349,
+        "sha256": "02947823541b960bb99b2836fd7d64e7aac799595b419716cb2fba6861d5ea99"
+      },
+      "inputs-verified.json": {
+        "bytes": 3641,
+        "sha256": "f82bed223e39c1a83f39b7b8a6148ea77ba2f8fbe96fe4345e6d11e253094713"
+      },
+      "marker-materials.json": {
+        "bytes": 89208,
+        "sha256": "88f44f2e01db0ee7d52749814d68f71879155030b33e20901ae78966211d4f23"
+      },
+      "marker-prepared.json": {
+        "bytes": 24978,
+        "sha256": "f08fced9aa789421226e4d1fc776336e9e1e2032aaa11ba07f2c748c2d45d549"
+      },
+      "marker-probe.json": {
+        "bytes": 766208,
+        "sha256": "231082382d327b087e60d9071415e68f618d437f22c946c2fd3a94cecf78d91f"
+      },
+      "marker-regression.json": {
+        "bytes": 957,
+        "sha256": "0e8f60bb3bf24fab329f00e0a1f76b20ddf46a1b9528287f59fc75c9c894e33c"
+      },
+      "marker-tools.json": {
+        "bytes": 1134,
+        "sha256": "29f6d4c60244220430b4d9782eb729988b5abd990266dc7628097538ec9029ee"
+      },
+      "marker-wheel.json": {
+        "bytes": 29910,
+        "sha256": "f5f6a3a3aa1dfdb982528745e957fcce82c586e80e01ce43bd8cd15b65f36f02"
+      },
+      "reference-normalized.json": {
+        "bytes": 57067,
+        "sha256": "8d83677810c132f3881cc801d49d51b948c35fb6f2c889fdbc0f4341e400e758"
+      },
+      "reference-probe.json": {
+        "bytes": 766081,
+        "sha256": "191978dc55f87b590073c0ba44f2d90b584563b40953738c954d62c1f4c2587b"
+      },
+      "reference-regression.json": {
+        "bytes": 908,
+        "sha256": "d0912d0a3b6774108facb7661805008925b596947faa5d25e501309e737973cb"
+      },
+      "reference-wheel.json": {
+        "bytes": 30310,
+        "sha256": "43e82b82cda214ce1c55a1867b26beef5ec01bc57eeccd8291cdfbd943f921dd"
+      },
+      "source-comparison.json": {
+        "bytes": 507,
+        "sha256": "39db7560ecb6fcbeecc080f62aae76f85ac1445572710cd2cfde382740fcda82"
+      }
+    },
+    "sha256": "1167ebbb7801d3018cc5536bcb7f11a792fd7b853298789b1f2a64e33234371b"
+  },
+  "base": "fb97aee25872eddbd6c3fd79991d055b1e982f77",
+  "integrated_squash": "5479c439bb7715ed49937783d421ce6283bbb115",
+  "job": 157603210183,
+  "limitations": [
+    "ZIP contains JSON reports only, not rebuilt wheels, PE or object/source bytes; output/module and tool identities are reported by runner, not independently rehashed binary bytes.",
+    "Controlled CMake 4.5.1 and actual MSVC differ from historical original wheel build; no historical bit reproducibility.",
+    "No product replacement, combined freeze, full runtime provider validation, minimum Windows, actual installation, microphone, production build, distribution or rights authorization.",
+    "Materials are identities only; no retained recipient source/relink kit."
+  ],
+  "material_identity_counts": {
+    "baseline": {
+      "build_files": 268,
+      "configuration_files": 18,
+      "generated_source_changes": {
+        "src/soxr/_version.py": {
+          "after": {
+            "bytes": 544,
+            "sha256": "09b3fd0e1604c216820e96c851cd3e824ed90bd4108aa1bcc9cfb91ae9e9856d"
+          },
+          "before": {
+            "bytes": 528,
+            "sha256": "cb105f59a8b1d12f1eb0ebd84454488b30abee8d2916aa34f5776b215c5acd5a"
+          }
+        }
+      },
+      "linked_extension": {
+        "build/cp312-abi3-win_amd64/Release/soxr_ext.pyd": {
+          "bytes": 422912,
+          "sha256": "f943496837a361835faa554e540164903d05e02a003b049d122e0e1263cfbcfc"
+        }
+      },
+      "linked_files": 5,
+      "object_files": 31,
+      "source_files": 168
+    },
+    "marker": {
+      "build_files": 268,
+      "configuration_files": 18,
+      "generated_source_changes": {
+        "src/soxr/_version.py": {
+          "after": {
+            "bytes": 544,
+            "sha256": "09b3fd0e1604c216820e96c851cd3e824ed90bd4108aa1bcc9cfb91ae9e9856d"
+          },
+          "before": {
+            "bytes": 528,
+            "sha256": "cb105f59a8b1d12f1eb0ebd84454488b30abee8d2916aa34f5776b215c5acd5a"
+          }
+        }
+      },
+      "linked_extension": {
+        "build/cp312-abi3-win_amd64/Release/soxr_ext.pyd": {
+          "bytes": 422912,
+          "sha256": "59276c2b1502d7d055a7515c3cd0428fa106aa140921f8ddd898de01f999e607"
+        }
+      },
+      "linked_files": 5,
+      "object_files": 31,
+      "source_files": 168
+    }
+  },
+  "portable_tests_windows": 29,
+  "pr": 111,
+  "raw_comparison": {
+    "cases": [
+      {
+        "baseline_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream_behavior_exact": true
+        },
+        "case_id": "qq_down_mono",
+        "engines": {
+          "baseline": "cr32s",
+          "marker": "tt-r170-user-recombined-libsoxr",
+          "reference": "cr32s"
+        },
+        "reference_baseline": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream_behavior_exact": true
+        },
+        "reference_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 1600
+          },
+          "stream_behavior_exact": true
+        }
+      },
+      {
+        "baseline_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream_behavior_exact": true
+        },
+        "case_id": "lq_up_stereo",
+        "engines": {
+          "baseline": "cr32s",
+          "marker": "tt-r170-user-recombined-libsoxr",
+          "reference": "cr32s"
+        },
+        "reference_baseline": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream_behavior_exact": true
+        },
+        "reference_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 9600
+          },
+          "stream_behavior_exact": true
+        }
+      },
+      {
+        "baseline_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream_behavior_exact": true
+        },
+        "case_id": "mq_up_three",
+        "engines": {
+          "baseline": "cr32s",
+          "marker": "tt-r170-user-recombined-libsoxr",
+          "reference": "cr32s"
+        },
+        "reference_baseline": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream_behavior_exact": true
+        },
+        "reference_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 13230
+          },
+          "stream_behavior_exact": true
+        }
+      },
+      {
+        "baseline_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream_behavior_exact": true
+        },
+        "case_id": "hq_down_mono",
+        "engines": {
+          "baseline": "cr32s",
+          "marker": "tt-r170-user-recombined-libsoxr",
+          "reference": "cr32s"
+        },
+        "reference_baseline": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream_behavior_exact": true
+        },
+        "reference_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 4410
+          },
+          "stream_behavior_exact": true
+        }
+      },
+      {
+        "baseline_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream_behavior_exact": true
+        },
+        "case_id": "vhq_up_stereo",
+        "engines": {
+          "baseline": "cr64s",
+          "marker": "tt-r170-user-recombined-libsoxr",
+          "reference": "cr64s"
+        },
+        "reference_baseline": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream_behavior_exact": true
+        },
+        "reference_marker": {
+          "oneshot": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream": {
+            "bitwise_differing_samples": 0,
+            "exact": true,
+            "max_abs_difference": 0.0,
+            "numerically_differing_samples": 0,
+            "samples": 16384
+          },
+          "stream_behavior_exact": true
+        }
+      }
+    ],
+    "controlled_recombination_pass": true,
+    "identities": {
+      "baseline": {
+        "crt": {
+          "identity": {
+            "bytes": 652136,
+            "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+          },
+          "member": "msvcp140.dll",
+          "native_loaded_path_verified": true
+        },
+        "extension": {
+          "identity": {
+            "bytes": 422912,
+            "sha256": "f943496837a361835faa554e540164903d05e02a003b049d122e0e1263cfbcfc"
+          },
+          "member": "soxr/soxr_ext.pyd",
+          "native_loaded_path_verified": true
+        },
+        "libsoxr": "0.1.3-28-g88eeb1a"
+      },
+      "marker": {
+        "crt": {
+          "identity": {
+            "bytes": 652136,
+            "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+          },
+          "member": "msvcp140.dll",
+          "native_loaded_path_verified": true
+        },
+        "extension": {
+          "identity": {
+            "bytes": 422912,
+            "sha256": "59276c2b1502d7d055a7515c3cd0428fa106aa140921f8ddd898de01f999e607"
+          },
+          "member": "soxr/soxr_ext.pyd",
+          "native_loaded_path_verified": true
+        },
+        "libsoxr": "0.1.3-28-g88eeb1a"
+      },
+      "reference": {
+        "crt": {
+          "identity": {
+            "bytes": 652136,
+            "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+          },
+          "member": "msvcp140.dll",
+          "native_loaded_path_verified": true
+        },
+        "extension": {
+          "identity": {
+            "bytes": 422912,
+            "sha256": "918ef705fe64480030e07691f8a6b86c8518c30bd385c497360a125c80865b49"
+          },
+          "member": "soxr/soxr_ext.pyd",
+          "native_loaded_path_verified": true
+        },
+        "libsoxr": "0.1.3-28-g88eeb1a"
+      }
+    },
+    "marker_binary_differs": true,
+    "paired_libsoxr_version_equal": true,
+    "paired_outputs_and_behavior_exact": true,
+    "production_replacement_authorized": false,
+    "reference_comparison_uses_tolerance": false,
+    "reference_equivalence_pending": false,
+    "reference_libsoxr_version_equal": true,
+    "reference_outputs_and_behavior_exact": true,
+    "runtime_identity_equal_all": true,
+    "schema": "tt-r171-soxr-comparison-v1"
+  },
+  "raw_wheel_identities": {
+    "baseline": {
+      "extension": {
+        "bound_import_table": [
+          0,
+          0
+        ],
+        "bytes": 422912,
+        "certificate_table": [
+          0,
+          0
+        ],
+        "delay_imports": [],
+        "imports": [
+          "python3.dll",
+          "MSVCP140.dll",
+          "VCRUNTIME140.dll",
+          "VCRUNTIME140_1.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "KERNEL32.dll"
+        ],
+        "machine": "x64",
+        "machine_hex": "0x8664",
+        "marker_count": 0,
+        "marker_present": false,
+        "path": "soxr/soxr_ext.pyd",
+        "pe_timestamp": 1797938768,
+        "sha256": "f943496837a361835faa554e540164903d05e02a003b049d122e0e1263cfbcfc"
+      },
+      "members": 11,
+      "record_verified": true,
+      "wheel_bytes": 207893,
+      "wheel_name": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "wheel_sha256": "f9e09fe5a410e46045fb6520e14acfcd19505e3c42f24af4c7348f9e5803f532"
+    },
+    "marker": {
+      "extension": {
+        "bound_import_table": [
+          0,
+          0
+        ],
+        "bytes": 422912,
+        "certificate_table": [
+          0,
+          0
+        ],
+        "delay_imports": [],
+        "imports": [
+          "python3.dll",
+          "MSVCP140.dll",
+          "VCRUNTIME140.dll",
+          "VCRUNTIME140_1.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "KERNEL32.dll"
+        ],
+        "machine": "x64",
+        "machine_hex": "0x8664",
+        "marker_count": 1,
+        "marker_present": true,
+        "path": "soxr/soxr_ext.pyd",
+        "pe_timestamp": 1797938795,
+        "sha256": "59276c2b1502d7d055a7515c3cd0428fa106aa140921f8ddd898de01f999e607"
+      },
+      "members": 11,
+      "record_verified": true,
+      "wheel_bytes": 207918,
+      "wheel_name": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "wheel_sha256": "cd5f15bf96121d90221ebce7a92a6cf2072094839cdca5097bd9d603ace05af5"
+    }
+  },
+  "regressions": {
+    "baseline": {
+      "collected": 390,
+      "crt": {
+        "identity": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "member": "msvcp140.dll",
+        "native_loaded_path_verified": true
+      },
+      "engines": {
+        "HQ": "cr32s",
+        "VHQ": "cr64s"
+      },
+      "extension": {
+        "identity": {
+          "bytes": 422912,
+          "sha256": "f943496837a361835faa554e540164903d05e02a003b049d122e0e1263cfbcfc"
+        },
+        "member": "soxr/soxr_ext.pyd",
+        "native_loaded_path_verified": true
+      },
+      "libsoxr": "0.1.3-28-g88eeb1a",
+      "numpy": "2.5.5",
+      "pass": true,
+      "pytest_exit_code": 0,
+      "python": "3.12.10",
+      "random_seed": 171,
+      "role": "baseline",
+      "schema": "tt-r171-soxr-regression-v1",
+      "soxr": "1.2.0",
+      "status_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 390,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "unexpected_xfails": 0
+    },
+    "marker": {
+      "collected": 390,
+      "crt": {
+        "identity": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "member": "msvcp140.dll",
+        "native_loaded_path_verified": true
+      },
+      "engines": {
+        "HQ": "tt-r170-user-recombined-libsoxr",
+        "VHQ": "tt-r170-user-recombined-libsoxr"
+      },
+      "extension": {
+        "identity": {
+          "bytes": 422912,
+          "sha256": "59276c2b1502d7d055a7515c3cd0428fa106aa140921f8ddd898de01f999e607"
+        },
+        "member": "soxr/soxr_ext.pyd",
+        "native_loaded_path_verified": true
+      },
+      "libsoxr": "0.1.3-28-g88eeb1a",
+      "numpy": "2.5.5",
+      "pass": true,
+      "pytest_exit_code": 0,
+      "python": "3.12.10",
+      "random_seed": 171,
+      "role": "marker",
+      "schema": "tt-r171-soxr-regression-v1",
+      "soxr": "1.2.0",
+      "status_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 390,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "unexpected_xfails": 0
+    },
+    "reference": {
+      "collected": 390,
+      "crt": {
+        "identity": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "member": "msvcp140.dll",
+        "native_loaded_path_verified": true
+      },
+      "engines": {
+        "HQ": "cr32s",
+        "VHQ": "cr64s"
+      },
+      "extension": {
+        "identity": {
+          "bytes": 422912,
+          "sha256": "918ef705fe64480030e07691f8a6b86c8518c30bd385c497360a125c80865b49"
+        },
+        "member": "soxr/soxr_ext.pyd",
+        "native_loaded_path_verified": true
+      },
+      "libsoxr": "0.1.3-28-g88eeb1a",
+      "numpy": "2.5.5",
+      "pass": true,
+      "pytest_exit_code": 0,
+      "python": "3.12.10",
+      "random_seed": 171,
+      "role": "reference",
+      "schema": "tt-r171-soxr-regression-v1",
+      "soxr": "1.2.0",
+      "status_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 390,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "unexpected_xfails": 0
+    }
+  },
+  "replayed_comparison_exact": true,
+  "run": 51045233226,
+  "runner": {
+    "arch": "AMD64",
+    "commit": "99befcc72de21248de314015f791d751edb792db",
+    "inputs": 18,
+    "outcome": "completed",
+    "python": "3.12.10",
+    "reference_equivalence": "see comparison.json",
+    "runner_image": "20261213.340.1",
+    "scope": "isolated SoXR diagnostic; no freeze, product selection or distribution",
+    "windows_version": "10.0.26100"
+  },
+  "sample_counts": {
+    "hq_down_mono": {
+      "oneshot": {
+        "bytes": 17640,
+        "samples": 4410,
+        "sha256": "f5f808f6df6376d13e279be9e71e3148d5bb36e23bebbcc8697e2b91278a627f"
+      },
+      "stream": {
+        "bytes": 17640,
+        "samples": 4410,
+        "sha256": "f5f808f6df6376d13e279be9e71e3148d5bb36e23bebbcc8697e2b91278a627f"
+      }
+    },
+    "lq_up_stereo": {
+      "oneshot": {
+        "bytes": 76800,
+        "samples": 9600,
+        "sha256": "232033e88462ed37af16bdca8468bd15b1e791626e9a40f50e918f8ab6bd865e"
+      },
+      "stream": {
+        "bytes": 76800,
+        "samples": 9600,
+        "sha256": "232033e88462ed37af16bdca8468bd15b1e791626e9a40f50e918f8ab6bd865e"
+      }
+    },
+    "mq_up_three": {
+      "oneshot": {
+        "bytes": 52920,
+        "samples": 13230,
+        "sha256": "7573f409d6413a857a890213c3adcaa954ded02067993cf35ef890015e53bdec"
+      },
+      "stream": {
+        "bytes": 52920,
+        "samples": 13230,
+        "sha256": "7573f409d6413a857a890213c3adcaa954ded02067993cf35ef890015e53bdec"
+      }
+    },
+    "qq_down_mono": {
+      "oneshot": {
+        "bytes": 6400,
+        "samples": 1600,
+        "sha256": "205c715222fcfc521b4025781d92ec2590e31e0f28feaa09a0dec807f7ce3108"
+      },
+      "stream": {
+        "bytes": 6400,
+        "samples": 1600,
+        "sha256": "205c715222fcfc521b4025781d92ec2590e31e0f28feaa09a0dec807f7ce3108"
+      }
+    },
+    "vhq_up_stereo": {
+      "oneshot": {
+        "bytes": 131072,
+        "samples": 16384,
+        "sha256": "0c7803899a4ab463d764071c4783e92b992670f34d798786c5cc8a683bcc7b72"
+      },
+      "stream": {
+        "bytes": 131072,
+        "samples": 16384,
+        "sha256": "0c7803899a4ab463d764071c4783e92b992670f34d798786c5cc8a683bcc7b72"
+      }
+    }
+  },
+  "schema": "tt-r171-soxr-success-audit-v1",
+  "source_comparison": {
+    "added": [],
+    "changed": {
+      "libsoxr/src/soxr.c": {
+        "baseline": {
+          "bytes": 23526,
+          "sha256": "d32d67ebb4858d0a90ecb9d891ce16d219ac5c41cdc7a05507374ae87fed160c"
+        },
+        "marker": {
+          "bytes": 23629,
+          "sha256": "c353d5e7a62ca34c656fc97de6b1eda02880f23e52fe52c4bce81bc4d680f558"
+        }
+      }
+    },
+    "patch_sha256": "65a8fbe84c8c1d268c758aca9542efa196a1b5f60d5a6b6cf52d1ee06efef732",
+    "paths": 168,
+    "removed": [],
+    "scope": "pre-build materialized trees"
+  },
+  "tools": {
+    "cmake": {
+      "bytes": 14344776,
+      "sha256": "0c723a8c556113b61cc6b764cfce999783c6a9e4e6f2fd91e45576c58429d392",
+      "version": "4.5.1"
+    },
+    "compilers": {
+      "C": {
+        "cl": {
+          "bytes": 784232,
+          "sha256": "d8c46a127d398eba987caecda686ec54f8563774535d364a784aaffac7daadee"
+        },
+        "link": {
+          "bytes": 3592544,
+          "sha256": "5aaf9365fabd86eb2a7f3fccd85c835e1453c462a93d44270058ba583414c276"
+        },
+        "toolset": "14.52.37025",
+        "version": "19.52.37032.0"
+      },
+      "CXX": {
+        "cl": {
+          "bytes": 784232,
+          "sha256": "d8c46a127d398eba987caecda686ec54f8563774535d364a784aaffac7daadee"
+        },
+        "link": {
+          "bytes": 3592544,
+          "sha256": "5aaf9365fabd86eb2a7f3fccd85c835e1453c462a93d44270058ba583414c276"
+        },
+        "toolset": "14.52.37025",
+        "version": "19.52.37032.0"
+      }
+    },
+    "generator": "Visual Studio 18 2026",
+    "options": {
+      "BUILD_SHARED_LIBS": "OFF",
+      "BUILD_TESTS": "OFF",
+      "PYSOXR_STUB_GEN": "ON",
+      "USE_SYSTEM_LIBSOXR": "OFF",
+      "WITH_LSR_BINDINGS": "OFF",
+      "WITH_OPENMP": "OFF"
+    },
+    "platform": "x64"
+  },
+  "validated_head": "422e5c88db70acef5bd88342165901fe2724aae9",
+  "windows_build_revision": 34034
+}

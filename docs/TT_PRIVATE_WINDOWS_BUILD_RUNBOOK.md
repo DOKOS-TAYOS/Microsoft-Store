@@ -29,7 +29,12 @@ Required explicit decisions before constructing a private production recipe:
   GCC runtime, MSVC 2026 REDIST eligibility and any other shipped component.
   Prior exact reference identities and technical diagnostics do not settle
   these choices. Neither SoXR nor ILP64 is newly built by r168; do not silently
-  promise their object files or source closure. Resolve a route needing any
+  promise their object files or source closure. The later r171 [isolated SoXR
+  diagnostic](TT_SOXR_CONTROLLED_SOURCE_PREPARATION.md#r171-execution-outcome-2026-12-22)
+  passed but retained identities only, not emitted binary/object bytes. If
+  a controlled SoXR route is selected, adapt and review the separate r171
+  recipe for actual private retention and final candidate revalidation; never
+  use the marked diagnostic extension in the release. Resolve a route needing any
   missing material before build authorization. A different native recipe or
   altered lock requires review and tailored validation, not a bypass.
 - Selected reservation/version, metadata and real executable file/icon version
