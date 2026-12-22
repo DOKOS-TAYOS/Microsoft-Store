@@ -1,0 +1,328 @@
+{
+  "actual_app_dynamic_path_validated": false,
+  "actual_portaudio_loaded": false,
+  "all_backend_prerequisite_leads_resolved": true,
+  "all_named_pairs_resolved": true,
+  "app_global_requirement_established": false,
+  "audio_device_or_microphone_accessed": false,
+  "diagnostic_gate_pass": true,
+  "dynamic_or_transitive_closure_validated": false,
+  "earlier_direct_pairs_not_reprobed": [
+    {
+      "dll": "kernel32.dll",
+      "symbol": "GetVersion"
+    },
+    {
+      "dll": "kernel32.dll",
+      "symbol": "VerSetConditionMask"
+    },
+    {
+      "dll": "kernel32.dll",
+      "symbol": "VerifyVersionInfoA"
+    }
+  ],
+  "final_candidate_validated": false,
+  "groups": {
+    "ancillary-version-check-fallback": {
+      "attempted": 2,
+      "integrity_errors": 0,
+      "not_resolved": 0,
+      "resolved": 2
+    },
+    "backend-prerequisite": {
+      "attempted": 7,
+      "integrity_errors": 0,
+      "not_resolved": 0,
+      "resolved": 7
+    },
+    "conditional-fallback": {
+      "attempted": 1,
+      "integrity_errors": 0,
+      "not_resolved": 0,
+      "resolved": 1
+    },
+    "fallback-capable": {
+      "attempted": 7,
+      "integrity_errors": 0,
+      "not_resolved": 0,
+      "resolved": 7
+    }
+  },
+  "host": {
+    "python_platform_version": [
+      10,
+      0,
+      26100
+    ],
+    "python_reported_version": [
+      10,
+      0,
+      26100
+    ],
+    "registry_native_version": [
+      10,
+      0,
+      26100
+    ],
+    "servicing_revision": 34034
+  },
+  "installed_acceptance": false,
+  "minimum_windows_validated": false,
+  "native_amd64_verified": true,
+  "note": "Backend-prerequisite refers only to the scoped source host API setup path; missing optional/fallback leads do not prove app failure or fallback success.",
+  "pairs_attempted": 17,
+  "pairs_resolved": 17,
+  "probe_integrity_pass": true,
+  "provider_files": [
+    {
+      "bytes": 55152,
+      "machine": "AMD64",
+      "module": "avrt.dll",
+      "path": "System32/avrt.dll",
+      "sha256": "58f0e8fd8207313a600273c3d138d0603ac29b33575a48edfab1d880b7a94ccd"
+    },
+    {
+      "bytes": 598016,
+      "machine": "AMD64",
+      "module": "dsound.dll",
+      "path": "System32/dsound.dll",
+      "sha256": "1ed8b4bbb40eea269f0268b099e3b232633147aa876ca5f78da87ed6b6da5cbf"
+    },
+    {
+      "bytes": 857856,
+      "machine": "AMD64",
+      "module": "kernel32.dll",
+      "path": "System32/kernel32.dll",
+      "sha256": "ea6ea7ae7fc4c8231e8703a20c669381ef0573122d28cda85fed8ba9d739313b"
+    },
+    {
+      "bytes": 50944,
+      "machine": "AMD64",
+      "module": "ksuser.dll",
+      "path": "System32/ksuser.dll",
+      "sha256": "66f40f7b2e6b67169f66f7d81c765cb45ccbff5ee760be4cbbf83912a521c1db"
+    },
+    {
+      "bytes": 2541760,
+      "machine": "AMD64",
+      "module": "ntdll.dll",
+      "path": "System32/ntdll.dll",
+      "sha256": "f47edd6fd2263b2d0336b4e0d37e4ff28c1186e4345befbb5dda2998884858cf"
+    }
+  ],
+  "python_isolated": true,
+  "python_version": [
+    3,
+    12,
+    10
+  ],
+  "results": [
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvRevertMmThreadCharacteristics"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvRtCreateThreadOrderingGroup"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvRtDeleteThreadOrderingGroup"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvRtWaitOnThreadOrderingGroup"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvSetMmThreadCharacteristicsA"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "avrt.dll",
+      "export_owner": "avrt.dll",
+      "loaded_module": "avrt.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "AvSetMmThreadPriority"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundCaptureCreate"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundCaptureEnumerateA"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundCaptureEnumerateW"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundCreate"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundEnumerateA"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundEnumerateW"
+    },
+    {
+      "disposition": "conditional-fallback",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DirectSoundFullDuplexCreate"
+    },
+    {
+      "disposition": "fallback-capable",
+      "dll": "dsound.dll",
+      "export_owner": "dsound.dll",
+      "loaded_module": "dsound.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "DllGetClassObject"
+    },
+    {
+      "disposition": "backend-prerequisite",
+      "dll": "ksuser.dll",
+      "export_owner": "ksuser.dll",
+      "loaded_module": "ksuser.dll",
+      "lookup_method": "absolute-System32-load",
+      "status": "resolved",
+      "symbol": "KsCreatePin"
+    },
+    {
+      "disposition": "ancillary-version-check-fallback",
+      "dll": "kernel32.dll",
+      "export_owner": "kernel32.dll",
+      "loaded_module": "kernel32.dll",
+      "lookup_method": "existing-module-handle",
+      "status": "resolved",
+      "symbol": "IsWow64Process"
+    },
+    {
+      "disposition": "ancillary-version-check-fallback",
+      "dll": "ntdll.dll",
+      "export_owner": "ntdll.dll",
+      "loaded_module": "ntdll.dll",
+      "lookup_method": "existing-module-handle",
+      "status": "resolved",
+      "symbol": "RtlGetVersion"
+    }
+  ],
+  "roster_sha256": "1443e4a34dd524e55fd4ba5547ed5e565006a06e321a21a6da6d3f30e6a2e89f",
+  "schema": "tt-r174-portaudio-dynamic-probe-v1",
+  "scope": "OS-only current-host direct resolution of 15 PortAudio dynamic-load symbol leads and two ancillary existing-module helpers. No actual PortAudio execution.",
+  "source_inputs": {
+    "portaudio_source": {
+      "bytes": 1463329,
+      "commit": "147dd722548358763a8b649b3e4b41dfffbcfbb6",
+      "sha256": "95457b809ce60d4d4790f84bb692e271f644e59d8adf96feb988c89ab52a506a",
+      "tree": "fb5c10d0bac582b828f6330cbb16b9c4a1e11d1b"
+    },
+    "r168_artifact": {
+      "artifact_id": 17486751344,
+      "bytes": 3086399,
+      "graph_inventory_members": {
+        "app": {
+          "graph": {
+            "bytes": 1872762,
+            "sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006"
+          },
+          "inventory": {
+            "bytes": 470658,
+            "sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1"
+          }
+        },
+        "probe": {
+          "graph": {
+            "bytes": 1872107,
+            "sha256": "4e00b81fb87abd4782bcbab9cf7b47766dd8f27ed16d96b2bf6f770d67e4fe16"
+          },
+          "inventory": {
+            "bytes": 470668,
+            "sha256": "fdec04fcb1b0fa53d83eb6e6b407d94f01bbbca092a3157c5bb0fedda3cb473a"
+          }
+        }
+      },
+      "run_id": 50906830201,
+      "sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9"
+    },
+    "r172_portaudio_attribution": {
+      "bytes": 58550,
+      "sha256": "37fc5c7e94f2f91831c10b24309c791d3298c514af894df0cd8a7b35e4f7ce99"
+    },
+    "r173_historical_roster": {
+      "bytes": 51869,
+      "sha256": "34e98940feab11c0be1c993f3ef9a8439e9a6b8a332a76e291acc174e58e8b4e"
+    },
+    "selected_portaudio_binary": {
+      "binary_repository_commit": "bf2681cd2c6c88c2ad83341049b2420d805d5353",
+      "bytes": 307712,
+      "machine": "AMD64",
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481"
+    }
+  },
+  "target_exports_invoked": false
+}
