@@ -1,4 +1,4 @@
-# TransTools — component review decisions before selecting a release (r173)
+# TransTools — component review decisions before selecting a release (r175)
 
 **2026-12-21 · preparation only; all decisions remain OPEN.** This is a bounded working checklist for the publisher and qualified reviewer, not a licence opinion, final SBOM/NOTICE, source offer, or candidate selection. Do not copy the reference corpus wholesale into the payload. No build, notice publication or Store action is implied. The diagnostic complete result is useful evidence but it is not a distributable product.
 
@@ -51,6 +51,12 @@
 | **MATPLOTLIB** 3.11.2 (8 PE) | 3 original texts including DejaVu/STIX fonts; actual package data observed. | Review actual embedded native library and font/data redistribution attribution separately, not only PE entries. Preserve eligible exact notices and original assets. |
 | **CFFI** 2.1.1 (1 PE), **CHARSET** charset-normalizer 3.5.3 (2 PE), **CONTOURPY** 1.4.0 (1 PE), **KIWISOLVER** 1.5.1 (1 PE), **MSGPACK** 1.2.4 (1 PE) | Each exact lock and 1 original reference row; actual PE paths and hashes enumerated in scope JSON. | For each package separately review underlying bundled source/header/native and applicable exact notice reference against actual retained package; record explicit review disposition (not inherited from other packages). |
 | **PY-WHEEL-DATA** remaining pure-Python and data/metadata refs | 38 original runtime notice rows routed here; 43 exact runtime wheel identities total, 110 exact original wheel notice streams globally. Actual frozen archive/tree evidence and wheel notices available. | Reconcile actual archived runtime modules and package data/certificates/fonts/timezone assets, actual applicable licence texts/attribution and upstream maintenance. Don't treat lock membership as shipment nor discard data because no PE. |
+
+## r175 bounded technical attribution follow-up (no decision adopted)
+
+[Historical packaged material crosswalk](TT_HISTORICAL_PACKAGED_MATERIAL_CROSSWALK.md) now reconciles all 2,225 non-PE historical paths: 2,212 exact reference identities, 12 generated/changed metadata records, one generated archive inventory-only. The r168 tree itself was not retained. [Archive names](TT_ARCHIVE_MODULE_ATTRIBUTION.md) route all 3,042 PYZ entries and 15 pre-PYZ code entries; name/member equality is not marshalled binary contents. [Tcl/Tk data](TT_CPYTHON_TCLTK_DATA_REVIEW.md), [Matplotlib data](TT_MATPLOTLIB_PACKAGED_DATA_REVIEW.md), and [other wheels/app resources](TT_OTHER_PACKAGED_DATA_REVIEW.md) identify exact source/notice and data material leads, including ReportLab font/source notices, sklearn linker/source/test/dataset artifacts, vendored setuptools, certificate/timezone data and exact separate app resources. Tix exact installer entries do not match the observed path/module or size/hash inventory. No blanket licence or feature-use inference.
+
+Owner/qualified review still must choose actual material disposition and corresponding notice/source/material delivery, decide whether to adopt a separately validated precise resource-minimization recipe, and resolve the A rows. Retention of the actual final generated archive and package remains mandatory to prove final content. Do not copy historical wheel RECORDs as final ledger or automatically exclude files/notice/source by extension. No production or redistribution route, terms, support, or package build is approved by r175.
 
 ## Owner decision checklist (neutral; none selected)
 
