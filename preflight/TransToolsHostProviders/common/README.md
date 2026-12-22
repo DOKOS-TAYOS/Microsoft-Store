@@ -31,8 +31,37 @@ The `default` mode **observes** ordinary process startup with no synthetic
 activation. Python's own embedded executable/runtime manifests may request
 Common Controls v6, so do not equate this mode with legacy version 5 or force
 that conclusion. Each report passively parses the System32 file's exports
-independently, even when the actual loader selects a WinSxS assembly. The `v6`
-mode pins the manifest bytes, creates and activates one's own bounded Common
+independently, even when the actual loader selects a WinSxS assembly.
+
+### Correction after Windows run 51051811486
+
+Both original probes failed before either attempted native provider loading:
+the startup `FindActCtxSectionStringW` lookup returned success but no
+queryable context handle. This does not establish a System32 selection or the
+absence of a v6 provider. Microsoft documents additional process-default and
+system-compatible default search contexts in
+[`ACTCTX_SECTION_KEYED_DATA`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-actctx_section_keyed_data#remarks).
+The result supplies no basis to treat the startup thread's context (or a NULL
+`QueryActCtxW` argument) as the same returned assembly roster.
+
+The corrected default probe records this success-without-handle as
+`result: "inconclusive-no-context"`. It does not infer a provider, query a
+NULL context, load a Common Controls DLL, or resolve any runtime symbols.
+The System32 file is still independently inspected and rechecked for unchanged
+bytes. The JSON reports `success: true` only in the sense of a safely
+completed diagnostic, but `observation_complete: false`,
+`all_five_present_and_resolved: false`, `runtime_load_attempted: false` and
+`actual_provider_path_validated: false` (there is no predicted/loaded provider
+or runtime-symbol result). Exit code 0 on this branch is **not** positive
+Common Controls/default-activation evidence. Other unexpected API outcomes
+continue to fail closed. The earlier failed run and its static-only System32
+result remain separate evidence.
+
+Explicit `v6` now skips the unrelated startup redirection lookup altogether.
+It still records whether a startup thread context handle existed, but its own
+activation is independently tested and a NULL or different handle for its
+explicit lookup remains an error. The `v6` mode pins the manifest bytes,
+creates and activates its own bounded Common
 Controls 6.0 context, and verifies the returned context handle and selected
 assembly identity for this calling thread. `FindActCtxSectionStringW` DLL
 redirection data plus the assembly roster information returned by `QueryActCtxW`
@@ -59,9 +88,11 @@ loader itself can run OS module initialization. The report retains relative OS
 provider paths, file hashes, lengths, architecture, export metadata, assembly
 identity, build/revision and Boolean checks; no absolute host paths or addresses.
 
-Default mode can be an observation success even if it observes missing slots.
-Explicit v6 mode requires `success`, `observation_complete` and
-`all_five_present_and_resolved`. A successful result is scoped only to this
+A completed runtime observation has `result: "observed-runtime-provider"`
+and reports its actual loader path; default mode may observe missing slots.
+Explicit v6 mode requires `success`, `observation_complete`,
+`runtime_load_attempted`, `actual_provider_path_validated`, and
+`all_five_present_and_resolved`. A positive runtime result is scoped only to this
 host, the independent synthetic context and the exact historical five pairs.
 In particular, matching default and explicit-v6 results do not prove a change
 of provider. Neither mode validates an embedded TransTools manifest, an actual
@@ -70,6 +101,15 @@ minimum Windows 19041, or release acceptance. No app/runtime/lock/MSIX change,
 application startup, external DLL invocation or system DLL copies are intended.
 The static scope and synthetic manifest both require exact LF bytes; retain the
 local `.gitattributes` when moving the files.
+
+The corrected JSON schema is `tt-r174-common-controls-provider-observation-v2`.
+Portable controls explicitly exercise the inconclusive default result, absence
+of native loading/claims, rejection of NULL or wrong explicit context, and
+independence of explicit activation from the unresolved startup lookup. These
+are fault-injection tests using mocks only; Windows behavior still needs to
+be measured. This diagnostic is not production application use of the
+low-level redirection API; Microsoft notes that applications should not call
+`FindActCtxSectionStringW` directly.
 
 Official Windows API documentation:
 

@@ -1,11 +1,12 @@
-# Current-host observations of exact scoped historical provider leads only.
-name: TransTools historical activation and dynamic provider preflight
+# Current-host Common Controls only. PortAudio was validated once with exact
+# unchanged probe/roster in run 51051811486; its reports are retained in docs.
+name: TransTools historical Common Controls correction
 
 on:
   pull_request:
     branches: [main]
     paths:
-      - 'preflight/TransToolsHostProviders/**'
+      - 'preflight/TransToolsHostProviders/common/**'
       - '.github/workflows/tt-historical-activation-dynamic-preflight.yml'
 
 permissions:
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  historical-host-providers:
+  historical-common-controls:
     runs-on: windows-2025
     timeout-minutes: 10
     defaults:
@@ -30,48 +31,38 @@ jobs:
         with:
           python-version: "3.12.10"
           architecture: x64
-      - name: Portable Common Controls and PortAudio scope guards
+      - name: Portable Common Controls scope guards
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           python -B -m unittest discover -s preflight/TransToolsHostProviders/common -p 'test_*.py' -v
-          python -B -m unittest discover -s preflight/TransToolsHostProviders/portaudio -p 'test_*.py' -v
       - name: Create new diagnostic output directory
         id: prepare
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-historical-host-providers'
+          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-common-controls-correction'
           if (Test-Path -LiteralPath $out) { throw 'Diagnostic output already exists.' }
           New-Item -ItemType Directory -Path $out | Out-Null
       - name: Observe default Common Controls activation
-        id: common_default
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
-          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-historical-host-providers'
+          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-common-controls-correction'
           python -I -B preflight/TransToolsHostProviders/common/common_controls_probe.py --mode default --report (Join-Path $out 'common-controls-default.json')
       - name: Observe explicit synthetic v6 Common Controls activation
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
-          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-historical-host-providers'
+          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-common-controls-correction'
           python -I -B preflight/TransToolsHostProviders/common/common_controls_probe.py --mode v6 --manifest preflight/TransToolsHostProviders/common/common-controls-v6.manifest --report (Join-Path $out 'common-controls-v6.json')
-      - name: Resolve scoped PortAudio dynamic provider leads
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $out = Join-Path $env:RUNNER_TEMP 'tt-r174-historical-host-providers'
-          python -I -B preflight/TransToolsHostProviders/portaudio/portaudio_dynamic_probe.py --roster preflight/TransToolsHostProviders/portaudio/portaudio-dynamic-roster.json --report (Join-Path $out 'portaudio-dynamic-probe.json')
       - name: Retain diagnostic text reports only
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: tt-r174-historical-host-provider-text
+          name: tt-r174-common-controls-correction-text
           path: |
-            ${{ runner.temp }}/tt-r174-historical-host-providers/common-controls-default.json
-            ${{ runner.temp }}/tt-r174-historical-host-providers/common-controls-v6.json
-            ${{ runner.temp }}/tt-r174-historical-host-providers/portaudio-dynamic-probe.json
+            ${{ runner.temp }}/tt-r174-common-controls-correction/common-controls-default.json
+            ${{ runner.temp }}/tt-r174-common-controls-correction/common-controls-v6.json
           retention-days: 7
           if-no-files-found: warn

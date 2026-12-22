@@ -1,12 +1,16 @@
 """Portable fail-closed guards; no Windows DLLs or executable code are loaded."""
 from pathlib import Path
 import ctypes
+import json
 import struct
+import tempfile
 import unittest
+from unittest.mock import patch
 import common_controls_probe as p
 
 
 HERE = Path(__file__).parent
+REAL_REDIRECT = p.Win32.redirect
 
 
 def pe_sample():
@@ -124,6 +128,150 @@ class ScopeGuards(unittest.TestCase):
         for s in ({'present':False}, {'present':True,'kind':'forwarder','forwarder_module':'evil.dll','forwarder_symbol':'Some'}):
             with self.assertRaises(ValueError):
                 p.Win32.resolve_slot(Fake(),123,None,'#410',s)
+
+
+class ActivationGuards(unittest.TestCase):
+    class Lookup:
+        def __init__(self, handle):
+            self.handle = handle
+            self.released = []
+            self.k = self
+
+        def FindActCtxSectionStringW(self, flags, guid, section, name, data):
+            if (flags, guid, section, name) != (1, None, 2, p.DLL):
+                raise AssertionError('unexpected redirection request')
+            d = ctypes.cast(data, ctypes.POINTER(p.KEYED_DATA)).contents
+            d.hActCtx = self.handle
+            d.ulDataFormatVersion = 1
+            d.ulAssemblyRosterIndex = 0
+            d.ulLength = 12
+            d.lpData = 123
+            return 1
+
+        def QueryActCtxW(self, *args):
+            raise AssertionError('queried a non-authoritative context')
+
+        def ReleaseActCtx(self, handle):
+            if not handle:
+                raise AssertionError('released a NULL context')
+            self.released.append(handle)
+
+    def test_default_null_success_is_inconclusive(self):
+        f = self.Lookup(None)
+        observation, provider = p.Win32.redirect(f)
+        self.assertIsNone(provider)
+        self.assertTrue(observation['lookup_attempted'])
+        self.assertTrue(observation['present'])
+        self.assertFalse(observation['context_handle_present'])
+        self.assertFalse(observation['provider_identified'])
+        self.assertEqual(observation['result'],'inconclusive-no-context')
+        self.assertEqual(observation['roster_index_observed'],0)
+        self.assertFalse(f.released)
+
+    def test_explicit_context_rejects_null_success(self):
+        f = self.Lookup(None)
+        with self.assertRaisesRegex(ValueError,'explicit v6 redirection returned no context'):
+            p.Win32.redirect(f,456)
+        self.assertFalse(f.released)
+
+    def test_explicit_context_rejects_different_handle(self):
+        f = self.Lookup(123)
+        with self.assertRaisesRegex(ValueError,'redirection came from another activation context'):
+            p.Win32.redirect(f,456)
+        self.assertEqual(f.released,[123])
+
+    class Native:
+        def __init__(self,mode):
+            self.mode = mode
+            self.k = self
+            self.system32 = HERE
+            self.calls = []
+            self.checked = False
+            self.pe = p.PEExports(bytes(pe_sample()))
+
+        def host(self):
+            return {'synthetic_test':True}
+
+        def image(self,path):
+            return self.pe
+
+        def safe_label(self,path,**kwargs):
+            return 'System32/comctl32.dll'
+
+        def GetModuleHandleW(self,name):
+            return None
+
+        def current_ctx(self,expected=None):
+            self.calls.append(('current',expected))
+            return bool(expected)
+
+        def redirect(self,expected=None):
+            self.calls.append(('redirect',expected))
+            if self.mode == 'v6':
+                if expected != 456:
+                    raise AssertionError('explicit probe requested unrelated startup redirection')
+                # Independent v6 reached the explicit lookup; it must still
+                # fail closed when that lookup does not yield a verified handle.
+                return REAL_REDIRECT(ActivationGuards.Lookup(None),expected)
+            return REAL_REDIRECT(ActivationGuards.Lookup(None))
+
+        def verify_unchanged(self):
+            self.checked = True
+
+        def LoadLibraryExW(self,*args):
+            raise AssertionError('loaded unverified provider')
+
+        def create_context(self,path,raw):
+            self.calls.append(('create',None))
+            p.verify_manifest(raw)
+            return 456
+
+        def ActivateActCtx(self,handle,cookie):
+            self.calls.append(('activate',handle))
+            return 1
+
+        def DeactivateActCtx(self,flags,cookie):
+            self.calls.append(('deactivate',None))
+            return 1
+
+        def ReleaseActCtx(self,handle):
+            self.calls.append(('release',handle))
+
+        def success(self,value,api):
+            p.need(value,'synthetic operation failed')
+            return value
+
+    def test_default_report_does_not_load_or_claim_provider(self):
+        f = self.Native('default')
+        with tempfile.TemporaryDirectory(dir=HERE) as tmp, patch.object(p,'Win32',return_value=f):
+            out = Path(tmp)/'default.json'
+            self.assertEqual(p.main(['--mode','default','--report',str(out)]),0)
+            report = json.loads(out.read_bytes())
+        self.assertEqual(report['result'],'inconclusive-no-context')
+        self.assertTrue(report['success'])
+        for key in ('observation_complete','all_five_present_and_resolved',
+                    'actual_provider_path_validated','runtime_load_attempted'):
+            self.assertIs(report[key],False)
+        for key in ('predicted_provider','loaded_provider','symbols'):
+            self.assertNotIn(key,report)
+        self.assertTrue(f.checked)
+        self.assertEqual(f.calls,[('current',None),('redirect',None)])
+
+    def test_explicit_v6_does_not_depend_on_startup_lookup(self):
+        f = self.Native('v6')
+        with tempfile.TemporaryDirectory(dir=HERE) as tmp, patch.object(p,'Win32',return_value=f):
+            out = Path(tmp)/'v6.json'
+            self.assertEqual(p.main(['--mode','v6','--manifest',
+                              str(HERE/'common-controls-v6.manifest'),'--report',str(out)]),1)
+            report = json.loads(out.read_bytes())
+        self.assertFalse(report['success'])
+        self.assertEqual(report['result'],'failed')
+        self.assertIs(report['startup_redirection']['lookup_attempted'],False)
+        self.assertEqual(report['error']['reason'],'explicit v6 redirection returned no context')
+        self.assertFalse(report['runtime_load_attempted'])
+        self.assertFalse(report['actual_provider_path_validated'])
+        self.assertEqual(f.calls,[('current',None),('create',None),('activate',456),
+                                  ('current',456),('redirect',456),('deactivate',None),('release',456)])
 
 
 if __name__ == '__main__':

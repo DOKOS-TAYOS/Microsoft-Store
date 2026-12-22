@@ -410,8 +410,22 @@ class Win32:
         if not self.k.FindActCtxSectionStringW(1, None, 2, DLL, ctypes.byref(d)):
             e = ctypes.get_last_error()
             need(expected_ctx is None and e in (14000,14007), f"Common Controls redirection lookup failed: {e}")
-            return {"present":False,"not_found_winerror":e}, self.system32 / DLL
-        need(bool(d.hActCtx), "redirection lookup returned no context")
+            return {"lookup_attempted":True,"present":False,"not_found_winerror":e,
+                    "context_handle_present":False}, self.system32 / DLL
+        # The startup lookup may succeed without returning a queryable context
+        # handle. The search can extend beyond the calling thread's context.
+        # Neither an absent handle nor the startup thread's context proves
+        # the origin of that returned redirection entry. Do not query NULL as
+        # though it were the same roster, infer System32, or load a provider.
+        if not d.hActCtx:
+            need(expected_ctx is None, "explicit v6 redirection returned no context")
+            return {"lookup_attempted":True,"present":True,
+                    "context_handle_present":False,"provider_identified":False,
+                    "result":"inconclusive-no-context",
+                    "data_format_version_observed":d.ulDataFormatVersion,
+                    "roster_index_observed":d.ulAssemblyRosterIndex,
+                    "data_length_observed":d.ulLength,
+                    "data_pointer_present":bool(d.lpData)}, None
         try:
             if expected_ctx is not None:
                 need(d.hActCtx == expected_ctx, "redirection came from another activation context")
@@ -436,7 +450,8 @@ class Win32:
             need(label.casefold().split("_")[3] == identity["version"], "activation directory version differs")
             selected = (self.winsxs / label / DLL).resolve(strict=True)
             self.safe_label(selected, common=True)
-            return {"present":True,"lookup_from_explicit_context":expected_ctx is not None,
+            return {"lookup_attempted":True,"present":True,"context_handle_present":True,
+                    "provider_identified":True,"lookup_from_explicit_context":expected_ctx is not None,
                     "assembly_identity":identity,"assembly_directory":label,
                     "roster_index":d.ulAssemblyRosterIndex}, selected
         finally:
@@ -519,8 +534,15 @@ def native_probe(mode, manifest, report):
     need(not win.k.GetModuleHandleW(DLL), "Common Controls already loaded before test")
     report["common_controls_not_preloaded"] = True
     report["startup_current_thread_context_handle_present"] = win.current_ctx()
-    startup, startup_selected = win.redirect()
-    report["startup_redirection"] = startup
+    # The explicit-v6 probe starts in a separate process and must not depend
+    # on whether an unrelated process/system startup redirection has a
+    # queryable context handle. Its own context and selection are the gate.
+    if mode == "default":
+        startup, startup_selected = win.redirect()
+        report["startup_redirection"] = startup
+    else:
+        report["startup_redirection"] = {"lookup_attempted":False,
+            "reason":"explicit v6 measured independently after activation"}
     hctx = None
     cookie = ctypes.c_size_t()
     activated = False
@@ -539,16 +561,30 @@ def native_probe(mode, manifest, report):
         else:
             report["explicit_manifest"] = None
             context, predicted = startup,startup_selected
-        predicted = predicted.resolve(strict=True)
         report["load_context_redirection"] = context
+        if predicted is None:
+            need(mode == "default" and context.get("result") == "inconclusive-no-context",
+                 "no independently verified provider")
+            # A bounded, successful observation can be inconclusive. The
+            # passive System32 image is not necessarily the actual provider.
+            # No native provider load, runtime symbol lookup or NULL-context
+            # inference is allowed on this branch.
+            win.verify_unchanged()
+            report["provider_bytes_unchanged"] = True
+            report["result"] = "inconclusive-no-context"
+            report["runtime_not_attempted_reason"] = "startup redirection lacked a queryable context handle"
+            return
+        predicted = predicted.resolve(strict=True)
         report["predicted_provider"] = win.safe_label(predicted, common=True)
         preimage = win.image(predicted)
         # Only a single literal DLL request with dependency search pinned to System32;
         # SxS redirection validated before loading. No app/PATH/current-dir search.
         need(not win.k.GetModuleHandleW(DLL), "Common Controls unexpectedly loaded before LoadLibraryEx")
+        report["runtime_load_attempted"] = True
         module = win.success(win.k.LoadLibraryExW(DLL,None,0x800),"LoadLibraryExW(System32)")
         loaded = win.module_path(module)
         need(win.same(loaded,predicted), "loaded provider differs from prevalidated OS provider")
+        report["actual_provider_path_validated"] = True
         report["loaded_provider"] = {"relative_path":win.safe_label(loaded,common=True),"identity":preimage.identity()}
         results = []
         report["symbols"] = results
@@ -569,6 +605,7 @@ def native_probe(mode, manifest, report):
         # v6 is the positive gate.
         need(mode != "v6" or report["all_five_present_and_resolved"], "synthetic v6 provider lacks required export")
         report["observation_complete"] = True
+        report["result"] = "observed-runtime-provider"
     finally:
         try:
             if module:
@@ -592,18 +629,27 @@ def main(argv=None):
     need(not a.report.exists() and not a.report.is_symlink(), "report must be a new file")
     scope_raw = read_regular(Path(__file__).with_name("historical-common-controls-scope.json"),8192)
     scope = historical_scope(scope_raw)
-    report = {"schema":"tt-r174-common-controls-provider-observation-v1","historical_scope_sha256":sha(scope_raw),
-              "historical_graph":scope,"mode":a.mode,"observation_complete":False,
+    report = {"schema":"tt-r174-common-controls-provider-observation-v2","historical_scope_sha256":sha(scope_raw),
+              "historical_graph":scope,"mode":a.mode,"observation_complete":False,"result":"failed",
+              "runtime_load_attempted":False,"actual_provider_path_validated":False,
               "all_five_present_and_resolved":False,"functions_invoked":False,"application_loaded":False,
               "actual_frozen_manifest_validated":False,"minimum_windows_validated":False,"installed_acceptance":False,
               "scope":"read-only current host + bounded loading of OS Common Controls only; synthetic process activation"}
     try:
         path = a.manifest.resolve(strict=True) if a.manifest else None
         native_probe(a.mode,path,report)
+        need((report["observation_complete"] and report["result"] == "observed-runtime-provider" and
+              report["runtime_load_attempted"] and report["actual_provider_path_validated"] and
+              (a.mode == "default" or report["all_five_present_and_resolved"])) or
+             (a.mode == "default" and report["result"] == "inconclusive-no-context" and
+              not report["observation_complete"] and not report["runtime_load_attempted"] and
+              not report["actual_provider_path_validated"] and not report["all_five_present_and_resolved"]),
+             "unexpected diagnostic result")
         report["success"] = True
     except Exception as exc:
         # No absolute host paths or addresses in artifact.
         report["success"] = False
+        report["result"] = "failed"
         report["error"] = {"exception":type(exc).__name__}
         if isinstance(exc,ValueError):
             text = str(exc)
@@ -616,7 +662,7 @@ def main(argv=None):
     with a.report.open("x",encoding="utf-8",newline="\n") as f:
         json.dump(report,f,indent=2,sort_keys=True,allow_nan=False)
         f.write("\n")
-    print(f"Common Controls {a.mode}: complete={report['observation_complete']} "
+    print(f"Common Controls {a.mode}: result={report['result']} complete={report['observation_complete']} "
           f"all-five={report['all_five_present_and_resolved']} success={report['success']}; "
           "not actual TransTools activation or minimum Windows")
     if not report["success"]:
