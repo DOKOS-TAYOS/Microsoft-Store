@@ -1,7 +1,7 @@
 """Read-only crosswalk of the historical r168 graph and pinned reference archives.
 
 Run: python -I review_packaged_exports.py --r168 ZIP --embed ZIP --numpy WHL
-    --pefile WHL --report NEW_JSON
+    --pefile WHL --setup ZIP --tcltk-references DIR --report NEW_JSON
 No native DLL execution; pefile is loaded from the exact recorded tool wheel.
 """
 import argparse
@@ -17,6 +17,7 @@ PINS = {
     "r168": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
     "embed": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
     "numpy": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+    "setup": "17e4ee587e0ecee4674040da8b248e151475ff65becae18fe0ec81f8312b5035",
     "pefile": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
 }
 CORE = ("libcrypto-3.dll", "libffi-8.dll", "libssl-3.dll", "python3.dll",
@@ -24,7 +25,7 @@ CORE = ("libcrypto-3.dll", "libffi-8.dll", "libssl-3.dll", "python3.dll",
 ILP = "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"
 LP = "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll"
 CRT = ("msvcp140.dll", "vcomp140.dll", "vcruntime140.dll", "vcruntime140_1.dll")
-PENDING = ("tcl86t.dll", "tk86t.dll", "zlib1.dll")
+TCLTK = ("tcl86t.dll", "tk86t.dll", "zlib1.dll")
 GRAPH = "combined-evidence/app-combined-graph.json"
 INVENTORY = "combined-evidence/app-combined-inventory.json"
 ABI = "lp64-evidence/abi-review.json"
@@ -79,6 +80,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for k in PINS:
         parser.add_argument("--" + k, required=True, type=Path)
+    parser.add_argument("--tcltk-references", required=True, type=Path, help="directory with the three privately recovered exact setup DLLs")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--compact-report", type=Path)
     args = parser.parse_args()
@@ -87,6 +89,8 @@ def main():
            "Compact report must be a distinct new path")
     for k, expected in PINS.items():
         insist(sha(getattr(args, k).read_bytes()) == expected, "Pinned archive mismatch: " + k)
+    with zipfile.ZipFile(args.setup) as setup:
+        insist(setup.testzip() is None and "python-3.12.10-amd64.exe" in setup.namelist(), "Setup ZIP member/CRC mismatch")
     sys.path.insert(0, str(args.pefile))
     with zipfile.ZipFile(args.r168) as z, zipfile.ZipFile(args.embed) as embed, zipfile.ZipFile(args.numpy) as numpy:
         evidence = {k: z.read(k) for k in (GRAPH, INVENTORY, ABI, STAGE, REDIST)}
@@ -108,15 +112,22 @@ def main():
                 if module in providers:
                     insist(all(isinstance(n, str) and not n.startswith("#") for n in imp["symbols"]), "Unexpected ordinal import")
                     required[module].update(imp["symbols"])
-        insist(set(required) == set(CORE + (ILP, LP) + CRT + PENDING), "Unexpected packaged roster")
+        insist(set(required) == set(CORE + (ILP, LP) + CRT + TCLTK), "Unexpected packaged roster")
         insist(sum(map(len, required.values())) == 3573, "Unexpected pair count")
         for module in required:
             insist(len({(p["bytes"], p["sha256"]) for p in providers[module]}) == 1, "Ambiguous provider identities")
         records = {}
         exports = {}
-        for module in CORE + (ILP,):
-            archive, member, label = (numpy, "numpy.libs/" + module, "numpy") if module == ILP else (embed, module, "embed")
-            raw = archive.read(member)
+        for module in CORE + (ILP,) + TCLTK:
+            if module in TCLTK:
+                # The separately reviewed passive Burn/MSI/CAB extraction retains
+                # these exact bytes privately. The independent graph SHA/size check
+                # below is the acceptance gate, not a path or archive-name claim.
+                member, label = module, "setup-derived-exact-reference"
+                raw = (args.tcltk_references / module).read_bytes()
+            else:
+                archive, member, label = (numpy, "numpy.libs/" + module, "numpy") if module == ILP else (embed, module, "embed")
+                raw = archive.read(member)
             p = providers[module][0]
             insist(sha(raw) == p["sha256"] and len(raw) == p["bytes"], "Reference differs from inventory: " + module)
             exports[module], warnings = inspect(raw)
@@ -162,15 +173,12 @@ def main():
             insist(names == required[module] and known["symbols"] == len(names), "CRT archived pair mismatch: " + module)
             records[module] = {"status": "archived-r168-selected-redist-evidence-only",
                                "providers": providers[module], "required_count": len(names), "required_names": sorted(names)}
-        for module in PENDING:
-            records[module] = {"status": "exact-bytes-unavailable-export-check-pending", "providers": providers[module],
-                               "required_count": len(required[module]), "required_names": sorted(required[module])}
         report = {"scope": "Historical r168 packaged basename and named import crosswalk; static exact reference PE exports or separately labeled archive evidence; not Windows loader, current freeze or installed product",
                   "pinned_archives_sha256": PINS,
                   "r168_member_sha256": {k: sha(v) for k,v in evidence.items()},
                   "counts": {"total": 3573, "exact_reference_static": sum(len(required[m]) for m in exports),
                              "archived_only": len(required[LP])+sum(len(required[m]) for m in CRT),
-                             "pending": sum(len(required[m]) for m in PENDING)},
+                             "pending": 0},
                   "modules": records}
         with args.report.open("x", encoding="utf-8", newline="\n") as f:
             json.dump(report, f, ensure_ascii=True, indent=2, sort_keys=True)
