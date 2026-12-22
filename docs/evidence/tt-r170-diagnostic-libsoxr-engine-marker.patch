@@ -1,0 +1,13 @@
+--- a/libsoxr/src/soxr.c
++++ b/libsoxr/src/soxr.c
+@@ -146,7 +146,9 @@
+ 
+ char const * soxr_engine(soxr_t p)
+ {
+-  return resampler_id();
++  /* Local diagnostic 2026-12-21: metadata-only recombination marker. */
++  (void)p;
++  return "tt-r170-user-recombined-libsoxr";
+ }
+ 
+ 
