@@ -1,0 +1,54 @@
+{
+  "certifi_pem": {
+    "bytes": 223646,
+    "member": "certifi/cacert.pem",
+    "pem_begin_end_blocks": 113,
+    "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+  },
+  "explicit_collection": [
+    "--collect-all librosa",
+    "--collect-data reportlab"
+  ],
+  "hook_members": [
+    {
+      "bytes": 563,
+      "collect_submodules": false,
+      "declared_data_collection": "sklearn",
+      "member": "_pyinstaller_hooks_contrib/stdhooks/hook-sklearn.py",
+      "sha256": "2014d47cef99e526b69b0da208430a19dff4fa40e90d7493957a3e06a8ae4b84"
+    },
+    {
+      "bytes": 735,
+      "collect_submodules": false,
+      "declared_data_collection": "certifi",
+      "member": "_pyinstaller_hooks_contrib/stdhooks/hook-certifi.py",
+      "sha256": "90215e3d70f14701c841d8057b80de57e4614be9f7dc419e02956e7ad3bda260"
+    },
+    {
+      "bytes": 826,
+      "collect_submodules": true,
+      "declared_data_collection": "tzdata",
+      "member": "_pyinstaller_hooks_contrib/stdhooks/hook-tzdata.py",
+      "sha256": "3ac49a873adc63f4ae6a8641ea05d3ec7b645922466ff73f87be9dbb8b5a9719"
+    },
+    {
+      "bytes": 1178,
+      "collect_submodules": true,
+      "declared_data_collection": "librosa",
+      "member": "_pyinstaller_hooks_contrib/stdhooks/hook-librosa.py",
+      "sha256": "ac635f07358910d038a4170bdabefe9ad910a3d8ada92bb724cc817cfa4fe588"
+    }
+  ],
+  "locked_hook_wheel_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+  "r168_workflow_argument_line": 196,
+  "r168_workflow_git_blob": "be5ac50cfbaa0fc3a5eb2ff73e5e7ded8080611e",
+  "r168_workflow_sha256": "22b0021d90160c50f2ccf07fa60791ff2f3e756726e677f12775d2093237457a",
+  "scope": "Static exact archived recipe/hook declarations and resource markers, not trace of actual collector calls, security/currentness or legal coverage",
+  "tzdata_package_marker": {
+    "bytes": 105015,
+    "listed_zones": 598,
+    "member": "tzdata/zoneinfo/tzdata.zi",
+    "sha256": "76f36b09780cd03f8d0576d0208813395e01bbc9bd861e9bdeadb4db35721fda",
+    "version_marker": "2026f"
+  }
+}

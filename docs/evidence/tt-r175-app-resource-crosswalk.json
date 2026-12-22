@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "bytes": 14690,
+      "git_blob": "50d8dd8936285acd1f940934adf6f46ecdf29c10",
+      "historical_path": "_internal/data/contacts.json",
+      "identity_match": true,
+      "path": "src/data/contacts.json",
+      "ref": "bf741382ab2c4202d33339acede164f1371d7e9f",
+      "sha256": "4577ddb613759216b8352989cabcc3c995cba7a67accaf04c3c7feef2e2bd57c"
+    },
+    {
+      "bytes": 37638,
+      "git_blob": "c7344ceb58e50a3fc28d2c7b7f24dce54ce3295a",
+      "historical_path": "_internal/locales/en.json",
+      "identity_match": true,
+      "path": "src/locales/en.json",
+      "ref": "bf741382ab2c4202d33339acede164f1371d7e9f",
+      "sha256": "8c83ef9c088b7a4321fa79121d334d360e3b9b536615b93a4bfc615e4b225733"
+    },
+    {
+      "bytes": 40391,
+      "git_blob": "c5702ed5427248f67001eea267d3975ac3280360",
+      "historical_path": "_internal/locales/es.json",
+      "identity_match": true,
+      "path": "src/locales/es.json",
+      "ref": "bf741382ab2c4202d33339acede164f1371d7e9f",
+      "sha256": "625743f412ae4c4de2c1bd99406947a860aee3d9fbe937029e51af5a8bff13c1"
+    },
+    {
+      "bytes": 148066,
+      "git_blob": "62e570d9fda25bbe0c31aaa06b561d4a39c4fda2",
+      "historical_path": "images/TransTools_logo.png",
+      "identity_match": true,
+      "path": "images/TransTools_logo.png",
+      "ref": "bf741382ab2c4202d33339acede164f1371d7e9f",
+      "sha256": "af2e4f1bb7958da47e05099be63bf5be7282946212d5ca45ce594adaf5f13bd1"
+    }
+  ],
+  "repository": "DOKOS-TAYOS/TransTools",
+  "scope": "exact pinned source asset identity to historical r168 inventory; raw resource contents not included",
+  "source_commit": "bf741382ab2c4202d33339acede164f1371d7e9f",
+  "source_tree": "3d07e532fb1b644efd50df9c8ee9725e61236b06"
+}

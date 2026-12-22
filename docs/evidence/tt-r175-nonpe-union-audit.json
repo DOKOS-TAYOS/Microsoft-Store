@@ -1,0 +1,162 @@
+{
+  "bytes_by_status": {
+    "exact-reference-identity": 20631410,
+    "historical-generated-archive-inventory-only": 1333717,
+    "historical-generated-metadata": 138657
+  },
+  "groups": {
+    "CPY-TCLTK": {
+      "bytes": 4290727,
+      "count": 926,
+      "status_counts": {
+        "exact-reference-identity": 926
+      }
+    },
+    "MATPLOTLIB-data": {
+      "bytes": 9648626,
+      "count": 204,
+      "status_counts": {
+        "exact-reference-identity": 204
+      }
+    },
+    "app-resource": {
+      "bytes": 240785,
+      "count": 4,
+      "status_counts": {
+        "exact-reference-identity": 4
+      }
+    },
+    "base_library.zip": {
+      "bytes": 1333717,
+      "count": 1,
+      "status_counts": {
+        "historical-generated-archive-inventory-only": 1
+      }
+    },
+    "other-wheel-data": {
+      "bytes": 6588594,
+      "count": 1089,
+      "status_counts": {
+        "exact-reference-identity": 1077,
+        "historical-generated-metadata": 12
+      }
+    },
+    "setuptools-direct-data": {
+      "bytes": 1335,
+      "count": 1,
+      "status_counts": {
+        "exact-reference-identity": 1
+      }
+    }
+  },
+  "inputs_sha256": {
+    "tt-r175-app-resource-crosswalk.json": "a5e32e3a0948531b90f2c6e6b04520fc30150f5217b9a46ba9503ee7a5153746",
+    "tt-r175-freezer-archive-crosswalk.json": "0c5f3f456d427757e75d46078c6116caad696a35b21b5f7e3941954ae08c955a",
+    "tt-r175-matplotlib-data-crosswalk.json": "ff0ac2d01c6b922fcc9d99873bd6ae5886b3578c3ea70f2b92a55bb79e941d8a",
+    "tt-r175-nonpe-wheel-crosswalk.json": "03899dd1343346d280258c6372aae717004adf9d820dc7b2faa2e602f99f2fd2",
+    "tt-r175-tcltk-data-crosswalk.json": "bde09eb4bf01ec568e96d8c2712f018b8d24cf343d699a492c4f6e00a49b78a3"
+  },
+  "nonexact_paths": [
+    {
+      "bytes": 1333717,
+      "group": "base_library.zip",
+      "path": "_internal/base_library.zip",
+      "sha256": "31a66eaa1fdd985521e36a6aa3903fee3d572ad77e708358d2e13317e7d51204",
+      "status": "historical-generated-archive-inventory-only"
+    },
+    {
+      "bytes": 4,
+      "group": "other-wheel-data",
+      "path": "_internal/cryptography-51.0.1.dist-info/INSTALLER",
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 18062,
+      "group": "other-wheel-data",
+      "path": "_internal/cryptography-51.0.1.dist-info/RECORD",
+      "sha256": "556bc9a0f34d74f06f3ab32491ce43d658092661e44d5d9af8bbcfc4c55aa6ef",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 0,
+      "group": "other-wheel-data",
+      "path": "_internal/cryptography-51.0.1.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 4,
+      "group": "other-wheel-data",
+      "path": "_internal/librosa-1.0.1.dist-info/INSTALLER",
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 6539,
+      "group": "other-wheel-data",
+      "path": "_internal/librosa-1.0.1.dist-info/RECORD",
+      "sha256": "3f432824dc258f4bc8d1793d81d8fbf296cec6d17fca3a0f5cae18203137c660",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 0,
+      "group": "other-wheel-data",
+      "path": "_internal/librosa-1.0.1.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 4,
+      "group": "other-wheel-data",
+      "path": "_internal/numpy-2.5.5.dist-info/INSTALLER",
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 113361,
+      "group": "other-wheel-data",
+      "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+      "sha256": "8f8d81a77b9ff5fba3f80ac62455ae83f5f52d93bc57ac0fa11f2224998e188a",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 0,
+      "group": "other-wheel-data",
+      "path": "_internal/numpy-2.5.5.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 4,
+      "group": "other-wheel-data",
+      "path": "_internal/typing_extensions-4.16.0.dist-info/INSTALLER",
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 679,
+      "group": "other-wheel-data",
+      "path": "_internal/typing_extensions-4.16.0.dist-info/RECORD",
+      "sha256": "9861cb1104df8ec0ce0e5de06999ed8540a156766893cf404a41e9adb275afff",
+      "status": "historical-generated-metadata"
+    },
+    {
+      "bytes": 0,
+      "group": "other-wheel-data",
+      "path": "_internal/typing_extensions-4.16.0.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "historical-generated-metadata"
+    }
+  ],
+  "r168_inventory_sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1",
+  "r168_zip_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+  "scope": "Disjoint union of historical non-PE inventory and exact/reference-vs-generated dispositions; name-level PYZ mapping and actual candidate separate; no rights, loader, or installed acceptance",
+  "status_counts": {
+    "exact-reference-identity": 2212,
+    "historical-generated-archive-inventory-only": 1,
+    "historical-generated-metadata": 12
+  },
+  "total_bytes": 22103784,
+  "total_files": 2225
+}

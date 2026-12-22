@@ -1,0 +1,2185 @@
+{
+  "archive_bytes": 143252,
+  "archive_count": 68,
+  "paired_historical_pe_absent": 10,
+  "paired_historical_pe_present": 58,
+  "rows": [
+    {
+      "bytes": 2104,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/__check_build/_check_build.cp312-win_amd64.lib",
+      "sha256": "0a99af169698019783352f1ef2f6c6cdc4551b7f1b13078eca9d4cea5d028da1",
+      "short_import": {
+        "export": "PyInit__check_build",
+        "paired_historical_path": "_internal/sklearn/__check_build/_check_build.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_check_build.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/_cyutility.cp312-win_amd64.lib",
+      "sha256": "b498a8fb2789617c767bd95e857664c19a4a7a9fbfc6548f02ec53aa6e2aaf79",
+      "short_import": {
+        "export": "PyInit__cyutility",
+        "paired_historical_path": "_internal/sklearn/_cyutility.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_cyutility.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/_isotonic.cp312-win_amd64.lib",
+      "sha256": "c381cbfa9ba0b75d44de66a7aca8a6ac1df3548cc3db9ddbcfe9106e19de0eb9",
+      "short_import": {
+        "export": "PyInit__isotonic",
+        "paired_historical_path": "_internal/sklearn/_isotonic.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_isotonic.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1976,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/_loss/_loss.cp312-win_amd64.lib",
+      "sha256": "8a0f8364ff65f726fa7e2017e7640cc08bea611d7fe9670ddfd397360e245f4a",
+      "short_import": {
+        "export": "PyInit__loss",
+        "paired_historical_path": "_internal/sklearn/_loss/_loss.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_loss.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2120,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_dbscan_inner.cp312-win_amd64.lib",
+      "sha256": "0a338421dbc1bc2b8cf9fdf734d19e61a828e1aba98ebbb17caeb1db0f3d9ede",
+      "short_import": {
+        "export": "PyInit__dbscan_inner",
+        "paired_historical_path": "_internal/sklearn/cluster/_dbscan_inner.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_dbscan_inner.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_hdbscan/_linkage.cp312-win_amd64.lib",
+      "sha256": "f3c05da3183e2c0752b632431d8d90117235a52314ae3d266fc6f26879747bc1",
+      "short_import": {
+        "export": "PyInit__linkage",
+        "paired_historical_path": "_internal/sklearn/cluster/_hdbscan/_linkage.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_linkage.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2120,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_hdbscan/_reachability.cp312-win_amd64.lib",
+      "sha256": "54a0e96c622958e0dba836e4c10b59199994ca56262dc40587eab7c0103644e4",
+      "short_import": {
+        "export": "PyInit__reachability",
+        "paired_historical_path": "_internal/sklearn/cluster/_hdbscan/_reachability.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_reachability.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1976,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_hdbscan/_tree.cp312-win_amd64.lib",
+      "sha256": "d72f5021a744fa77bbf93f01fb2109eb0ddef64924815e90e0ed8216500f7c13",
+      "short_import": {
+        "export": "PyInit__tree",
+        "paired_historical_path": "_internal/sklearn/cluster/_hdbscan/_tree.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_tree.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2212,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_hierarchical_fast.cp312-win_amd64.lib",
+      "sha256": "8145f0f42e672b949f7f29ae480b7d986b34410908a0482459b8dc24d68e92bb",
+      "short_import": {
+        "export": "PyInit__hierarchical_fast",
+        "paired_historical_path": "_internal/sklearn/cluster/_hierarchical_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_hierarchical_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2156,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_k_means_common.cp312-win_amd64.lib",
+      "sha256": "88e70ddaeecd032750a76afc69b3783b1f81ae6336711bcdab329d28fe1385b3",
+      "short_import": {
+        "export": "PyInit__k_means_common",
+        "paired_historical_path": "_internal/sklearn/cluster/_k_means_common.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_k_means_common.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_k_means_elkan.cp312-win_amd64.lib",
+      "sha256": "2bfd651d16ba2066c83fb928008d792f840466d6fc7416e9a096f6b8fa959f10",
+      "short_import": {
+        "export": "PyInit__k_means_elkan",
+        "paired_historical_path": "_internal/sklearn/cluster/_k_means_elkan.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_k_means_elkan.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_k_means_lloyd.cp312-win_amd64.lib",
+      "sha256": "10120bab6d6e23e4b46360b989437ccc830b8fc9faee34d30b12cbabc461cb1e",
+      "short_import": {
+        "export": "PyInit__k_means_lloyd",
+        "paired_historical_path": "_internal/sklearn/cluster/_k_means_lloyd.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_k_means_lloyd.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2212,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/cluster/_k_means_minibatch.cp312-win_amd64.lib",
+      "sha256": "2965603d7d44c2ec5f40019533b247d641deb01c624ea1b12f61b6b4616c2c76",
+      "short_import": {
+        "export": "PyInit__k_means_minibatch",
+        "paired_historical_path": "_internal/sklearn/cluster/_k_means_minibatch.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_k_means_minibatch.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2264,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/datasets/_svmlight_format_fast.cp312-win_amd64.lib",
+      "sha256": "6652319b3c435371711f4f82626e5b1bc8aefefe248f65526dda7e0e9b919ef7",
+      "short_import": {
+        "export": "PyInit__svmlight_format_fast",
+        "paired_historical_path": "_internal/sklearn/datasets/_svmlight_format_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_svmlight_format_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2084,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/decomposition/_cdnmf_fast.cp312-win_amd64.lib",
+      "sha256": "fbee51852bea38db234470a7cb46800034715d744049a3e60af85259f1549935",
+      "short_import": {
+        "export": "PyInit__cdnmf_fast",
+        "paired_historical_path": "_internal/sklearn/decomposition/_cdnmf_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_cdnmf_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2176,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/decomposition/_online_lda_fast.cp312-win_amd64.lib",
+      "sha256": "fb826d63f5d7157155e7bd161a7b72377bba02f50a03f14fbc6d29d8a7125c73",
+      "short_import": {
+        "export": "PyInit__online_lda_fast",
+        "paired_historical_path": "_internal/sklearn/decomposition/_online_lda_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_online_lda_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2212,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_gradient_boosting.cp312-win_amd64.lib",
+      "sha256": "be3d350940f76ae8fb66058fcc66cdd378252c7d9f79659c86e61c1fddf8c62c",
+      "short_import": {
+        "export": "PyInit__gradient_boosting",
+        "paired_historical_path": "_internal/sklearn/ensemble/_gradient_boosting.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_gradient_boosting.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_binning.cp312-win_amd64.lib",
+      "sha256": "84a277f6910d7af3b5abb30cec9c5e21494e8bbd4753a74369158460546392b6",
+      "short_import": {
+        "export": "PyInit__binning",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_binning.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_binning.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2212,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_gradient_boosting.cp312-win_amd64.lib",
+      "sha256": "be3d350940f76ae8fb66058fcc66cdd378252c7d9f79659c86e61c1fddf8c62c",
+      "short_import": {
+        "export": "PyInit__gradient_boosting",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_gradient_boosting.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_gradient_boosting.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_predictor.cp312-win_amd64.lib",
+      "sha256": "0b77904c4bda2031af18c909e5b270aeac284e625301318ffbef4a4104fc9536",
+      "short_import": {
+        "export": "PyInit__predictor",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/_predictor.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_predictor.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1996,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/common.cp312-win_amd64.lib",
+      "sha256": "228d4334fa126b1d23330491d8788195bc19ae056b7d6f1dad7eaff25af4b13c",
+      "short_import": {
+        "export": "PyInit_common",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/common.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "common.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/histogram.cp312-win_amd64.lib",
+      "sha256": "49914124dd9c9f313ff43a6ab42dc61805493ea3887ad2c41a10a9a8747a90bc",
+      "short_import": {
+        "export": "PyInit_histogram",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/histogram.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "histogram.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/ensemble/_hist_gradient_boosting/splitting.cp312-win_amd64.lib",
+      "sha256": "932051bb306163994c2388b928182784731258886548d8c53472e8a94120525f",
+      "short_import": {
+        "export": "PyInit_splitting",
+        "paired_historical_path": "_internal/sklearn/ensemble/_hist_gradient_boosting/splitting.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "splitting.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2120,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/feature_extraction/_hashing_fast.cp312-win_amd64.lib",
+      "sha256": "9c6095f759a467c4e73e1b8ce0f7701f68cbf643739bae952a83b3ad632c23f8",
+      "short_import": {
+        "export": "PyInit__hashing_fast",
+        "paired_historical_path": "_internal/sklearn/feature_extraction/_hashing_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_hashing_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/linear_model/_cd_fast.cp312-win_amd64.lib",
+      "sha256": "133000715c7fe80052264117ed3e481522ad9490cfc6a07d16d5ccfa5eec5f75",
+      "short_import": {
+        "export": "PyInit__cd_fast",
+        "paired_historical_path": "_internal/sklearn/linear_model/_cd_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_cd_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/linear_model/_sag_fast.cp312-win_amd64.lib",
+      "sha256": "56e6f9e3fd08baa20af98917dc418341633a904a311a27be52540f6dffa683bf",
+      "short_import": {
+        "export": "PyInit__sag_fast",
+        "paired_historical_path": "_internal/sklearn/linear_model/_sag_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_sag_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/linear_model/_sgd_fast.cp312-win_amd64.lib",
+      "sha256": "f7ee3cd6a488e15935b39fc49ffa258bc8f7ec21b1d16836209ec7db26521132",
+      "short_import": {
+        "export": "PyInit__sgd_fast",
+        "paired_historical_path": "_internal/sklearn/linear_model/_sgd_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_sgd_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2176,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/manifold/_barnes_hut_tsne.cp312-win_amd64.lib",
+      "sha256": "033951feb4cac66476b76219bbc6c26561f90eb7babd8ac91452e2a93361c423",
+      "short_import": {
+        "export": "PyInit__barnes_hut_tsne",
+        "paired_historical_path": "_internal/sklearn/manifold/_barnes_hut_tsne.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_barnes_hut_tsne.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1996,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/manifold/_utils.cp312-win_amd64.lib",
+      "sha256": "3e204cd1783812fb196754d5c74c7a1dbac270df8ebe00036e2c43754b9c0fed",
+      "short_import": {
+        "export": "PyInit__utils",
+        "paired_historical_path": "_internal/sklearn/manifold/_utils.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_utils.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2120,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_dist_metrics.cp312-win_amd64.lib",
+      "sha256": "b2eb5a02fadab8f0d81042f42bf1021add0df9857ccb65d8c35ef4140b1c670d",
+      "short_import": {
+        "export": "PyInit__dist_metrics",
+        "paired_historical_path": "_internal/sklearn/metrics/_dist_metrics.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_dist_metrics.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_argkmin.cp312-win_amd64.lib",
+      "sha256": "e444893b960b5e668e38b073a46a6db18553c2766304a26e64a96101e2a57402",
+      "short_import": {
+        "export": "PyInit__argkmin",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_argkmin.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_argkmin.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2212,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_argkmin_classmode.cp312-win_amd64.lib",
+      "sha256": "0d0ff2987b7eb814c81416b335acff4eae3e285e011692007a38c9343e776e64",
+      "short_import": {
+        "export": "PyInit__argkmin_classmode",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_argkmin_classmode.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_argkmin_classmode.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1976,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_base.cp312-win_amd64.lib",
+      "sha256": "b9961abf62f73b9de6dc30a2da9a387759751f4ef11450dd991e8904aed748e9",
+      "short_import": {
+        "export": "PyInit__base",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_base.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_base.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.cp312-win_amd64.lib",
+      "sha256": "727d297c490870605c766961b2b79668c0983011f53cbb7b5f8bbe4125c3f147",
+      "short_import": {
+        "export": "PyInit__datasets_pair",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_datasets_pair.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2264,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.cp312-win_amd64.lib",
+      "sha256": "ddcc6ee2667aca25b449013a8c0a1de0e19292797450a91723c552bad7cb489a",
+      "short_import": {
+        "export": "PyInit__middle_term_computer",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_middle_term_computer.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2192,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.cp312-win_amd64.lib",
+      "sha256": "086ea41542c96ec2ba5790958ca0ed9f5028c604c2863fb94bc158431b44102f",
+      "short_import": {
+        "export": "PyInit__radius_neighbors",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_radius_neighbors.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2372,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors_classmode.cp312-win_amd64.lib",
+      "sha256": "ced9555963e83bbcaf3eec643ee2cb3c2646aab2b6bc17eea07581690f09c38a",
+      "short_import": {
+        "export": "PyInit__radius_neighbors_classmode",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors_classmode.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_radius_neighbors_classmode.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/_pairwise_fast.cp312-win_amd64.lib",
+      "sha256": "53c76852b8c0787458947cdb2aad9ffa77dc0a87a076a8b8b801917d4132de0b",
+      "short_import": {
+        "export": "PyInit__pairwise_fast",
+        "paired_historical_path": "_internal/sklearn/metrics/_pairwise_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_pairwise_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2356,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/metrics/cluster/_expected_mutual_info_fast.cp312-win_amd64.lib",
+      "sha256": "7eb3d09ee61971565f72ef2fa5daa5b3085abdbe680c9b6037358107ab89f1d8",
+      "short_import": {
+        "export": "PyInit__expected_mutual_info_fast",
+        "paired_historical_path": "_internal/sklearn/metrics/cluster/_expected_mutual_info_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_expected_mutual_info_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/neighbors/_ball_tree.cp312-win_amd64.lib",
+      "sha256": "cbcfec4fb9c2cbaebc87f9066e5072e138c3e790a5fc043dec886d08735484e4",
+      "short_import": {
+        "export": "PyInit__ball_tree",
+        "paired_historical_path": "_internal/sklearn/neighbors/_ball_tree.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_ball_tree.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/neighbors/_kd_tree.cp312-win_amd64.lib",
+      "sha256": "d986cd7eb30e3b0948fe0897e0aa18a978abab2b8410c988977b96fa582ec685",
+      "short_import": {
+        "export": "PyInit__kd_tree",
+        "paired_historical_path": "_internal/sklearn/neighbors/_kd_tree.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_kd_tree.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2176,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/neighbors/_partition_nodes.cp312-win_amd64.lib",
+      "sha256": "5cff6264dd6a12a54e158c67564f0053ce5531b07f095abb2a71b29662f0dd12",
+      "short_import": {
+        "export": "PyInit__partition_nodes",
+        "paired_historical_path": "_internal/sklearn/neighbors/_partition_nodes.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_partition_nodes.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/neighbors/_quad_tree.cp312-win_amd64.lib",
+      "sha256": "9d2b76b9ecb7418519ebdb17a19d7f780a540a6d98eaf8158879cc856d97efbf",
+      "short_import": {
+        "export": "PyInit__quad_tree",
+        "paired_historical_path": "_internal/sklearn/neighbors/_quad_tree.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_quad_tree.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2336,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/preprocessing/_csr_polynomial_expansion.cp312-win_amd64.lib",
+      "sha256": "232f001a63784bc77d600d5ba27abb33f958565844bd28aeefec824fc4a1e5e5",
+      "short_import": {
+        "export": "PyInit__csr_polynomial_expansion",
+        "paired_historical_path": "_internal/sklearn/preprocessing/_csr_polynomial_expansion.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_csr_polynomial_expansion.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2248,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/preprocessing/_target_encoder_fast.cp312-win_amd64.lib",
+      "sha256": "9ed2ef452b6a242c74a9780b609a5f8cd133a73ff492a44258be3fed473f1cfe",
+      "short_import": {
+        "export": "PyInit__target_encoder_fast",
+        "paired_historical_path": "_internal/sklearn/preprocessing/_target_encoder_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_target_encoder_fast.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/svm/_liblinear.cp312-win_amd64.lib",
+      "sha256": "970b02cd3aba07ef7ec7f73e25c1a30fd37284d7cb1cdb7fea18220e9e586514",
+      "short_import": {
+        "export": "PyInit__liblinear",
+        "paired_historical_path": "_internal/sklearn/svm/_liblinear.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_liblinear.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2012,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/svm/_libsvm.cp312-win_amd64.lib",
+      "sha256": "764f9fbf27d5559a61e4fd7696a2024cde7196692dcfc12547aa65f849cc6d76",
+      "short_import": {
+        "export": "PyInit__libsvm",
+        "paired_historical_path": "_internal/sklearn/svm/_libsvm.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_libsvm.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/svm/_libsvm_sparse.cp312-win_amd64.lib",
+      "sha256": "9aa2973d44a54a41b13229fb9f49944c6d02a652d7cf8426bcd89343ab818b76",
+      "short_import": {
+        "export": "PyInit__libsvm_sparse",
+        "paired_historical_path": "_internal/sklearn/svm/_libsvm_sparse.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_libsvm_sparse.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/svm/_newrand.cp312-win_amd64.lib",
+      "sha256": "1dbc757f5f89ccf541441f712a18c7d2bf30258b72495cdd2f039c8840ef277d",
+      "short_import": {
+        "export": "PyInit__newrand",
+        "paired_historical_path": "_internal/sklearn/svm/_newrand.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_newrand.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/tree/_criterion.cp312-win_amd64.lib",
+      "sha256": "8ade35a9a01f36d3fb1b8a1415d8835d85a650770d516cd4b202c2a5eed2dc3c",
+      "short_import": {
+        "export": "PyInit__criterion",
+        "paired_historical_path": "_internal/sklearn/tree/_criterion.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_criterion.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2104,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/tree/_partitioner.cp312-win_amd64.lib",
+      "sha256": "330f9c5bdb82c18da2aa8005e246b4593b7ae66066e145897f9179fab37f8fa0",
+      "short_import": {
+        "export": "PyInit__partitioner",
+        "paired_historical_path": "_internal/sklearn/tree/_partitioner.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_partitioner.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/tree/_splitter.cp312-win_amd64.lib",
+      "sha256": "7e92e354ba8b548a9785cb4c2dc99b27f587f42f98ade9cca6d65168b6cbd53d",
+      "short_import": {
+        "export": "PyInit__splitter",
+        "paired_historical_path": "_internal/sklearn/tree/_splitter.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_splitter.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1976,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/tree/_tree.cp312-win_amd64.lib",
+      "sha256": "d72f5021a744fa77bbf93f01fb2109eb0ddef64924815e90e0ed8216500f7c13",
+      "short_import": {
+        "export": "PyInit__tree",
+        "paired_historical_path": "_internal/sklearn/tree/_tree.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_tree.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 1996,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/tree/_utils.cp312-win_amd64.lib",
+      "sha256": "3e204cd1783812fb196754d5c74c7a1dbac270df8ebe00036e2c43754b9c0fed",
+      "short_import": {
+        "export": "PyInit__utils",
+        "paired_historical_path": "_internal/sklearn/tree/_utils.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_utils.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2012,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_bitset.cp312-win_amd64.lib",
+      "sha256": "3347dc3b8a133337e5331cf29d24577bc1e4d1998d2250f62480893d98c0bc5b",
+      "short_import": {
+        "export": "PyInit__bitset",
+        "paired_historical_path": "_internal/sklearn/utils/_bitset.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": false,
+        "target_basename": "_bitset.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2104,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_cython_blas.cp312-win_amd64.lib",
+      "sha256": "47fdbbf1eea782b85157d2e76f3d40eb3bcae653234a1157afa764428d3b8c4a",
+      "short_import": {
+        "export": "PyInit__cython_blas",
+        "paired_historical_path": "_internal/sklearn/utils/_cython_blas.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_cython_blas.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_fast_dict.cp312-win_amd64.lib",
+      "sha256": "89f43aada3752d1d9d04bee33f9e78678e6f723ac88b13f10c2a1a164fee41c6",
+      "short_import": {
+        "export": "PyInit__fast_dict",
+        "paired_historical_path": "_internal/sklearn/utils/_fast_dict.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_fast_dict.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_isfinite.cp312-win_amd64.lib",
+      "sha256": "90857c36ea09e505239ca58900dca60264fab316f7d3940eac2e403789ed6ad7",
+      "short_import": {
+        "export": "PyInit__isfinite",
+        "paired_historical_path": "_internal/sklearn/utils/_isfinite.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_isfinite.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2156,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_openmp_helpers.cp312-win_amd64.lib",
+      "sha256": "ffc949c0acbf095f5f473d8543652bfe9c9b6dd5ff8679b1ca69721daa18e93b",
+      "short_import": {
+        "export": "PyInit__openmp_helpers",
+        "paired_historical_path": "_internal/sklearn/utils/_openmp_helpers.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_openmp_helpers.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2012,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_random.cp312-win_amd64.lib",
+      "sha256": "8bdfd908027b75582f78859466957d9deb0ae7efce5078c80dd26f4aa9f813b0",
+      "short_import": {
+        "export": "PyInit__random",
+        "paired_historical_path": "_internal/sklearn/utils/_random.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_random.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2104,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_seq_dataset.cp312-win_amd64.lib",
+      "sha256": "841d7bbfcfa04662a0f118fd9869dc955059102d06ac3f4be63a6a73e512b01c",
+      "short_import": {
+        "export": "PyInit__seq_dataset",
+        "paired_historical_path": "_internal/sklearn/utils/_seq_dataset.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_seq_dataset.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2032,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_sorting.cp312-win_amd64.lib",
+      "sha256": "63a9523e1f41d084ca4487f3658720099c9d2edce01e2b63c1427814a4dc90e5",
+      "short_import": {
+        "export": "PyInit__sorting",
+        "paired_historical_path": "_internal/sklearn/utils/_sorting.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_sorting.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2048,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_typedefs.cp312-win_amd64.lib",
+      "sha256": "28b43e7f8fed3b01ea4eea5430b63ce7bb03dcf93cbab00e9ff24e323b4346bb",
+      "short_import": {
+        "export": "PyInit__typedefs",
+        "paired_historical_path": "_internal/sklearn/utils/_typedefs.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_typedefs.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2176,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_vector_sentinel.cp312-win_amd64.lib",
+      "sha256": "6f503204747212c9ccc793e5d02b79ed50a74efd94fb498c2b7d522736407a8c",
+      "short_import": {
+        "export": "PyInit__vector_sentinel",
+        "paired_historical_path": "_internal/sklearn/utils/_vector_sentinel.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_vector_sentinel.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2140,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/_weight_vector.cp312-win_amd64.lib",
+      "sha256": "0586f4ddfe035f9e674f3b2fc770a9d31c50fdf612a3c9a1b4550488654d2dcb",
+      "short_import": {
+        "export": "PyInit__weight_vector",
+        "paired_historical_path": "_internal/sklearn/utils/_weight_vector.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "_weight_vector.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/arrayfuncs.cp312-win_amd64.lib",
+      "sha256": "23508db8e63381b826c0e22a843d53e9f4f6c1b3e5b3d8d62e838601d50a75f9",
+      "short_import": {
+        "export": "PyInit_arrayfuncs",
+        "paired_historical_path": "_internal/sklearn/utils/arrayfuncs.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "arrayfuncs.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2068,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/murmurhash.cp312-win_amd64.lib",
+      "sha256": "782e43093dc24a7aa21c05a54d44e35cbf40eb03c4c3082642aadc7f22620215",
+      "short_import": {
+        "export": "PyInit_murmurhash",
+        "paired_historical_path": "_internal/sklearn/utils/murmurhash.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "murmurhash.cp312-win_amd64.pyd"
+      }
+    },
+    {
+      "bytes": 2176,
+      "coff_section_names": [
+        [
+          ".debug$S",
+          ".idata$2",
+          ".idata$6"
+        ],
+        [
+          ".debug$S",
+          ".idata$3"
+        ],
+        [
+          ".debug$S",
+          ".idata$5",
+          ".idata$4"
+        ]
+      ],
+      "member_counts": {
+        "amd64-coff-import-metadata-object": 3,
+        "linker-or-name-table": 3,
+        "short-import-object": 1
+      },
+      "path": "_internal/sklearn/utils/sparsefuncs_fast.cp312-win_amd64.lib",
+      "sha256": "241d8baad0695e367c460fe8281dc22fe3e352ee5d4a2431b01b95e9511e7207",
+      "short_import": {
+        "export": "PyInit_sparsefuncs_fast",
+        "paired_historical_path": "_internal/sklearn/utils/sparsefuncs_fast.cp312-win_amd64.pyd",
+        "paired_historical_pe_present": true,
+        "target_basename": "sparsefuncs_fast.cp312-win_amd64.pyd"
+      }
+    }
+  ],
+  "scope": "actual exact .lib archive headers/member structure and paired historical import target paths; no full object semantics, runtime need or rights decision"
+}
