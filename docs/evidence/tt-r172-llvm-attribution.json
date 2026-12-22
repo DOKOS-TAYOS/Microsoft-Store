@@ -1,0 +1,1685 @@
+{
+  "additional_attribution": {
+    "disposition": "Retain both original exact wheel notices; reviewer should include exact LLVM full primary notice and resolve component/header/data-specific texts using linked inputs or conservative reviewed attribution. Leads from source/API/build config are not proof of actual selected object set; absence of separate DLL imports is not proof of no static/header content. Compiler-rt, LLVM target backend objects, Intel profiling indirect material, remaining LLVM source-specific third-party headers/data require scope. Do not equate wheel metadata SPDX or generic recipe package license NCSA with full exact third-party notice closure.",
+    "llvm_project_primary_license": {
+      "additional_legacy_license_and_third_party_reference_not_in_wheel_license_thirdparty": true,
+      "bytes": 15141,
+      "exact_top_level_same": true,
+      "git_blob_sha1": "fa6ac540007032cbd0ec772a1c72e6cb5527a4fe",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    "source_notice_leads": [
+      {
+        "component": "OpenBSD-derived regexp",
+        "paths": [
+          "llvm/lib/Support/regcomp.c",
+          "llvm/lib/Support/regexec.c",
+          "llvm/lib/Support/regfree.c",
+          "llvm/lib/Support/regerror.c",
+          "llvm/lib/Support/regex_impl.h"
+        ]
+      },
+      {
+        "component": "xxHash",
+        "paths": [
+          "llvm/lib/Support/xxhash.cpp",
+          "llvm/include/llvm/Support/xxhash.h"
+        ]
+      },
+      {
+        "component": "MD5",
+        "paths": [
+          "llvm/lib/Support/MD5.cpp"
+        ]
+      },
+      {
+        "component": "Unicode data",
+        "paths": [
+          "llvm/lib/Support/UnicodeNameToCodepointGenerated.cpp"
+        ]
+      },
+      {
+        "component": "BLAKE3",
+        "paths": [
+          "llvm/lib/Support/BLAKE3/LICENSE",
+          "llvm/lib/Support/BLAKE3/CMakeLists.txt"
+        ]
+      },
+      {
+        "component": "Intel JIT profiling/ITTAPI and SipHash",
+        "paths": [
+          "llvm/lib/ExecutionEngine/IntelJITProfiling/jitprofiling.c",
+          "llvm/lib/ExecutionEngine/IntelJITProfiling/CMakeLists.txt",
+          "third-party/siphash/include/siphash/SipHash.h"
+        ]
+      }
+    ]
+  },
+  "checkpoint": "r172",
+  "historical_win64_build": {
+    "artefact_id": 11051207796,
+    "artifact_zip_bytes_in_log": 41865749,
+    "artifact_zip_sha256_in_log": "94122d57222ee0037aceaee4c0f8ec67391b475d056da5ae55fca81a99352e36",
+    "assertions_on": true,
+    "checkout": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+    "compiler": "MSVC 19.44.35229.0",
+    "configured_link_targets": [
+      "LLVMMCJIT",
+      "LLVMOrcJIT",
+      "LLVMOrcDebugging",
+      "LLVMAsmPrinter",
+      "LLVMAArch64CodeGen",
+      "LLVMAMDGPUCodeGen",
+      "LLVMARMCodeGen",
+      "LLVMAVRCodeGen",
+      "LLVMBPFCodeGen",
+      "LLVMHexagonCodeGen",
+      "LLVMLanaiCodeGen",
+      "LLVMLoongArchCodeGen",
+      "LLVMMipsCodeGen",
+      "LLVMMSP430CodeGen",
+      "LLVMNVPTXCodeGen",
+      "LLVMPowerPCCodeGen",
+      "LLVMRISCVCodeGen",
+      "LLVMSparcCodeGen",
+      "LLVMSPIRVCodeGen",
+      "LLVMSystemZCodeGen",
+      "LLVMVECodeGen",
+      "LLVMWebAssemblyCodeGen",
+      "LLVMX86CodeGen",
+      "LLVMXCoreCodeGen",
+      "LLVMAArch64AsmParser",
+      "LLVMAMDGPUAsmParser",
+      "LLVMARMAsmParser",
+      "LLVMAVRAsmParser",
+      "LLVMBPFAsmParser",
+      "LLVMHexagonAsmParser",
+      "LLVMLanaiAsmParser",
+      "LLVMLoongArchAsmParser",
+      "LLVMMipsAsmParser",
+      "LLVMMSP430AsmParser",
+      "LLVMPowerPCAsmParser",
+      "LLVMRISCVAsmParser",
+      "LLVMSparcAsmParser",
+      "LLVMSystemZAsmParser",
+      "LLVMVEAsmParser",
+      "LLVMWebAssemblyAsmParser",
+      "LLVMX86AsmParser",
+      "LLVMIntelJITEvents"
+    ],
+    "cp312_job": 109534679727,
+    "generator": "Visual Studio 18 2026 x64 v143",
+    "limits": "Build/publish logs correlate same artifact pathname/size and output wheel; expired artifact not independently rehashed. Logs list target libraries, not actual archive object selection.",
+    "llvm_version": "22.1.0",
+    "log_records": {
+      "build": [
+        "2026-09-29T17:37:06.9788768Z de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea\r",
+        "2026-09-29T17:37:07.6396654Z de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea\r",
+        "2026-09-29T17:39:02.8604898Z     llvmdev-22.1.0             |      manylinux_1       875.5 MB  numba/label/llvm_wheel\r",
+        "2026-09-29T17:39:02.8610127Z   llvmdev            numba/label/llvm_wheel/win-64::llvmdev-22.1.0-manylinux_1 \r",
+        "2026-09-29T17:39:18.2362977Z     libxml2-2.15.4             |       h39d8ac2_0         641 KB\r",
+        "2026-09-29T17:39:18.2363553Z     libzlib-1.3.2              |       h1c6eee0_0          63 KB\r",
+        "2026-09-29T17:39:18.2365768Z     zlib-1.3.2                 |       h1c6eee0_0         828 KB\r",
+        "2026-09-29T17:39:18.2366251Z     zstd-1.5.7                 |       h56299aa_0         645 KB\r",
+        "2026-09-29T17:39:18.2370580Z   libxml2            pkgs/main/win-64::libxml2-2.15.4-h39d8ac2_0 \r",
+        "2026-09-29T17:39:18.2371154Z   libzlib            pkgs/main/win-64::libzlib-1.3.2-h1c6eee0_0 \r",
+        "2026-09-29T17:39:18.2373569Z   zlib               pkgs/main/win-64::zlib-1.3.2-h1c6eee0_0 \r",
+        "2026-09-29T17:39:18.2374192Z   zstd               pkgs/main/win-64::zstd-1.5.7-h56299aa_0 \r",
+        "2026-09-29T17:39:30.3258224Z Successfully installed build-1.6.1 delvewheel-1.13.1 pefile-2024.8.26 pyproject_hooks-1.3.3 setuptools-84.0.0 wheel-0.48.0\r",
+        "2026-09-29T17:40:02.0070967Z -- The CXX compiler identification is MSVC 19.44.35229.0\r",
+        "2026-09-29T17:40:05.7313126Z -- The CXX compiler identification is MSVC 19.44.35229.0\r",
+        "2026-09-29T17:40:07.1613658Z -- Found LLVM 22.1.0\r",
+        "2026-09-29T17:40:09.1072374Z -- SVML not found\r",
+        "2026-09-29T17:40:11.9731247Z -- Performing Test HAVE_COMPONENT:IntelJITEvents\r",
+        "2026-09-29T17:40:13.1389649Z -- Performing Test HAVE_COMPONENT:IntelJITEvents - Success\r",
+        "2026-09-29T17:40:13.1425787Z -- LLVM_COMPONENTS: mcjit;orcjit;OrcDebugging;AsmPrinter;AllTargetsCodeGens;AllTargetsAsmParsers;IntelJITEvents\r",
+        "2026-09-29T17:40:13.1426488Z -- LLVMLITE_SHARED is OFF, using static linkage against LLVM\r",
+        "2026-09-29T17:40:13.1426834Z -- LLVM assertions state detected as 'on'\r",
+        "2026-09-29T17:40:13.1429906Z -- LLVM target link libraries: LLVMMCJIT;LLVMOrcJIT;LLVMOrcDebugging;LLVMAsmPrinter;LLVMAArch64CodeGen;LLVMAMDGPUCodeGen;LLVMARMCodeGen;LLVMAVRCodeGen;LLVMBPFCodeGen;LLVMHexagonCodeGen;LLVMLanaiCodeGen;LLVMLoongArchCodeGen;LLVMMipsCodeGen;LLVMMSP430CodeGen;LLVMNVPTXCodeGen;LLVMPowerPCCodeGen;LLVMRISCVCodeGen;LLVMSparcCodeGen;LLVMSPIRVCodeGen;LLVMSystemZCodeGen;LLVMVECodeGen;LLVMWebAssemblyCodeGen;LLVMX86CodeGen;LLVMXCoreCodeGen;LLVMAArch64AsmParser;LLVMAMDGPUAsmParser;LLVMARMAsmParser;LLVMAVRAsmParser;LLVMBPFAsmParser;LLVMHexagonAsmParser;LLVMLanaiAsmParser;LLVMLoongArchAsmParser;LLVMMipsAsmParser;LLVMMSP430AsmParser;LLVMPowerPCAsmParser;LLVMRISCVAsmParser;LLVMSparcAsmParser;LLVMSystemZAsmParser;LLVMVEAsmParser;LLVMWebAssemblyAsmParser;LLVMX86AsmParser;LLVMIntelJITEvents\r",
+        "2026-09-29T17:41:02.0144671Z got version from VCS {'version': '0.50.0', 'full': 'de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea'}\r",
+        "2026-09-29T17:41:03.8627426Z -- The CXX compiler identification is MSVC 19.44.35229.0\r",
+        "2026-09-29T17:41:05.4505742Z -- Found LLVM 22.1.0\r",
+        "2026-09-29T17:41:05.4507600Z -- SVML not found\r",
+        "2026-09-29T17:41:07.8660105Z -- LLVM_COMPONENTS: mcjit;orcjit;OrcDebugging;AsmPrinter;AllTargetsCodeGens;AllTargetsAsmParsers;IntelJITEvents\r",
+        "2026-09-29T17:41:07.8660673Z -- LLVMLITE_SHARED is OFF, using static linkage against LLVM\r",
+        "2026-09-29T17:41:07.8660997Z -- LLVM assertions state detected as 'on'\r",
+        "2026-09-29T17:41:07.8664040Z -- LLVM target link libraries: LLVMMCJIT;LLVMOrcJIT;LLVMOrcDebugging;LLVMAsmPrinter;LLVMAArch64CodeGen;LLVMAMDGPUCodeGen;LLVMARMCodeGen;LLVMAVRCodeGen;LLVMBPFCodeGen;LLVMHexagonCodeGen;LLVMLanaiCodeGen;LLVMLoongArchCodeGen;LLVMMipsCodeGen;LLVMMSP430CodeGen;LLVMNVPTXCodeGen;LLVMPowerPCCodeGen;LLVMRISCVCodeGen;LLVMSparcCodeGen;LLVMSPIRVCodeGen;LLVMSystemZCodeGen;LLVMVECodeGen;LLVMWebAssemblyCodeGen;LLVMX86CodeGen;LLVMXCoreCodeGen;LLVMAArch64AsmParser;LLVMAMDGPUAsmParser;LLVMARMAsmParser;LLVMAVRAsmParser;LLVMBPFAsmParser;LLVMHexagonAsmParser;LLVMLanaiAsmParser;LLVMLoongArchAsmParser;LLVMMipsAsmParser;LLVMMSP430AsmParser;LLVMPowerPCAsmParser;LLVMRISCVAsmParser;LLVMSparcAsmParser;LLVMSystemZAsmParser;LLVMVEAsmParser;LLVMWebAssemblyAsmParser;LLVMX86AsmParser;LLVMIntelJITEvents\r",
+        "2026-09-29T17:41:27.4844073Z SHA256 digest of uploaded artifact is 94122d57222ee0037aceaee4c0f8ec67391b475d056da5ae55fca81a99352e36\r",
+        "2026-09-29T17:41:27.7709851Z Artifact llvmlite-win-64-py3.12 has been successfully uploaded! Final size is 41865749 bytes. Artifact ID is 11051207796\r"
+      ],
+      "download": [
+        "2026-09-29T18:33:34.2087373Z Downloading artifact: llvmlite-win-64-py3.12",
+        "2026-09-29T18:33:35.4987543Z Successfully downloaded: llvmlite-win-64-py3.12",
+        "2026-09-29T18:33:43.0147770Z \u001b[36;1m  --run-ids 36605880108 36605884204 36605888324 36605892482 36605895982 \\\u001b[0m",
+        "2026-09-29T18:34:37.3095431Z --- Processing run ID: 36605892482 ---",
+        "2026-09-29T18:34:37.3095716Z Fetching artifacts for run ID 36605892482",
+        "2026-09-29T18:34:37.5976335Z Found 8 artifacts for run 36605892482",
+        "2026-09-29T18:34:50.8232768Z Downloading artifact: llvmlite-win-64-py3.12",
+        "2026-09-29T18:34:52.5143040Z Successfully downloaded: llvmlite-win-64-py3.12",
+        "2026-09-29T18:34:57.2350593Z dist/llvmlite-0.50.0-cp312-cp312-win_amd64.whl"
+      ],
+      "find": [
+        "2026-09-29T18:32:24.2213361Z ##[group]Run TAG=\"v0.50.0\"",
+        "2026-09-29T18:32:24.2214902Z \u001b[36;1mTAG=\"v0.50.0\"\u001b[0m",
+        "2026-09-29T18:32:32.7717463Z Found run ID 36605892482 for llvmlite_win-64_wheel_builder.yml",
+        "2026-09-29T18:32:33.9627595Z wheel: 36605880108 36605884204 36605888324 36605892482 36605895982"
+      ]
+    },
+    "run": 36605892482,
+    "static_llvm": true,
+    "svml": false,
+    "wheel_llvmdev_input": "numba/label/llvm_wheel/win-64::llvmdev-22.1.0-manylinux_1"
+  },
+  "llvmdev_input": {
+    "archive_manifest_identities_for_configured_targets_and_leads": [
+      {
+        "bytes": 353834,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMMCJIT.lib",
+        "sha256": "3fccc9aecad3ed6c00e3ba989e3d0cfdba71f03808891e39df69ddfad05d926f",
+        "target": "LLVMMCJIT"
+      },
+      {
+        "bytes": 26015200,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMOrcJIT.lib",
+        "sha256": "1bca0ec2575d64c542dcb10efc8069e77c25d3b110b0226c2a070af64d536128",
+        "target": "LLVMOrcJIT"
+      },
+      {
+        "bytes": 2050032,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMOrcDebugging.lib",
+        "sha256": "96a860cdcaf9aa65feb518c4b119f15aad8c9ffb6c2aca959de8f480a6755656",
+        "target": "LLVMOrcDebugging"
+      },
+      {
+        "bytes": 8441292,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAsmPrinter.lib",
+        "sha256": "b0f8f92aa48cd6941483b402008686c08218cf8139041fb687fbefd87abd99b5",
+        "target": "LLVMAsmPrinter"
+      },
+      {
+        "bytes": 25678450,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAArch64CodeGen.lib",
+        "sha256": "7d419c3979f48a9baab6d0bc901c5e67154169862236ba370f860624a8ee4011",
+        "target": "LLVMAArch64CodeGen"
+      },
+      {
+        "bytes": 54563912,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAMDGPUCodeGen.lib",
+        "sha256": "ab7f9af6e9bd910d8b06a0a0b3e73a6afb8a2de1abb49ce8d83f7e0bfd471333",
+        "target": "LLVMAMDGPUCodeGen"
+      },
+      {
+        "bytes": 15484434,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMARMCodeGen.lib",
+        "sha256": "4ef3534c48c1cee661a025f03cb0d3a297fe0dddcbfc5983416329b295b936ce",
+        "target": "LLVMARMCodeGen"
+      },
+      {
+        "bytes": 2505878,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAVRCodeGen.lib",
+        "sha256": "7a132dbae9e48a03ffaf2f0e2148e67ccaa4f5fe76fc839d0fe94fc84471b830",
+        "target": "LLVMAVRCodeGen"
+      },
+      {
+        "bytes": 5048762,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMBPFCodeGen.lib",
+        "sha256": "c704096cf64040b025d397c74d8229670358fec6a9bf2d3cc1387a88ccc55e9f",
+        "target": "LLVMBPFCodeGen"
+      },
+      {
+        "bytes": 20187764,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMHexagonCodeGen.lib",
+        "sha256": "9ee17ee6eb417d04e8e1f89320aac6dbd43ad2856974c534fcf6122aac553029",
+        "target": "LLVMHexagonCodeGen"
+      },
+      {
+        "bytes": 2236340,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMLanaiCodeGen.lib",
+        "sha256": "7d70c9517633a12eca541fc7594155011466573160ab81a5257a2c5fb498f5df",
+        "target": "LLVMLanaiCodeGen"
+      },
+      {
+        "bytes": 4006024,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMLoongArchCodeGen.lib",
+        "sha256": "870357566ce2681a8de3f9c1b18ca96fa495560ef441b7abc41ffb8cf9421ab6",
+        "target": "LLVMLoongArchCodeGen"
+      },
+      {
+        "bytes": 8717132,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMMipsCodeGen.lib",
+        "sha256": "6a47422bc413750c35f7365be75cdf76b29babffef5cef00cb299bb1f5adcda5",
+        "target": "LLVMMipsCodeGen"
+      },
+      {
+        "bytes": 1449148,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMMSP430CodeGen.lib",
+        "sha256": "d4c7694612f4365a1cb84391aa14d91f3ff840a4ab53f28035488f0f194e3a6e",
+        "target": "LLVMMSP430CodeGen"
+      },
+      {
+        "bytes": 7166806,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMNVPTXCodeGen.lib",
+        "sha256": "1225517bb55c02e2c82251d75a30ff599df95caa78a7e1b5bf7a8eb2b713f19f",
+        "target": "LLVMNVPTXCodeGen"
+      },
+      {
+        "bytes": 11993010,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMPowerPCCodeGen.lib",
+        "sha256": "5732750901b7ccb9652f6b848774aba02e56d899cf2c927517f92f3899ecb72b",
+        "target": "LLVMPowerPCCodeGen"
+      },
+      {
+        "bytes": 20333524,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMRISCVCodeGen.lib",
+        "sha256": "3a139171dc8ac3efc1aab0f55be84d70167fd213fa31c022db64d93fbfeb61cc",
+        "target": "LLVMRISCVCodeGen"
+      },
+      {
+        "bytes": 1980430,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMSparcCodeGen.lib",
+        "sha256": "4e1cfdcbf46314b62692473acdbec04540bd113309a56d184a238583f0dd75eb",
+        "target": "LLVMSparcCodeGen"
+      },
+      {
+        "bytes": 13149792,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMSPIRVCodeGen.lib",
+        "sha256": "f55dadc3dced2360c88f2d834911f3ed477f8bfffca92db5c2070cf0065d8e2f",
+        "target": "LLVMSPIRVCodeGen"
+      },
+      {
+        "bytes": 5675392,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMSystemZCodeGen.lib",
+        "sha256": "d49ef6879f95e43f0ab0780ca19ef66cbe862c12fc6b9ddc057248904e1f9337",
+        "target": "LLVMSystemZCodeGen"
+      },
+      {
+        "bytes": 2597500,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMVECodeGen.lib",
+        "sha256": "6d4423e367e83faac9f240929e6656f7e890f794e98e5f154423473cf32d6247",
+        "target": "LLVMVECodeGen"
+      },
+      {
+        "bytes": 7875928,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMWebAssemblyCodeGen.lib",
+        "sha256": "9a88d6fa1048738dcf5576beac30f3a432fdb3225628963d51fe6e104c28a75c",
+        "target": "LLVMWebAssemblyCodeGen"
+      },
+      {
+        "bytes": 25718374,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMX86CodeGen.lib",
+        "sha256": "9b53c10c37767befef8e9ca79d3b02dd70f4641f19892e607e6f81a937996d92",
+        "target": "LLVMX86CodeGen"
+      },
+      {
+        "bytes": 2352052,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMXCoreCodeGen.lib",
+        "sha256": "387d30f22e36609bf39e5d1cf721ff91a87f16225aa4745d505b6efea3faef4d",
+        "target": "LLVMXCoreCodeGen"
+      },
+      {
+        "bytes": 2770440,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAArch64AsmParser.lib",
+        "sha256": "c0386148762e7e216e3dcf44397f463c22c0a00b26458cab03cf692f094c21c0",
+        "target": "LLVMAArch64AsmParser"
+      },
+      {
+        "bytes": 8460438,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAMDGPUAsmParser.lib",
+        "sha256": "9a7c7a5df62630be7acb0e9e3ae30a1a88dfee78dfb899881f831571a0f1ef3d",
+        "target": "LLVMAMDGPUAsmParser"
+      },
+      {
+        "bytes": 1956038,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMARMAsmParser.lib",
+        "sha256": "496c080ddc18d471c0f73c1f8fb3717091397e65e50b5c7e536009fbe3a0305e",
+        "target": "LLVMARMAsmParser"
+      },
+      {
+        "bytes": 237744,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMAVRAsmParser.lib",
+        "sha256": "847016590ffeb46b716612452f2151368adb6d9653e2e5bd97cb721e094b1c90",
+        "target": "LLVMAVRAsmParser"
+      },
+      {
+        "bytes": 205026,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMBPFAsmParser.lib",
+        "sha256": "04d18a1d69a2d22404758d36194f03022c191e93dd87efce7cd460d88475e030",
+        "target": "LLVMBPFAsmParser"
+      },
+      {
+        "bytes": 905318,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMHexagonAsmParser.lib",
+        "sha256": "ae40be766aaf05f5c25bd255ec92a7e40eb97299a21add4faafb577c4a72a400",
+        "target": "LLVMHexagonAsmParser"
+      },
+      {
+        "bytes": 263062,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMLanaiAsmParser.lib",
+        "sha256": "1f3423d1ec60c9fbe79d6f7712128357c37ead2573b621646e1326c017e56099",
+        "target": "LLVMLanaiAsmParser"
+      },
+      {
+        "bytes": 391094,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMLoongArchAsmParser.lib",
+        "sha256": "51bc5eab171bb017a411abfe5722960109da1054e8dd83c184b7d60076f5f7be",
+        "target": "LLVMLoongArchAsmParser"
+      },
+      {
+        "bytes": 883418,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMMipsAsmParser.lib",
+        "sha256": "2d0579e320af91b30edf23854f879a9ac564c2cafbcc689f651ba7af7c2818e4",
+        "target": "LLVMMipsAsmParser"
+      },
+      {
+        "bytes": 188218,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMMSP430AsmParser.lib",
+        "sha256": "793f8cc577681386c96d4e6cd061ec84ced06b39f81cfaa1829108da0335e10c",
+        "target": "LLVMMSP430AsmParser"
+      },
+      {
+        "bytes": 439268,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMPowerPCAsmParser.lib",
+        "sha256": "7ee514faece0992cfb0f7a26c815986510f7bf7103e8b00c2e858a51d9bb04dc",
+        "target": "LLVMPowerPCAsmParser"
+      },
+      {
+        "bytes": 957292,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMRISCVAsmParser.lib",
+        "sha256": "34ebda4c89638300f1813a39add2e95d6ecef169988e3a41dc58d4442bf02d62",
+        "target": "LLVMRISCVAsmParser"
+      },
+      {
+        "bytes": 428766,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMSparcAsmParser.lib",
+        "sha256": "357e91c8f49425a4a51e13236b99c407b9d82b5dcad54bf336cbc89e46433944",
+        "target": "LLVMSparcAsmParser"
+      },
+      {
+        "bytes": 517428,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMSystemZAsmParser.lib",
+        "sha256": "8929889399f1d818dd2cea24493cbd0be878dfa2b61c03aaf26818565132b9de",
+        "target": "LLVMSystemZAsmParser"
+      },
+      {
+        "bytes": 380566,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMVEAsmParser.lib",
+        "sha256": "67c61f6dcd682f489bba1459139db2fe0b3cba42f1922776fc6e2bb2343fe9d7",
+        "target": "LLVMVEAsmParser"
+      },
+      {
+        "bytes": 570052,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMWebAssemblyAsmParser.lib",
+        "sha256": "7b6ef90fc2606631056e7ee5e6a9d7eb4a5c97fae212cf442a22e4bc5dc2f505",
+        "target": "LLVMWebAssemblyAsmParser"
+      },
+      {
+        "bytes": 1669348,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMX86AsmParser.lib",
+        "sha256": "c99763a26f1f20f7cfe23104af8097d48fe05bfeb93f6011530dbd916c16074b",
+        "target": "LLVMX86AsmParser"
+      },
+      {
+        "bytes": 248512,
+        "direct_configured_link_target": true,
+        "path": "Library/lib/LLVMIntelJITEvents.lib",
+        "sha256": "81bbd5163145af7ffe07a9c943aa9dc417cb40e804eaebed689de4353dc81f69",
+        "target": "LLVMIntelJITEvents"
+      },
+      {
+        "bytes": 13843126,
+        "direct_configured_link_target": false,
+        "path": "Library/lib/LLVMSupport.lib",
+        "sha256": "f22ed1469968311f0d9ef9ff9ade6a971b7f9b6b07e1ea5e1e42235e668047ea",
+        "target": "LLVMSupport"
+      },
+      {
+        "bytes": 1137006,
+        "direct_configured_link_target": false,
+        "path": "Library/lib/LLVMDemangle.lib",
+        "sha256": "53be406db0da8ccf9dbcf3ca4578a49770b10b3055bdf8648d7fba58af4a6730",
+        "target": "LLVMDemangle"
+      },
+      {
+        "bytes": 249590,
+        "direct_configured_link_target": false,
+        "path": "Library/lib/LLVMIntelJITProfiling.lib",
+        "sha256": "74a2d6cbd04bac995d35f41dccd75991ef7e6dd9f0b70ba6f5745c7308de4854",
+        "target": "LLVMIntelJITProfiling"
+      }
+    ],
+    "build_recipe_embedded": true,
+    "bytes": 918064159,
+    "configuration": {
+      "LLVM_ENABLE_ASSERTIONS": "ON",
+      "LLVM_ENABLE_CURL": "OFF",
+      "LLVM_ENABLE_DIA_SDK": "OFF",
+      "LLVM_ENABLE_EH": "OFF",
+      "LLVM_ENABLE_EXPENSIVE_CHECKS": "OFF",
+      "LLVM_ENABLE_FFI": "OFF",
+      "LLVM_ENABLE_HTTPLIB": "OFF",
+      "LLVM_ENABLE_LIBEDIT": "0",
+      "LLVM_ENABLE_LIBXML2": "OFF",
+      "LLVM_ENABLE_PIC": "ON",
+      "LLVM_ENABLE_PLUGINS": "OFF",
+      "LLVM_ENABLE_RTTI": "OFF",
+      "LLVM_ENABLE_SHARED_LIBS": "OFF",
+      "LLVM_ENABLE_TELEMETRY": "ON",
+      "LLVM_ENABLE_THREADS": "ON",
+      "LLVM_ENABLE_UNWIND_TABLES": "ON",
+      "LLVM_ENABLE_WARNINGS": "ON",
+      "LLVM_ENABLE_ZLIB": "0",
+      "LLVM_ENABLE_ZSTD": "OFF",
+      "LLVM_PACKAGE_VERSION": "22.1.0",
+      "LLVM_VERSION_MAJOR": "22",
+      "LLVM_VERSION_MINOR": "1",
+      "LLVM_VERSION_PATCH": "0"
+    },
+    "download_url": "https://conda.anaconda.org/numba/label/llvm_wheel/win-64/llvmdev-22.1.0-manylinux_1.conda",
+    "filename": "llvmdev-22.1.0-manylinux_1.conda",
+    "full_package_unintentionally_transferred": true,
+    "manifest_paths": 2677,
+    "metadata_and_selected_config": [
+      {
+        "bytes": 5442,
+        "matches_info_paths": true,
+        "path": "Library/include/llvm/Config/llvm-config.h",
+        "sha256": "1192496267e84ef79b9a15fbfdd5ea0fb6568c5d22685862f7fde14faf7ff634"
+      },
+      {
+        "bytes": 303,
+        "matches_info_paths": true,
+        "path": "Library/include/llvm/Support/LICENSE.TXT",
+        "sha256": "54cbc326a78b9400065bfc5830a57fdcdaf808286d4ac35d8a9e324aa77b7241"
+      },
+      {
+        "bytes": 22912,
+        "matches_info_paths": true,
+        "path": "Library/lib/cmake/llvm/LLVMConfig.cmake",
+        "sha256": "1c4098e70f17b003d499afd25e1129e040a861c8d119c0591623ba126c6d7d15"
+      },
+      {
+        "bytes": 460,
+        "matches_info_paths": true,
+        "path": "Library/lib/cmake/llvm/LLVMConfigVersion.cmake",
+        "sha256": "ffb162037bd7023d2408b75c83fe95d995c1cc41abe082fa02c7e93a3734acbe"
+      },
+      {
+        "bytes": 144123,
+        "matches_info_paths": true,
+        "path": "Library/lib/cmake/llvm/LLVMExports-release.cmake",
+        "sha256": "070d3f097dc703cb10b6027adfefc0878eaf3efa85fb7e7098afe58dcafa0962"
+      },
+      {
+        "bytes": 72740,
+        "matches_info_paths": true,
+        "path": "Library/lib/cmake/llvm/LLVMExports.cmake",
+        "sha256": "4b178c9fe5db518446a9ec92c81dcc52ae9c81fbd63a38edc8f4bbe60fb7ff4c"
+      },
+      {
+        "bytes": 6466,
+        "path": "info/about.json",
+        "sha256": "2444fa72f806f618ce7e77b16fef09f1610e4f8ec27b8c22afe31a795c2a3026"
+      },
+      {
+        "bytes": 129806,
+        "path": "info/files",
+        "sha256": "e9eff13f6044941fec1f8cec625ae887ce4de82ec77534bc5188b5256460a185"
+      },
+      {
+        "bytes": 0,
+        "path": "info/git",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 64,
+        "path": "info/hash_input.json",
+        "sha256": "a0eda47ebf1bf1cdad91c96b981f0461161570f0175106b84e4b27e8a8a8cffc"
+      },
+      {
+        "bytes": 323,
+        "path": "info/index.json",
+        "sha256": "e468e89448d6ac7572a11ca4241da946dd7f951c8d275edc1e8720657a3eded9"
+      },
+      {
+        "bytes": 610299,
+        "path": "info/paths.json",
+        "sha256": "c5032b13304c174b2fd9867d481fef8632e6d409a4c3189894a08e290a8a20e9"
+      },
+      {
+        "bytes": 2275,
+        "path": "info/recipe/bld.bat",
+        "sha256": "f154bd8af6a0967f135a88afc7fb8a114df7534146f6f0cf34d6506bdb593ef6"
+      },
+      {
+        "bytes": 499,
+        "path": "info/recipe/conda_build_config.yaml",
+        "sha256": "d918bdb884da98bc75786ab5595aef88318839b6f2d4b26ad11987ce0ebaca63"
+      },
+      {
+        "bytes": 2252,
+        "path": "info/recipe/meta.yaml",
+        "sha256": "1962312d635e5bd22a7ab58e3b6b303ba0e8a4050dba7fb4be9d9069fb9a1ac5"
+      },
+      {
+        "bytes": 2952,
+        "path": "info/recipe/meta.yaml.template",
+        "sha256": "feece5662352c7142f972b4158824fe802339e6b6883a17eac2642ea72b98abb"
+      }
+    ],
+    "metadata_url": "https://api.anaconda.org/package/numba/llvmdev",
+    "published_input_hashed_exactly": true,
+    "published_metadata": {
+      "attrs": {
+        "arch": "x86_64",
+        "build": "manylinux_1",
+        "build_number": 1,
+        "depends": [
+          "ucrt >=10.0.20348.0",
+          "vc >=14.3,<15",
+          "vc14_runtime >=14.44.35208"
+        ],
+        "has_prefix": false,
+        "license": "NCSA",
+        "machine": "x86_64",
+        "operatingsystem": "win32",
+        "platform": "win",
+        "subdir": "win-64",
+        "target-triplet": "x86_64-any-win32",
+        "timestamp": 1779848578053
+      },
+      "labels": [
+        "llvm_wheel"
+      ],
+      "sha256": "b53179bf96eb52623320d9250fef497e64e4c1062eaf9fc75e2b985125d9fe30",
+      "size": 918064159,
+      "upload_time": "2026-05-27 19:44:38.077000+00:00"
+    },
+    "range_response": "Server returned HTTP 200 and full archive despite suffix range; no redistribution, kept private; only bounded metadata/config member extraction.",
+    "scope": "Exact package archive SHA verified; archive path identities from its own info/paths.json, selected config bytes independently verified. No recompilation or extraction of static-library payloads.",
+    "sha256": "b53179bf96eb52623320d9250fef497e64e4c1062eaf9fc75e2b985125d9fe30",
+    "source_release": {
+      "original_source_tarball_not_acquired": true,
+      "patches": "null rendered recipe",
+      "sha256_recipe_pin": "25d2e2adc4356d758405dd885fcfd6447bce82a90eb78b6b87ce0934bd077173",
+      "source_tag_commit": "4434dabb69916856b824f68a64b029c67175e532",
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/llvm-project-22.1.0.src.tar.xz"
+    }
+  },
+  "notices": [
+    {
+      "bytes": 1309,
+      "exact_prior_corpus": true,
+      "git_blob_sha1": "8ac68163febf06e777f5d616414ef3021adb7fec",
+      "member": "llvmlite-0.50.0.dist-info/licenses/LICENSE",
+      "only_crlf_difference_to_source": true,
+      "sdist": {
+        "bytes": 1285,
+        "sha256": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d"
+      },
+      "sha256": "7d6aa93e52a7ae9a995ff6a40c0ea5628311cdf1bd8dcd29c8ce9181f4af3a81"
+    },
+    {
+      "bytes": 12786,
+      "exact_prior_corpus": true,
+      "git_blob_sha1": "d1ea17c2515d3bd7b1874da78aed51b1b8febbf8",
+      "member": "llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty",
+      "only_crlf_difference_to_source": true,
+      "sdist": {
+        "bytes": 12561,
+        "sha256": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b"
+      },
+      "sha256": "7b564c7af9ab446d245ba66adc8cda2f61d1d162f842899557499e80b715993a"
+    }
+  ],
+  "pe": {
+    "bytes": 120369664,
+    "certificate_directory_present": false,
+    "exports_static_config": {
+      "LLVMPY_GetVersionInfo": {
+        "file_offset": 878736,
+        "instructions": "b800011600c3",
+        "interpretation": "mov eax, imm32; ret",
+        "rva": 881808,
+        "value": 1442048,
+        "version": [
+          22,
+          1,
+          0
+        ]
+      },
+      "LLVMPY_HasSVMLSupport": {
+        "file_offset": 877952,
+        "instructions": "33c0c3",
+        "interpretation": "xor eax,eax; ret",
+        "rva": 881024,
+        "value": 0
+      },
+      "LLVMPY_IsDynamicLLVMLinkageBuild": {
+        "file_offset": 877952,
+        "instructions": "33c0c3",
+        "interpretation": "xor eax,eax; ret",
+        "rva": 881024,
+        "value": 0
+      },
+      "LLVMPY_IsStaticLibstdcxxLinkageBuild": {
+        "file_offset": 877952,
+        "instructions": "33c0c3",
+        "interpretation": "xor eax,eax; ret",
+        "rva": 881024,
+        "value": 0
+      },
+      "LLVMPY_LlvmAssertionsState": {
+        "file_offset": 877984,
+        "instructions": "488d05a145d106c3",
+        "interpretation": "lea rax,[rip+disp32]; ret",
+        "rva": 881056,
+        "string_file_offset": 115256136,
+        "string_rva": 115259208,
+        "value": "on"
+      },
+      "LLVMPY_PackageFormat": {
+        "file_offset": 877968,
+        "instructions": "488d05a945d106c3",
+        "interpretation": "lea rax,[rip+disp32]; ret",
+        "rva": 881040,
+        "string_file_offset": 115256128,
+        "string_rva": 115259200,
+        "value": "wheel"
+      }
+    },
+    "linker": [
+      14,
+      44
+    ],
+    "machine": "x64",
+    "member": "llvmlite/binding/llvmlite.dll",
+    "normalization": {
+      "changed_byte_count": 37,
+      "inventories": [
+        {
+          "normal_and_delay_import_symbols_match": true,
+          "record": {
+            "bytes": 120369664,
+            "machine": "x64",
+            "path": "_internal/llvmlite/binding/llvmlite.dll",
+            "sha256": "c9560fadd1924f8e3387180f8ab4f52e34362e84eda564b765272ec00c452cf2"
+          },
+          "role": "app"
+        },
+        {
+          "normal_and_delay_import_symbols_match": true,
+          "record": {
+            "bytes": 120369664,
+            "machine": "x64",
+            "path": "_internal/llvmlite/binding/llvmlite.dll",
+            "sha256": "c9560fadd1924f8e3387180f8ab4f52e34362e84eda564b765272ec00c452cf2"
+          },
+          "role": "probe"
+        }
+      ],
+      "matches_r168_both_trees": true,
+      "offset": 117548996,
+      "padded_span": 45,
+      "r168_stage": {
+        "after": {
+          "bytes": 120369664,
+          "machine": "x64",
+          "path": "_internal/llvmlite/binding/llvmlite.dll",
+          "sha256": "c9560fadd1924f8e3387180f8ab4f52e34362e84eda564b765272ec00c452cf2"
+        },
+        "before": {
+          "bytes": 120369664,
+          "machine": "x64",
+          "path": "_internal/llvmlite/binding/llvmlite.dll",
+          "sha256": "a3500f4ffd7c4b47ec785c5964af7ed01fb95dd125c0d7efcdb680920821da6f"
+        }
+      },
+      "removed_alias": {
+        "bytes": 557648,
+        "machine": "x64",
+        "path": "_internal/llvmlite.libs/msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+        "sha256": "8f141b4454fa78db34bc1f28c571b4da0e00cd2c43f7ad0e282f313036826aae"
+      },
+      "sha256": "c9560fadd1924f8e3387180f8ab4f52e34362e84eda564b765272ec00c452cf2"
+    },
+    "normalized_imports": [
+      {
+        "name": "ole32.dll",
+        "symbols": [
+          "CoTaskMemFree"
+        ],
+        "type": "delay"
+      },
+      {
+        "name": "shell32.dll",
+        "symbols": [
+          "SHGetKnownFolderPath"
+        ],
+        "type": "delay"
+      },
+      {
+        "name": "advapi32.dll",
+        "symbols": [
+          "AdjustTokenPrivileges",
+          "CryptAcquireContextW",
+          "CryptGenRandom",
+          "CryptReleaseContext",
+          "LookupPrivilegeValueW",
+          "OpenProcessToken",
+          "RegCloseKey",
+          "RegGetValueW",
+          "RegOpenKeyExA"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-convert-l1-1-0.dll",
+        "symbols": [
+          "atoi",
+          "strtod",
+          "strtol",
+          "strtoll",
+          "strtoull"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-environment-l1-1-0.dll",
+        "symbols": [
+          "getenv"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-heap-l1-1-0.dll",
+        "symbols": [
+          "_aligned_free",
+          "_aligned_malloc",
+          "_callnewh",
+          "_heapwalk",
+          "calloc",
+          "free",
+          "malloc",
+          "realloc"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-locale-l1-1-0.dll",
+        "symbols": [
+          "setlocale"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-math-l1-1-0.dll",
+        "symbols": [
+          "_dclass",
+          "_dsign",
+          "_fpclass",
+          "acos",
+          "asin",
+          "atan",
+          "atan2",
+          "ceil",
+          "ceilf",
+          "cos",
+          "cosh",
+          "erf",
+          "exp",
+          "fabs",
+          "floor",
+          "fmod",
+          "fmodf",
+          "log",
+          "log10",
+          "log1p",
+          "log2",
+          "log2f",
+          "logb",
+          "modf",
+          "pow",
+          "rint",
+          "round",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+        "symbols": [
+          "_beginthreadex",
+          "_cexit",
+          "_configure_narrow_argv",
+          "_crt_atexit",
+          "_errno",
+          "_execute_onexit_table",
+          "_initialize_narrow_environment",
+          "_initialize_onexit_table",
+          "_initterm",
+          "_initterm_e",
+          "_invoke_watson",
+          "_register_onexit_function",
+          "_seh_filter_dll",
+          "_wassert",
+          "abort",
+          "exit",
+          "feclearexcept",
+          "fetestexcept",
+          "terminate"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+        "symbols": [
+          "__acrt_iob_func",
+          "__stdio_common_vfprintf",
+          "__stdio_common_vsprintf",
+          "__stdio_common_vsprintf_s",
+          "_close",
+          "_fileno",
+          "_get_osfhandle",
+          "_lseek",
+          "_lseeki64",
+          "_open_osfhandle",
+          "_read",
+          "_setmode",
+          "_write",
+          "fflush"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-string-l1-1-0.dll",
+        "symbols": [
+          "_strdup",
+          "_wcsdup",
+          "isalnum",
+          "isalpha",
+          "isblank",
+          "isdigit",
+          "islower",
+          "isupper",
+          "isxdigit",
+          "strcmp",
+          "strcpy",
+          "strlen",
+          "strncmp",
+          "strncpy",
+          "strncpy_s",
+          "tolower",
+          "toupper",
+          "wcscmp",
+          "wcslen"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-time-l1-1-0.dll",
+        "symbols": [
+          "_gmtime64_s",
+          "_localtime64_s",
+          "_time64",
+          "strftime"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "api-ms-win-crt-utility-l1-1-0.dll",
+        "symbols": [
+          "qsort",
+          "rand",
+          "srand"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "kernel32.dll",
+        "symbols": [
+          "AcquireSRWLockExclusive",
+          "AcquireSRWLockShared",
+          "AssignProcessToJobObject",
+          "CloseHandle",
+          "CreateDirectoryW",
+          "CreateFileMappingW",
+          "CreateFileW",
+          "CreateHardLinkW",
+          "CreateJobObjectW",
+          "CreateProcessW",
+          "DisableThreadLibraryCalls",
+          "DuplicateHandle",
+          "EnterCriticalSection",
+          "ExpandEnvironmentStringsW",
+          "FindClose",
+          "FindFirstFileExW",
+          "FindNextFileW",
+          "FlushFileBuffers",
+          "FlushInstructionCache",
+          "FormatMessageA",
+          "FreeLibrary",
+          "GetConsoleMode",
+          "GetConsoleScreenBufferInfo",
+          "GetCurrentDirectoryW",
+          "GetCurrentProcess",
+          "GetCurrentProcessId",
+          "GetCurrentThread",
+          "GetCurrentThreadId",
+          "GetDriveTypeW",
+          "GetEnvironmentVariableA",
+          "GetEnvironmentVariableW",
+          "GetExitCodeProcess",
+          "GetFileAttributesW",
+          "GetFileInformationByHandle",
+          "GetFileType",
+          "GetFinalPathNameByHandleW",
+          "GetLargePageMinimum",
+          "GetLastError",
+          "GetLocaleInfoEx",
+          "GetLogicalProcessorInformationEx",
+          "GetModuleFileNameW",
+          "GetModuleHandleW",
+          "GetNativeSystemInfo",
+          "GetProcAddress",
+          "GetProcessAffinityMask",
+          "GetProcessGroupAffinity",
+          "GetProcessTimes",
+          "GetStdHandle",
+          "GetSystemDirectoryW",
+          "GetSystemInfo",
+          "GetSystemTime",
+          "GetSystemTimeAsFileTime",
+          "GetVolumePathNameW",
+          "InitOnceBeginInitialize",
+          "InitOnceComplete",
+          "InitializeCriticalSection",
+          "InitializeSListHead",
+          "IsDebuggerPresent",
+          "IsProcessorFeaturePresent",
+          "K32EnumProcessModulesEx",
+          "K32GetProcessMemoryInfo",
+          "LeaveCriticalSection",
+          "LoadLibraryA",
+          "LoadLibraryExA",
+          "LoadLibraryW",
+          "LocalFree",
+          "LockFileEx",
+          "MapViewOfFile",
+          "MultiByteToWideChar",
+          "OpenSemaphoreA",
+          "QueryPerformanceCounter",
+          "RaiseException",
+          "ReadFile",
+          "ReleaseSRWLockExclusive",
+          "ReleaseSRWLockShared",
+          "ReleaseSemaphore",
+          "ResumeThread",
+          "SearchPathW",
+          "SetConsoleCtrlHandler",
+          "SetConsoleTextAttribute",
+          "SetCurrentDirectoryW",
+          "SetFileTime",
+          "SetInformationJobObject",
+          "SetLastError",
+          "SetProcessAffinityMask",
+          "SetThreadGroupAffinity",
+          "SetUnhandledExceptionFilter",
+          "Sleep",
+          "SleepConditionVariableSRW",
+          "SwitchToThread",
+          "SystemTimeToFileTime",
+          "TerminateProcess",
+          "TlsAlloc",
+          "TlsGetValue",
+          "TlsSetValue",
+          "UnhandledExceptionFilter",
+          "UnlockFileEx",
+          "UnmapViewOfFile",
+          "VirtualAlloc",
+          "VirtualFree",
+          "VirtualProtect",
+          "VirtualQuery",
+          "WaitForSingleObject",
+          "WakeAllConditionVariable",
+          "WideCharToMultiByte",
+          "WriteConsoleW",
+          "lstrcmpA"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "msvcp140.dll",
+        "symbols": [
+          "??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ",
+          "??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z",
+          "??0?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z",
+          "??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z",
+          "??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ",
+          "??0_Locinfo@std@@QEAA@PEBD@Z",
+          "??0_Lockit@std@@QEAA@H@Z",
+          "??0facet@locale@std@@IEAA@_K@Z",
+          "??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+          "??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+          "??1?$basic_istream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+          "??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+          "??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+          "??1_Locinfo@std@@QEAA@XZ",
+          "??1_Lockit@std@@QEAA@XZ",
+          "??1facet@locale@std@@MEAA@XZ",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@I@Z",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@N@Z",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_J@Z",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_K@Z",
+          "?_Decref@facet@locale@std@@UEAAPEAV_Facet_base@3@XZ",
+          "?_Getcat@?$ctype@D@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
+          "?_Getcoll@_Locinfo@std@@QEBA?AU_Collvec@@XZ",
+          "?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ",
+          "?_Id_cnt@id@locale@std@@0HA",
+          "?_Incref@facet@locale@std@@UEAAXXZ",
+          "?_Init@locale@std@@CAPEAV_Locimp@12@_N@Z",
+          "?_Ipfx@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA_N_N@Z",
+          "?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ",
+          "?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ",
+          "?_Raise_handler@std@@3P6AXAEBVexception@stdext@@@ZEA",
+          "?_Random_device@std@@YAIXZ",
+          "?_Syserror_map@std@@YAPEBDH@Z",
+          "?_Throw_Cpp_error@std@@YAXH@Z",
+          "?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ",
+          "?_Winerror_map@std@@YAHH@Z",
+          "?_Xbad_alloc@std@@YAXXZ",
+          "?_Xbad_function_call@std@@YAXXZ",
+          "?_Xinvalid_argument@std@@YAXPEBD@Z",
+          "?_Xlength_error@std@@YAXPEBD@Z",
+          "?_Xout_of_range@std@@YAXPEBD@Z",
+          "?_Xregex_error@std@@YAXW4error_type@regex_constants@1@@Z",
+          "?__ExceptionPtrAssign@@YAXPEAXPEBX@Z",
+          "?__ExceptionPtrCopy@@YAXPEAXPEBX@Z",
+          "?__ExceptionPtrCopyException@@YAXPEAXPEBX1@Z",
+          "?__ExceptionPtrCreate@@YAXPEAX@Z",
+          "?__ExceptionPtrDestroy@@YAXPEAX@Z",
+          "?__ExceptionPtrRethrow@@YAXPEBX@Z",
+          "?__ExceptionPtrToBool@@YA_NPEBX@Z",
+          "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ",
+          "?good@ios_base@std@@QEBA_NXZ",
+          "?id@?$collate@D@std@@2V0locale@2@A",
+          "?id@?$ctype@D@std@@2V0locale@2@A",
+          "?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z",
+          "?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+          "?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z",
+          "?setprecision@std@@YA?AU?$_Smanip@_J@1@_J@Z",
+          "?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z",
+          "?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z",
+          "?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+          "?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ",
+          "?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+          "?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z",
+          "?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z",
+          "?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ",
+          "?tellp@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA?AV?$fpos@U_Mbstatet@@@2@XZ",
+          "?tolower@?$ctype@D@std@@QEBADD@Z",
+          "?tolower@?$ctype@D@std@@QEBAPEBDPEADPEBD@Z",
+          "?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ",
+          "?uncaught_exception@std@@YA_NXZ",
+          "?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z",
+          "?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z",
+          "_Cnd_broadcast",
+          "_Cnd_do_broadcast_at_thread_exit",
+          "_Cnd_register_at_thread_exit",
+          "_Cnd_signal",
+          "_Cnd_unregister_at_thread_exit",
+          "_Cnd_wait",
+          "_Mtx_lock",
+          "_Mtx_unlock",
+          "_Query_perf_counter",
+          "_Query_perf_frequency",
+          "_Strcoll",
+          "_Strxfrm",
+          "_Thrd_detach",
+          "_Thrd_id",
+          "_Thrd_join",
+          "_Xtime_get_ticks"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "ntdll.dll",
+        "symbols": [
+          "RtlCaptureContext",
+          "RtlGetLastNtStatus",
+          "RtlLookupFunctionEntry",
+          "RtlVirtualUnwind"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "symbols": [
+          "_CxxThrowException",
+          "__C_specific_handler",
+          "__current_exception",
+          "__current_exception_context",
+          "__std_exception_copy",
+          "__std_exception_destroy",
+          "__std_terminate",
+          "__std_type_info_compare",
+          "__std_type_info_destroy_list",
+          "_purecall",
+          "memchr",
+          "memcmp",
+          "memcpy",
+          "memmove",
+          "memset",
+          "strchr"
+        ],
+        "type": "normal"
+      },
+      {
+        "name": "vcruntime140_1.dll",
+        "symbols": [
+          "__CxxFrameHandler4"
+        ],
+        "type": "normal"
+      }
+    ],
+    "original_alias": {
+      "bytes": 557648,
+      "member": "llvmlite.libs/msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+      "sha256": "8f141b4454fa78db34bc1f28c571b4da0e00cd2c43f7ad0e282f313036826aae"
+    },
+    "sha256": "a3500f4ffd7c4b47ec785c5964af7ed01fb95dd125c0d7efcdb680920821da6f"
+  },
+  "primary_source_refs": [
+    {
+      "bytes": 1285,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "LICENSE",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "8ac68163febf06e777f5d616414ef3021adb7fec",
+      "sha256": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/LICENSE"
+    },
+    {
+      "bytes": 12561,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "LICENSE.thirdparty",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "d1ea17c2515d3bd7b1874da78aed51b1b8febbf8",
+      "sha256": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/LICENSE.thirdparty"
+    },
+    {
+      "bytes": 1109,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "ffi/initfini.cpp",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "04779236040c1469f2df418acc44a66077ad7660",
+      "sha256": "cb03b99130f254252fcfb9d2930af80d1cd2199fe338f6cbbe6e7146a8950a82",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/ffi/initfini.cpp"
+    },
+    {
+      "bytes": 1564,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "ffi/config.cpp",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "d79728c5ca8676dc7cda4fe5a521d4e21f84fe87",
+      "sha256": "5f7508f01199a2e205187b8b0b069fe002e6dbb671f77437987668abed4103af",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/ffi/config.cpp"
+    },
+    {
+      "bytes": 14722,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "ffi/CMakeLists.txt",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "c711aef83c284d26103cf11c1582607b4434d3b1",
+      "sha256": "a2f3cbe6582638a60bdf738536b3bcd6a7d7acdbf1d7297605942a28a47f594b",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/ffi/CMakeLists.txt"
+    },
+    {
+      "bytes": 8803,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "ffi/build.py",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "ca4f5eec35356c02f0d1d6b609ca3c5225aa6527",
+      "sha256": "eaf98e61e54806fbddd37937eb93a8f49945f69750a9d0cddddb5ca204894d45",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/ffi/build.py"
+    },
+    {
+      "bytes": 3226,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "conda-recipes/llvmdev/meta.yaml",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "3c6dfe90f61e969955abd39cbcb85e13bcd8352b",
+      "sha256": "d40da08dcfad1484706d89d413a3a0a67e8dd31f52cc294c0dca8e464565af37",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/conda-recipes/llvmdev/meta.yaml"
+    },
+    {
+      "bytes": 2941,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "conda-recipes/llvmdev/bld.bat",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "2990c56ad69b407f4c3d4ec1068e63e5cb26588f",
+      "sha256": "b88249d33adc1efd99b1e3fce69905966242678b2390ce8a32dbe8eab10fb784",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/conda-recipes/llvmdev/bld.bat"
+    },
+    {
+      "bytes": 1430,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "conda-recipes/llvmlite/meta.yaml",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "6252c599581aeea5148ede17f5bdac16c164490a",
+      "sha256": "3c6740243ec01139d680143c151c3773fb47aa592315c8aa84d4583c43ce87ce",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/conda-recipes/llvmlite/meta.yaml"
+    },
+    {
+      "bytes": 1540,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "azure-pipelines.yml",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "4b971312b7f41e3ef50cfd0e9c66e41a40a68833",
+      "sha256": "33434d75f6bdfc2981867d4d10462a7ac61f921f1767d653e05c66f75f018267",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/azure-pipelines.yml"
+    },
+    {
+      "bytes": 7535,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": ".github/workflows/llvmlite_win-64_wheel_builder.yml",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "f7f266d0dfd4d070cfb17ae8cd586550fcb8a6c4",
+      "sha256": "56ef18f13c50d877f41456851efcaf0be75abb8fc1c660c53bb5414b7009c0c8",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/.github/workflows/llvmlite_win-64_wheel_builder.yml"
+    },
+    {
+      "bytes": 379,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "buildscripts/github/workflow_groups.json",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "f3d0c5bb31c810815f478b105c8fe431544c5e66",
+      "sha256": "2045d4411964490e350e915a2480224cccbbe2039ebbec55affcbf75963c1940",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/buildscripts/github/workflow_groups.json"
+    },
+    {
+      "bytes": 3558,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "conda-recipes/llvmdev_for_wheel/meta.yaml",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "4327b3c5cb79457890feb7002ed7d3c54c078fde",
+      "sha256": "b87c26aecffe0e1c5f7519539c12027db8684bc2f715e56043d93ca26ec10655",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/conda-recipes/llvmdev_for_wheel/meta.yaml"
+    },
+    {
+      "bytes": 2926,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "conda-recipes/llvmdev_for_wheel/bld.bat",
+      "ref": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+      "repo": "numba/llvmlite",
+      "sha": "9312b0af3edbbd044c26bad79a7fa953e98d468f",
+      "sha256": "61caaa68ba6c51d5ee21bf8cfa79620a5fe6522f232eb140049285f1c344936c",
+      "url": "https://github.com/numba/llvmlite/blob/de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea/conda-recipes/llvmdev_for_wheel/bld.bat"
+    },
+    {
+      "bytes": 15141,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "LICENSE.TXT",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "fa6ac540007032cbd0ec772a1c72e6cb5527a4fe",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/LICENSE.TXT"
+    },
+    {
+      "bytes": 15141,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "llvm/LICENSE.TXT",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "fa6ac540007032cbd0ec772a1c72e6cb5527a4fe",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/LICENSE.TXT"
+    },
+    {
+      "bytes": 303,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "llvm/include/llvm/Support/LICENSE.TXT",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "3f4dbf402b74dbd706b0f3773927745ed0c8c014",
+      "sha256": "54cbc326a78b9400065bfc5830a57fdcdaf808286d4ac35d8a9e324aa77b7241",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/include/llvm/Support/LICENSE.TXT"
+    },
+    {
+      "bytes": 11838,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "llvm/lib/Support/CMakeLists.txt",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "099b0e55579beda86cf9d9630f9447c59873583a",
+      "sha256": "d98b64a12ff505b4e6e9c688038bfc13726aeea32716aa249decb5b00ee6c961",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/CMakeLists.txt"
+    },
+    {
+      "bytes": 442,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITEvents/CMakeLists.txt",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "56c529c08937c55af1e0174357dd26aca15261b0",
+      "sha256": "aad82b7aea2637e94ea5d400a10a345796d412ed260e76f9c1c609dc8b517cf2",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITEvents/CMakeLists.txt"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/regcomp.c",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "f5c47781f3d82afe13e5e1b4824f01096ec30729",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/regcomp.c"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/regexec.c",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "bd5e72d4c522074587a39c5093e65007af660e09",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/regexec.c"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/regfree.c",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "dc2b4af90fa746b47974ba12ec24f7b173d132ac",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/regfree.c"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/regerror.c",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "1d67c9a2b03b172ee2d5d0128bc1f48ac2508638",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/regerror.c"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/regex_impl.h",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "8f0c532205edc3ea547740e4b585d3a6ed7dec52",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/regex_impl.h"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/MD5.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "32e2a2ed2f32ff022d85955f50828c4ca17c1f3e",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/MD5.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/xxhash.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "cdb76d57e2c1df67e07c39f5e59284ab0ce07984",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/xxhash.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/Unicode.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "288b75c872e1755f989d00514f4ee427bc0f63e5",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/Unicode.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/UnicodeCaseFold.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "abf6df8d1e3c398f4cd3a535d6771c9309ae7975",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/UnicodeCaseFold.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/UnicodeNameToCodepointGenerated.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "90bb29a7f6883d79b21060916420797cbe59eb8a",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/UnicodeNameToCodepointGenerated.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/include/llvm/Support/xxhash.h",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "b521adbef34560560c190eeff0ca9acb2d3ae372",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/include/llvm/Support/xxhash.h"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITEvents/IntelJITEventListener.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "b1e99df73b4839b520823bd11a547a4b5b54bc43",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITEvents/IntelJITEventListener.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/BLAKE3/LICENSE",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "f5892efc3b9bac4beeb60e554e85f32e8692599e",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/BLAKE3/LICENSE"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/BLAKE3/CMakeLists.txt",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "90311ae247219bf20f2c13a817cf5a9d423bc918",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/BLAKE3/CMakeLists.txt"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/Support/SipHash.cpp",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "382d36f0a8da580b0fcbe52af902729e5bd96614",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/Support/SipHash.cpp"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITProfiling/CMakeLists.txt",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "0aedadc65df05ffccfd39b1cba8df02ce5f8ec3d",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITProfiling/CMakeLists.txt"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITProfiling/jitprofiling.c",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "50d64d70c98a4179eb23ebf97c82d598e48c92e9",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITProfiling/jitprofiling.c"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITProfiling/IntelJITEventsWrapper.h",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "dfe208f2ccfd9cefc8e7af9fdbc19cb3743ebe8f",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITProfiling/IntelJITEventsWrapper.h"
+    },
+    {
+      "excerpt": true,
+      "path": "third-party/siphash/include/siphash/SipHash.h",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "ca4fe45e4fddf1a4ce2df50cda0e6fc80c5d8b44",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/third-party/siphash/include/siphash/SipHash.h"
+    },
+    {
+      "excerpt": true,
+      "path": "llvm/lib/ExecutionEngine/IntelJITProfiling/ittnotify_config.h",
+      "ref": "4434dabb69916856b824f68a64b029c67175e532",
+      "repo": "llvm/llvm-project",
+      "sha": "16ce672150cc25e60eca46c5291c96a55c141c9c",
+      "url": "https://github.com/llvm/llvm-project/blob/4434dabb69916856b824f68a64b029c67175e532/llvm/lib/ExecutionEngine/IntelJITProfiling/ittnotify_config.h"
+    },
+    {
+      "bytes": 9130,
+      "excerpt": false,
+      "git_blob_verified": true,
+      "path": ".github/workflows/upload_packages.yml",
+      "ref": "ddcb79e61ae38f4388da4cdfb07675592aace258",
+      "repo": "numba/llvmlite",
+      "sha": "6b8c1df3aaf4866fce38da9e1504d7f648e3a960",
+      "sha256": "7d8e02c2701bb14ddff3c2ae45a5214acc6b8826ed5914f2b5da36668f0b2d88",
+      "url": "https://github.com/numba/llvmlite/blob/ddcb79e61ae38f4388da4cdfb07675592aace258/.github/workflows/upload_packages.yml"
+    }
+  ],
+  "published_provenance": {
+    "download_artifacts_job": 109558170106,
+    "find_workflow_job": 109557822258,
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "numba/llvmlite",
+      "workflow": "upload_packages.yml"
+    },
+    "pypi_integrity_url": "https://pypi.org/integrity/llvmlite/0.50.0/llvmlite-0.50.0-cp312-cp312-win_amd64.whl/provenance",
+    "raw_response_identity": {
+      "bytes": 10018,
+      "sha256": "441862c5a5348dc0f12284f4c0efe5c9b20dec3c628c00130d3891fdcf26df79"
+    },
+    "scope": "PyPI returned publish attestation exact digest and decoded certificate identities; no independent cryptographic chain/signature verification, not a build-materials attestation.",
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicate": null,
+      "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+      "subject": [
+        {
+          "digest": {
+            "sha256": "c20595cc3a76e3c85140fdafbf9246c732ddf8e0e646ba2f4e4881f87567300d"
+          },
+          "name": "llvmlite-0.50.0-cp312-cp312-win_amd64.whl"
+        }
+      ]
+    },
+    "upload_run": 36612685824,
+    "upload_workflow_commit_from_certificate": "ddcb79e61ae38f4388da4cdfb07675592aace258"
+  },
+  "r168_artifact": {
+    "bytes": 3086399,
+    "sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9"
+  },
+  "scope": "Passive exact-wheel and r168 inventory correlation, LLVM input metadata and build-history review only; no native execution, candidate or legal approval",
+  "sdist": {
+    "bytes": 194522,
+    "filename": "llvmlite-0.50.0.tar.gz",
+    "pypi_url": "https://files.pythonhosted.org/packages/11/c5/907cec40688a34eb489cded74d555e1ee4af8cf49d83e03dba2c2d4cfe27/llvmlite-0.50.0.tar.gz",
+    "selected_ffi_and_notice_blobs_match_git": true,
+    "sha256": "f2a2cd6ec9ffcc1b7147dea0d7a49efebf17a2b434e0c2844fe175999d571eb4"
+  },
+  "unsupported_link_closure": [
+    "No historical llvmlite final linker map, /VERBOSE:LIB or archive member selection; configured libraries and transitive target metadata not a complete object-level closure.",
+    "No complete exact SHA of each historically downloaded build-environment input or source tar reconstruction; exact llvmdev package selected by name/version/build/channel, byte hash matches published today, not logged historical downloaded hash.",
+    "No full source tarball byte verification at recipe pin, only tagged source refs.",
+    "Original normalized binary not executed; no expanded runtime/Numba backend/minimum-OS testing or legal determination."
+  ],
+  "wheel": {
+    "bytes": 41865553,
+    "core_metadata": {
+      "bytes": 5202,
+      "sha256": "358c6e3a88c4a93c41bc2799e7f080b9d7081fecc74e27c3a5f327168b5d84e3"
+    },
+    "filename": "llvmlite-0.50.0-cp312-cp312-win_amd64.whl",
+    "license_expression": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
+    "pypi_url": "https://files.pythonhosted.org/packages/64/70/f395702c20b514363061055b5bdebe3513e544139e6d412a5c86e8ea0b30/llvmlite-0.50.0-cp312-cp312-win_amd64.whl",
+    "record_verified_regular_members": 47,
+    "reported_wrapper_commit": "de6d534f0b331f4c1a6f4d524b0a7a09ec19e7ea",
+    "sha256": "c20595cc3a76e3c85140fdafbf9246c732ddf8e0e646ba2f4e4881f87567300d",
+    "version_file": {
+      "bytes": 429,
+      "sha256": "88ab5a4982a60603b34bb86797dba778b4b5ef6470c52e4020b22085f527db87"
+    }
+  }
+}

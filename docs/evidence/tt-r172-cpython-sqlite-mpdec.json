@@ -1,0 +1,1197 @@
+{
+  "binary_members": [
+    {
+      "ascii_markers": [
+        {
+          "ascii": "3.49.1",
+          "matches": 1
+        },
+        {
+          "ascii": "2025-02-18 13:38:58 873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70",
+          "matches": 2
+        },
+        {
+          "ascii": "873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70",
+          "matches": 2
+        }
+      ],
+      "bytes": 1583608,
+      "exact_inventory_and_graph_match": true,
+      "machine_in_r168": "x64",
+      "member": "sqlite3.dll",
+      "observed_imports": [
+        {
+          "name": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbol_count": 4,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbol_count": 23,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbol_count": 10,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol_count": 4,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbol_count": 1,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbol_count": 1,
+          "type": "normal"
+        },
+        {
+          "name": "kernel32.dll",
+          "symbol_count": 79,
+          "type": "normal"
+        },
+        {
+          "name": "vcruntime140.dll",
+          "symbol_count": 9,
+          "type": "normal"
+        }
+      ],
+      "r168_path": "_internal/sqlite3.dll",
+      "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a"
+    },
+    {
+      "ascii_markers": [
+        {
+          "ascii": "SQLite",
+          "matches": 15
+        }
+      ],
+      "bytes": 126184,
+      "exact_inventory_and_graph_match": true,
+      "machine_in_r168": "x64",
+      "member": "_sqlite3.pyd",
+      "observed_imports": [
+        {
+          "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbol_count": 8,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol_count": 1,
+          "type": "normal"
+        },
+        {
+          "name": "kernel32.dll",
+          "symbol_count": 15,
+          "type": "normal"
+        },
+        {
+          "name": "python312.dll",
+          "symbol_count": 136,
+          "type": "normal"
+        },
+        {
+          "name": "sqlite3.dll",
+          "symbol_count": 88,
+          "type": "normal"
+        },
+        {
+          "name": "vcruntime140.dll",
+          "symbol_count": 4,
+          "type": "normal"
+        }
+      ],
+      "r168_path": "_internal/_sqlite3.pyd",
+      "sha256": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc"
+    },
+    {
+      "ascii_markers": [
+        {
+          "ascii": "2.5.1",
+          "matches": 1
+        },
+        {
+          "ascii": "mpdecimal",
+          "matches": 1
+        },
+        {
+          "ascii": "libmpdec",
+          "matches": 5
+        }
+      ],
+      "bytes": 262000,
+      "exact_inventory_and_graph_match": true,
+      "machine_in_r168": "x64",
+      "member": "_decimal.pyd",
+      "observed_imports": [
+        {
+          "name": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbol_count": 2,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbol_count": 4,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-locale-l1-1-0.dll",
+          "symbol_count": 1,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbol_count": 3,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbol_count": 10,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbol_count": 4,
+          "type": "normal"
+        },
+        {
+          "name": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol_count": 3,
+          "type": "normal"
+        },
+        {
+          "name": "kernel32.dll",
+          "symbol_count": 15,
+          "type": "normal"
+        },
+        {
+          "name": "python312.dll",
+          "symbol_count": 100,
+          "type": "normal"
+        },
+        {
+          "name": "vcruntime140.dll",
+          "symbol_count": 5,
+          "type": "normal"
+        }
+      ],
+      "r168_path": "_internal/_decimal.pyd",
+      "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d"
+    }
+  ],
+  "inputs": {
+    "cpython_3_12_10_embed_archive": {
+      "bytes": 11133606,
+      "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+    },
+    "r167_reference_index": {
+      "bytes": 183802,
+      "sha256": "41d7fcd8aca87b495ce18e21db6f5b250c430ae5992c9284492316a4a25b7b9e"
+    },
+    "r168_artifact": {
+      "bytes": 3086399,
+      "graph": {
+        "bytes": 1872762,
+        "sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006"
+      },
+      "id": 17486751344,
+      "inventory": {
+        "bytes": 470658,
+        "sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1"
+      },
+      "sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9"
+    }
+  },
+  "libmpdec": {
+    "additional_direct_local_headers": [
+      "io.h",
+      "mpalloc.h"
+    ],
+    "build_selection": "PCbuild/_decimal.vcxproj lists 14 libmpdec C file references plus x64 vcdiv64.asm; x64 defines CONFIG_64;MASM. Source project also directly compiles _decimal.c and lists docstrings.h. No normal/delay libmpdec dependency in retained r168 graph; supports embedded/bundled source explanation but not complete link map.",
+    "cpython_decimal_docstrings_comment": {
+      "bytes": 123,
+      "copyright": "2001-2012 Python Software Foundation, modified/extended by Stefan Krah",
+      "path": "docstrings.h",
+      "r167_reference_rows": [],
+      "separate_r168_exact_paths": [],
+      "sha256": "846ec90e6075fbf57b60f87375f69b9a1a40d46470572d6c0496145164a31559"
+    },
+    "cpython_decimal_wrapper_comment": {
+      "bytes": 1358,
+      "copyright": "2008-2012 Stefan Krah",
+      "path": "_decimal.c",
+      "r167_reference_rows": [],
+      "separate_r168_exact_paths": [],
+      "sha256": "34a6c0fb516b410694da3306de858bb4f7a6cfff3309f915605c7afe01275960"
+    },
+    "libmpdec_c_h_leading_comment": {
+      "bytes": 1358,
+      "copyright": "2008-2020 Stefan Krah",
+      "count": 30,
+      "paths": [
+        "basearith.c",
+        "basearith.h",
+        "bits.h",
+        "constants.c",
+        "constants.h",
+        "context.c",
+        "convolute.c",
+        "convolute.h",
+        "crt.c",
+        "crt.h",
+        "difradix2.c",
+        "difradix2.h",
+        "fnt.c",
+        "fnt.h",
+        "fourstep.c",
+        "fourstep.h",
+        "io.c",
+        "io.h",
+        "mpalloc.c",
+        "mpalloc.h",
+        "mpdecimal.c",
+        "mpdecimal.h",
+        "numbertheory.c",
+        "numbertheory.h",
+        "sixstep.c",
+        "sixstep.h",
+        "transpose.c",
+        "transpose.h",
+        "typearith.h",
+        "umodarith.h"
+      ],
+      "r167_reference_rows": [],
+      "separate_r168_exact_paths": [],
+      "sha256": "e5217e08225fee5ea0c5b9dbbd0907a4f6bed878c806d1ded65482489f3865ad"
+    },
+    "local_quoted_include_observations": [
+      {
+        "caller": "basearith.c",
+        "name": "basearith.h"
+      },
+      {
+        "caller": "basearith.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "basearith.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "basearith.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "basearith.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "basearith.h",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "bits.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "constants.c",
+        "name": "basearith.h"
+      },
+      {
+        "caller": "constants.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "constants.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "constants.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "context.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "convolute.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "fnt.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "fourstep.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "sixstep.h"
+      },
+      {
+        "caller": "convolute.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "convolute.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "crt.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "crt.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "crt.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "difradix2.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "difradix2.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "difradix2.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "difradix2.h",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "fnt.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "fnt.c",
+        "name": "difradix2.h"
+      },
+      {
+        "caller": "fnt.c",
+        "name": "fnt.h"
+      },
+      {
+        "caller": "fnt.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "fnt.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "fnt.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "fourstep.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "sixstep.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "transpose.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "transpose.h"
+      },
+      {
+        "caller": "fourstep.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "fourstep.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "io.c",
+        "name": "io.h"
+      },
+      {
+        "caller": "io.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "io.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "io.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "mpalloc.c",
+        "name": "mpalloc.h"
+      },
+      {
+        "caller": "mpalloc.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "mpalloc.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "mpalloc.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "basearith.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "convolute.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "crt.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "mpalloc.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "mpdecimal.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "mpdecimal.h",
+        "name": "pyconfig.h"
+      },
+      {
+        "caller": "numbertheory.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "numbertheory.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "numbertheory.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "numbertheory.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "numbertheory.h",
+        "name": "constants.h"
+      },
+      {
+        "caller": "numbertheory.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "difradix2.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "numbertheory.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "sixstep.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "transpose.h"
+      },
+      {
+        "caller": "sixstep.c",
+        "name": "umodarith.h"
+      },
+      {
+        "caller": "sixstep.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "transpose.c",
+        "name": "bits.h"
+      },
+      {
+        "caller": "transpose.c",
+        "name": "constants.h"
+      },
+      {
+        "caller": "transpose.c",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "transpose.c",
+        "name": "transpose.h"
+      },
+      {
+        "caller": "transpose.c",
+        "name": "typearith.h"
+      },
+      {
+        "caller": "transpose.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "typearith.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "umodarith.h",
+        "name": "constants.h"
+      },
+      {
+        "caller": "umodarith.h",
+        "name": "mpdecimal.h"
+      },
+      {
+        "caller": "umodarith.h",
+        "name": "typearith.h"
+      }
+    ],
+    "project_file_count": 30,
+    "project_file_roster": [
+      {
+        "kind": "ClCompile",
+        "path": "basearith.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "basearith.h"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "bits.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "constants.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "constants.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "context.c"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "convolute.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "convolute.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "crt.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "crt.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "difradix2.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "difradix2.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "fnt.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "fnt.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "fourstep.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "fourstep.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "io.c"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "mpalloc.c"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "mpdecimal.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "mpdecimal.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "numbertheory.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "numbertheory.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "sixstep.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "sixstep.h"
+      },
+      {
+        "kind": "ClCompile",
+        "path": "transpose.c"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "transpose.h"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "typearith.h"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "umodarith.h"
+      },
+      {
+        "kind": "ClInclude",
+        "path": "vccompat.h"
+      },
+      {
+        "kind": "CustomBuild",
+        "path": "vcdiv64.asm"
+      }
+    ],
+    "project_files_obtained": 29,
+    "unresolved_project_reference": {
+      "path": "vccompat.h",
+      "retrieval": "404 at exact source commit; not observed among direct quoted #include names in recovered libmpdec files; no conclusion of actual absence/exclusion"
+    },
+    "version_header": "2.5.1",
+    "x64_assembly_comment": {
+      "bytes": 1331,
+      "path": "vcdiv64.asm",
+      "r167_reference_rows": [],
+      "same_wording_after_comment_decoration_whitespace_normalization": true,
+      "separate_r168_exact_paths": [],
+      "sha256": "c986d2bcd8449a2c7e9a45ec1275c2d38d25e0813219fb009bb5830c86581136"
+    }
+  },
+  "limitations": [
+    "r168 text evidence contains no actual application binaries; original CPython archive probed passively provides the exact matching member identities for this historical diagnostic only.",
+    "No Windows load, execution, signature verification, code recompilation, package or release artifact was performed.",
+    "Full SQLite amalgamation was not reacquired; exact two header blobs and a specifically identified initial excerpt only. No exhaustive embedded/optional SQLite source audit.",
+    "Source project and direct include evidence is not a full preprocessor/object/link map or proof of original exact build inputs or complete linkage.",
+    "A GitHub 404 for listed vccompat.h is unresolved; not evidence of its absence in the actual artifact.",
+    "Raw source comment blocks/reformatted semantic comparison are candidate reference material, not legally approved final notice bytes. Scope/terms/applicability and servicing for the actual selected versions remain reviewer decisions, and final candidate must be bound independently."
+  ],
+  "schema": "tt-r172-cpython-sqlite-mpdec-passive-v1",
+  "scope": "Bounded component/source notice evidence only; no final candidate, terms choice, legal conclusion, source offer, linkage/reproducibility proof or distribution.",
+  "source_blobs_full_exact": [
+    {
+      "bytes": 658960,
+      "commit": "cb7a3997059739fe9c63b2819aeda7c6907510ef",
+      "git_blob": "082a9f9dc44e9368cb53ade4048115d3824ded36",
+      "path": "sqlite3.h",
+      "repo": "python/cpython-source-deps",
+      "sha256": "88da6f1963bc192dfa18a3a48b423cf1fbbb04f903202efe9a78e3a597473e18"
+    },
+    {
+      "bytes": 38149,
+      "commit": "cb7a3997059739fe9c63b2819aeda7c6907510ef",
+      "git_blob": "ae0949baf75ae83bb4406ccef85f8d05d2542c07",
+      "path": "sqlite3ext.h",
+      "repo": "python/cpython-source-deps",
+      "sha256": "b184dd1586d935133d37ad76fa353faf0a1021ff2fdedeedcc3498fff74bbb94"
+    },
+    {
+      "bytes": 13936,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "path": "LICENSE",
+      "repo": "python/cpython",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "bytes": 177510,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "1a195816fe526940e9bc80d9a9e77a1ebe572c84",
+      "path": "Modules/_decimal/_decimal.c",
+      "repo": "python/cpython",
+      "sha256": "f4109ee5d84baf7dc35de51fdb59170a25c969aec566e262f905d523977ef872"
+    },
+    {
+      "bytes": 29101,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "a1823cdd32b74c1281c34fd585ae88e08205da61",
+      "path": "Modules/_decimal/docstrings.h",
+      "repo": "python/cpython",
+      "sha256": "0a0a3ed5d9f32fd6222147d998f8a93c920c5409caeaf87540bc0c4963ee9f69"
+    },
+    {
+      "bytes": 17006,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "85c608fadf51567a42afadda3703925b7bfc6fd4",
+      "path": "Modules/_decimal/libmpdec/basearith.c",
+      "repo": "python/cpython",
+      "sha256": "ad498362c31a5b99ab19fce320ac540cf14c5c4ec09478f0ad3858da1428113d"
+    },
+    {
+      "bytes": 7094,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "d35925aaddb48e0812d034d69e34e48fd36ee66f",
+      "path": "Modules/_decimal/libmpdec/basearith.h",
+      "repo": "python/cpython",
+      "sha256": "2eaac88a71b9bcf3144396c12dcfeced573e0e550a0050d75b9ed3903248596d"
+    },
+    {
+      "bytes": 4436,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "aa9c3e77980c031246e9cda56f462835c6a6cb01",
+      "path": "Modules/_decimal/libmpdec/bits.h",
+      "repo": "python/cpython",
+      "sha256": "ce7741e58ea761a24250c0bfa10058cec8c4fd220dca70a41de3927a2e4f5376"
+    },
+    {
+      "bytes": 5570,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "ed074fa81c6d2e5a0981f053989b43dde9e770a0",
+      "path": "Modules/_decimal/libmpdec/constants.c",
+      "repo": "python/cpython",
+      "sha256": "cd430b8657cf8a616916e02f9bd5ca044d5fc19e69333f5d427e1fdb90b0864b"
+    },
+    {
+      "bytes": 3467,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "7c1db839c20ba285b04fe04a278f196970230b3f",
+      "path": "Modules/_decimal/libmpdec/constants.h",
+      "repo": "python/cpython",
+      "sha256": "19dc46df04abb7ee08e9a403f87c8aac8d4a077efcce314c597f8b73e22884f2"
+    },
+    {
+      "bytes": 6051,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "172794b67d800946e7030b5dd43da880cee6c6c2",
+      "path": "Modules/_decimal/libmpdec/context.c",
+      "repo": "python/cpython",
+      "sha256": "9a265d366f31894aad78bca7fcdc1457bc4a3aa3887ca231b7d78e41f79541c0"
+    },
+    {
+      "bytes": 4514,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "4bc8e8b5fd32f48e3698daea15d37afaf6f33156",
+      "path": "Modules/_decimal/libmpdec/convolute.c",
+      "repo": "python/cpython",
+      "sha256": "66fe27b9bb37039cad5be32b105ed509e5aefa15c1957a9058af8ee23cddc97a"
+    },
+    {
+      "bytes": 1835,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "62edb3e45739cb0f39144d898d3c21e4c1dda2af",
+      "path": "Modules/_decimal/libmpdec/convolute.h",
+      "repo": "python/cpython",
+      "sha256": "c00d17450c2b8e1d7f1eb8a084f7e6a68f257a453f8701600e860bf357c531d7"
+    },
+    {
+      "bytes": 4675,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "babcce41bf67cdd45e867784216fa56f06f27eca",
+      "path": "Modules/_decimal/libmpdec/crt.c",
+      "repo": "python/cpython",
+      "sha256": "1f4e65c44864c3e911a6e91f33adec76765293e90553459e3ebce35a58898dba"
+    },
+    {
+      "bytes": 1719,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "ed66753c2510ba87a44a492b3dfc94f5ea1becfd",
+      "path": "Modules/_decimal/libmpdec/crt.h",
+      "repo": "python/cpython",
+      "sha256": "7d31f1d0dd73b62964dab0f7a1724473bf87f1f95d8febf0b40c15430ae9a47c"
+    },
+    {
+      "bytes": 4459,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "049ecff65b6eefce3d3902a20ef4524d2bef66b3",
+      "path": "Modules/_decimal/libmpdec/difradix2.c",
+      "repo": "python/cpython",
+      "sha256": "0a9fef8a374f55277e9f6000b7277bb037b9763c32b156c29950422b057498bd"
+    },
+    {
+      "bytes": 1759,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "cdcbcf9a71043ce9e18dccfc4c6731e1f6d2a80f",
+      "path": "Modules/_decimal/libmpdec/difradix2.h",
+      "repo": "python/cpython",
+      "sha256": "5c6766496224de657400995b58b64db3e7084004bf00daebdd7e08d0c5995243"
+    },
+    {
+      "bytes": 2314,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "0dbe98fc71c9ea6315245c63929284d50cee2ce9",
+      "path": "Modules/_decimal/libmpdec/fnt.c",
+      "repo": "python/cpython",
+      "sha256": "a9f923524d53a9445769f27405375ec3d95fa804bb11db5ee249ae047f11cfce"
+    },
+    {
+      "bytes": 1756,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "5222c476a3a4f54144ba6f35c93eaeadc801c892",
+      "path": "Modules/_decimal/libmpdec/fnt.h",
+      "repo": "python/cpython",
+      "sha256": "3b03e69adf78fde68c8f87d33595d557237581d33fc067e1039eed9e9f2cc44c"
+    },
+    {
+      "bytes": 6560,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "fb173ed5a52e4631adc0eb0094072b72ab79ca67",
+      "path": "Modules/_decimal/libmpdec/fourstep.c",
+      "repo": "python/cpython",
+      "sha256": "cf2e69b946ec14b087e523c0ff606553070d13c23e851fb0ba1df51a728017e6"
+    },
+    {
+      "bytes": 1781,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "5ffb6fcc8ecd0d5086b46583319ca4323713cf5f",
+      "path": "Modules/_decimal/libmpdec/fourstep.h",
+      "repo": "python/cpython",
+      "sha256": "dbaced03b52d0f880c377b86c943bcb36f24d557c99a5e9732df3ad5debb5917"
+    },
+    {
+      "bytes": 43964,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "e7bd6aee170056c1648c0a73bd4b921e449bfab4",
+      "path": "Modules/_decimal/libmpdec/io.c",
+      "repo": "python/cpython",
+      "sha256": "cba044c76b6bc3ae6cfa49df1121cad7552140157b9e61e11cbb6580cc5d74cf"
+    },
+    {
+      "bytes": 1983,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "79d7c05ce369c6667534e8249abdef7e803c7305",
+      "path": "Modules/_decimal/libmpdec/io.h",
+      "repo": "python/cpython",
+      "sha256": "259eab89fe27914e0e39e61199094a357ac60d86b2aab613c909040ff64a4a0c"
+    },
+    {
+      "bytes": 9238,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "5871d5c0f535198efb9aa72b5abd64b7eba6d2af",
+      "path": "Modules/_decimal/libmpdec/mpalloc.c",
+      "repo": "python/cpython",
+      "sha256": "5ba2f4c80302e71fb216aa247c858e0bf6c8cfabffe7980ac17d4d023c0fef2b"
+    },
+    {
+      "bytes": 2029,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "22650044218241322a0869da6614682a59c4c3e4",
+      "path": "Modules/_decimal/libmpdec/mpalloc.h",
+      "repo": "python/cpython",
+      "sha256": "f7412521de38afb837fcabc2b1d48b971b86bfaa55f3f40d58ff9e46e92debd3"
+    },
+    {
+      "bytes": 247346,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "959934bda7a449b842b1961e522ad3ae3cb2ebdc",
+      "path": "Modules/_decimal/libmpdec/mpdecimal.c",
+      "repo": "python/cpython",
+      "sha256": "4f89b8095e408a18deff79cfb605299e615bae747898eb105d8936064f7fb626"
+    },
+    {
+      "bytes": 41684,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "24c280b00ebcd008e3fb9c4288e53561f542fd69",
+      "path": "Modules/_decimal/libmpdec/mpdecimal.h",
+      "repo": "python/cpython",
+      "sha256": "ea0b9c6b296c13aed6ecaa50b463e39a9c1bdc059b84f50507fd8247b2e660f9"
+    },
+    {
+      "bytes": 3612,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "210e0deb37120342d2ccceb97751d5ca8c7b7885",
+      "path": "Modules/_decimal/libmpdec/numbertheory.c",
+      "repo": "python/cpython",
+      "sha256": "bdbf2e246f341a3ba3f6f9d8759e7cb222eb9b15f9ed1e7c9f6a59cbb9f8bc91"
+    },
+    {
+      "bytes": 2443,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "47b7753b831b89ba7f4d38ce24e12d89052db1a2",
+      "path": "Modules/_decimal/libmpdec/numbertheory.h",
+      "repo": "python/cpython",
+      "sha256": "2f7d5b40af508fa6ac86f5d62101fa3bf683c63b24aa87c9548e3fdd13abc57b"
+    },
+    {
+      "bytes": 5849,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "a4d1dbed7813c6c3aac64803db9e1620ebe8dd2d",
+      "path": "Modules/_decimal/libmpdec/sixstep.c",
+      "repo": "python/cpython",
+      "sha256": "7602aaf98ec9525bc4b3cab9631615e1be2efd9af894002ef4e3f5ec63924fcf"
+    },
+    {
+      "bytes": 1776,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "89b4a33afc792076fed62b3840893fa24c40d6bd",
+      "path": "Modules/_decimal/libmpdec/sixstep.h",
+      "repo": "python/cpython",
+      "sha256": "a191366348b3d3dd49b9090ec5c77dbd77bb3a523c01ff32adafa137e5097ce7"
+    },
+    {
+      "bytes": 7526,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "56321b5f39a733e27518bace4a0620225d3d485a",
+      "path": "Modules/_decimal/libmpdec/transpose.c",
+      "repo": "python/cpython",
+      "sha256": "2d12fcae512143a9376c8a0d4c1ba3008e420e024497a7e7ec64c6bec23fcddc"
+    },
+    {
+      "bytes": 2070,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "e91c18d74356bcfa3d08ac0e321f15f94ad7e128",
+      "path": "Modules/_decimal/libmpdec/transpose.h",
+      "repo": "python/cpython",
+      "sha256": "fafeb2b901b2b41bf0df00be7d99b84df1a78e3cc1e582e09cbfc3b6d44d4abe"
+    },
+    {
+      "bytes": 17278,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "dd3776453d098d508eb4e601cacde14c8e4aea31",
+      "path": "Modules/_decimal/libmpdec/typearith.h",
+      "repo": "python/cpython",
+      "sha256": "25e0a0703b51744277834e6b2398d7b7d2c17f92bf30f8b6f949e0486ae2b346"
+    },
+    {
+      "bytes": 16020,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "d7dbbbe6a7331a89c2fab7f4817b8c858775f974",
+      "path": "Modules/_decimal/libmpdec/umodarith.h",
+      "repo": "python/cpython",
+      "sha256": "bfe1ddb2ca92906456b80745adcbe02c83cadac3ef69caa21bc09b7292cc152b"
+    },
+    {
+      "bytes": 1639,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "597e9ba9352c8fc9155fb3317342d3bf6a764244",
+      "path": "Modules/_decimal/libmpdec/vcdiv64.asm",
+      "repo": "python/cpython",
+      "sha256": "aacc3e47ea8f41e8840c6c67f64ec96d54696a16889903098fa1aab56949a00f"
+    },
+    {
+      "bytes": 7699,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "0916f1a2d37887f8635c219371b8260ffb6a6a6a",
+      "path": "PCbuild/_decimal.vcxproj",
+      "repo": "python/cpython",
+      "sha256": "bedb955c1b12949f165af121cd8ec7e65a98a0cf34c7edaf54b6601a7cc3bd74"
+    },
+    {
+      "bytes": 4391,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "32bb5bf0f77d2596d97f08858cac4a7c280e13b4",
+      "path": "PCbuild/get_externals.bat",
+      "repo": "python/cpython",
+      "sha256": "32c8c7862a6c29b72aa4ff4a0e233b4882991b1f83c391748e3b6aad60742abb"
+    },
+    {
+      "bytes": 16374,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "3fba8e09acd0d7c4c779e71f3216244caf6a8eba",
+      "path": "PCbuild/python.props",
+      "repo": "python/cpython",
+      "sha256": "fee5e3735ab0dbf3d4929453697d82d16e7c9f114877b8ef791d99ba9922787f"
+    },
+    {
+      "bytes": 5495,
+      "commit": "0cc81280367df838c4b199f8f0378837165071c2",
+      "git_blob": "c502d51833b91aa34001a062087249eea7f69d28",
+      "path": "PCbuild/sqlite3.vcxproj",
+      "repo": "python/cpython",
+      "sha256": "07501b140be8346f76d1ca3c619cbc2d32f63af0dcfc2e4dc42be18cbba17951"
+    }
+  ],
+  "sqlite": {
+    "actual_amalgamation_excerpt": {
+      "commit": "cb7a3997059739fe9c63b2819aeda7c6907510ef",
+      "complete_git_blob_verified": false,
+      "contains_version_fossil_and_internal_header_disclaimer": true,
+      "excerpt": {
+        "bytes": 2092,
+        "sha256": "c49dcdb806641ec900a9cf125bea745211e071350c70db93b2b59ef7c32e990c"
+      },
+      "path": "sqlite3.c",
+      "repo": "python/cpython-source-deps",
+      "reported_git_blob": "37b534afb2787c84733aa9978b348b95afafce5a",
+      "retrieval_lines": [
+        1,
+        50
+      ]
+    },
+    "build_selection": "PCbuild/python.props and get_externals.bat identify sqlite-3.49.1.0; sqlite3.vcxproj compiles sqlite3.c and lists sqlite3.h/sqlite3ext.h. The listed project preprocessor flags include MATH_FUNCTIONS/FTS4/FTS5/RTREE and OMIT_AUTOINIT; no claim exact historical generated/linked closure.",
+    "source_files": [
+      {
+        "leading_declaration_prefix": {
+          "bytes": 294,
+          "r167_reference_rows": [],
+          "separate_r168_exact_paths": [],
+          "sha256": "d18a5a730e4776a0487cdec51ab38139573711c6387d96745898be4c779bb16e"
+        },
+        "path": "sqlite3.h"
+      },
+      {
+        "leading_declaration_prefix": {
+          "bytes": 295,
+          "r167_reference_rows": [],
+          "separate_r168_exact_paths": [],
+          "sha256": "2a9ecad3dedde2637149549d7cd5aae6f1eee29c4c95175b467c672818f832eb"
+        },
+        "path": "sqlite3ext.h"
+      }
+    ],
+    "source_id_header": "2025-02-18 13:38:58 873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70",
+    "version_header": "3.49.1"
+  },
+  "umbrella_license_observations": {
+    "exact_embed_license": {
+      "bytes": 36874,
+      "literal_case_insensitive_counts": {
+        "SQLite": 0,
+        "Stefan Krah": 0,
+        "libmpdec": 0,
+        "mpdecimal": 0
+      },
+      "r167_reference_rows": [
+        "native:CPython@3.12.10"
+      ],
+      "separate_r168_exact_paths": [],
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    },
+    "limitations": "Exact bytes differ. Literal marker searches and separate-file/exact-text hash nonmatches do not establish lack of legal coverage or an obligation.",
+    "pinned_source_license": {
+      "bytes": 13936,
+      "literal_case_insensitive_counts": {
+        "SQLite": 0,
+        "Stefan Krah": 0,
+        "libmpdec": 0,
+        "mpdecimal": 0
+      },
+      "r167_reference_rows": [
+        "native:CPython@3.12.10",
+        "python:pandas@3.1.2",
+        "python:typing-extensions@4.16.0"
+      ],
+      "separate_r168_exact_paths": [
+        "_internal/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    }
+  }
+}
