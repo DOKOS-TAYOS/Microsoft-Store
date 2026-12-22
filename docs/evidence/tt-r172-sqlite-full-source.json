@@ -1,0 +1,88 @@
+{
+  "amalgamation": {
+    "exact_prior_excerpt_reconciled_without_trailing_line_ending": true,
+    "full_git_blob_verified": true,
+    "identity": {
+      "bytes": 9232683,
+      "git_blob": "37b534afb2787c84733aa9978b348b95afafce5a",
+      "sha256": "ff80c36ef1bb44eb357c7ff1d15be77540d41c28fb671088215a6cd12785c5d3"
+    },
+    "lines": 261454,
+    "literal_source_scan": {
+      "disclaims_copyright_literal_occurrences_case_insensitive": 143,
+      "discrete_raw_comment_spans": {
+        "printf.c_public_domain_comment": {
+          "bytes": 398,
+          "end_byte_exclusive": 1324813,
+          "end_line": 31502,
+          "sha256": "9ee061ba3949215b4bfa9f0cf0ba0f4e2c64f3f7dce54cfb04397e219f2ba0f2",
+          "start_byte": 1324415,
+          "start_line": 31492
+        },
+        "sqliteInt.h_leading_disclaimer": {
+          "bytes": 426,
+          "end_byte_exclusive": 2027,
+          "end_line": 45,
+          "sha256": "39fc4986b224f2f5575dec58ae66c7c9ee2d5d3884ba4971c932f1fd5b40b033",
+          "start_byte": 1601,
+          "start_line": 32
+        }
+      },
+      "method": "bounded textual markers/phrases, not semantic extraction or conditional compile attribution",
+      "named_begin_file_markers": 137,
+      "public_domain_phrase_occurrences_case_insensitive": 1
+    },
+    "macro_definitions": {
+      "SQLITE_SOURCE_ID": "2025-02-18 13:38:58 873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70",
+      "SQLITE_VERSION": "3.49.1",
+      "SQLITE_VERSION_NUMBER": "3049001"
+    },
+    "macros_match_exact_separate_header_and_prior_version_source_id_evidence": true,
+    "source_header_fossil_prefix": "873d4e274b4988d260ba8354a9718324a1c2",
+    "source_header_fossil_prefix_matches_id": true
+  },
+  "limitations": [
+    "Full exact source retrieval closes prior excerpt gap; source macros and earlier passive DLL version/source-ID evidence do not identify all historical linked objects, generated/conditional build configurations or guarantee all amalgamated components share one notice status.",
+    "Root tree contains shell.c separate from amalgamation; no claim it is linked by CPython sqlite3.vcxproj.",
+    "No compile/install, exact raw archive and comment bytes retained privately. Review discrete and conditional content, selected rights/notice terms and servicing still required."
+  ],
+  "scope": "passive exact source closure adjunct; no historical link/object proof or legal attribution clearance",
+  "source": {
+    "canonical_root_git_tree_recomputed": true,
+    "commit": "cb7a3997059739fe9c63b2819aeda7c6907510ef",
+    "complete_raw_member_git_blob_identities": {
+      "README.md": {
+        "bytes": 866,
+        "git_blob": "89c78c542387928ac7bde03905db7e13423bcae0",
+        "sha256": "bba173dcf1741a016eca13e2a43393c8a35fcdd331eb8f29b6a49c3ba3e6139f"
+      },
+      "shell.c": {
+        "bytes": 1056211,
+        "git_blob": "d9873604e7751007cbbc461919c55bc06b793818",
+        "sha256": "5220eebd7b176e8acae8a6b5f1b22333df401079741588e08cd1e05d524a286f"
+      },
+      "sqlite3.c": {
+        "bytes": 9232683,
+        "git_blob": "37b534afb2787c84733aa9978b348b95afafce5a",
+        "sha256": "ff80c36ef1bb44eb357c7ff1d15be77540d41c28fb671088215a6cd12785c5d3"
+      },
+      "sqlite3.h": {
+        "bytes": 658960,
+        "git_blob": "082a9f9dc44e9368cb53ade4048115d3824ded36",
+        "sha256": "88da6f1963bc192dfa18a3a48b423cf1fbbb04f903202efe9a78e3a597473e18"
+      },
+      "sqlite3ext.h": {
+        "bytes": 38149,
+        "git_blob": "ae0949baf75ae83bb4406ccef85f8d05d2542c07",
+        "sha256": "b184dd1586d935133d37ad76fa353faf0a1021ff2fdedeedcc3498fff74bbb94"
+      }
+    },
+    "exact_source_archive_url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/cb7a3997059739fe9c63b2819aeda7c6907510ef",
+    "repo": "python/cpython-source-deps",
+    "source_archive_size_sha256": {
+      "bytes": 2825637,
+      "sha256": "4d736ec7a2bba870512db2edaa7364ed0e3cec0bf9aaf3a584c9fbb27f83c5f7"
+    },
+    "tree": "8332b813a0d2048c4c35cc3396fe5f4cf772fe6e"
+  }
+}
