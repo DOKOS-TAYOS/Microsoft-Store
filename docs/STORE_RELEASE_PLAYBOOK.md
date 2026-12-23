@@ -66,6 +66,35 @@ Use actual portal wording and current official requirements: [Store readiness](h
 
 For `runFullTrust`: explain Win32 CPython/Tkinter scientific application, local calculations/plotting and user-selected files, ordinary user permissions, no elevation, Store-managed updates. Use actual package behavior, not a generic copied statement. Appropriate scientific-use limitations may clarify scope, but do not remove legal responsibility.
 
+## Mandatory release compliance
+
+For every new application and update, review the following requirements across the actual application, Store listing, support websites and associated services. Apply current official Store policies and applicable law in each target market; the following is an internal minimum, not a complete legal assessment.
+
+| # | Requirement | Applicability and required action |
+| --- | --- | --- |
+| 1 | Privacy policy | Document actual data processing, including local-only operation or absence of developer collection; provide the required public notice. |
+| 2 | Terms of service | Provide applicable terms of use, distinct from software licenses. |
+| 3 | Refunds | For purchases, verify applicable consumer rights and Microsoft Store refund arrangements. |
+| 4 | Cookie policy | Disclose cookies and equivalent technologies where required. |
+| 5 | Cookie notice | Obtain prior consent for non-exempt technologies where required; allow rejection and withdrawal. |
+| 6 | Form checkboxes | Do not preselect consent; separate purposes and distinguish required from optional fields. |
+| 7 | Data minimization | Collect only necessary data and limit retention. |
+| 8 | Third-party libraries | Review security, licenses, redistribution rights, telemetry and data processing. |
+| 9 | Deceptive design | Prohibit dark patterns and misleading interactions. |
+| 10 | Hidden charges | Clearly disclose total prices, subscriptions, renewals and additional purchases where applicable. |
+| 11 | Fake reviews | Prohibit fabricated or manipulated reviews. |
+| 12 | Unsupported promises | Substantiate commercial, scientific and functional claims. |
+| 13 | Alternative text | Provide accessible alternatives for informative images and graphical elements. |
+| 14 | Color contrast | Use WCAG 2.2 AA as the internal technical accessibility reference where applicable, including equivalent desktop controls. |
+| 15 | Keyboard access | Ensure keyboard navigation, visible focus and access to essential functionality. |
+| 16 | Publisher identity | Provide legally required publisher identification and contact details. |
+| 17 | Parental permission | Verify parental consent requirements when processing children's data and obtain consent where legally required. |
+| 18 | Email unsubscribe | Provide an effective opt-out for commercial communications where used. |
+| 19 | Asset licenses | Verify usage and redistribution rights for fonts, photographs, icons, videos and other assets. |
+| 20 | Data deletion | Enable applicable personal-data erasure rights, subject to lawful retention obligations. |
+
+Record each item in existing release evidence as **PASS** (supported by evidence), **PENDING** (applicable but unresolved or not verified), or **N/A** (brief justification). Unknown applicability remains pending. Resolve all applicable pending items before public publication; do not treat private testing as an exemption from applicable law or Store policy. Reuse verified evidence for unchanged inputs and reassess affected items when functionality, dependencies, data flows, assets, markets or requirements change. Store certification does not establish legal compliance. Preserve all existing submission, installation and publication approval gates.
+
 ## Maintenance and efficient agent behavior
 
 - Keep the hub as a single distribution source of truth. Maintain BUILD, this guide, release checklist and current checkpoint rather than producing a new repository, workflow or ZIP at every iteration.
