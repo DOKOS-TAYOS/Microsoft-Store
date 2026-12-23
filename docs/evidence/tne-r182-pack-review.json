@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "review": "r182 exact text pack/postflight review, no physical MSIX bytes received",
+  "evidence": [
+    {
+      "name": "tne-pack-result.json",
+      "bytes": 867,
+      "sha256": "8bb1b30cdf790961855928d802aa6a2879066058670a3b9ab24582cbad0afd37"
+    },
+    {
+      "name": "tne-pack-postflight.json",
+      "bytes": 892,
+      "sha256": "5d6da99c9c4737a21dc4c85b7afc7b55ba73d95c107d01cdb109a19780a89132"
+    }
+  ],
+  "package": {
+    "architecture": "x64",
+    "bytes": 26807078,
+    "sha256": "016a4f86086d6a3d1001ae777b06c6fb9d2b4f61f80759fb048fd6f257a5ba74",
+    "signed": false,
+    "store_id": "9NT9T20F509K",
+    "version": "1.1.1.0"
+  },
+  "confirmed_identity": {
+    "name": "Alejandro-Mata-Ali.TensorNetworkEditor",
+    "publisher": "CN=C9F72B23-F122-4038-8C0F-6C4448ADE087",
+    "publisher_display_name": "Alejandro-Mata-Ali",
+    "store_id": "9NT9T20F509K",
+    "display_name": "Tensor Network Editor",
+    "version": "1.1.1.0"
+  },
+  "selected_frozen_inventory": {
+    "sha256": "1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c",
+    "files": 583,
+    "bytes": 59702858
+  },
+  "manifest": {
+    "sha256": "55374af6c87c40d2535a35413c1e0ab35cc37782c2c31936d9ad682410cb9bf2",
+    "expected_generated_bytes": 1506,
+    "actual_recipe_blob": "de8a0ef7b3a286f2a0baf79d9606187d428a75de",
+    "identity_blob": "60c11eb8f974ba57308ac79e373c2f046fe317e4"
+  },
+  "reconciliation": {
+    "pack_result_matches_all_expected_fields": true,
+    "postflight_matches_all_expected_fields": true,
+    "reported_payload_files": 590,
+    "reported_payload_bytes": 59835981,
+    "additional_payload_files": 7,
+    "additional_payload_bytes": 133123,
+    "six_logo_bytes_by_difference": 131617,
+    "reported_archive_members": 592,
+    "reported_metadata": [
+      "AppxBlockMap.xml",
+      "[Content_Types].xml"
+    ],
+    "reported_crc_error": null,
+    "reported_unpacked_payload_match": 590,
+    "reported_unpacked_payload_mismatch": 0,
+    "reported_signature_member_present": false
+  },
+  "limits": {
+    "binary_not_received": true,
+    "physical_pack_verification_reported_by_owner": true,
+    "wack": false,
+    "installed": false,
+    "signed": false,
+    "upload": false,
+    "publication": false,
+    "redistribution_approved": false,
+    "scope": "Technical text-evidence reconciliation PASS; pre-upload actual local size/hash recheck, retained source/material/service duties and separate owner upload authorization required; separate certification/private release/installation/publication. No actual 19041 compatibility proof."
+  }
+}
