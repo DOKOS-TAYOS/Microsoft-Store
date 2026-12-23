@@ -1,0 +1,28 @@
+{
+  "run_id": 51416005902,
+  "artifact_id": 17698317273,
+  "archive_sha256": "5eea2ae5967e351b98e203e37560b82cf831f652e14940472a00d8fe0487be20",
+  "archive_bytes": 58926,
+  "crc": "PASS",
+  "members": {
+    "frozen-report.json": {
+      "bytes": 190677,
+      "sha256": "9645c6ba42c672abb3c3426459a520fdb1b9aa66d2e34bfe6aef195bebe7371d"
+    },
+    "wheel-inventory.json": {
+      "bytes": 21799,
+      "sha256": "053fbec0ef4cb544091f0321a1f720f080833226cb968c9bb1124380f6494b44"
+    },
+    "requirements.lock.txt": {
+      "bytes": 2142,
+      "sha256": "f90be14e9004d073bc2ab95eb48e5600eb5094d1e5afae05fd1a1159d8177497"
+    }
+  },
+  "source_resource_hashes_verified": 20,
+  "frozen_files": 1042,
+  "frozen_bytes": 42639308,
+  "wheels": 21,
+  "native_files": 75,
+  "notice_candidates": 43,
+  "scope": "runner report reconciliation, not independent review of binary bytes or legal rights"
+}

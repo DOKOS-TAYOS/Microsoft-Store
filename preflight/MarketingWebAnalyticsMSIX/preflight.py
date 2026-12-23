@@ -48,7 +48,7 @@ def verify(source: Path) -> dict[str, str]:
         raise ValueError("Source pin mismatch")
     if git("status", "--porcelain", "--untracked-files=all", "--ignored"):
         raise ValueError("Source must be pristine, including ignored files")
-    for path in (*FILES, "pyproject.toml", "setup.py", "marketing_web_analytics/desktop.py", "marketing_web_analytics/transport.py"):
+    for path in (*FILES, "pyproject.toml", "setup.py", "requirements-gsc.txt", "marketing_web_analytics/desktop.py", "marketing_web_analytics/transport.py", "marketing_web_analytics/gsc_process.py"):
         file = source / path
         if not file.is_file() or file.is_symlink():
             raise ValueError(f"Missing regular source file: {path}")
@@ -66,7 +66,10 @@ def requirements(source: Path) -> str:
     server = config["optional-dependencies"]["server"]
     if not isinstance(server, list) or not server or not all(isinstance(item, str) for item in server):
         raise ValueError("Invalid server dependency contract")
-    return "\n".join([*server, "PyInstaller==" + PIN["freezer"]]) + "\n"
+    google = (source / "requirements-gsc.txt").read_text(encoding="utf-8").splitlines()
+    if [line for line in google if line.strip() and not line.startswith("#")] != ["google-auth-oauthlib==1.5.0"]:
+        raise ValueError("Review changed optional desktop OAuth dependency contract")
+    return "\n".join([*server, *google, "PyInstaller==" + PIN["freezer"]]) + "\n"
 
 
 def run(work: Path) -> None:
@@ -117,7 +120,7 @@ def run(work: Path) -> None:
     for name in ("marketing_web_analytics.ai.runtime", "marketing_web_analytics.ai.providers",
                  "marketing_web_analytics.intelligence", "marketing_web_analytics.server.chat_api",
                  "marketing_web_analytics.server.intelligence_api", "sklearn", "torch", "numpy",
-                 "google_auth_oauthlib"):
+                 "tensorflow"):
         command.extend(["--exclude-module", name])
     execute([*command, str(HERE / "launcher.py")], cwd=work)
     bundle = work / "dist" / NAME
@@ -133,7 +136,8 @@ def run(work: Path) -> None:
                            capture_output=True, check=True, cwd=work, timeout=20)
     if json.loads(child.stdout) != {"error": "policy"}:
         raise RuntimeError("Frozen HTTP worker pipe/protocol mismatch")
-    if smoke.get("synthetic_loopback") != "PASS" or smoke.get("model_profiles") != 0:
+    if (smoke.get("synthetic_loopback") != "PASS" or smoke.get("model_profiles") != 0
+            or smoke.get("gsc_resume_no_credentials") != "PASS"):
         raise RuntimeError("Frozen synthetic diagnostic failed")
     files = [{"path": file.relative_to(bundle).as_posix(), "bytes": file.stat().st_size, "sha256": digest(file)}
              for file in sorted(bundle.rglob("*")) if file.is_file()]

@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import sys
+import subprocess
 import tempfile
 from pathlib import Path
 from urllib.error import HTTPError
@@ -13,7 +14,12 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 def diagnostic() -> None:
     """Exercise exact bundled resources and real loopback; never use real data or models."""
+    import certifi
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    from google.auth.transport.requests import AuthorizedSession
     from marketing_web_analytics.desktop import LocalServer, create_desktop_demo, dataset_from_folder
+    if not (InstalledAppFlow and AuthorizedSession and Path(certifi.where()).is_file()):
+        raise RuntimeError("Missing local Google authentication resources")
 
     with tempfile.TemporaryDirectory(prefix="mwa-synthetic-") as temporary:
         folder = create_desktop_demo(Path(temporary))
@@ -54,11 +60,19 @@ def diagnostic() -> None:
                 raise RuntimeError("Optional inference/analysis unexpectedly available")
         finally:
             panel.stop()
+        # Completed days have no authorization or network requirement. Verify the frozen
+        # collection worker can consume the local database without real credentials.
+        command = ([sys.executable, "--mwa-gsc-worker"] if getattr(sys, "frozen", False) else
+                   [sys.executable, "-m", "marketing_web_analytics.desktop", "--mwa-gsc-worker"])
+        subprocess.run([*command, "collect-gsc", "--client-secrets", str(folder / "absent.json"),
+                        "--database", str(paths[1]), "--property", "sc-domain:example.com",
+                        "--start", "2026-11-01", "--end", "2026-11-02", "--confirm-authorized", "--resume"],
+                       capture_output=True, check=True, timeout=30)
         if panel.running or before != [hashlib.sha256(path.read_bytes()).hexdigest() for path in paths]:
             raise RuntimeError("Panel failed to stop or mutated source data")
     print(json.dumps({"synthetic_loopback": "PASS", "auth": "PASS", "web_assets": "PASS",
                       "read_only": "PASS", "model_profiles": 0, "analysis": "disabled",
-                      "shutdown": "PASS", "metrics_oracle": {"clicks": 29, "impressions": 570}}))
+                      "shutdown": "PASS", "gsc_resume_no_credentials": "PASS", "google_libraries": "imported", "metrics_oracle": {"clicks": 29, "impressions": 570}}))
 
 
 def main() -> int:
