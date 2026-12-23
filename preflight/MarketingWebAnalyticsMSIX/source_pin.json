@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/DOKOS-TAYOS/Marketing_web_analytics.git",
+  "commit": "06941cbdc6c8e652122413c9b538363bc1c7e650",
+  "tree": "f62d3576ef9767949787869ba6d224764597e46e",
+  "python": "3.12.10",
+  "freezer": "6.22.3",
+  "status": "unmerged upstream PR #101 diagnostic input only"
+}
