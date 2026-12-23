@@ -49,6 +49,10 @@ Ordered next release work:
 
 This approach aims to make the next actual build count rather than repeat a known-good historical freeze, or recapitulate unrelated TransTools native investigations. There is no legal or security approval of a finished candidate yet.
 
+## Independent product and private-stage preparation
+
+The [first-edition worksheet](PRODUCT_PREPARATION.md) records proposed Spain/private/free scope, actual source-based bilingual listing/privacy drafts, artwork and installed acceptance. [`package_stage.py`](package_stage.py) checks the selected reviewed identity/OS/runtime and exact closed payload/asset ledgers, renders a standard-user x64 MSIX manifest and can stage only following explicit owner authorization. [`package_assets.py`](package_assets.py) derives package logo variants and one separate listing icon from approved artwork; Pillow is artwork-only. 15 additional portable synthetic tests passed (11 stage, four artwork) plus the 18 prior freezer tests. No actual logo, reservation, identity, manifest, selected runtime, package or release authorization exists; no production privacy policy was published. See [private package stage and artwork](README.md#private-package-stage-and-artwork) before any actual stage.
+
 ## First-edition compliance worklist (draft, no clearance)
 
 The hub's current [mandatory release compliance](../../docs/STORE_RELEASE_PLAYBOOK.md#mandatory-release-compliance) applies independently to MEP, its listing, support pages and enabled integrations. The intended application is MIT/free, without publisher-hosted services or credentials. The current diagnostic and source previews do not establish the final product scope, markets, installed behavior, consent or applicable provider terms. Keep all items below pending until the stated evidence or justified non-applicability is recorded for the actual candidate; do not make a release claim from this worklist.
@@ -60,8 +64,8 @@ The hub's current [mandatory release compliance](../../docs/STORE_RELEASE_PLAYBO
 | 3 Refunds | PENDING | Confirm free listing and no in-app purchases; document any justified N/A for app refunds, distinct from external providers. |
 | 4 Cookie policy | PENDING | Review the actual local panel, support pages and external redirects for cookies and equivalent storage. |
 | 5 Cookie notice | PENDING | Evaluate applicable consent/exemptions for actual technologies in item 4; no preselected optional purposes. |
-| 6 Form checkboxes | PENDING | Installed check of remote inference/audio opt-ins, connector consent, cancellation and reset. |
-| 7 Data minimization | PENDING | Confirm selected message scopes, source preview, local retention, logs, review data and imports; no real user data in acceptance. |
+| 6 Form checkboxes | PENDING | Installed check of remote inference/audio opt-ins, connector consent, cancellation and reset. Review applicability of Store §10.5.2–10.5.5 to third-party message data and sensitive content, including withdrawal and any additional express permission; see product worksheet. |
+| 7 Data minimization | PENDING | Confirm selected message scopes, source preview, local retention, logs, review data and imports; assess secure storage of business data separately from DPAPI settings; no real user data in acceptance. |
 | 8 Third-party libraries | PENDING | Actual serviced-runtime closure, native imports, exact notices/source obligations and security review as above. |
 | 9 Deceptive design | PENDING | Installed onboarding and settings/restart review; disclose external provisioning, limitations and separately charged providers. |
 | 10 Hidden charges | PENDING | Free Store price, no paid features; disclose external inference, Meta/tunnel/speech costs and limits (not guaranteed monetary caps). |

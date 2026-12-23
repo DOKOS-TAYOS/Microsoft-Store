@@ -4,7 +4,7 @@ title: "[Bug]: "
 body:
   - type: markdown
     attributes:
-      value: "Issues are public. Use synthetic examples and remove private data, credentials and identifying paths."
+      value: "Issues are public. Use synthetic examples and remove private data, credentials and identifying paths. Never attach real health records, voice recordings, personal profile backups or exports."
   - type: dropdown
     id: app
     attributes:
@@ -13,6 +13,7 @@ body:
         - RegressionLab
         - DifferentialLab
         - Tensor Network Editor
+        - TransTools
     validations:
       required: true
   - type: input
@@ -33,7 +34,7 @@ body:
     id: reproduction
     attributes:
       label: Steps to reproduce
-      description: Include a small synthetic example if relevant.
+      description: Include a small synthetic example if relevant. Use only a disposable synthetic profile for TransTools.
     validations:
       required: true
   - type: textarea

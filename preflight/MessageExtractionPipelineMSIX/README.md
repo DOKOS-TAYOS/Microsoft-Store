@@ -133,3 +133,77 @@ if ($LASTEXITCODE) { throw 'Private candidate freeze failed' }
 The freeze records the candidate plan, tool/source hashes, wheel inventory, installed versions and every frozen file hash. Keep the output privately. It does not remove UCRT/API-set DLLs or normalize CRT imports, create a manifest, approve notices, sign, install or publish. Validate the actual retained candidate against the [release review](RELEASE_REVIEW.md), including archive contents, exact notices, runtime provider decision and functional acceptance. If a reviewed resource list changes, update the candidate contract deliberately rather than ignoring the guard. If the integrated source changes, use a newly reviewed pin and relevant checks; do not modify historical diagnostic evidence.
 
 Portable guard tests from this directory: `python -m unittest -v test_freeze.py test_candidate_freeze.py`. These use fictional Git objects, a synthetic non-executable installer and a synthetic wheel, never download or run anything native, and do not validate actual Python 3.14 execution. No new dependency or CI job is introduced.
+
+## Private package stage and artwork
+
+The [product preparation worksheet](PRODUCT_PREPARATION.md) records the first private-scope proposal, bilingual listing/privacy drafts, artwork brief and installed acceptance. It is not owner-approved or a live listing. The actual Partner Center reservation, supported Windows floor/languages, version, runtime/material route, notice payload and artwork must be reviewed before staging. No genuine MEP identity or artwork has been fabricated or assigned.
+
+[`package_assets.py`](package_assets.py) derives store/package logos from one owner-approved original square static PNG. It uses Pillow on an isolated **artwork-only** environment (the hub already uses Pillow for TNE), not the application's freeze venv. The portable tests used Pillow 13.0.0; review/pin the actual artwork tool version before producing final assets. Keep the master and derived files privately until approved. From the hub checkout after separately authorizing artwork preparation, provide the reviewed master path and exact reviewed digest, and the isolated artwork Python executable:
+
+```powershell
+$Hub = (Get-Location).Path
+$Recipe = Join-Path $Hub 'preflight\MessageExtractionPipelineMSIX'
+$ArtPy = Read-Host 'Path to approved artwork-only Python with Pillow'
+$Master = Read-Host 'Path to approved original square PNG outside the hub'
+$MasterDigest = Read-Host 'Independently reviewed SHA-256 of the master'
+$Artwork = Read-Host 'New private artwork output directory outside the hub'
+& $ArtPy "$Recipe\package_assets.py" --master $Master --master-sha256 $MasterDigest --output $Artwork --confirm-approved-artwork
+if ($LASTEXITCODE) { throw 'Artwork preparation refused' }
+```
+
+This produces nine transparent-capable package PNGs (three manifest logo sizes at 100%, 200% and 400%), a **separate** 300 px listing icon and private artwork provenance/hashes. Review the real art at each size and on light/dark backgrounds; do not stage the `Listing` directory or the evidence JSON. Captions and screenshots must come from the real authorized synthetic run, not generated representations of untested UI.
+
+[`package_stage.py`](package_stage.py) reuses the established hub closed-file ledger and conservative PNG/PE-header checks from the TransTools verifiers without changing them. The reviewed payload is a separate private, closed copy of the exact selected freeze with the final applicable notices (including `_internal/licenses/upstream/LICENSE` and `licenses/THIRD_PARTY_NOTICES.txt` index). Do not modify the historical freeze, omit actual notices, silently modify native DLLs or include private state, installer origin metadata, credentials/models. The notice index must lead to the actual applicable notices/source materials; the guard tests presence, not legal sufficiency. Review any unrepresented empty directory or unsafe file with the actual candidate, not by weakening the ledger.
+
+First record closed ledgers for the **reviewed** candidate payload and approved assets. These commands do not execute the payload or create a package. Use a standard-library Python environment; no additional package-stage dependency is needed. From the hub checkout on a nonconcurrent trusted private builder:
+
+```powershell
+$Hub = (Get-Location).Path
+$Recipe = Join-Path $Hub 'preflight\MessageExtractionPipelineMSIX'
+$Payload = Read-Host 'Closed reviewed private candidate payload directory'
+$Assets = Read-Host 'Approved private Assets directory (not Listing)'
+$Evidence = Read-Host 'Existing disjoint private evidence directory outside hub/payload/assets'
+$PayloadLedger = Join-Path $Evidence 'payload-ledger.json'
+$AssetLedger = Join-Path $Evidence 'asset-ledger.json'
+python "$Recipe\package_stage.py" inventory --directory $Payload --output $PayloadLedger
+if ($LASTEXITCODE) { throw 'Payload ledger refused' }
+python "$Recipe\package_stage.py" inventory --directory $Assets --output $AssetLedger
+if ($LASTEXITCODE) { throw 'Asset ledger refused' }
+```
+
+Review and bind the exact ledgers in one private JSON contract. Supply it only once the owner has confirmed the distinct actual Partner Center reservation and authorized the proposed recipe inputs. The contract contains precisely these keys (the human review references and hashes support traceability, not authority authentication or automatic legal clearance):
+
+| Key | Required value |
+| --- | --- |
+| `schema` | `mep-private-stage-v1` |
+| `identity` | Actual Partner Center `name`, `publisher` DN, `publisher_display_name`, `store_id`, `display_name`, exact reviewed four-part `version` (last component zero). No other app's reservation. |
+| `identity_review_ref` | Owner-confirmed genuine reservation and version review reference. |
+| `os` | `min_version`, `max_version_tested` and `review_ref` tied to the actual supported Windows x64 test evidence. `10.0.19041.0` is the renderer's technical lower bound, **not** an adopted MEP support baseline. |
+| `resource_languages` | Exact verified package languages (`es-ES`, `en-US`, or both); do not infer UI localization from listing languages. |
+| `description` | Approved manifest description, not an unreviewed feature promise. |
+| `capability_review_ref` | Review of actual standard-user Win32 behavior and sole `runFullTrust` restricted capability. No AppContainer-specific networking capability, startup task or microphone declaration is added. |
+| `runtime` | `route`, `review_ref`, `framework`: either `app-local-reviewed` with `null` framework or `vclibs-reviewed` with actual verified framework `name`, `publisher`, `min_version`. Do not choose based on filename or assume Desktop Bridge framework documentation settles MEP's native behavior. |
+| `payload_ledger_sha256`, `asset_ledger_sha256` | Exact independently reviewed closed ledger SHA-256 values from inventory. |
+| `notice_review_ref`, `asset_review_ref` | Actual applicable component/notice/material and artwork/licensing decisions. |
+
+Use [Microsoft's documented packaged desktop process model](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations), [package version](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements), [target OS metadata](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-targetdevicefamily), and [VCLibs guidance](https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c-runtime-packages-desktop-bridge) as implementation references. Actual SDK schema checks, official runtime rights and supported host/installed testing remain mandatory. No fake production contract is provided. After separately reviewing the contract and obtaining its expected digest, use the same session:
+
+```powershell
+$Contract = Read-Host 'Path to separately reviewed private product contract JSON'
+$ContractDigest = Read-Host 'Independently reviewed contract SHA-256'
+$StageArgs = @('--contract', $Contract, '--contract-sha256', $ContractDigest, '--payload', $Payload, '--payload-ledger', $PayloadLedger, '--assets', $Assets, '--asset-ledger', $AssetLedger)
+python "$Recipe\package_stage.py" plan @StageArgs
+if ($LASTEXITCODE) { throw 'Package plan refused' }
+```
+
+The plan is read-only and records the rendered XML and complete expected stage digest (no manifest file created). Only after explicit private-stage authorization and actual identity confirmation:
+
+```powershell
+$Stage = Read-Host 'New disjoint private staging directory outside the hub'
+python "$Recipe\package_stage.py" stage @StageArgs --output $Stage --confirm-private-stage-and-identity
+if ($LASTEXITCODE) { throw 'Private stage refused; preserve failed output privately and do not pack' }
+```
+
+The script copies only the reviewed closed payload/assets, verifies them before writing the manifest last, and checks the final exact stage ledger. No signing, MakeAppx, install, certification or publication is performed. Retain the stage privately and review exact digest, current Windows SDK validation and native/notice evidence before any separate private pack authorization. Revalidate exact unsigned MSIX content, then follow the approved signing/Store-managed test and installed acceptance route. Do not copy unrelated app identity, asset, or runtime choices into the MEP contract.
+
+Portable tests from this directory (artwork tests use the separate Pillow-capable test environment): `python -m unittest -v test_freeze.py test_candidate_freeze.py test_package_stage.py test_package_assets.py`. 33 synthetic cases passed on Linux (15 new package stage/artwork cases; Pillow 13.0.0). These tests use fictional identity only, synthetic PNG and non-executable PE header, never pack or install. No new active CI or runtime dependency.
