@@ -1,0 +1,897 @@
+{
+  "requirements_sha256": "028d59575b605e4a540c71904fefd339478c2112f3feee2a446c353e1700e301",
+  "wheels": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "bytes": 21228,
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "requires_python": "",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "MIT",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "altgraph-0.17.5.dist-info/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "bytes": 5286,
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "requires_python": ">=3.11",
+      "requires_dist": [],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+        "idna>=2.8",
+        "typing_extensions>=4.16.0; python_version < \"3.15\"",
+        "trio>=0.32.0; extra == \"trio\""
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "bytes": 127913,
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "requires_python": ">=3.7",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "MPL-2.0",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "filename": "cffi-2.1.1-cp314-cp314-win_amd64.whl",
+      "bytes": 187949,
+      "sha256": "3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pycparser; implementation_name != \"PyPy\""
+      ],
+      "license_expression": "MIT-0",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "cffi-2.1.1.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": [
+        "_cffi_backend.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "filename": "charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "bytes": 218705,
+      "sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4",
+      "requires_python": ">=3.7",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "MIT",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": [
+        "charset_normalizer/cd.cp314-win_amd64.pyd",
+        "charset_normalizer/md.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "license_expression": "BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE.txt"
+      ],
+      "notice_member_candidates": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "filename": "cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+      "bytes": 3968981,
+      "sha256": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
+      "requires_python": ">=3.9, !=3.9.0, !=3.9.1",
+      "requires_dist": [
+        "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "cffi>=2.1.1 ; python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+        "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "bcrypt>=3.1.5 ; extra == 'ssh'"
+      ],
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "notice_member_candidates": [
+        "cryptography-51.0.1.dist-info/licenses/LICENSE",
+        "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+        "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD"
+      ],
+      "native_member_candidates": [
+        "cryptography/hazmat/bindings/_rust.pyd"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.4",
+      "filename": "fastapi-0.168.4-py3-none-any.whl",
+      "bytes": 165487,
+      "sha256": "93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "starlette>=1.6.0",
+        "anyio>=4.1.0",
+        "pydantic>=2.9.0",
+        "typing-extensions>=4.13.0",
+        "typing-inspection>=0.4.2",
+        "annotated-doc>=0.0.2",
+        "opentelemetry-api>=1.44.0",
+        "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+        "fastar>=0.9.0; extra == \"standard\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+        "httpx2>=2.0.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "pydantic-settings>=2.0.0; extra == \"standard\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+        "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+        "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+        "httpx2>=2.0.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "fastapi-0.168.4.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "google-auth",
+      "version": "2.63.7",
+      "filename": "google_auth-2.63.7-py3-none-any.whl",
+      "bytes": 283441,
+      "sha256": "f16b9bebc3ce358cbc1196d2ce052c8aad0742a0ab869ec07f85de586abb6058",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pyasn1-modules>=0.2.1",
+        "cryptography>=38.0.3; python_version < \"3.14\"",
+        "cryptography>=41.0.5; python_version >= \"3.14\"",
+        "cryptography>=38.0.3; python_version < \"3.14\" and extra == \"cryptography\"",
+        "cryptography>=41.0.5; python_version >= \"3.14\" and extra == \"cryptography\"",
+        "cryptography>=38.0.3; python_version < \"3.14\" and extra == \"pyopenssl\"",
+        "cryptography>=41.0.5; python_version >= \"3.14\" and extra == \"pyopenssl\"",
+        "aiohttp<4.0.0,>=3.8.0; python_version < \"3.14\" and extra == \"aiohttp\"",
+        "aiohttp<4.0.0,>=3.9.0; python_version >= \"3.14\" and extra == \"aiohttp\"",
+        "requests<3.0.0,>=2.30.0; extra == \"aiohttp\"",
+        "cryptography>=38.0.3; python_version < \"3.14\" and extra == \"enterprise-cert\"",
+        "cryptography>=41.0.5; python_version >= \"3.14\" and extra == \"enterprise-cert\"",
+        "pyjwt>=2.0; extra == \"pyjwt\"",
+        "pyu2f>=0.1.5; extra == \"reauth\"",
+        "requests<3.0.0,>=2.30.0; extra == \"requests\"",
+        "grpcio<2.0.0,>=1.59.0; python_version < \"3.14\" and extra == \"testing\"",
+        "grpcio<2.0.0,>=1.75.1; python_version >= \"3.14\" and extra == \"testing\"",
+        "flask; extra == \"testing\"",
+        "freezegun; extra == \"testing\"",
+        "pyjwt>=2.0; extra == \"testing\"",
+        "pytest; extra == \"testing\"",
+        "pytest-cov; extra == \"testing\"",
+        "pytest-localserver; extra == \"testing\"",
+        "pyu2f>=0.1.5; extra == \"testing\"",
+        "responses; extra == \"testing\"",
+        "urllib3<3.0.0,>=1.26.15; extra == \"testing\"",
+        "packaging>=20.0; extra == \"testing\"",
+        "aiohttp<4.0.0,>=3.8.0; python_version < \"3.14\" and extra == \"testing\"",
+        "aiohttp<4.0.0,>=3.9.0; python_version >= \"3.14\" and extra == \"testing\"",
+        "requests<3.0.0,>=2.30.0; extra == \"testing\"",
+        "aioresponses; extra == \"testing\"",
+        "pytest-asyncio; extra == \"testing\"",
+        "urllib3<3.0.0,>=1.26.15; extra == \"urllib3\"",
+        "packaging>=20.0; extra == \"urllib3\"",
+        "grpcio<2.0.0,>=1.59.0; python_version < \"3.14\" and extra == \"grpc\"",
+        "grpcio<2.0.0,>=1.75.1; python_version >= \"3.14\" and extra == \"grpc\""
+      ],
+      "license_expression": "",
+      "metadata_license": "Apache 2.0",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "google_auth-2.63.7.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "version": "1.5.0",
+      "filename": "google_auth_oauthlib-1.5.0-py3-none-any.whl",
+      "bytes": 20348,
+      "sha256": "71625fdea21c6c03217eb9ff13741c3096e6d257ebca0ad084dbd6e9f4aa4ef4",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "google-auth!=2.43.0,!=2.44.0,!=2.45.0,<3.0.0,>=2.15.0",
+        "requests-oauthlib>=0.7.0",
+        "click>=6.0.0; extra == \"tool\""
+      ],
+      "license_expression": "",
+      "metadata_license": "Apache 2.0",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "google_auth_oauthlib-1.5.0.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "MIT",
+      "license_file_fields": [
+        "LICENSE.txt"
+      ],
+      "notice_member_candidates": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "filename": "idna-3.22-py3-none-any.whl",
+      "bytes": 70668,
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "ruff >= 0.16.0 ; extra == \"all\"",
+        "mypy >= 1.11.2 ; extra == \"all\"",
+        "ty >= 0.0.37 ; extra == \"all\"",
+        "pytest >= 8.3.2 ; extra == \"all\"",
+        "hypothesis >= 6.141.1 ; extra == \"all\"",
+        "coverage >= 7.10.0 ; extra == \"all\""
+      ],
+      "license_expression": "BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE.md"
+      ],
+      "notice_member_candidates": [
+        "idna-3.22.dist-info/licenses/LICENSE.md"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "filename": "oauthlib-4.0.1-py3-none-any.whl",
+      "bytes": 161934,
+      "sha256": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "cryptography>=3.0.0; extra == \"rsa\"",
+        "cryptography>=3.0.0; extra == \"signedtoken\"",
+        "pyjwt<3,>=2.0.0; extra == \"signedtoken\"",
+        "blinker>=1.4.0; extra == \"signals\""
+      ],
+      "license_expression": "",
+      "metadata_license": "BSD-3-Clause",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "oauthlib-4.0.1.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "filename": "opentelemetry_api-1.45.3-py3-none-any.whl",
+      "bytes": 60336,
+      "sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "typing-extensions>=4.5.0"
+      ],
+      "license_expression": "Apache-2.0",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "opentelemetry_api-1.45.3.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ],
+      "notice_member_candidates": [
+        "packaging-26.4.dist-info/licenses/LICENSE",
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "bytes": 74766,
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "requires_python": ">=3.6.0",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "MIT",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "pefile-2024.8.26.dist-info/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pyasn1",
+      "version": "0.6.5",
+      "filename": "pyasn1-0.6.5-py3-none-any.whl",
+      "bytes": 84807,
+      "sha256": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "BSD-2-Clause",
+      "license_file_fields": [
+        "LICENSE.rst"
+      ],
+      "notice_member_candidates": [
+        "pyasn1-0.6.5.dist-info/licenses/LICENSE.rst"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pyasn1-modules",
+      "version": "0.4.2",
+      "filename": "pyasn1_modules-0.4.2-py3-none-any.whl",
+      "bytes": 181259,
+      "sha256": "29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "pyasn1<0.7.0,>=0.6.1"
+      ],
+      "license_expression": "",
+      "metadata_license": "BSD",
+      "license_file_fields": [
+        "LICENSE.txt"
+      ],
+      "notice_member_candidates": [
+        "pyasn1_modules-0.4.2.dist-info/licenses/LICENSE.txt"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "bytes": 62600,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "requires_python": ">=3.11",
+      "requires_dist": [],
+      "license_expression": "BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "pycparser-3.12.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "bytes": 494865,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4",
+        "email-validator>=2.0.0; extra == 'email'",
+        "tzdata; (platform_system == 'Windows') and extra == 'timezone'"
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+      "bytes": 2278977,
+      "sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "typing-extensions>=4.16.0"
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": [
+        "pydantic_core/_pydantic_core.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "bytes": 1454907,
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "requires_python": "<3.16,>=3.8",
+      "requires_dist": [
+        "altgraph",
+        "importlib-metadata>=4.6; python_version < '3.10'",
+        "macholib>=1.8; sys_platform == 'darwin'",
+        "packaging>=22.0",
+        "pefile>=2022.5.30; sys_platform == 'win32'",
+        "pyinstaller-hooks-contrib>=2026.7",
+        "pywin32-ctypes>=0.2.1; sys_platform == 'win32'",
+        "setuptools>=42.0.0",
+        "argcomplete; extra == 'completion'",
+        "execnet>=1.5.0; extra == 'hook-testing'",
+        "psutil; extra == 'hook-testing'",
+        "pytest>=2.7.3; extra == 'hook-testing'"
+      ],
+      "license_expression": "",
+      "metadata_license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "license_file_fields": [
+        "COPYING.txt"
+      ],
+      "notice_member_candidates": [
+        "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+      ],
+      "native_member_candidates": [
+        "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "bytes": 469359,
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "importlib_metadata>=4.6; python_version < \"3.10\"",
+        "packaging>=22.0"
+      ],
+      "license_expression": "",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "bytes": 30756,
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "requires_python": ">=3.6",
+      "requires_dist": [],
+      "license_expression": "",
+      "metadata_license": "BSD-3-Clause",
+      "license_file_fields": [],
+      "notice_member_candidates": [
+        "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "bytes": 73075,
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26",
+        "certifi>=2023.5.7",
+        "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+        "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+      ],
+      "license_expression": "",
+      "metadata_license": "Apache-2.0",
+      "license_file_fields": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "notice_member_candidates": [
+        "requests-2.34.2.dist-info/licenses/LICENSE",
+        "requests-2.34.2.dist-info/licenses/NOTICE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "filename": "requests_oauthlib-2.0.0-py2.py3-none-any.whl",
+      "bytes": 24179,
+      "sha256": "7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36",
+      "requires_python": ">=3.4",
+      "requires_dist": [
+        "oauthlib >=3.0.0",
+        "requests >=2.0.0",
+        "oauthlib[signedtoken] >=3.0.0 ; extra == 'rsa'"
+      ],
+      "license_expression": "",
+      "metadata_license": "ISC",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "requests_oauthlib-2.0.0.dist-info/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pytest!=8.1.*,>=6; extra == \"test\"",
+        "virtualenv>=13.0.0; extra == \"test\"",
+        "wheel>=0.44.0; extra == \"test\"",
+        "pip>=19.1; extra == \"test\"",
+        "packaging>=26.3; extra == \"test\"",
+        "jaraco.envs>=2.2; extra == \"test\"",
+        "pytest-xdist>=3; extra == \"test\"",
+        "jaraco.path>=3.7.2; extra == \"test\"",
+        "build[virtualenv]>=1.0.3; extra == \"test\"",
+        "filelock>=3.4.0; extra == \"test\"",
+        "ini2toml[lite]>=0.14; extra == \"test\"",
+        "tomli-w>=1.0.0; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+        "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+        "pytest-home>=0.5; extra == \"test\"",
+        "pytest-subprocess; extra == \"test\"",
+        "pyproject-hooks!=1.1; extra == \"test\"",
+        "jaraco.test>=5.5; extra == \"test\"",
+        "sphinx>=3.5; extra == \"doc\"",
+        "jaraco.packaging>=9.3; extra == \"doc\"",
+        "rst.linker>=1.9; extra == \"doc\"",
+        "furo; extra == \"doc\"",
+        "sphinx-lint; extra == \"doc\"",
+        "jaraco.tidelift>=1.4; extra == \"doc\"",
+        "pygments-github-lexers==0.0.5; extra == \"doc\"",
+        "sphinx-favicon; extra == \"doc\"",
+        "sphinx-inline-tabs; extra == \"doc\"",
+        "sphinx-reredirects; extra == \"doc\"",
+        "sphinxcontrib-towncrier; extra == \"doc\"",
+        "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+        "pyproject-hooks!=1.1; extra == \"doc\"",
+        "towncrier<24.7; extra == \"doc\"",
+        "packaging>=26.3; extra == \"core\"",
+        "more_itertools>=8.8; extra == \"core\"",
+        "jaraco.text>=3.7; extra == \"core\"",
+        "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+        "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+        "wheel>=0.43.0; extra == \"core\"",
+        "jaraco.functools>=4; extra == \"core\"",
+        "more_itertools; extra == \"core\"",
+        "pytest-checkdocs>=2.14; extra == \"check\"",
+        "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+        "ruff>=0.13.0; sys_platform != \"cygwin\" and extra == \"check\"",
+        "pytest-cov; extra == \"cover\"",
+        "pytest-enabler>=3.4; extra == \"enabler\"",
+        "pytest-mypy>=1.0.1; platform_python_implementation != \"PyPy\" and extra == \"type\"",
+        "mypy==1.18.*; extra == \"type\"",
+        "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+        "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\""
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "native_member_candidates": [
+        "setuptools/cli-32.exe",
+        "setuptools/cli-64.exe",
+        "setuptools/cli-arm64.exe",
+        "setuptools/cli.exe",
+        "setuptools/gui-32.exe",
+        "setuptools/gui-64.exe",
+        "setuptools/gui-arm64.exe",
+        "setuptools/gui.exe"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "filename": "starlette-1.11.2-py3-none-any.whl",
+      "bytes": 81601,
+      "sha256": "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "anyio<5,>=4.0.0",
+        "typing-extensions>=4.10.0; python_version < '3.13'",
+        "httpx2>=2.0.0; extra == 'full'",
+        "httpx<0.29.0,>=0.27.0; extra == 'full'",
+        "itsdangerous; extra == 'full'",
+        "jinja2; extra == 'full'",
+        "opentelemetry-api; extra == 'full'",
+        "python-multipart>=0.0.18; extra == 'full'",
+        "pyyaml; extra == 'full'"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE.md"
+      ],
+      "notice_member_candidates": [
+        "starlette-1.11.2.dist-info/licenses/LICENSE.md"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "requires_python": ">=3.9",
+      "requires_dist": [],
+      "license_expression": "PSF-2.0",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "bytes": 14874,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "typing-extensions>=4.15.0"
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE"
+      ],
+      "notice_member_candidates": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "filename": "urllib3-2.8.1-py3-none-any.whl",
+      "bytes": 137362,
+      "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=1.2.1.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "h2<5,>=4; extra == 'h2'",
+        "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+        "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+      ],
+      "license_expression": "MIT",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE.txt"
+      ],
+      "notice_member_candidates": [
+        "urllib3-2.8.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "native_member_candidates": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "filename": "uvicorn-0.58.0-py3-none-any.whl",
+      "bytes": 89603,
+      "sha256": "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "click>=7.0",
+        "h11>=0.8",
+        "httptools>=0.8.0; extra == 'standard'",
+        "python-dotenv>=0.13; extra == 'standard'",
+        "pyyaml>=5.1; extra == 'standard'",
+        "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+        "watchfiles>=0.20; extra == 'standard'",
+        "websockets>=13.0; extra == 'standard'"
+      ],
+      "license_expression": "BSD-3-Clause",
+      "metadata_license": "",
+      "license_file_fields": [
+        "LICENSE.md"
+      ],
+      "notice_member_candidates": [
+        "uvicorn-0.58.0.dist-info/licenses/LICENSE.md"
+      ],
+      "native_member_candidates": []
+    }
+  ]
+}

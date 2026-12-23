@@ -1,0 +1,883 @@
+{
+  "source": {
+    "repository": "https://github.com/DOKOS-TAYOS/Marketing_web_analytics.git",
+    "commit": "26b292d4c67c62b9f408227e66ce77ad4357bab1",
+    "tree": "9a468343401088753429e36e2381535953421e68",
+    "python": "3.14.11",
+    "freezer": "6.22.3",
+    "status": "integrated PR #101; exact R3 tree, serviced-runtime and explicit-scope diagnostic only"
+  },
+  "scope": "google",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python": "3.14.11",
+  "wheel_lock_sha256": "94cfa3a1374115229cd504c01a66a812aa789ce65bec0e6311129cec316937f9",
+  "installed": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.4"
+    },
+    {
+      "name": "google-auth",
+      "version": "2.63.7"
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "version": "1.5.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "idna",
+      "version": "3.22"
+    },
+    {
+      "name": "oauthlib",
+      "version": "4.0.1"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4"
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26"
+    },
+    {
+      "name": "pip",
+      "version": "26.3"
+    },
+    {
+      "name": "pyasn1",
+      "version": "0.6.5"
+    },
+    {
+      "name": "pyasn1_modules",
+      "version": "0.4.2"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3"
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11"
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "name": "requests-oauthlib",
+      "version": "2.0.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0"
+    }
+  ],
+  "resource_hashes": {
+    "web/portable.html": "751f39a64bffad22670092eb229ded1e0606cca0e391b0b53c368e3f79335d4c",
+    "web/portable.css": "e038b0944d179cdcff7363d172b696cf1b94ebc7842bb04acec3963751b4ee33",
+    "web/page-identity.js": "b9f92f8f3b27fbea8e5d8137a7e4bec81b9a3172ed387c54893ed3c0e51e2562",
+    "web/portable.js": "37be3ddc3d8edb6e520cdec9f3b8492040b6db389939e63ac904b8fd38e90a96",
+    "web/analyst.js": "04a1df688abd56376c758547399cc988fcd9c6acdbe0637d7e8051c35aa8b0d5",
+    "web/office.js": "23011e75a1a3d41a5c527eb9c7ad98bd755cc5f3e309d82cf1e3027d26afd152",
+    "web/hierarchy.js": "5fd17b798933c10d7f0e8283f414df9fe9c16f47d0c1304af4701209fbc25503",
+    "web/chat.js": "c85aadd7865bc0b15e7dacee2ef4364cb5c2798bbfe50b200580cf55dd4dcc77",
+    "web/links.js": "70839b91e9b17f724e330b986ee3074a74952735e8ef0be91b33f6898c1449e7",
+    "web/server.js": "276b44b0e6e2b1ff03f400ae0769f693204ac5c167a76752049d6062490c37e9",
+    "web/server.css": "553977535ba07b7f92461efc0b86a3e2d6adf86fee6cbbf58156452c3641d031",
+    "web/server-chat.html": "e0776339dfd1b19e3f97f81c665e3895fd5022556357a8de2b62952e45cef2a3",
+    "web/server-intelligence.html": "fc38a6ffcd011053316531d37e127c9b1f8e0db7b5c1ff9a861c3e8a2ef0f43d",
+    "web/server-intelligence.js": "985aa736347f896d0ab81ece2a087dc2a782d025e8cbe1b0eaec868aae02f16b",
+    "web/server-chat.js": "b3330625ebf7a2006880f30033bcfc1577b6fb875fa733d6b8cf69babbf57ee7",
+    "web/redirect-audit.js": "26a5431a5db6da5b9ecdf5fc62bcfb327031f3c4661983a01f890e13d85c171c",
+    "web/hierarchical-graph.js": "b67d6920b7892806704b03c5d78d28900b17601b8139b5b9cdf8cd93ef390d22",
+    "marketing_web_analytics/viewer.html": "a5bb41001870d3ab0d7ef62d00a7c13826fe5658b8316760623b6f038019c18a",
+    "LICENSE": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021",
+    "THIRD_PARTY_NOTICES.md": "f7a5afd8c3d3768808f23601083f0769521b5d7ee7b14d3b5848646612ad4483"
+  },
+  "frozen": [
+    {
+      "path": "_internal/_asyncio.pyd",
+      "bytes": 79584,
+      "sha256": "e0769db6f2f5aa2cdad8d2e92cfa98cbd9b69699f6b523f5073c736c73663be7"
+    },
+    {
+      "path": "_internal/_bz2.pyd",
+      "bytes": 88288,
+      "sha256": "6a85fcb38e8085ea0d11c43b2507bdbb2b493ce869b6ce0cddb1c027790b8e62"
+    },
+    {
+      "path": "_internal/_cffi_backend.cp314-win_amd64.pyd",
+      "bytes": 181248,
+      "sha256": "9e99b2184c60f21a88cafc374386ded3559e8694ed7cf111f2869e066d303334"
+    },
+    {
+      "path": "_internal/_ctypes.pyd",
+      "bytes": 143584,
+      "sha256": "3e934dd40386d47440609a03dc5c6562b237641a3b88ed14ea7fde38148f62e6"
+    },
+    {
+      "path": "_internal/_decimal.pyd",
+      "bytes": 290528,
+      "sha256": "f1afa71cd986fa8c2fa0baf9c06d9c2aa706c441c0b15bc7916d9be37d3646d3"
+    },
+    {
+      "path": "_internal/_elementtree.pyd",
+      "bytes": 146144,
+      "sha256": "1de03f0426c753ff3f67ab2ceba79b0c26f5570e3cf9c9c3065b66ff9539552f"
+    },
+    {
+      "path": "_internal/_hashlib.pyd",
+      "bytes": 68832,
+      "sha256": "d6c1a2850a0c82244213342c4a033428a2ce81c77c295635b6f244d95671e5b3"
+    },
+    {
+      "path": "_internal/_lzma.pyd",
+      "bytes": 160480,
+      "sha256": "805b2ed6207e859d848aa5e2e5cf555aefdbebef4a4b914738b2d881abbba078"
+    },
+    {
+      "path": "_internal/_multiprocessing.pyd",
+      "bytes": 38624,
+      "sha256": "fc2e984d22fdd1f988046a539b5b96fb633d007a60b9192e487b472aa6e846bb"
+    },
+    {
+      "path": "_internal/_overlapped.pyd",
+      "bytes": 58080,
+      "sha256": "e6b106707d0745fa860d29371483ce97122af3fe4d3a88234e640c1c5a3132ab"
+    },
+    {
+      "path": "_internal/_queue.pyd",
+      "bytes": 36576,
+      "sha256": "e2771e7aaa765480b4be7cff81d96c8ce743c11006b89ade05f2f7036065db5c"
+    },
+    {
+      "path": "_internal/_socket.pyd",
+      "bytes": 88288,
+      "sha256": "6a0c05b2d54cf20ebe5acc0975cd485af88a681f88b83acaa8006b1e12794589"
+    },
+    {
+      "path": "_internal/_sqlite3.pyd",
+      "bytes": 133344,
+      "sha256": "4d2afe883ed1903443dcf84d2284c101ab43d11f66ffb834e06450035a0585ad"
+    },
+    {
+      "path": "_internal/_ssl.pyd",
+      "bytes": 193248,
+      "sha256": "0c60e5bed939f140a2e121cbb06fe4ee2e5cd02ae1e0ade26ea644059f9326ce"
+    },
+    {
+      "path": "_internal/_tkinter.pyd",
+      "bytes": 72928,
+      "sha256": "cbd1ce19825917d3ddd956cf20f47c4a2b737e45831cbea69ffc983d373895fd"
+    },
+    {
+      "path": "_internal/_uuid.pyd",
+      "bytes": 28384,
+      "sha256": "6b9cbe06acffb155224e5f5c0dd02cc1761784ecbe3dcbd2cd1fb9bb95875352"
+    },
+    {
+      "path": "_internal/_wmi.pyd",
+      "bytes": 40160,
+      "sha256": "6a9bd388eac7bca294c2f4518fd818e1c99977d2969f7a62e564a78b04525b2f"
+    },
+    {
+      "path": "_internal/_zoneinfo.pyd",
+      "bytes": 51936,
+      "sha256": "c34e122879b42f3b6aa3bce31b2b22241379d746e72372bc874aba3dd5d78353"
+    },
+    {
+      "path": "_internal/_zstd.pyd",
+      "bytes": 503008,
+      "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31"
+    },
+    {
+      "path": "_internal/api-ms-win-core-console-l1-1-0.dll",
+      "bytes": 22072,
+      "sha256": "88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386"
+    },
+    {
+      "path": "_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818"
+    },
+    {
+      "path": "_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "bytes": 21944,
+      "sha256": "591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3"
+    },
+    {
+      "path": "_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8"
+    },
+    {
+      "path": "_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "bytes": 22072,
+      "sha256": "91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3"
+    },
+    {
+      "path": "_internal/api-ms-win-core-fibers-l1-1-1.dll",
+      "bytes": 22072,
+      "sha256": "fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l1-1-0.dll",
+      "bytes": 26152,
+      "sha256": "1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l1-2-0.dll",
+      "bytes": 22056,
+      "sha256": "4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l2-1-0.dll",
+      "bytes": 21960,
+      "sha256": "93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989"
+    },
+    {
+      "path": "_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "bytes": 21944,
+      "sha256": "39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9"
+    },
+    {
+      "path": "_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "bytes": 22072,
+      "sha256": "8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9"
+    },
+    {
+      "path": "_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "bytes": 22072,
+      "sha256": "53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606"
+    },
+    {
+      "path": "_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "bytes": 22080,
+      "sha256": "a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6"
+    },
+    {
+      "path": "_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c"
+    },
+    {
+      "path": "_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "bytes": 22080,
+      "sha256": "6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc"
+    },
+    {
+      "path": "_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9"
+    },
+    {
+      "path": "_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "bytes": 21968,
+      "sha256": "c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "bytes": 22072,
+      "sha256": "4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e"
+    },
+    {
+      "path": "_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "bytes": 22080,
+      "sha256": "7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61"
+    },
+    {
+      "path": "_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "bytes": 21960,
+      "sha256": "9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1"
+    },
+    {
+      "path": "_internal/api-ms-win-core-string-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd"
+    },
+    {
+      "path": "_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad"
+    },
+    {
+      "path": "_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "bytes": 22080,
+      "sha256": "efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb"
+    },
+    {
+      "path": "_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "bytes": 22072,
+      "sha256": "b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e"
+    },
+    {
+      "path": "_internal/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "bytes": 22080,
+      "sha256": "2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0"
+    },
+    {
+      "path": "_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57"
+    },
+    {
+      "path": "_internal/api-ms-win-core-util-l1-1-0.dll",
+      "bytes": 21944,
+      "sha256": "6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "b762061b688aae679afe788904d2c9970f74a7dac98f3b42463d08f25e483d3f"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "bytes": 26056,
+      "sha256": "ebb2ae5535a64f65daeab8235585114fc9dd2cf1a49f5852d446250b998b6ae4"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "bytes": 22080,
+      "sha256": "17d63275d00bdd8670422b95bd264c532998e0a1b041079e54fce4b6b7a55819"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "bytes": 22056,
+      "sha256": "9a9e2a65a281644e368d0f272b95ba5f6b445d1c35910d06056c5ebeb77402db"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "bab9ac3ec83e380ae51e4295ef3bf2c738627812d3a49d1e713661abbc8dc57a"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "bytes": 22080,
+      "sha256": "bd14c67ea28e21d6257ad780a37122c9b5773f69e693f5db6bffaee4d839526e"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "bytes": 30248,
+      "sha256": "606d66d82db562ea7979179d06486a0f94d079941d26b80a1e2c49d29959df6f"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-private-l1-1-0.dll",
+      "bytes": 75328,
+      "sha256": "1bc82bed6143d2bf1b6b08a7809f4a5e29317d6fddd338a7da3c0223522e4bbf"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "f6156b1020380ec4f0e48577ebedaaef5fb1ab1f337d8b4e72e6a33a7567a9cc"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "bytes": 26152,
+      "sha256": "c5902934d026d7e15fbe9917d474f3322846a41a25e66f4b2b1f758801879f4b"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "bytes": 26168,
+      "sha256": "a9c5a153d8c0286f9b41a2b1c65854ad9e6471b8755b7de87bae4470e60bcab6"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "bytes": 26176,
+      "sha256": "25b8f83a7767211b11132775a0e27a45aa4ec8ab4e6572599f9c172ae3606b40"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "bytes": 22096,
+      "sha256": "7c7f6393f06de11750adb09cc5698ae55cd9fb27b2e51e207286feb1b5b2b156"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "bytes": 21952,
+      "sha256": "d8ba5f17b9ffcbf3aeaf3fa1da226832d2fa90f81acce0cd669464e76ce434ac"
+    },
+    {
+      "path": "_internal/base_library.zip",
+      "bytes": 1396601,
+      "sha256": "5ead5c74dd5fd08cc00b3961ca4ea11451925c2ae4221e6b633f433aec737113"
+    },
+    {
+      "path": "_internal/certifi/cacert.pem",
+      "bytes": 223646,
+      "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+    },
+    {
+      "path": "_internal/certifi/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_internal/charset_normalizer/cd.cp314-win_amd64.pyd",
+      "bytes": 121856,
+      "sha256": "8ce062b754e1353dec99501732dc1c8a035e1d2cd7b80d99018f5c642b71f959"
+    },
+    {
+      "path": "_internal/charset_normalizer/md.cp314-win_amd64.pyd",
+      "bytes": 216576,
+      "sha256": "c900c85bf56d94e801f4596e790eef8274530443848ba943aa9df93a0702f8a8"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/METADATA",
+      "bytes": 2567,
+      "sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/RECORD",
+      "bytes": 2620,
+      "sha256": "d82f96ed0a75c6a2e5f6dd002a6f48b493c4dd1e9f2cb7a0415fbbff729419ce"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/WHEEL",
+      "bytes": 82,
+      "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db"
+    },
+    {
+      "path": "_internal/cryptography/hazmat/bindings/_rust.pyd",
+      "bytes": 10275328,
+      "sha256": "2ae1a27cbab160132751b03aea62b83a397ba1c050e17e786204c1061dc3468b"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/METADATA",
+      "bytes": 4498,
+      "sha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/RECORD",
+      "bytes": 18062,
+      "sha256": "b36056dcd39a1428b38249817ace90bf727d12ed6b1f4cf54d75f92739523fe3"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+      "bytes": 46715,
+      "sha256": "07209067e21905b499e4767ae9b5b4e8088dcca66839f41803a02fa5c6f8f079"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/sboms/sbom.json",
+      "bytes": 1223,
+      "sha256": "1e43e96d167e985cabccdd7fd6dd5f50b02075a4f9758ef7f4b244d0622e90e1"
+    },
+    {
+      "path": "_internal/cryptography-51.0.1.dist-info/WHEEL",
+      "bytes": 96,
+      "sha256": "0d182eccefc91e425372b5c3c1eb87c8cebab15c0cd3471a05867727fccc9f4c"
+    },
+    {
+      "path": "_internal/libcrypto-3.dll",
+      "bytes": 6060280,
+      "sha256": "2e9c9fc7863e9eeb8bc5a75b6e149425fe89e55bd6215928daeedba495baa01a"
+    },
+    {
+      "path": "_internal/libffi-8.dll",
+      "bytes": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+    },
+    {
+      "path": "_internal/libssl-3.dll",
+      "bytes": 1323768,
+      "sha256": "bb341d208efc9bd568ee39200c7fe590057a4ffc08f1553978e11cd740e0caa9"
+    },
+    {
+      "path": "_internal/libtommath.dll",
+      "bytes": 81408,
+      "sha256": "2d760fefb452665b6af8c8d9d29f3a8378f10fc0847cdd9938ea0cb5edf1d573"
+    },
+    {
+      "path": "_internal/licenses/LICENSE",
+      "bytes": 1075,
+      "sha256": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021"
+    },
+    {
+      "path": "_internal/licenses/THIRD_PARTY_NOTICES.md",
+      "bytes": 1480,
+      "sha256": "f7a5afd8c3d3768808f23601083f0769521b5d7ee7b14d3b5848646612ad4483"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/analyst.js",
+      "bytes": 56014,
+      "sha256": "04a1df688abd56376c758547399cc988fcd9c6acdbe0637d7e8051c35aa8b0d5"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/chat.js",
+      "bytes": 30870,
+      "sha256": "c85aadd7865bc0b15e7dacee2ef4364cb5c2798bbfe50b200580cf55dd4dcc77"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/hierarchical-graph.js",
+      "bytes": 51395,
+      "sha256": "b67d6920b7892806704b03c5d78d28900b17601b8139b5b9cdf8cd93ef390d22"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/hierarchy.js",
+      "bytes": 17418,
+      "sha256": "5fd17b798933c10d7f0e8283f414df9fe9c16f47d0c1304af4701209fbc25503"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/links.js",
+      "bytes": 20525,
+      "sha256": "70839b91e9b17f724e330b986ee3074a74952735e8ef0be91b33f6898c1449e7"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/office.js",
+      "bytes": 14482,
+      "sha256": "23011e75a1a3d41a5c527eb9c7ad98bd755cc5f3e309d82cf1e3027d26afd152"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/page-identity.js",
+      "bytes": 8361,
+      "sha256": "b9f92f8f3b27fbea8e5d8137a7e4bec81b9a3172ed387c54893ed3c0e51e2562"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/portable.css",
+      "bytes": 69938,
+      "sha256": "e038b0944d179cdcff7363d172b696cf1b94ebc7842bb04acec3963751b4ee33"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/portable.html",
+      "bytes": 40064,
+      "sha256": "751f39a64bffad22670092eb229ded1e0606cca0e391b0b53c368e3f79335d4c"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/portable.js",
+      "bytes": 56533,
+      "sha256": "37be3ddc3d8edb6e520cdec9f3b8492040b6db389939e63ac904b8fd38e90a96"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/redirect-audit.js",
+      "bytes": 14136,
+      "sha256": "26a5431a5db6da5b9ecdf5fc62bcfb327031f3c4661983a01f890e13d85c171c"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server-chat.html",
+      "bytes": 3960,
+      "sha256": "e0776339dfd1b19e3f97f81c665e3895fd5022556357a8de2b62952e45cef2a3"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server-chat.js",
+      "bytes": 17783,
+      "sha256": "b3330625ebf7a2006880f30033bcfc1577b6fb875fa733d6b8cf69babbf57ee7"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server-intelligence.html",
+      "bytes": 2751,
+      "sha256": "fc38a6ffcd011053316531d37e127c9b1f8e0db7b5c1ff9a861c3e8a2ef0f43d"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server-intelligence.js",
+      "bytes": 13218,
+      "sha256": "985aa736347f896d0ab81ece2a087dc2a782d025e8cbe1b0eaec868aae02f16b"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server.css",
+      "bytes": 1838,
+      "sha256": "553977535ba07b7f92461efc0b86a3e2d6adf86fee6cbbf58156452c3641d031"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/_web/server.js",
+      "bytes": 47387,
+      "sha256": "276b44b0e6e2b1ff03f400ae0769f693204ac5c167a76752049d6062490c37e9"
+    },
+    {
+      "path": "_internal/marketing_web_analytics/viewer.html",
+      "bytes": 50487,
+      "sha256": "a5bb41001870d3ab0d7ef62d00a7c13826fe5658b8316760623b6f038019c18a"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/entry_points.txt",
+      "bytes": 573,
+      "sha256": "7713ead1845b4034b097c42447e23d037f2b6db7ca406e61dae3458e9bd4e95e"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/licenses/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/METADATA",
+      "bytes": 1411,
+      "sha256": "ca58edb03b119069a9057ef5efef518199f2531afd6f18a924a03c77b8dec9c3"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/RECORD",
+      "bytes": 6480,
+      "sha256": "b3b2bfa074bd4b8d984ff111f938b781b43509cb28fc195439297f075589fd07"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.45.3.dist-info/WHEEL",
+      "bytes": 87,
+      "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/licenses/LICENSE",
+      "bytes": 1129,
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/METADATA",
+      "bytes": 143988,
+      "sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/RECORD",
+      "bytes": 15682,
+      "sha256": "96278832d805ba6e2c4e15204039a3027e0c23ff5732580f7d89162cf0865e1e"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/WHEEL",
+      "bytes": 87,
+      "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c"
+    },
+    {
+      "path": "_internal/pydantic_core/_pydantic_core.cp314-win_amd64.pyd",
+      "bytes": 5816832,
+      "sha256": "81e657e56178d1ed431978dac47377f69eaf6e84ca47c56d3089dcacef555ee2"
+    },
+    {
+      "path": "_internal/pyexpat.pyd",
+      "bytes": 213216,
+      "sha256": "9f8236e40300835922004375e1994400903d706021c67d0630822d02641542a2"
+    },
+    {
+      "path": "_internal/python3.dll",
+      "bytes": 73952,
+      "sha256": "8077ff03aeee45e0c74e27be7444d5daab05912072446cd6a574fc7b95d81243"
+    },
+    {
+      "path": "_internal/python314.dll",
+      "bytes": 6824160,
+      "sha256": "b197419fe856549a3615d2040de386aca089b8c4a76905079dd2fed2bad528b4"
+    },
+    {
+      "path": "_internal/select.pyd",
+      "bytes": 33504,
+      "sha256": "aa93f8e8ba90cddf92d27e5462794f4ee36e0b30b112167267492c08cb49d9af"
+    },
+    {
+      "path": "_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+      "bytes": 1335,
+      "sha256": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b"
+    },
+    {
+      "path": "_internal/sqlite3.dll",
+      "bytes": 1584864,
+      "sha256": "8618db93b03ae282c1bdee7f28873b5a47e36b8a2ab6ce5b29db1e77b6d2a268"
+    },
+    {
+      "path": "_internal/tcl90.dll",
+      "bytes": 3451573,
+      "sha256": "84d22b1922b899b8f1e9ad63aa8e7dde50dda0d218de721789e9d3c90cc0006c"
+    },
+    {
+      "path": "_internal/tcl9tk90.dll",
+      "bytes": 2228278,
+      "sha256": "fcb418d143703b9cee33ca0a246f388b47c2574cb37c210d2a19f34dbbd1a316"
+    },
+    {
+      "path": "_internal/ucrtbase.dll",
+      "bytes": 1361448,
+      "sha256": "2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb"
+    },
+    {
+      "path": "_internal/unicodedata.pyd",
+      "bytes": 758496,
+      "sha256": "c7c354a1543d76580816ecac6b078b282ab3146c7370ea8d58b274098b33a761"
+    },
+    {
+      "path": "_internal/VCRUNTIME140.dll",
+      "bytes": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "_internal/VCRUNTIME140_1.dll",
+      "bytes": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "_internal/zlib1.dll",
+      "bytes": 99840,
+      "sha256": "4dd2da3ccd0a7a13c2a27aaefe487c52570c3bb44557afbdaa5ea49cfb90d4f8"
+    },
+    {
+      "path": "MarketingWebAnalytics.exe",
+      "bytes": 9189980,
+      "sha256": "ce8e64731ff6e23fed796df27642c3e53850afb9a38e79740c6050ed42e8163d"
+    }
+  ],
+  "smoke": {
+    "synthetic_loopback": "PASS",
+    "auth": "PASS",
+    "web_assets": "PASS",
+    "read_only": "PASS",
+    "model_profiles": 0,
+    "analysis": "disabled",
+    "shutdown": "PASS",
+    "scope": "google",
+    "tcl_patchlevel": "9.0.5",
+    "gsc_resume_no_credentials": "PASS",
+    "google_libraries": "imported",
+    "metrics_oracle": {
+      "clicks": 29,
+      "impressions": 570
+    }
+  },
+  "http_worker_policy": "PASS",
+  "source_desktop_tests": "PASS",
+  "excluded_google_worker": "NOT APPLICABLE",
+  "msix": "NOT BUILT",
+  "installed_gui": "NOT TESTED",
+  "rights": "PENDING"
+}
