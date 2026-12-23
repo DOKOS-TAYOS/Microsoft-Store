@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "review": "r180 exact text-evidence review; private unsigned pack selection only",
+  "attachment": {
+    "bytes": 71694,
+    "sha256": "a759ec0a47a65bef829dce681b7a6041c41cfc2327ffeb391b23477f726e143a",
+    "members": [
+      {
+        "path": "frozen-inventory.json",
+        "bytes": 111864,
+        "sha256": "3fbc6136f1f570eb0123aeb9235a8f9ef1fa973bfa35c2b0f1c9db6152ab36ef"
+      },
+      {
+        "path": "derived-inventory.json",
+        "bytes": 108756,
+        "sha256": "1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c"
+      },
+      {
+        "path": "tne-changed-payload-review.json",
+        "bytes": 2172,
+        "sha256": "1ce2ab1db8acc3ac181efa80630a2b810f71383f48707ea448aea756dc44e862"
+      },
+      {
+        "path": "tne-inventory-diff-report.json",
+        "bytes": 111957,
+        "sha256": "3ad2d0233b80cc0852ece203ea6a260cc7611e688aa169c24df39dc93c5c9233"
+      }
+    ]
+  },
+  "reference": {
+    "path": "docs/evidence/tne-r105-frozen-inventory.json",
+    "git_blob": "3120496b0cc0f3a49fc7b343f1c080b521f3b28f",
+    "bytes": 111864,
+    "sha256": "14c5754c9441b3e626570121b99964bd4dbd9a70ec6065b3299b7004eb30c7aa",
+    "files": 584,
+    "payload_bytes": 59703063
+  },
+  "new_inventories": {
+    "new_original": {
+      "files": 584,
+      "payload_bytes": 59703066,
+      "sha256": "3fbc6136f1f570eb0123aeb9235a8f9ef1fa973bfa35c2b0f1c9db6152ab36ef"
+    },
+    "new_sanitized": {
+      "files": 583,
+      "payload_bytes": 59702858,
+      "sha256": "1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c"
+    }
+  },
+  "recomputed_comparisons": {
+    "r105_vs_new_original": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "path": "TensorNetworkEditor.exe",
+          "old": {
+            "bytes": 7874639,
+            "path": "TensorNetworkEditor.exe",
+            "sha256": "659d0ea12a7853222a55e917a2ec3b300f18caa95938251a65dcc46cf4687991"
+          },
+          "new": {
+            "bytes": 7874639,
+            "path": "TensorNetworkEditor.exe",
+            "sha256": "d147ccaf634b9ae1549f023a3438bb66564e411993d20b331918cf1342f8dc22"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/base_library.zip",
+          "old": {
+            "bytes": 1333717,
+            "path": "_internal/base_library.zip",
+            "sha256": "ca0f1bb95c36d71d7e73f2d03045f60ce94e98775b9d1e03d637ff1b78dce124"
+          },
+          "new": {
+            "bytes": 1333717,
+            "path": "_internal/base_library.zip",
+            "sha256": "bd35854e405902f07f873deb2379f3a7e2cfd6acc892c3f615f139b04f6227a0"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+          "old": {
+            "bytes": 55917,
+            "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+            "sha256": "e63a6f1daad3dff0f1db862cda64aea31919662c321891e6f316144cbbadead3"
+          },
+          "new": {
+            "bytes": 55917,
+            "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+            "sha256": "c015f34d095affe83ba32971bd5743f5e5879c8daa947c74d890fc727b2180ed"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+          "old": {
+            "bytes": 113275,
+            "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+            "sha256": "2a9d9db0a36ba64cc9679949caa0cb61c08b66b0e1f720cbd088361be26e56f9"
+          },
+          "new": {
+            "bytes": 113275,
+            "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+            "sha256": "2c74b67e2014f64e423f02b5c4fa105dbd7417a293a6fe4f2411dedc8973feff"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+          "old": {
+            "bytes": 53698,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "b44e4cc319409186726d409298be3e7f0f0635d6d90199926371024ac9b4f0bf"
+          },
+          "new": {
+            "bytes": 53698,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "1f806874ac79626179a5d02559055eba59805e392c65687ab1fc1fdaf34f6a09"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+          "old": {
+            "bytes": 96,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+            "sha256": "5d405804aca4536ecf07904084bf3c9b10e717b0e770c1103cc163549efc3c9a"
+          },
+          "new": {
+            "bytes": 99,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+            "sha256": "b2e43c03e8c91ff5683a2b601f1ec74fd9b46fd0e2dd67b15c4778b8a50b39c1"
+          },
+          "size_changed": true,
+          "sha256_changed": true,
+          "byte_delta": 3
+        }
+      ],
+      "summary": {
+        "added": 0,
+        "removed": 0,
+        "changed": 6
+      }
+    },
+    "r105_vs_new_sanitized": {
+      "added": [],
+      "removed": [
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+          "old": {
+            "bytes": 96,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+            "sha256": "5d405804aca4536ecf07904084bf3c9b10e717b0e770c1103cc163549efc3c9a"
+          }
+        }
+      ],
+      "changed": [
+        {
+          "path": "TensorNetworkEditor.exe",
+          "old": {
+            "bytes": 7874639,
+            "path": "TensorNetworkEditor.exe",
+            "sha256": "659d0ea12a7853222a55e917a2ec3b300f18caa95938251a65dcc46cf4687991"
+          },
+          "new": {
+            "bytes": 7874639,
+            "path": "TensorNetworkEditor.exe",
+            "sha256": "d147ccaf634b9ae1549f023a3438bb66564e411993d20b331918cf1342f8dc22"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/base_library.zip",
+          "old": {
+            "bytes": 1333717,
+            "path": "_internal/base_library.zip",
+            "sha256": "ca0f1bb95c36d71d7e73f2d03045f60ce94e98775b9d1e03d637ff1b78dce124"
+          },
+          "new": {
+            "bytes": 1333717,
+            "path": "_internal/base_library.zip",
+            "sha256": "bd35854e405902f07f873deb2379f3a7e2cfd6acc892c3f615f139b04f6227a0"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+          "old": {
+            "bytes": 55917,
+            "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+            "sha256": "e63a6f1daad3dff0f1db862cda64aea31919662c321891e6f316144cbbadead3"
+          },
+          "new": {
+            "bytes": 55917,
+            "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+            "sha256": "c015f34d095affe83ba32971bd5743f5e5879c8daa947c74d890fc727b2180ed"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+          "old": {
+            "bytes": 113275,
+            "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+            "sha256": "2a9d9db0a36ba64cc9679949caa0cb61c08b66b0e1f720cbd088361be26e56f9"
+          },
+          "new": {
+            "bytes": 113275,
+            "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+            "sha256": "2c74b67e2014f64e423f02b5c4fa105dbd7417a293a6fe4f2411dedc8973feff"
+          },
+          "size_changed": false,
+          "sha256_changed": true,
+          "byte_delta": 0
+        },
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+          "old": {
+            "bytes": 53698,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "b44e4cc319409186726d409298be3e7f0f0635d6d90199926371024ac9b4f0bf"
+          },
+          "new": {
+            "bytes": 53589,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "7edca084b8a5b71bca18450bbc1ea16626125927416c618d6af2a8b3a8565fd0"
+          },
+          "size_changed": true,
+          "sha256_changed": true,
+          "byte_delta": -109
+        }
+      ],
+      "summary": {
+        "added": 0,
+        "removed": 1,
+        "changed": 5
+      }
+    },
+    "new_original_vs_new_sanitized": {
+      "added": [],
+      "removed": [
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+          "old": {
+            "bytes": 99,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+            "sha256": "b2e43c03e8c91ff5683a2b601f1ec74fd9b46fd0e2dd67b15c4778b8a50b39c1"
+          }
+        }
+      ],
+      "changed": [
+        {
+          "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+          "old": {
+            "bytes": 53698,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "1f806874ac79626179a5d02559055eba59805e392c65687ab1fc1fdaf34f6a09"
+          },
+          "new": {
+            "bytes": 53589,
+            "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+            "sha256": "7edca084b8a5b71bca18450bbc1ea16626125927416c618d6af2a8b3a8565fd0"
+          },
+          "size_changed": true,
+          "sha256_changed": true,
+          "byte_delta": -109
+        }
+      ],
+      "summary": {
+        "added": 0,
+        "removed": 1,
+        "changed": 1
+      }
+    }
+  },
+  "stager_inventory_parser": {
+    "git_blob": "de8a0ef7b3a286f2a0baf79d9606187d428a75de",
+    "all_three_exact_digests_schema_pins_pass": true,
+    "only_new_derived_privacy_gate_pass": true
+  },
+  "native": {
+    "historical_rows": 45,
+    "non_entry_matches": 44,
+    "reported_architecture_counts": {
+      "managed_il_anycpu": 3,
+      "native_x64": 42
+    },
+    "reported_signature_counts": {
+      "Valid": 27,
+      "NotSigned": 18
+    },
+    "reported_invalid_signature_states": [],
+    "reported_smoke": {
+      "executable": "TensorNetworkEditor.exe",
+      "native_window_title": "Tensor Network Editor",
+      "webview2_descendant_count": 2,
+      "loopback_only_listener": true,
+      "editor_html_served": true,
+      "synthetic_user_root": true,
+      "normal_close": true,
+      "exit_code": 0,
+      "scope": "Hosted Windows, unpackaged production executable; not installed MSIX acceptance."
+    },
+    "scope_note": "smoke script hard-codes Hosted Windows; publisher reports current private builder, different descendant count from r105. Report covers original unpackaged freeze, not separately executed derived tree/installed MSIX."
+  },
+  "notices": {
+    "all_95_reported_rows_exact": true
+  },
+  "pins": {
+    "all_10_actual_stager_pins_exact": true
+  },
+  "reported_changed_payload_review": {
+    "changed_executable": {
+      "path": "TensorNetworkEditor.exe",
+      "bytes": 7874639,
+      "sha256": "d147ccaf634b9ae1549f023a3438bb66564e411993d20b331918cf1342f8dc22",
+      "machine": "0x8664",
+      "x64": true,
+      "subsystem": 2,
+      "version_resources": [],
+      "as_invoker_manifest": true,
+      "signature_status": "NotSigned",
+      "private_builder_path_string_present": false,
+      "direct_url_literal_present": false,
+      "scope": "Current exact output traced to pinned source/recipe and smoke-tested; reference inventory has no old EXE bytes for binary comparison."
+    },
+    "changed_base_library_zip": {
+      "path": "_internal/base_library.zip",
+      "bytes": 1333717,
+      "sha256": "bd35854e405902f07f873deb2379f3a7e2cfd6acc892c3f615f139b04f6227a0",
+      "members": 155,
+      "pyc_members": 155,
+      "duplicate_names": [],
+      "unsafe_names": [],
+      "crc_error_member": null,
+      "top_level_name_count": 29,
+      "private_path_content_hits": 0
+    },
+    "changed_records": [
+      {
+        "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+        "rows": 749,
+        "duplicate_paths": 0,
+        "absolute_paths": 0,
+        "unexpected_parent_refs": 0,
+        "expected_relative_scripts_or_share_refs": 5,
+        "malformed_rows_or_fields": 0,
+        "direct_url_rows": 0,
+        "private_local_path_strings": false
+      },
+      {
+        "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+        "rows": 1355,
+        "duplicate_paths": 0,
+        "absolute_paths": 0,
+        "unexpected_parent_refs": 0,
+        "expected_relative_scripts_or_share_refs": 2,
+        "malformed_rows_or_fields": 0,
+        "direct_url_rows": 0,
+        "private_local_path_strings": false
+      },
+      {
+        "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+        "rows": 507,
+        "duplicate_paths": 0,
+        "absolute_paths": 0,
+        "unexpected_parent_refs": 0,
+        "expected_relative_scripts_or_share_refs": 1,
+        "malformed_rows_or_fields": 0,
+        "direct_url_rows": 0,
+        "private_local_path_strings": false
+      }
+    ],
+    "sanitized_tree": {
+      "direct_url_json_present": false,
+      "record_path_count": 3
+    }
+  },
+  "selection": {
+    "digest": "1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c",
+    "scope": "selected for one private unsigned Phase B pack only after owner authorizes, exact tree rechecked by existing packer; not distribution or installation approval",
+    "limits": "physical trees, PE observations, signatures, generated payload and startup examined by local builder only; reviewer independently reconciled exact text bytes and row-level reports; r109 raw derived inventory and old binary absent, no byte reproducibility asserted; confirm actual source/material retention before distribution"
+  }
+}
