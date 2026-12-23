@@ -4,14 +4,16 @@
 
 ## Product decisions
 
+Owner-confirmed product direction (2026-12-23): name, free MIT software/no publisher backend or keys, initial Windows 11 x64, proposed first version 1.0.0.0 if available, private Spain-first and manual publication. These are product choices, not actual Partner Center field values or release authorization. No final technical minimum OS or tester group has been confirmed.
+
 | Decision | Proposal / status |
 | --- | --- |
-| Product name | **Message Extraction Pipeline** (proposed; owner must confirm availability/reservation in Partner Center). No Store ID, package identity, publisher DN or final package version assigned. |
+| Product name | **Message Extraction Pipeline** (owner-confirmed name; actual availability/reservation in Partner Center remains pending). No Store ID, package identity, publisher DN or final package version assigned. |
 | Price and license | Owner requirement: free install and use, open-source MIT application, no paid features, subscription, publisher server or shared API credentials. Optional external services/hardware/accounts are obtained by the user; their terms and costs are not included. Individual bundled components retain their own licenses. |
-| First release path | Propose Spain-only, private known-user/owner group initially, future markets disabled and manual publication hold; actual test group and market choices require confirmation. Separate private Store-signed availability and installed acceptance from later public release. |
+| First release path | Owner-confirmed Spain-only private first, manual publication hold; propose future markets disabled to enforce the scope. Actual tester group and portal settings remain pending. Separate private Store-signed availability and installed acceptance from later public release. |
 | Category and audience | Propose business productivity/order administration, not a general-purpose chatbot. Verify available category, exact product declarations, IARC and target audience in the real portal; never guess answers. |
-| Platform | Propose Windows 11 x64 first, technical floor 10.0.26100.0 only if actual tests and supported serviced editions justify it. No Windows 10, ARM64 or older/unpatched floor promise. Confirm actual min/max tested versions. |
-| Version / resources | Propose first version 1.0.0.0 if available and compatible with the real reservation. Confirm supported package resource languages; Spanish launcher observed in source, EN/ES listing text does not establish an English UI. |
+| Platform | Owner-confirmed Windows 11 x64 first; proposed technical floor 10.0.26100.0 only if actual tests and supported serviced editions justify it. No Windows 10, ARM64 or older/unpatched floor promise. Confirm actual min/max tested versions. |
+| Version / resources | Owner-confirmed proposed first version 1.0.0.0 if available and compatible with the real reservation. Confirm supported package resource languages; Spanish launcher observed in source, EN/ES listing text does not establish an English UI. |
 | Capability | Standard-user Win32 MSIX (`win32App`, `mediumIL`, `runFullTrust` only). Justification: existing Tk launcher, local browser/panel, loopback service, chosen local files and per-user settings; optional external processes/accounts explicitly configured by the user. No startup task, Windows service, admin request, broad library/device capabilities or local microphone recording introduced by the package. Verify actual behavior and Store restricted-capability review. |
 | Runtime and rights | No automatic servicing decision: actual Windows wheel closure and native import review select app-local reviewed or official VCLibs framework route; no silent DLL rename/removal or claim of redistribution clearance. |
 
@@ -26,6 +28,8 @@ Decide the first public scope after actual acceptance and provider/data-policy r
 ### Store personal-information gate
 
 Review the actual chosen data flows against current [Microsoft Store Policies §10.5](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies#105-personal-information), particularly 10.5.2–10.5.5: opt-in and withdrawal for customer information shared externally, express written permission and withdrawal where the product publishes another person's information to a third party or gives a customer access to it, secure handling, and related-functionality plus express consent for highly sensitive information. This is a material gate for message-processing software, not an automatic determination that every use qualifies or fails. The software's operator consent does not establish authorization by individual message senders, and local-only does not by itself resolve storage/consent/security requirements. The intended first scope is ordinary authorized orders, not health/financial or other highly sensitive records. Review the treatment of incidental identifiers or sensitive content, actual local data protection and the ability to decline/withdraw, and the applicability of the noncustomer-sharing rule to each connector/provider. Do not send real third-party data to cloud inference/speech or advertise live integrations until the applicable Store and provider conditions are established and implemented. If needed, use a separately reviewed upstream consent/scope/security gate (not a silent Store-side behavior change); the private fictional demo remains a low-risk acceptance route. Obtain qualified legal review of the actual roles and deployment, not just a generic checkbox.
+
+The [source and provider privacy review](PROVIDER_PRIVACY_REVIEW.md) documents actual consent ordering, provider-specific terms, the proposed upstream boundary and installed acceptance cases. These are unresolved gates, not cleared features.
 
 ## Candidate bilingual listing copy (not approved)
 
