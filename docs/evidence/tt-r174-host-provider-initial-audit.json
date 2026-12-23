@@ -1,0 +1,35 @@
+{
+  "artifact_id": 17544735293,
+  "artifact_sha256": "7d85c7efb13ba5f760c4d38ba7132e9093df62a98b85a60f0f477c234355cd1a",
+  "artifact_size": 5598,
+  "cannot_claim": [
+    "actual TransTools UI process context",
+    "loaded Common Controls path or runtime export owner",
+    "actual PortAudio backend execution",
+    "dynamic/transitive closure",
+    "minimum Windows 19041",
+    "candidate or installed acceptance"
+  ],
+  "checks": {
+    "all_os_paths_sanitized": true,
+    "common_controls_default_failed_before_load": true,
+    "common_controls_missing_ordinal": "#380 (zero EAT slot)",
+    "common_controls_system32_static_4_of_5": true,
+    "common_controls_v6_failed_before_load": true,
+    "portaudio_17_of_17": true,
+    "scope_pairs_match": true,
+    "zip_crc_pass": true
+  },
+  "head_sha": "9044a4988b81130c055b1916ae31ae0d795c3b48",
+  "job_id": 157625592246,
+  "member_sha256": {
+    "common-controls-default.json": "aeb1a60f2522678ad4859010da6da58425456512406bf6594bfde1ad240a8802",
+    "common-controls-v6.json": "1cd7ed672d788b5602723be165b817f00f8745a1d0c166ff1356a8155b11795c",
+    "portaudio-dynamic-probe.json": "608312f258d9eeee313a6366e8e1456ac5792dde1e3aa93e55b4b3ef68aee2ea"
+  },
+  "pr": 116,
+  "report_roster_sha256": "1443e4a34dd524e55fd4ba5547ed5e565006a06e321a21a6da6d3f30e6a2e89f",
+  "run_conclusion": "failure",
+  "run_id": 51051811486,
+  "scope": "partial r174 Windows run; portable tests and PortAudio gate successful, Common Controls observations incomplete; no candidate or loader/activation acceptance"
+}

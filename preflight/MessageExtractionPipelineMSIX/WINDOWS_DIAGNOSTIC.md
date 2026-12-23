@@ -12,7 +12,7 @@
 
 This is successful **reported frozen diagnostic** evidence, not MSIX packaging, minimum-OS or installed consumer acceptance, Store certification, a real-model quality test, or redistribution approval. Keep the exact private artifact unchanged. The draft source may still change due to concurrent AI work; a final integrated reviewed pin and affected tests/model-preservation review remain required.
 
-## Next: passive audit of the existing artifact
+## Passive audit of the existing artifact (completed; reference procedure)
 
 Do not re-download wheels, re-freeze, change Windows protections, run the app again, or touch any other application just to obtain this evidence. On the machine retaining the diagnostic, use the same local hub branch with this script. The work directory is the prior private diagnostic root, not the source checkout. Choose a new output directory outside both.
 
@@ -27,7 +27,7 @@ $Audit = Join-Path $env:LOCALAPPDATA "MEP-Private-License-Audit"
 if ($LASTEXITCODE) { throw "Preserve the exact inputs and report the mismatch; do not update the receipt to bypass it" }
 ```
 
-The standard-library audit verifies six retained report hashes, the diagnostic pin, source-requirements hash, complete frozen file set and bytes, executable hash, counts, and wheel lock against the actual retained wheels via the hub's existing passive inspector. It creates private `diagnostic-audit.json` (wheel metadata, native/notice file candidates and exact byte matches to wheel members) and `wheel-notice-native.json` (wheel native and notice members with hashes and available notice text). It reads the plan/inspect report locally, does not export their contents or absolute paths and never reads the application's state. The audit is read-only except for its fresh output directory; no binary is executed. Do not share either report until reviewed for privacy; preserve both and their SHA-256 privately. Portable tests: six synthetic audit cases plus the original seven freezer cases passed. Actual audit of the retained Windows bytes remains pending.
+The standard-library audit verifies six retained report hashes, the diagnostic pin, source-requirements hash, complete frozen file set and bytes, executable hash, counts, and wheel lock against the actual retained wheels via the hub's existing passive inspector. It creates private `diagnostic-audit.json` (wheel metadata, native/notice file candidates and exact byte matches to wheel members) and `wheel-notice-native.json` (wheel native and notice members with hashes and available notice text). It reads the plan/inspect report locally, does not export their contents or absolute paths and never reads the application's state. The audit is read-only except for its fresh output directory; no binary is executed. Do not share either report until reviewed for privacy; preserve both and their SHA-256 privately. Portable tests: six synthetic audit cases plus the original seven freezer cases passed. The maintainer subsequently ran the audit successfully on the retained Windows bytes (all 1,660 files and 32 wheels verified); the coordinator independently checked all three attached report hashes, rehashed all 58 notice texts and cross-referenced 31 native file identities. See [release-oriented review](RELEASE_REVIEW.md) and [evidence crosswalk](diagnostic_license_evidence.json).
 
 ## Review sequence
 

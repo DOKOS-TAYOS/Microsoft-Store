@@ -1,0 +1,156 @@
+{
+  "actual_frozen_manifest_validated": false,
+  "all_five_present_and_resolved": false,
+  "application_loaded": false,
+  "common_controls_not_preloaded": true,
+  "error": {
+    "exception": "ValueError",
+    "reason": "redirection lookup returned no context"
+  },
+  "functions_invoked": false,
+  "historical_graph": {
+    "consumers": [
+      {
+        "bytes": 27691165,
+        "machine": "x64",
+        "name": "comctl32.dll",
+        "path": "TransTools.exe",
+        "sha256": "7ded406cb704f474e38593967a6a21f2843c1eaa47de56956314701f2e8f877a",
+        "symbols": [
+          "#380"
+        ],
+        "type": "normal"
+      },
+      {
+        "bytes": 201216,
+        "machine": "x64",
+        "name": "comctl32.dll",
+        "path": "_internal/matplotlib/backends/_tkagg.cp312-win_amd64.pyd",
+        "sha256": "0a2fc79b1a69763266cb417c504a5886d1d181fcc3854579d68f28aaf3188414",
+        "symbols": [
+          "#410",
+          "#412",
+          "#413"
+        ],
+        "type": "normal"
+      },
+      {
+        "bytes": 1590776,
+        "machine": "x64",
+        "name": "comctl32.dll",
+        "path": "_internal/tk86t.dll",
+        "sha256": "3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939",
+        "symbols": [
+          "InitCommonControlsEx"
+        ],
+        "type": "normal"
+      }
+    ],
+    "dll": "comctl32.dll",
+    "historical_graph_only": true,
+    "inputs": {
+      "artifact_bytes": 3086399,
+      "artifact_id": 17486751344,
+      "artifact_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+      "graph_sha256": "50ce9e339afeb479e0813735715825a1cf47bffe5492d7c1d68a80f7075d6006",
+      "inventory_sha256": "25f09b1b7db833359eba46f42b59a16dff67dd591599463763d3b67669e10ce1",
+      "run_id": 50906830201
+    },
+    "schema": "tt-r174-historical-common-controls-scope-v1",
+    "symbols": [
+      "#380",
+      "#410",
+      "#412",
+      "#413",
+      "InitCommonControlsEx"
+    ]
+  },
+  "historical_scope_sha256": "70243108246fc8b7618a0b221b2c7126e19de597a0e9c186cdc1ed370b973ac3",
+  "host": {
+    "native_amd64": true,
+    "servicing_revision": 34034,
+    "version": [
+      10,
+      0,
+      26100
+    ]
+  },
+  "installed_acceptance": false,
+  "minimum_windows_validated": false,
+  "mode": "v6",
+  "observation_complete": false,
+  "python": {
+    "isolated": true,
+    "version": [
+      3,
+      12,
+      10
+    ]
+  },
+  "schema": "tt-r174-common-controls-provider-observation-v1",
+  "scope": "read-only current host + bounded loading of OS Common Controls only; synthetic process activation",
+  "startup_current_thread_context_handle_present": false,
+  "success": false,
+  "system32_file_static_only": {
+    "exports": [
+      {
+        "names": [],
+        "ordinal": 380,
+        "present": false,
+        "reason": "zero EAT slot",
+        "rva": 0,
+        "symbol": "#380"
+      },
+      {
+        "kind": "direct",
+        "names": [
+          "SetWindowSubclass"
+        ],
+        "ordinal": 410,
+        "present": true,
+        "rva": 159456,
+        "symbol": "#410"
+      },
+      {
+        "kind": "direct",
+        "names": [
+          "RemoveWindowSubclass"
+        ],
+        "ordinal": 412,
+        "present": true,
+        "rva": 159120,
+        "symbol": "#412"
+      },
+      {
+        "kind": "direct",
+        "names": [
+          "DefSubclassProc"
+        ],
+        "ordinal": 413,
+        "present": true,
+        "rva": 157776,
+        "symbol": "#413"
+      },
+      {
+        "kind": "direct",
+        "names": [
+          "InitCommonControlsEx"
+        ],
+        "ordinal": 83,
+        "present": true,
+        "rva": 182016,
+        "symbol": "InitCommonControlsEx"
+      }
+    ],
+    "identity": {
+      "bytes": 738688,
+      "eat_slots": 421,
+      "export_ordinal_base": 2,
+      "image_size": 737280,
+      "machine": "AMD64",
+      "named_exports": 119,
+      "sha256": "4a1eff845e697c3aed570eafd5ce596bd6e147541bbe2c560db45376c7919d48"
+    },
+    "relative_path": "System32/comctl32.dll"
+  }
+}

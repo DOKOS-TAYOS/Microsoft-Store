@@ -1,0 +1,1005 @@
+{
+  "scope": "Passive source-only preparation. No native execution, build, upstream script execution, lock modification, replacement, distribution approval or production candidate.",
+  "wrapper": {
+    "repository": "MacPython/openblas-libs",
+    "commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+    "tree_metadata": {
+      "root_tree": "c2ef989a093a65b0d1907486348299487cbf139f",
+      "all_reconstructed_tree_hashes_match": true,
+      "tree_objects": 11,
+      "entries": 60,
+      "git_modes": {
+        "100644": 42,
+        "040000": 10,
+        "160000": 1,
+        "100755": 7
+      },
+      "blob_bytes_expected_by_git_metadata": 2205911,
+      "tree_manifest_sha256": "730e6b23e0658c2ec1f3964795457805457432303e0241cf8f29378938061559"
+    },
+    "verified_raw_blobs": [
+      {
+        "path": ".gitattributes",
+        "mode": "100644",
+        "bytes": 160,
+        "sha256": "0a3d3e538f4829605ae14619c12f1cd8b2ada8d0c4c4c5419965c8cfa9f76db6",
+        "git_blob_sha1": "4bce0d61ff6b78507effd7cd78c9f0fc31f4fa67",
+        "crlf": 0,
+        "lf": 3
+      },
+      {
+        "path": ".github/workflows/publish.yml",
+        "mode": "100644",
+        "bytes": 3469,
+        "sha256": "eb7739231622f2aa34a8cf08bc46c941e30b4de0476fe67f523cb2bce581c2e1",
+        "git_blob_sha1": "835e3b2ea3c33f910f2c92475bdd81889ec85d18",
+        "crlf": 0,
+        "lf": 112
+      },
+      {
+        "path": ".github/workflows/windows.yml",
+        "mode": "100644",
+        "bytes": 7121,
+        "sha256": "43e75889178ad49fd507b62c00b80f6d7a586597b1c25b3f688d599121ae2a38",
+        "git_blob_sha1": "303c422f76bda95de1c203267d7013ac36975dd7",
+        "crlf": 0,
+        "lf": 194
+      },
+      {
+        "path": ".gitmodules",
+        "mode": "100644",
+        "bytes": 86,
+        "sha256": "59d39af25e7b5b4056d59ea732bd5a2eeb20e7378102b53050c37d3fa2692153",
+        "git_blob_sha1": "546361d9b77b544b0ec6b185a30fe5a5183ff3ef",
+        "crlf": 0,
+        "lf": 3
+      },
+      {
+        "path": "LICENSE.txt",
+        "mode": "100644",
+        "bytes": 1319,
+        "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+        "git_blob_sha1": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+        "crlf": 0,
+        "lf": 25
+      },
+      {
+        "path": "local/scipy_openblas64/__init__.py",
+        "mode": "100644",
+        "bytes": 5208,
+        "sha256": "ae5089d3312133e542fe2846d715de1b81628162396cea3894e559a0ccb68c14",
+        "git_blob_sha1": "59e7214acefe617e66b29994fe7e54c06f6ac709",
+        "crlf": 0,
+        "lf": 150
+      },
+      {
+        "path": "openblas_commit.txt",
+        "mode": "100644",
+        "bytes": 22,
+        "sha256": "51b3b7175f533bd579eb83501442f0d5b447267698da0fec705b2478f7a834a5",
+        "git_blob_sha1": "4123da13a53aa662826830a7497582c59176aacb",
+        "crlf": 0,
+        "lf": 1
+      },
+      {
+        "path": "patches-windows/openblas-make-libs.patch",
+        "mode": "100644",
+        "bytes": 927,
+        "sha256": "97e310ef10f2d489eb21498141e666dc6fe9549db368171be21c350d766b88ba",
+        "git_blob_sha1": "9fd3ba994a72cbe4116a2e3340db3c9a9552de17",
+        "crlf": 0,
+        "lf": 14
+      },
+      {
+        "path": "patches-windows/openblas-win32-pool-queue-link.patch",
+        "mode": "100644",
+        "bytes": 2919,
+        "sha256": "d7c4d672cb3947719f49fe2a5acba9cbbd5020d78799e229dcd6d677f647a57a",
+        "git_blob_sha1": "98f78387f84a41fc984f3d93b69a721dfbe3108e",
+        "crlf": 66,
+        "lf": 95
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "bytes": 1505,
+        "sha256": "5409a4c3a3afcd4ce35e63f22cb3cf382b13872a1f1649f1ce0f337439bf5ec4",
+        "git_blob_sha1": "69ed4ff27927c0e594dcc650ef736d51b7f98615",
+        "crlf": 0,
+        "lf": 59
+      },
+      {
+        "path": "setup.py",
+        "mode": "100644",
+        "bytes": 427,
+        "sha256": "c7b2228e849811e4cda30a18bd43f1944f9d9bff0ada62836c9bccb05b326184",
+        "git_blob_sha1": "cd0a2c067ab058c05536be37cee0533d9bb8b5a0",
+        "crlf": 0,
+        "lf": 19
+      },
+      {
+        "path": "test64_.f90",
+        "mode": "100644",
+        "bytes": 1972,
+        "sha256": "3114b83089d048ff6ea7d42b5347359f455156d9fd8436d207934d7dc8d40168",
+        "git_blob_sha1": "cb7b31d734fb2f08cdec120271a032a266b0b6ce",
+        "crlf": 0,
+        "lf": 80
+      },
+      {
+        "path": "tools/LICENSE_win32.txt",
+        "mode": "100644",
+        "bytes": 44231,
+        "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c",
+        "git_blob_sha1": "686114181ae99af3e14673455bf4c7b9f1c96008",
+        "crlf": 0,
+        "lf": 880
+      },
+      {
+        "path": "tools/build_prepare_wheel.sh",
+        "mode": "100644",
+        "bytes": 3038,
+        "sha256": "85c614bf5c0323a0ed293596948b83e6f206aa7767990f51af2d896571b8663d",
+        "git_blob_sha1": "ca5a500228054db5b79b1fb45433659538ded79e",
+        "crlf": 0,
+        "lf": 78
+      },
+      {
+        "path": "tools/build_steps_windows.sh",
+        "mode": "100644",
+        "bytes": 6145,
+        "sha256": "546b085474bff87ac13cd940fe47b71b87eefd135b7783dc9388a404aea64f84",
+        "git_blob_sha1": "7fbb9ae83a62a6a83f7bb1950fab762b1cb316c1",
+        "crlf": 0,
+        "lf": 175
+      }
+    ],
+    "source_gitlink": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b"
+  },
+  "openblas": {
+    "repository": "OpenMathLib/OpenBLAS",
+    "commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+    "tree_metadata": {
+      "root_tree": "e7f527d234c6d020962007ecf039ea72203a569f",
+      "all_reconstructed_tree_hashes_match": true,
+      "tree_objects": 120,
+      "entries": 12741,
+      "git_modes": {
+        "100644": 12582,
+        "040000": 119,
+        "100755": 40
+      },
+      "blob_bytes_expected_by_git_metadata": 186026368,
+      "tree_manifest_sha256": "7e5714695eae261fae08a507747ef539467f3ff1efb9b7fa023a201e36f79626"
+    },
+    "verified_raw_blobs": [
+      {
+        "path": "GotoBLAS_00License.txt",
+        "mode": "100644",
+        "bytes": 1608,
+        "sha256": "38d9eb2e3d49d73fa12b18729a112fa949f7887c3ff12be23a02c0c97d9fb5b8",
+        "git_blob_sha1": "56a0f740dac764eaab5b8fa150770392158bb68c",
+        "crlf": 0,
+        "lf": 32
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "bytes": 1548,
+        "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+        "git_blob_sha1": "22745000fc9132da66655b83e0a1659155db4f51",
+        "crlf": 0,
+        "lf": 29
+      },
+      {
+        "path": "Makefile.rule",
+        "mode": "100644",
+        "bytes": 14156,
+        "sha256": "616065d00f5cb7b92763d5d79cf352ddcd83ecb9d4aeb4b7d6b8b055b17dc0cf",
+        "git_blob_sha1": "664a3d8036df1136907236c8d1ba0df607d5d600",
+        "crlf": 0,
+        "lf": 337
+      },
+      {
+        "path": "cblas.h",
+        "mode": "100644",
+        "bytes": 68158,
+        "sha256": "405713cdb6c5ca9d042cef9a7e8bfa73ecb4408632db77b1726575c39587495f",
+        "git_blob_sha1": "13c8c61471fe0dfdf5635e4f158a93d00c25cc3e",
+        "crlf": 0,
+        "lf": 532
+      },
+      {
+        "path": "common.h",
+        "mode": "100644",
+        "bytes": 23951,
+        "sha256": "8d7d15eae3978de93cfc4aeb6b1a5d41080b1d6d2adf1caee29aacb3b8469a3a",
+        "git_blob_sha1": "cb156a459256f9da094f4a34462a14409b1128c6",
+        "crlf": 0,
+        "lf": 1022
+      },
+      {
+        "path": "common_thread.h",
+        "mode": "100644",
+        "bytes": 8463,
+        "sha256": "7af869f3671bb92ceb762041ecd89474e6e2b1af0cb4599e9b535820de7e6edd",
+        "git_blob_sha1": "7f5d7b24ec8ecfcb7eb14e30c075609184cb4ffd",
+        "crlf": 0,
+        "lf": 243
+      },
+      {
+        "path": "driver/others/blas_server_win32.c",
+        "mode": "100644",
+        "bytes": 17966,
+        "sha256": "81401c28343b968ffb1fbd295a1a8405add1a3282e2d5851a8e0c80c00a9bee8",
+        "git_blob_sha1": "e827ceea0bacee884b933e841cc1dd143edb8610",
+        "crlf": 593,
+        "lf": 593
+      },
+      {
+        "path": "exports/Makefile",
+        "mode": "100644",
+        "bytes": 11540,
+        "sha256": "056fa7a9b0c1672065c755bfe3632202289b315308de9554640f4f3d4856351b",
+        "git_blob_sha1": "c4633143bc26356ad8963bc183dbd13b9cd358e5",
+        "crlf": 0,
+        "lf": 334
+      }
+    ],
+    "complete_source_bytes_recovered": false,
+    "complete_recursive_metadata_only": true,
+    "source_selection_text": "v0.3.34-237-g1ad90fb1",
+    "patched_files_from_partial_scratch_copy": [
+      {
+        "path": "Makefile.rule",
+        "pristine": {
+          "bytes": 14156,
+          "sha256": "616065d00f5cb7b92763d5d79cf352ddcd83ecb9d4aeb4b7d6b8b055b17dc0cf",
+          "git_blob_sha1": "664a3d8036df1136907236c8d1ba0df607d5d600"
+        },
+        "patched": {
+          "bytes": 14158,
+          "sha256": "ee4425159ad567a3c90b07d4356afcaa65b91584fa7a114ac4ff75fdda1f2e80",
+          "git_blob_sha1": "ad62286289d2bb05f8171f27fd032c4f88f9833b"
+        },
+        "pristine_crlf": 0,
+        "patched_crlf": 0
+      },
+      {
+        "path": "common_thread.h",
+        "pristine": {
+          "bytes": 8463,
+          "sha256": "7af869f3671bb92ceb762041ecd89474e6e2b1af0cb4599e9b535820de7e6edd",
+          "git_blob_sha1": "7f5d7b24ec8ecfcb7eb14e30c075609184cb4ffd"
+        },
+        "patched": {
+          "bytes": 8837,
+          "sha256": "c37c52e1945aed512371f5c05e17907d73e7e8a2c664406f522ad0ffaf361ccc",
+          "git_blob_sha1": "cd7ca7737e6a1b61c4c596d2cfba7711fd1b57fc"
+        },
+        "pristine_crlf": 0,
+        "patched_crlf": 0
+      },
+      {
+        "path": "driver/others/blas_server_win32.c",
+        "pristine": {
+          "bytes": 17966,
+          "sha256": "81401c28343b968ffb1fbd295a1a8405add1a3282e2d5851a8e0c80c00a9bee8",
+          "git_blob_sha1": "e827ceea0bacee884b933e841cc1dd143edb8610"
+        },
+        "patched": {
+          "bytes": 18255,
+          "sha256": "e995d5d6c5e5d3389b3d0ac19a0ccc7a04ba04f182a065ef345c2d4887dccc20",
+          "git_blob_sha1": "4f24823dc7310481baf738c63ddba2020046d444"
+        },
+        "pristine_crlf": 593,
+        "patched_crlf": 602
+      },
+      {
+        "path": "exports/Makefile",
+        "pristine": {
+          "bytes": 11540,
+          "sha256": "056fa7a9b0c1672065c755bfe3632202289b315308de9554640f4f3d4856351b",
+          "git_blob_sha1": "c4633143bc26356ad8963bc183dbd13b9cd358e5"
+        },
+        "patched": {
+          "bytes": 11618,
+          "sha256": "14ead91bf4212ba15a6370911beddc6501744a14b8bb047785cc0fcf0603fdef",
+          "git_blob_sha1": "be4ccc62bcd000a1f4665240722227c2fb85c97a"
+        },
+        "pristine_crlf": 0,
+        "patched_crlf": 0
+      }
+    ],
+    "patch_checks": "Both pinned Windows patches passed git apply --ignore-whitespace --check and were applied only to exact local target copy, then a single guarded Makefile.rule version edit. No upstream scripts executed. Actual Windows checkout/retained source bytes and full build not verified."
+  },
+  "baseline": {
+    "artifact": {
+      "id": 12107349095,
+      "bytes": 6942661,
+      "sha256": "1cd30cbb83bb621fb0e08354aa0b6015cdf950222e1826d2780a658693aba0e3"
+    },
+    "wheel": {
+      "name": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+      "bytes": 7027394,
+      "sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d"
+    },
+    "dll": {
+      "member": "scipy_openblas64/lib/libscipy_openblas64_.dll",
+      "bytes": 20589568,
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "machine": "x64"
+    },
+    "notice": {
+      "member": "scipy_openblas64-0.3.34.237.2.dist-info/licenses/LICENSE.txt",
+      "bytes": 46462,
+      "sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe",
+      "assembly_proved_byte_exact": "wrapper LICENSE.txt and tools/LICENSE_win32.txt each LF\u2192CRLF, joined with literal LF + ---- + LF LF (shell echo separators)",
+      "notice_crlf_count": 905,
+      "normalized_recipe_sha256": "6305a05e330e129d38f91989f14e32007adc4202647e2b28105f8601885bc2dc"
+    },
+    "exports": {
+      "named_count": 10064,
+      "function_table_entries": 10064,
+      "ordinal_base": 1,
+      "unnamed_nonzero_ordinals": 0,
+      "forwarders": 0,
+      "canonical_full_export_ordinal_manifest_sha256": "dda57fad4041b0354ac6d72649a395a9a621cac33d833dba52ec29ef4c307bf5"
+    }
+  },
+  "r168": {
+    "zip_bytes": 3086399,
+    "zip_sha256": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
+    "app_probe_identical_requirement_roster": true,
+    "required_name_count_per_role": 57,
+    "app_and_probe_common": {
+      "library_path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "library_imports": [
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-conio-l1-1-0.dll",
+          "symbols": [
+            "__conio_common_vcprintf"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-convert-l1-1-0.dll",
+          "symbols": [
+            "_ultoa",
+            "atoi",
+            "mbrtowc",
+            "wcrtomb"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-environment-l1-1-0.dll",
+          "symbols": [
+            "__p__environ",
+            "__p__wenviron",
+            "getenv"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "symbols": [
+            "_access",
+            "_fstat64",
+            "_lock_file",
+            "_stat64",
+            "_unlock_file",
+            "remove"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-heap-l1-1-0.dll",
+          "symbols": [
+            "_set_new_mode",
+            "calloc",
+            "free",
+            "malloc",
+            "realloc"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-locale-l1-1-0.dll",
+          "symbols": [
+            "localeconv",
+            "setlocale"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbols": [
+            "__setusermatherr",
+            "_hypot",
+            "cosh",
+            "frexp",
+            "log10",
+            "sinh"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-private-l1-1-0.dll",
+          "symbols": [
+            "__C_specific_handler",
+            "__intrinsic_setjmpex",
+            "longjmp",
+            "memchr",
+            "memcmp",
+            "memcpy",
+            "memmove",
+            "strchr"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-runtime-l1-1-0.dll",
+          "symbols": [
+            "__p___argc",
+            "__p___argv",
+            "__p___wargv",
+            "_assert",
+            "_beginthreadex",
+            "_configure_narrow_argv",
+            "_configure_wide_argv",
+            "_crt_at_quick_exit",
+            "_crt_atexit",
+            "_endthreadex",
+            "_errno",
+            "_execute_onexit_table",
+            "_fpreset",
+            "_getpid",
+            "_initialize_narrow_environment",
+            "_initialize_onexit_table",
+            "_initialize_wide_environment",
+            "_initterm",
+            "_register_onexit_function",
+            "abort",
+            "exit",
+            "raise",
+            "signal",
+            "strerror"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbols": [
+            "__acrt_iob_func",
+            "__stdio_common_vfprintf",
+            "__stdio_common_vfwprintf",
+            "__stdio_common_vsprintf",
+            "_close",
+            "_dup",
+            "_get_osfhandle",
+            "_isatty",
+            "_lseeki64",
+            "_open",
+            "_read",
+            "_setmode",
+            "_sopen",
+            "_write",
+            "fflush",
+            "fputc",
+            "fwrite",
+            "puts"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbols": [
+            "_strdup",
+            "_strnicmp",
+            "isalnum",
+            "memset",
+            "strcat",
+            "strcmp",
+            "strlen",
+            "strncat",
+            "strncmp",
+            "strncpy",
+            "tolower",
+            "toupper",
+            "wcslen"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-time-l1-1-0.dll",
+          "symbols": [
+            "__daylight",
+            "__timezone",
+            "__tzname",
+            "_tzset"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "api-ms-win-crt-utility-l1-1-0.dll",
+          "symbols": [
+            "bsearch",
+            "rand"
+          ]
+        },
+        {
+          "type": "normal",
+          "name": "kernel32.dll",
+          "symbols": [
+            "AddVectoredExceptionHandler",
+            "CloseHandle",
+            "CreateEventA",
+            "CreateFileA",
+            "CreateSemaphoreA",
+            "CreateThread",
+            "DeleteCriticalSection",
+            "DuplicateHandle",
+            "EnterCriticalSection",
+            "GetCurrentProcess",
+            "GetCurrentProcessId",
+            "GetCurrentThread",
+            "GetCurrentThreadId",
+            "GetEnvironmentVariableA",
+            "GetFileInformationByHandle",
+            "GetHandleInformation",
+            "GetLastError",
+            "GetModuleHandleA",
+            "GetProcAddress",
+            "GetProcessAffinityMask",
+            "GetProcessTimes",
+            "GetSystemInfo",
+            "GetSystemTimeAsFileTime",
+            "GetTempPathA",
+            "GetThreadContext",
+            "GetThreadPriority",
+            "GetTickCount64",
+            "GetVersion",
+            "InitializeCriticalSection",
+            "IsDebuggerPresent",
+            "LeaveCriticalSection",
+            "OpenProcess",
+            "OutputDebugStringA",
+            "RaiseException",
+            "ReleaseSemaphore",
+            "RemoveVectoredExceptionHandler",
+            "ResetEvent",
+            "ResumeThread",
+            "RtlCaptureContext",
+            "RtlLookupFunctionEntry",
+            "RtlUnwindEx",
+            "RtlVirtualUnwind",
+            "SetEndOfFile",
+            "SetEvent",
+            "SetLastError",
+            "SetProcessAffinityMask",
+            "SetThreadContext",
+            "SetThreadPriority",
+            "Sleep",
+            "SuspendThread",
+            "TerminateThread",
+            "TlsAlloc",
+            "TlsGetValue",
+            "TlsSetValue",
+            "TryEnterCriticalSection",
+            "VirtualAlloc",
+            "VirtualFree",
+            "VirtualProtect",
+            "VirtualQuery",
+            "WaitForMultipleObjects",
+            "WaitForSingleObject"
+          ]
+        }
+      ],
+      "consumers": [
+        {
+          "path": "_internal/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd",
+          "sha256": "3bd50e8496eb0c86572c6694612da8754f6788e60fc0cc08bd090405febadcc0",
+          "type": "normal",
+          "symbols": [
+            "scipy_cblas_caxpy64_",
+            "scipy_cblas_cdotc_sub64_",
+            "scipy_cblas_cdotu_sub64_",
+            "scipy_cblas_cgemm64_",
+            "scipy_cblas_cgemv64_",
+            "scipy_cblas_csyrk64_",
+            "scipy_cblas_daxpy64_",
+            "scipy_cblas_ddot64_",
+            "scipy_cblas_dgemm64_",
+            "scipy_cblas_dgemv64_",
+            "scipy_cblas_dsyrk64_",
+            "scipy_cblas_saxpy64_",
+            "scipy_cblas_sdot64_",
+            "scipy_cblas_sgemm64_",
+            "scipy_cblas_sgemv64_",
+            "scipy_cblas_ssyrk64_",
+            "scipy_cblas_zaxpy64_",
+            "scipy_cblas_zdotc_sub64_",
+            "scipy_cblas_zdotu_sub64_",
+            "scipy_cblas_zgemm64_",
+            "scipy_cblas_zgemv64_",
+            "scipy_cblas_zsyrk64_"
+          ]
+        },
+        {
+          "path": "_internal/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd",
+          "sha256": "cae021d0778d9dfc900002916ed1284b252552b4139788098522a0abf4a15b82",
+          "type": "normal",
+          "symbols": [
+            "scipy_ccopy_64_",
+            "scipy_cgelsd_64_",
+            "scipy_cgesdd_64_",
+            "scipy_cgesv_64_",
+            "scipy_cgetrf_64_",
+            "scipy_cheevd_64_",
+            "scipy_cpotrf_64_",
+            "scipy_dcopy_64_",
+            "scipy_dgeev_64_",
+            "scipy_dgelsd_64_",
+            "scipy_dgeqrf_64_",
+            "scipy_dgesdd_64_",
+            "scipy_dgesv_64_",
+            "scipy_dgetrf_64_",
+            "scipy_dorgqr_64_",
+            "scipy_dpotrf_64_",
+            "scipy_dsyevd_64_",
+            "scipy_scopy_64_",
+            "scipy_sgeev_64_",
+            "scipy_sgelsd_64_",
+            "scipy_sgesdd_64_",
+            "scipy_sgesv_64_",
+            "scipy_sgetrf_64_",
+            "scipy_spotrf_64_",
+            "scipy_ssyevd_64_",
+            "scipy_zcopy_64_",
+            "scipy_zgeev_64_",
+            "scipy_zgelsd_64_",
+            "scipy_zgeqrf_64_",
+            "scipy_zgesdd_64_",
+            "scipy_zgesv_64_",
+            "scipy_zgetrf_64_",
+            "scipy_zheevd_64_",
+            "scipy_zpotrf_64_",
+            "scipy_zungqr_64_"
+          ]
+        }
+      ],
+      "required_names_and_original_ordinals": [
+        {
+          "name": "scipy_cblas_caxpy64_",
+          "ordinal": 6835,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_cdotc_sub64_",
+          "ordinal": 6922,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_cdotu_sub64_",
+          "ordinal": 6923,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_cgemm64_",
+          "ordinal": 6840,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_cgemv64_",
+          "ordinal": 6841,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_csyrk64_",
+          "ordinal": 6860,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_daxpy64_",
+          "ordinal": 6788,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_ddot64_",
+          "ordinal": 6790,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_dgemm64_",
+          "ordinal": 6792,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_dgemv64_",
+          "ordinal": 6793,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_dsyrk64_",
+          "ordinal": 6812,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_saxpy64_",
+          "ordinal": 6740,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_sdot64_",
+          "ordinal": 6743,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_sgemm64_",
+          "ordinal": 6746,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_sgemv64_",
+          "ordinal": 6747,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_ssyrk64_",
+          "ordinal": 6765,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zaxpy64_",
+          "ordinal": 6889,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zdotc_sub64_",
+          "ordinal": 6924,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zdotu_sub64_",
+          "ordinal": 6925,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zgemm64_",
+          "ordinal": 6895,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zgemv64_",
+          "ordinal": 6896,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cblas_zsyrk64_",
+          "ordinal": 6913,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_ccopy_64_",
+          "ordinal": 311,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cgelsd_64_",
+          "ordinal": 3551,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cgesdd_64_",
+          "ordinal": 3593,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cgesv_64_",
+          "ordinal": 674,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cgetrf_64_",
+          "ordinal": 680,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cheevd_64_",
+          "ordinal": 3692,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_cpotrf_64_",
+          "ordinal": 698,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dcopy_64_",
+          "ordinal": 173,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgeev_64_",
+          "ordinal": 2168,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgelsd_64_",
+          "ordinal": 2189,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgeqrf_64_",
+          "ordinal": 2213,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgesdd_64_",
+          "ordinal": 2231,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgesv_64_",
+          "ordinal": 638,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dgetrf_64_",
+          "ordinal": 644,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dorgqr_64_",
+          "ordinal": 2537,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dpotrf_64_",
+          "ordinal": 662,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_dsyevd_64_",
+          "ordinal": 2780,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_scopy_64_",
+          "ordinal": 35,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_sgeev_64_",
+          "ordinal": 830,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_sgelsd_64_",
+          "ordinal": 851,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_sgesdd_64_",
+          "ordinal": 893,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_sgesv_64_",
+          "ordinal": 602,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_sgetrf_64_",
+          "ordinal": 608,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_spotrf_64_",
+          "ordinal": 626,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_ssyevd_64_",
+          "ordinal": 1439,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zcopy_64_",
+          "ordinal": 464,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgeev_64_",
+          "ordinal": 4778,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgelsd_64_",
+          "ordinal": 4799,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgeqrf_64_",
+          "ordinal": 4823,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgesdd_64_",
+          "ordinal": 4841,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgesv_64_",
+          "ordinal": 710,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zgetrf_64_",
+          "ordinal": 716,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zheevd_64_",
+          "ordinal": 4940,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zpotrf_64_",
+          "ordinal": 734,
+          "forwarder": null
+        },
+        {
+          "name": "scipy_zungqr_64_",
+          "ordinal": 5597,
+          "forwarder": null
+        }
+      ]
+    }
+  },
+  "gates": {
+    "configuration": {
+      "MSYSTEM": "UCRT64",
+      "Rtools_version": "4.0.0.20220206",
+      "BUILD_BITS": 64,
+      "INTERFACE64": 1,
+      "SYMBOLSUFFIX": "64_",
+      "LIBNAMESUFFIX": "64_",
+      "SYMBOLPREFIX": "scipy_",
+      "LIBNAMEPREFIX": "scipy_",
+      "FIXED_LIBNAME": 1,
+      "DLL_BASENAME": "libscipy_openblas64_.dll",
+      "COMMON_OPT": "-O2 -march=x86-64 -mtune=generic -fno-asynchronous-unwind-tables",
+      "FCOMMON_OPT": "-O2 -march=x86-64 -mtune=generic -fno-asynchronous-unwind-tables -frecursive -ffpe-summary=invalid,zero -fdefault-integer-8",
+      "CFLAGS_append": "-fvisibility=protected -fno-ident",
+      "LDFLAGS": "-lucrt -static -static-libgcc -Wl,--defsym,quadmath_snprintf=snprintf",
+      "make_variables": {
+        "BINARY": 64,
+        "DYNAMIC_ARCH": 1,
+        "USE_THREAD": 1,
+        "USE_OPENMP": 0,
+        "NUM_THREADS": 24,
+        "NO_WARMUP": 1,
+        "NO_AFFINITY": 1,
+        "CONSISTENT_FPCSR": 1,
+        "BUILD_LAPACK_DEPRECATED": 1,
+        "TARGET": "PRESCOTT",
+        "BUFFERSIZE": 20,
+        "DYNAMIC_LIST": "PRESCOTT NEHALEM SANDYBRIDGE HASWELL SKYLAKEX",
+        "MAX_STACK_ALLOC": 2048
+      }
+    },
+    "unmet": [
+      "Entire source tree bytes and full wrapper inputs, exact raw Git modes and private retained manifests",
+      "Private approved toolchain archive and exact compiler/static archive/runtime-source identities (historical recipe Rtools version only)",
+      "Actual full patched/generated inputs, complete command and object/archive/link-map retention",
+      "Full original-vs-candidate export/ordinal/forwarder and direct+delay import comparisons",
+      "Explicit int64 ABI and numeric comparison in isolated processes, exact loaded DLL path/digest, separate LP64 control",
+      "Final actual frozen candidate/process/device and supported minimum Windows/installed validation",
+      "Publisher/reviewer selected rights, notice, source/recombination material distribution and servicing route"
+    ]
+  }
+}

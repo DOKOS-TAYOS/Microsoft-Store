@@ -1,0 +1,55 @@
+{
+  "artifact_id": 17566571998,
+  "artifact_sha256": "441134b2e0be7becf8deba6e5944af72ef3e9538442cb172e9f0a25dfd4a4716",
+  "artifact_size": 3983,
+  "cannot_claim": [
+    "actual TransTools UI process context",
+    "actual app manifest or package activation",
+    "minimum Windows 19041",
+    "candidate or installed acceptance"
+  ],
+  "checks": {
+    "default_inconclusive_no_load": true,
+    "explicit_context_verified": true,
+    "portaudio_prerun_not_repeated": true,
+    "provider_path_matches_assembly": true,
+    "runtime_addresses_match_eat": true,
+    "scope_exact": true,
+    "system32_static_4_of_5": true,
+    "v6_resolved_5_of_5": true,
+    "zip_crc_pass": true
+  },
+  "head_sha": "c460ef019800b4f9b8d716628d407dab54883064",
+  "host": {
+    "native_amd64": true,
+    "servicing_revision": 34034,
+    "version": [
+      10,
+      0,
+      26100
+    ]
+  },
+  "job_id": 157810978003,
+  "manifest_sha256": "330cb9abc33fb093a4517fa815b0e4881f614fa38741c71dc3dbeea3775f6f68",
+  "member_sha256": {
+    "common-controls-default.json": "fc2b013090154ebba7829e6daad67c0e44514a02d7179800bd8993b4ac2e5cde",
+    "common-controls-v6.json": "9ac2533e2f8148162e2b07ad007720effcfeaf56cb2820448ed237fd5c693a63"
+  },
+  "pr": 116,
+  "run_conclusion": "success",
+  "run_id": 51105294923,
+  "scope": "corrected new Common Controls-only host observation; default remains inconclusive, explicit synthetic v6 positive 5/5; no TransTools manifest/app/installed/minimum-OS acceptance",
+  "scope_sha256": "70243108246fc8b7618a0b221b2c7126e19de597a0e9c186cdc1ed370b973ac3",
+  "v6_provider": {
+    "identity": {
+      "bytes": 2706808,
+      "eat_slots": 422,
+      "export_ordinal_base": 2,
+      "image_size": 2699264,
+      "machine": "AMD64",
+      "named_exports": 150,
+      "sha256": "3bd1fadf7c93dc5f3d217b37f1995e10dd058881cd31507dd56b3651d74e7073"
+    },
+    "relative_path": "WinSxS/amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.33648_none_ee38cd5ddaee2cd9/comctl32.dll"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "bytes": 127913,
+    "filename": "certifi-2026.11.20-py3-none-any.whl",
+    "name": "certifi",
+    "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+    "version": "2026.11.20"
+  },
+  {
+    "bytes": 301475,
+    "filename": "librosa-1.0.1-py3-none-any.whl",
+    "name": "librosa",
+    "sha256": "bc26f947ca08307c5ff116b219560372aa340213d7f3cc2cf1f3f02b4e251147",
+    "url": "https://files.pythonhosted.org/packages/4c/f6/947283574368245414b3143f329c3c15c298b2ffe185eb08febf0188a49f/librosa-1.0.1-py3-none-any.whl",
+    "version": "1.0.1"
+  },
+  {
+    "bytes": 2017595,
+    "filename": "reportlab-5.1.3-py3-none-any.whl",
+    "name": "reportlab",
+    "sha256": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372",
+    "url": "https://files.pythonhosted.org/packages/a7/83/2aad21e8b33e2a3e04e20cf2b3d59bbd5951fce9e35a7818618f0b0a65ae/reportlab-5.1.3-py3-none-any.whl",
+    "version": "5.1.3"
+  },
+  {
+    "bytes": 45571,
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "name": "typing-extensions",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+    "version": "4.16.0"
+  },
+  {
+    "bytes": 348210,
+    "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+    "name": "tzdata",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+    "version": "2026.6"
+  }
+]
