@@ -1,6 +1,6 @@
 # Marketing Web Analytics: independent Windows distribution diagnostic
 
-Status 2026-12-23 (r2, optional Google collection): the canonical [upstream PR #101](https://github.com/DOKOS-TAYOS/Marketing_web_analytics/pull/101) remains a draft. The immutable [source pin](source_pin.json) identifies its tested development input, not a released version. Neither the ongoing AI experiment nor other Store work is a dependency. Do not assign Store identity, version, listing, signing or submission on the basis of this diagnostic.
+Status 2026-12-23 (r3, canonical path test fix): the canonical [upstream PR #101](https://github.com/DOKOS-TAYOS/Marketing_web_analytics/pull/101) remains a draft. The immutable [source pin](source_pin.json) identifies its tested development input, not a released version. Neither the ongoing AI experiment nor other Store work is a dependency. Do not assign Store identity, version, listing, signing or submission on the basis of this diagnostic.
 
 ## Product and responsibility boundary
 
@@ -22,7 +22,11 @@ This produces a temporary **console-mode one-folder** freeze (not an installer),
 
 ## Reusable r1 evidence (no Google libraries)
 
-[Windows run 51416005902](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51416005902) passed for the preceding exact source head `06941cbd` and recipe `c6bf6d62`. The retrieved artifact SHA-256 and exact three text member hashes reconcile; 20/20 resources matched pinned source and frozen SHA-256, with 1,042 frozen files, 42,639,308 bytes, 75 native components and 21 wheels. [Audit and reports](evidence/r1/audit.json). No binary was retrieved; these are report-backed results, not rights clearance. Re-run only because the user-owned OAuth feature adds dependencies and a new frozen worker route.
+[Windows run 51416005902](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51416005902) passed for the preceding exact source head `06941cbd` and recipe `c6bf6d62`. The retrieved artifact SHA-256 and exact three text member hashes reconcile; 20/20 resources matched pinned source and frozen SHA-256, with 1,042 frozen files, 42,639,308 bytes, 75 native components and 21 wheels. [Audit and reports](evidence/r1/audit.json). No binary was retrieved; these are report-backed results, not rights clearance. R2 was required because the user-owned OAuth feature adds dependencies and a new frozen worker route.
+
+## Reusable r2 evidence (Google libraries, no credentials)
+
+[Windows run 51417620049](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51417620049) passed for exact source `ba5d1358` and recipe `bdada15a`. The archive and the 20 source/frozen resources reconcile. 1,059 files, 55,115,278 bytes, 34 wheels, 80 native components; 79 of those match a prior Message Pipeline or TransTools native component by path, size and SHA-256 (31 MEP, 78 TT, with overlap). This establishes reuse of exact bytes only, not rights approval. The Google worker completed the already-collected synthetic dates without credentials; no model profiles or inference. [Retained r2 audit](evidence/r2/audit.json). The upstream Windows full test suite identified a short-vs-long path comparison in a test; r3 changes that test only, without modifying product behavior. Re-pin and retest for exact-head traceability.
 
 ## Ordered gates for a Store candidate
 
