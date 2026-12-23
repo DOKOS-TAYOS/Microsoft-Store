@@ -66,6 +66,8 @@ Use actual portal wording and current official requirements: [Store readiness](h
 
 For `runFullTrust`: explain Win32 CPython/Tkinter scientific application, local calculations/plotting and user-selected files, ordinary user permissions, no elevation, Store-managed updates. Use actual package behavior, not a generic copied statement. Appropriate scientific-use limitations may clarify scope, but do not remove legal responsibility.
 
+For MSIX, Microsoft [capability documentation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations) requires `runFullTrust` for `mediumIL` packaged desktop applications; it is not administrator elevation. Do not remove the declaration while keeping that trust model. A migration to AppContainer changes the security/process, filesystem and networking model and needs independent design and acceptance; do not make that change merely to avoid review. [Submission options](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/manage-submission-options#restricted-capabilities) places the approval review during certification; normally it is not repeated for updates without new restricted capabilities. A saved explanation and pending approval is not in itself a blocker. An explicit rejection or failed required check is.
+
 ## Mandatory release compliance
 
 For every new application and update, review the following requirements across the actual application, Store listing, support websites and associated services. Apply current official Store policies and applicable law in each target market; the following is an internal minimum, not a complete legal assessment.

@@ -1,6 +1,6 @@
 # Tensor Network Editor para Windows: política de privacidad
 
-Fecha de entrada en vigor: 18 de diciembre de 2026.
+Fecha de entrada en vigor: 18 de diciembre de 2026. Última actualización: 23 de diciembre de 2026.
 
 ## Responsable y alcance
 
@@ -8,7 +8,7 @@ Tensor Network Editor para Windows es una aplicación de edición visual de rede
 
 ## Información en tu dispositivo
 
-El editor procesa localmente los diseños que introduzcas o abras, incluidos tensores, índices, dimensiones, anotaciones, inicializadores y esquemas de contracción. Los diseños y archivos externos que elijas pueden contener datos personales o información confidencial dependiendo de su contenido. Puedes guardar archivos de proyecto JSON, catálogos y subredes reutilizables, código generado, tablas y figuras en las ubicaciones que elijas. La aplicación mantiene también borradores del editor y datos de catálogo en ubicaciones locales asociadas al usuario, a fin de recuperar el trabajo. Los archivos que exportes son legibles y no se presentan como una bóveda cifrada. Protege tus archivos y equipo, controla las ubicaciones de exportación, utiliza las opciones de borrado de borradores que estén disponibles y elimina los archivos que ya no necesites. Conserva los diseños importantes en una ubicación propia antes de desinstalar. No se garantiza el borrado de copias externas, archivos seleccionados por el usuario o datos históricos.
+El editor procesa localmente los diseños que introduzcas o abras, incluidos tensores, índices, dimensiones, anotaciones, inicializadores y esquemas de contracción. Los diseños y archivos externos que elijas pueden contener datos personales o información confidencial dependiendo de su contenido. Puedes guardar archivos de proyecto JSON, catálogos y subredes reutilizables, código generado, tablas y figuras en las ubicaciones que elijas. La aplicación mantiene también borradores del editor y datos de catálogo en ubicaciones locales asociadas al usuario, a fin de recuperar el trabajo. El editor puede conservar preferencias locales de interfaz, como el tema visual elegido, mediante el almacenamiento local de WebView2. Los archivos que exportes son legibles y no se presentan como una bóveda cifrada. Protege tus archivos y equipo, controla las ubicaciones de exportación, utiliza las opciones de borrado de borradores que estén disponibles y elimina los archivos que ya no necesites. Conserva los diseños importantes en una ubicación propia antes de desinstalar. No se garantiza el borrado de copias externas, archivos seleccionados por el usuario o datos históricos.
 
 ## Comunicaciones
 
@@ -34,7 +34,7 @@ Cuando corresponda, puedes solicitar acceso, rectificación, supresión, limitac
 
 # Tensor Network Editor for Windows — Privacy policy
 
-Effective date: December 18, 2026.
+Effective date: December 18, 2026. Last updated: December 23, 2026.
 
 ## Controller and scope
 
@@ -42,7 +42,7 @@ Tensor Network Editor for Windows is a visual tensor-network editor and code-gen
 
 ## Information on your device
 
-The editor processes designs you create or choose to open locally, including tensors, indices, dimensions, annotations, initializers and contraction plans. Designs and external files you choose may include personal or confidential information depending on their content. You can save JSON projects, reusable subnetworks and catalogs, generated code, tables and figures in locations you choose. The application also maintains local per-user editor drafts and catalog data to support recovery of work. Exported files are readable, not represented as an encrypted vault. Protect your device and files, control export destinations, use available draft-clearing controls and delete files you no longer need. Keep important designs in your own location before uninstalling. Erasure of external copies, user-selected files or historical data is not guaranteed.
+The editor processes designs you create or choose to open locally, including tensors, indices, dimensions, annotations, initializers and contraction plans. Designs and external files you choose may include personal or confidential information depending on their content. You can save JSON projects, reusable subnetworks and catalogs, generated code, tables and figures in locations you choose. The application also maintains local per-user editor drafts and catalog data to support recovery of work. The editor may retain local interface preferences, such as the selected visual theme, using WebView2 local storage. Exported files are readable, not represented as an encrypted vault. Protect your device and files, control export destinations, use available draft-clearing controls and delete files you no longer need. Keep important designs in your own location before uninstalling. Erasure of external copies, user-selected files or historical data is not guaranteed.
 
 ## Communications
 
