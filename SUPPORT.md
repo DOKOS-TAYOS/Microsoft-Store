@@ -1,6 +1,6 @@
 # Support
 
-This repository is the shared public support channel for the Microsoft Store editions of RegressionLab and DifferentialLab, and for authorized Tensor Network Editor testers when the private edition becomes available. Tensor Network Editor is not yet released.
+This repository is the shared public support channel for the Microsoft Store editions of RegressionLab and DifferentialLab, and for authorized Tensor Network Editor and TransTools testers when their respective private editions become available. Neither of these two editions has been released.
 
 ## Report a problem
 
@@ -12,11 +12,11 @@ Check whether a similar issue already exists, then use the appropriate issue for
 - Steps to reproduce the problem.
 - A minimal synthetic example, if relevant.
 
-Do not post private datasets, credentials, personal information, unpublished research, or logs containing personal file paths. Remove identifying information from screenshots and error messages. GitHub issues are public and attachments may also be public.
+Do not post private datasets, credentials, personal information, unpublished research, or logs containing personal file paths. Remove identifying information from screenshots and error messages. For TransTools, never post real voice recordings, health or transition records, profile archives, encryption keys, exported personal reports, or screenshots of personal profiles. Use a disposable synthetic profile instead. GitHub issues are public and attachments may also be public.
 
 For questions or feature suggestions, use the general feedback form. Support is provided on a best-effort basis without a guaranteed response time.
 
-For original source code and scientific documentation, visit the links in the [application catalogue](README.md). Those source repositories are archived; use this support repository for Store-specific reports.
+For original source code and scientific documentation, visit the links in the [application catalogue](README.md). Use this support repository for Store-specific reports.
 
 GitHub is a third-party service: [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

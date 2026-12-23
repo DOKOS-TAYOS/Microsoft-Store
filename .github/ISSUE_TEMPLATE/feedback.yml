@@ -10,6 +10,7 @@ body:
         - RegressionLab
         - DifferentialLab
         - Tensor Network Editor
+        - TransTools
         - General
     validations:
       required: true
@@ -17,7 +18,7 @@ body:
     id: feedback
     attributes:
       label: Question or suggestion
-      description: Describe your goal and the relevant context. Do not include private data.
+      description: Describe your goal and the relevant context. Do not include private data, real health records, voice recordings or personal profile backups/exports.
     validations:
       required: true
   - type: checkboxes
