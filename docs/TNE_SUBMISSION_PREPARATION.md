@@ -2,6 +2,16 @@
 
 **Draft only.** Not a published listing, privacy notice, legal opinion, or authorization to upload, submit, certify, install, sign, or distribute. Use the retained 1.1.1.0 x64 MSIX (26,802,443 bytes, SHA-256 `4fb777b853426e4dabc4ce1cd163b1f453cbb69bd1609b526c69b41830bea133`) and [confirmed product identity](../preflight/TensorNetworkEditorMSIX/store_identity.json). Do not alter the package, enable the matrix or purchase a certificate. Do not copy the existing products' live portal settings without confirming this product's audience, terms and declarations.
 
+## 2026-12-23 — Submission 1 properties and manual hold saved (r178)
+
+Publisher-relayed Codex/Luna observation: existing Submission 1 remains **Draft**. Properties and Submission options are reported **Completed**, with category Developer tools (Herramientas de desarrollo), affirmative personal-information declaration and the verified public [TNE policy](https://github.com/DOKOS-TAYOS/Microsoft-Store/blob/main/privacy/TensorNetworkEditor.md), and manual publication. No package uploaded, no certification or publication. This supersedes r177's no-settings-saved state only for those two sections. The exact candidate, original approved PNGs and approved license terms remain unchanged.
+
+The publisher explicitly authorized Spain only, free, private audience consisting of the publisher's own Microsoft account only, future markets disabled and manual publication. The existing private group was reported checked: exactly one matching member; no new group needed. **Pricing/availability is still unsaved; initial form shows public audience.** The final Computer Use confirmation for the actual access change must occur in that session; do not save while public, choose a different group, or bypass the confirmation. Save and reopen to verify Spain exclusively/free/private one-member group/future markets off, and recheck manual hold/no automatic transition before later upload/certification. No group identifiers/member addresses in public records.
+
+**Age rating:** other app types selected but questionnaire not yet saved. Publisher confirmed No to the exact question whether this edition will use ratings obtained directly from a ratings panel and/or be distributed on physical media in any region. Based on documented bundled features and free/no paid features scope, the proposed answers to the digital-content purchases and monetary/gift-card/play-to-earn/convertible cryptocurrency/transferable digital assets questions are No; verify actual question and feature scope. Proposed No to primarily informational/educational: TNE is an interactive scientific design, planning and code-generation tool, rather than primarily an informational or instructional product (use in research/education is possible). Do not choose an age result; complete truthful questionnaire, inspect any further questions and record actual IARC result. Publisher's earlier approximate age suggestion was not a rating.
+
+The publisher requested highlighting scientific research in Store descriptions; the EN/ES opening lines below now explicitly do so. No claim of Spanish UI localization, numerical backend execution or installed acceptance. Do not invent optional hardware limits: the reviewed static package targets Windows Desktop x64 with provisional 19041 manifest floor and requires WebView2 Evergreen; actual minimum-OS/consumer installation remain unvalidated. Finish the availability and IARC gates, then request exact retained package upload authorization separately. Listing language options may populate after processing. No package upload, certification, private/public release or installation authorization inferred.
+
 ## 2026-12-23 — Submission 1 created, no settings saved (r177)
 
 The publisher relayed the result of the authorized Codex/Luna Partner Center session for the reserved product **Tensor Network Editor, Store ID `9NT9T20F509K`**. The first inspection showed product status Draft and Start submission, with no existing submission; subsequently **Submission 1 was created and is Draft**, with Submit for certification disabled. This is a publisher-relayed portal observation, not an independent inspection by the remote repository coordinator. No package uploaded, no certification requested, nothing published, no answers/settings saved. Do not start another submission. This supersedes previous draft-not-created observations; the exact candidate, terms, privacy, image and obligation-review records below are unchanged.
@@ -113,7 +123,7 @@ The owner already agreed to the proposed launch scope, not any of these portal a
 
 **Name:** Tensor Network Editor
 
-**Description:** Design tensor networks visually and turn a single reusable model into readable Python code for different tensor-network workflows. Create tensors, connect indices, set dimensions and initializers, annotate networks, reuse templates and subnetworks, and save versioned JSON designs.
+**Description:** Design tensor networks visually for scientific research and turn a single reusable model into readable Python code for different tensor-network workflows. Create tensors, connect indices, set dimensions and initializers, annotate networks, reuse templates and subnetworks, and save versioned JSON designs.
 
 Compare manual and automatically suggested contraction paths using analytical cost and intermediate-size estimates. Assemble periodic networks and export contraction or partial-contraction plans. Generate Python code for TensorNetwork, quimb, TensorKrowch and NumPy/PyTorch einsum targets, or export figures and network diagrams for documentation.
 
@@ -133,7 +143,7 @@ This Windows edition focuses on local editing, code generation and structural pl
 
 **Name:** Tensor Network Editor
 
-**Descripción:** Diseña redes tensoriales de forma visual y convierte un mismo modelo reutilizable en código Python legible para distintos entornos. Crea tensores, conecta índices, define dimensiones e inicializadores, añade anotaciones, reutiliza plantillas y subredes y guarda diseños JSON versionados.
+**Descripción:** Diseña redes tensoriales de forma visual para la investigación científica y convierte un mismo modelo reutilizable en código Python legible para distintos entornos. Crea tensores, conecta índices, define dimensiones e inicializadores, añade anotaciones, reutiliza plantillas y subredes y guarda diseños JSON versionados.
 
 Compara esquemas de contracción manuales y sugeridos automáticamente mediante estimaciones analíticas de coste y tamaño de los tensores intermedios. Construye redes periódicas y exporta planes de contracción completa o parcial. Genera código Python para TensorNetwork, quimb, TensorKrowch y einsum de NumPy/PyTorch, o exporta figuras y diagramas para documentación.
 
