@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/DOKOS-TAYOS/Marketing_web_analytics.git",
-  "commit": "e11c4615a96562f4ab56667bc6cf359b0453a77c",
+  "commit": "26b292d4c67c62b9f408227e66ce77ad4357bab1",
   "tree": "9a468343401088753429e36e2381535953421e68",
-  "python": "3.12.10",
+  "python": "3.14.11",
   "freezer": "6.22.3",
-  "status": "unmerged upstream PR #101 diagnostic input only; canonical Windows path test fix"
+  "status": "integrated PR #101; exact R3 tree, serviced-runtime and explicit-scope diagnostic only"
 }

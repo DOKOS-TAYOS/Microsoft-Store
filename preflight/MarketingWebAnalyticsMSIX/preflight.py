@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import re
 import struct
 import subprocess
 import sys
+import sysconfig
 import tomllib
 from pathlib import Path
 
@@ -25,10 +27,14 @@ FILES.update({"marketing_web_analytics/viewer.html": "marketing_web_analytics",
               "LICENSE": "licenses", "THIRD_PARTY_NOTICES.md": "licenses"})
 HIDDEN = ("uvicorn.logging", "uvicorn.loops.asyncio", "uvicorn.protocols.http.h11_impl",
           "uvicorn.lifespan.on", "logging.handlers")
+SCOPES = ("core", "google")
+GOOGLE_DISTRIBUTIONS = ("google-auth", "google-auth-oauthlib", "oauthlib", "requests-oauthlib")
+GOOGLE_MODULES = ("google", "google_auth_oauthlib", "oauthlib", "requests_oauthlib")
 
 
-def execute(command: list[str], *, cwd: Path | None = None, timeout: int = 480) -> None:
-    subprocess.run(command, cwd=cwd, check=True, timeout=timeout)
+def execute(command: list[str], *, cwd: Path | None = None, timeout: int = 480,
+            env: dict[str, str] | None = None) -> None:
+    subprocess.run(command, cwd=cwd, check=True, timeout=timeout, env=env)
 
 
 def read(command: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -57,7 +63,9 @@ def verify(source: Path) -> dict[str, str]:
     return {path: digest(source / path) for path in FILES}
 
 
-def requirements(source: Path) -> str:
+def requirements(source: Path, scope: str) -> str:
+    if scope not in SCOPES:
+        raise ValueError("Select an explicit diagnostic scope")
     config = tomllib.loads((source / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     # The canonical project currently has no mandatory runtime dependencies.
     # Review a changed dependency contract instead of silently omitting it.
@@ -69,13 +77,25 @@ def requirements(source: Path) -> str:
     google = (source / "requirements-gsc.txt").read_text(encoding="utf-8").splitlines()
     if [line for line in google if line.strip() and not line.startswith("#")] != ["google-auth-oauthlib==1.5.0"]:
         raise ValueError("Review changed optional desktop OAuth dependency contract")
-    return "\n".join([*server, *google, "PyInstaller==" + PIN["freezer"]]) + "\n"
+    return "\n".join([*server, *(google if scope == "google" else ()),
+                      "PyInstaller==" + PIN["freezer"]]) + "\n"
 
 
-def run(work: Path) -> None:
+def check_scope(versions: dict[str, str], scope: str) -> None:
+    if scope not in SCOPES:
+        raise ValueError("Unknown scope")
+    present = {name for name in versions if name.startswith("google-") or name in GOOGLE_DISTRIBUTIONS}
+    if scope == "core" and present:
+        raise ValueError("Google libraries unexpectedly included in core scope")
+    if scope == "google" and not set(GOOGLE_DISTRIBUTIONS).issubset(present):
+        raise ValueError("Optional Google dependency closure incomplete")
+
+
+def run(work: Path, scope: str) -> None:
     if (sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64")
-            or struct.calcsize("P") != 8 or platform.python_version() != PIN["python"]):
-        raise RuntimeError("Diagnostic requires pinned Windows x64 CPython")
+            or struct.calcsize("P") != 8 or platform.python_version() != PIN["python"]
+            or platform.python_implementation() != "CPython" or sysconfig.get_config_var("Py_GIL_DISABLED")):
+        raise RuntimeError("Diagnostic requires pinned conventional Windows x64 CPython")
     work = work.resolve()
     if work == HERE or HERE in work.parents or work in HERE.parents:
         raise ValueError("Work must be separate from the hub")
@@ -88,7 +108,7 @@ def run(work: Path) -> None:
     execute(["git", "-C", str(source), "checkout", "--detach", "FETCH_HEAD"])
     resource_hashes = verify(source)
     req = work / "requirements.txt"
-    req.write_text(requirements(source), encoding="utf-8", newline="\n")
+    req.write_text(requirements(source, scope), encoding="utf-8", newline="\n")
     execute([sys.executable, "-m", "venv", str(work / "venv")])
     py = str(work / "venv" / "Scripts" / "python.exe")
     wheelhouse = work / "wheelhouse"
@@ -108,6 +128,11 @@ def run(work: Path) -> None:
     expected = {row["name"]: row["version"] for row in wheels}
     if any(versions.get(name) != version for name, version in expected.items()) or set(versions) - set(expected) - {"pip"}:
         raise ValueError("Installed environment differs from the wheel closure")
+    check_scope(versions, scope)
+    # Test the original desktop behavior on the new native runtime before freezing.
+    # -B keeps the pinned checkout pristine. The focused tests are synthetic.
+    execute([py, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_desktop.py", "-v"],
+            cwd=source, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     verify(source)
     command = [py, "-m", "PyInstaller", "--onedir", "--console", "--noupx", "--name", NAME,
                "--paths", str(source), "--distpath", str(work / "dist"), "--workpath", str(work / "build"),
@@ -122,6 +147,9 @@ def run(work: Path) -> None:
                  "marketing_web_analytics.server.intelligence_api", "sklearn", "torch", "numpy",
                  "tensorflow"):
         command.extend(["--exclude-module", name])
+    if scope == "core":
+        for name in GOOGLE_MODULES:
+            command.extend(["--exclude-module", name])
     execute([*command, str(HERE / "launcher.py")], cwd=work)
     bundle = work / "dist" / NAME
     exe = bundle / (NAME + ".exe")
@@ -130,20 +158,29 @@ def run(work: Path) -> None:
         if not frozen.is_file() or digest(frozen) != resource_hashes[path]:
             raise ValueError(f"Frozen resource mismatch: {path}")
     # Test the actual frozen entry point, not the source tree. No public binary artifact.
-    smoke = json.loads(read([str(exe), "--mwa-diagnostic"], cwd=work, timeout=60))
+    smoke = json.loads(read([str(exe), "--mwa-diagnostic", scope], cwd=work, timeout=90))
     payload = json.dumps({"seed": "https://127.0.0.1/", "url": "https://127.0.0.1/"})
     child = subprocess.run([str(exe), "--mwa-http-worker"], input=payload, encoding="utf-8",
                            capture_output=True, check=True, cwd=work, timeout=20)
     if json.loads(child.stdout) != {"error": "policy"}:
         raise RuntimeError("Frozen HTTP worker pipe/protocol mismatch")
+    expected_google = "imported" if scope == "google" else "excluded"
+    expected_gsc = "PASS" if scope == "google" else "NOT INCLUDED"
     if (smoke.get("synthetic_loopback") != "PASS" or smoke.get("model_profiles") != 0
-            or smoke.get("gsc_resume_no_credentials") != "PASS"):
+            or smoke.get("scope") != scope or smoke.get("google_libraries") != expected_google
+            or smoke.get("gsc_resume_no_credentials") != expected_gsc or not smoke.get("tcl_patchlevel")):
         raise RuntimeError("Frozen synthetic diagnostic failed")
+    if scope == "core":
+        rejected = subprocess.run([str(exe), "--mwa-gsc-worker"], cwd=work,
+                                  capture_output=True, timeout=20)
+        if rejected.returncode != 2 or b"Google collection is unavailable" not in rejected.stderr:
+            raise RuntimeError("Excluded Google worker is not explicitly disabled")
     files = [{"path": file.relative_to(bundle).as_posix(), "bytes": file.stat().st_size, "sha256": digest(file)}
              for file in sorted(bundle.rglob("*")) if file.is_file()]
-    result = {"source": PIN, "platform": platform.platform(), "python": platform.python_version(),
+    result = {"source": PIN, "scope": scope, "platform": platform.platform(), "python": platform.python_version(),
               "wheel_lock_sha256": digest(lock), "installed": installed, "resource_hashes": resource_hashes,
-              "frozen": files, "smoke": smoke, "http_worker_policy": "PASS",
+              "frozen": files, "smoke": smoke, "http_worker_policy": "PASS", "source_desktop_tests": "PASS",
+              "excluded_google_worker": "PASS" if scope == "core" else "NOT APPLICABLE",
               "msix": "NOT BUILT", "installed_gui": "NOT TESTED", "rights": "PENDING"}
     (evidence / "frozen-report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Frozen diagnostic passed; {len(files)} payload file hashes recorded. No MSIX or binary artifact.")
@@ -152,8 +189,9 @@ def run(work: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--scope", choices=SCOPES, required=True)
     args = parser.parse_args()
-    run(args.work)
+    run(args.work, args.scope)
 
 
 if __name__ == "__main__":

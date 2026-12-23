@@ -12,6 +12,7 @@ body:
       options:
         - RegressionLab
         - DifferentialLab
+        - Tensor Network Editor
     validations:
       required: true
   - type: input
