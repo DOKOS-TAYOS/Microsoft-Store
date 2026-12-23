@@ -1,0 +1,58 @@
+name: Marketing desktop diagnostic
+
+on:
+  pull_request:
+    paths:
+      - 'preflight/MarketingWebAnalyticsMSIX/**'
+      - '.github/workflows/marketing-desktop-preflight.yml'
+      - 'preflight/TransToolsMSIX/record_wheelhouse.py'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Evidence-only scope; Google collection remains unverified with live credentials'
+        type: choice
+        options:
+          - core
+          - google
+        default: google
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-desktop-preflight-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frozen-diagnostic:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+      - name: Validate scope contracts
+        run: python -B -m unittest discover -s preflight/MarketingWebAnalyticsMSIX -p test_preflight.py -v
+      - name: Validate pinned source, record wheels and test temporary freeze
+        shell: pwsh
+        env:
+          MWA_SCOPE: ${{ inputs.scope || 'google' }}
+        run: |
+          $Work = Join-Path $env:RUNNER_TEMP 'mwa-desktop-diagnostic'
+          python preflight/MarketingWebAnalyticsMSIX/preflight.py --work $Work --scope $env:MWA_SCOPE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain text-only synthetic evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: marketing-desktop-evidence
+          path: |
+            ${{ runner.temp }}/mwa-desktop-diagnostic/evidence/frozen-report.json
+            ${{ runner.temp }}/mwa-desktop-diagnostic/evidence/wheel-inventory.json
+            ${{ runner.temp }}/mwa-desktop-diagnostic/evidence/requirements.lock.txt
+          if-no-files-found: error
+          retention-days: 7
