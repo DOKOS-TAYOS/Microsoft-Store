@@ -9,6 +9,7 @@ body:
       options:
         - RegressionLab
         - DifferentialLab
+        - Tensor Network Editor
         - General
     validations:
       required: true
