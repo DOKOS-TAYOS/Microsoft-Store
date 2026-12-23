@@ -40,9 +40,13 @@ Required explicit decisions before constructing a private production recipe:
 - Selected reservation/version, metadata and real executable file/icon version
   policy, resources/languages, manifest capability including actual microphone
   policy, privacy/product and licensing text, approved square artwork, intended
-  Windows floor and servicing. `1.0.0.0` and 19041 are proposals only. The actual
-  minimum must be tested on a matching clean OS; do not record the build host
-  as minimum support evidence. Select supported OS scope separately.
+  Windows floor and servicing. The owner selected version `0.2.2.0` and
+  Windows 11 x64 with proposed technical minimum 26100 in
+  [r192](TT_RELEASE_OWNER_DECISION_PACKET.md#r192--confirmed-first-edition-scope-and-proposed-component-route).
+  The previous 1.0.0.0 / 19041 proposal and reserved identity snapshot are
+  historical; verify actual reservation and recipe/version inputs before
+  adopting them. Validate the minimum on a matching clean OS; the build host
+  is not minimum-support evidence.
 - A reviewed retention plan resolving which artifacts are generated/material
   sources, object/relink inputs and review records, and who will retain and
   review them. Verify available disk and write permissions before bootstrapping;
@@ -115,13 +119,35 @@ Existing exact entry:
 
 Do not invoke the unchanged disposable script as the final retention recipe:
 **it explicitly executes `Remove-Item $archive`** after archive extraction /
-MAT4 patch and before CMake configuration. Private adapter must retain the
-*actual emitted* `.work/sndfile-build/libsndfile-source.tar` bytes before this
-line (copy/hash or remove the destructive action within a reviewed private
-variant). Record its actual hash and expected input identity, not merely a
-reconstructed tar from another job. Preserve the pristine source, exact patch
-and actual patched `source-tree` including line-endings, patch application
-record and a prebuild tree identity. Use the existing static Release build
+MAT4 patch and before CMake configuration. r194 adds the pure
+[`retained_sndfile_recipe.derive_retained_recipe`](../release/TransTools/retained_sndfile_recipe.py)
+adapter. It accepts only raw Git bytes of the inspected script (blob
+`fc7ab69669af6d7cfd24b4887b75578c9647b0e2`, SHA-256
+`41a40a9080806c85c894dec5e8237313548f0537b19cf6fdd66eb727e7ebb845`).
+It replaces only the diagnostic labels and destructive archive removal, and
+adds an after-build archive integrity/size/hash receipt. The derived script
+has 10,062 bytes, SHA-256
+`5cb05cf0e902b219e24ee8b03bdb6888ab9c5163ddeb1ce93406e1bfa98ba485`.
+The original script and hosted workflows remain unchanged. Reject any changed
+input or derived hash; re-review rather than adapting arbitrary script bytes.
+
+Only after the route, private builder and exact recipe are separately approved,
+materialize that raw Git script through Python's binary subprocess result (not
+a PowerShell string/redirection), call the pure derivation function, verify the
+derived hash and write to a **new** file beside the original in the dedicated
+private checkout, e.g. `preflight/TransToolsAudio/build_candidate.retained.ps1`
+using exclusive binary creation. This preserves `$PSScriptRoot` helper paths.
+Record the base/derived digests and invoke the reviewed derived script using
+the same arguments instead of the disposable entry. The actual archive stays
+in Work; verify `source-archive-retained.json`, the existing source-toolchain
+archive digest and actual TAR bytes before any cleanup. The new receipt is
+private evidence, not a public artifact or a replacement for full retained
+source, object, generated material, link and recipient-route review. The
+adapter has portable byte-derivation tests only, not Windows execution proof.
+
+Preserve the pristine source, exact patch and actual patched `source-tree`
+including line-endings, patch application record and a prebuild tree identity.
+Use the existing static Release build
 (`BUILD_SHARED_LIBS=OFF`, tests ON) then shared Release target sndfile
 (`BUILD_SHARED_LIBS=ON`, tests OFF, /MAP). Existing flags disable external
 libs/MPEG/experimental, explicitly select CMake VS 18 2026 x64/SDK/v145,
