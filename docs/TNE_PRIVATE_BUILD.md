@@ -14,6 +14,22 @@ Scope: first unsigned x64 MSIX with the actual publisher-confirmed distinct prod
 
 <a id="current-status-preserve-the-retained-candidate-r119"></a>
 
+## 2026-12-23 — replacement private unsigned MSIX created (r181)
+
+**Actual new candidate reported created and retained privately**, replacing the inaccessible historical r120 MSIX for the next exact-package review. No installation, signing, upload, certification or publication. The owner executed the single authorized Phase B pack of the exact selected r180 sanitized inventory `1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c` (583 frozen files/59,702,858 bytes), without another freeze.
+
+| Reported candidate | Identity |
+| --- | --- |
+| File | `TensorNetworkEditor.unsigned.msix` |
+| Store version / architecture | 1.1.1.0 / x64 |
+| File bytes / SHA-256 | 26,807,078 / `016a4f86086d6a3d1001ae777b06c6fb9d2b4f61f80759fb048fd6f257a5ba74` |
+| Content payload | 590 files / 59,835,981 bytes; 583 frozen + six pinned-icon logos + manifest |
+| Manifest SHA-256 | `55374af6c87c40d2535a35413c1e0ab35cc37782c2c31936d9ad682410cb9bf2` |
+
+Publisher reports `pack_private.py` content verification and separate MakeAppx unpack agree on all 590 payload files, SDK-generated `AppxBlockMap.xml` and `[Content_Types].xml` present, clean CRC, unsigned/no signature member. Exact MSIX and `tne-pack-result.json`/`tne-pack-postflight.json` retained privately. The remote reviewer independently regenerated the 1,506-byte manifest with the unchanged actual `prepare_msix.py` Git blob `de8a0ef7b3a286f2a0baf79d9606187d428a75de` and repository identity blob `60c11eb8f974ba57308ac79e373c2f046fe317e4`: its SHA-256 exactly matches the reported manifest, including distinct product identity, x64, en-us resource, Windows.Desktop 19041 manifest floor, win32App/mediumIL/runFullTrust. This validates expected manifest bytes, not the physical MSIX; 19041 is provisional, not verified compatibility. The actual pack and unpack observations remain publisher-reported until the two exact text reports are independently reconciled. WACK not run, no installed acceptance.
+
+**Next:** attach the two retained text reports only (not the MSIX), reconcile exact inventory/package/manifest/content counts and SDK-generated metadata, no new pack. Confirm the applicable retained source/material/notice access and servicing commitments remain satisfied for the actual replacement (unchanged 44 non-entry native rows, 95 notices, 10 pins, same source and recipe; no blanket transfer of old exact approval). Separately resolve the remaining price-base and personal IARC acceptance/age declaration in existing Submission 1 via Codex. Once package review and pre-upload fields are cleared, obtain separate exact-candidate upload-only authorization and verify local package SHA-256 immediately before upload. Do not select or upload the historical old MSIX, recompile, weaken Windows protections, buy signing, request certification, or publish by implication. Finish EN/ES listings with the already prepared accurate research descriptions, approved original PNGs and exact terms; certification, private Store-signed availability and installed acceptance, and any later public release remain distinct gates.
+
 ## 2026-12-23 — replacement derived digest selected for private unsigned Phase B (r180)
 
 **Technical review PASS; select exactly `1448c9bd7dc60514fe8dd7d627fc2a8b83a1777d3b970a4d227b0847f94fd61c` for one private unsigned MSIX pack after publisher authorization.** Do not reuse the old r109 digest, rebuild, modify the freeze, or weaken packer gates. This is not package/redistribution/certification/install/publication approval. Old r109 inventory and MSIX bytes are unavailable to this builder; r105 provides the verified independent comparison baseline, not a reconstruction of r109.
