@@ -38,6 +38,8 @@ For each selected final component, record exact input/version/sha256, archive/pa
 
 The private 3.12.10 build is functionally valuable but **not a suitable default security baseline for a new network-capable app**. Python.org lists 3.12.10 as the last Windows installer for the security-only 3.12 branch; 3.12.16 is a later source-only security release. 3.13.18 is also security-only with no installer. Do not adopt a stale 3.13 installer as the supposed fix. Evaluate the maintained regular x64 CPython 3.14.11 (official 2026-12-08 release, installer SHA-256 `6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae`), not the experimental free-threaded or a custom compiled runtime. Recheck release date/security updates when freezing the final pin; keep this proposal separate from the historical source_pin.json. [3.12.10](https://www.python.org/downloads/release/python-31210/), [3.12.16](https://www.python.org/downloads/release/python-31216/), [3.13.18](https://www.python.org/downloads/release/python-31318/), [3.14.11](https://www.python.org/downloads/release/python-31411/). PyInstaller's [change log](https://pyinstaller.org/en/stable/CHANGES.html) documents 3.14 support from 6.15; 6.22.3 is the tested freezer. Exact Windows x64 CPython 3.14 wheels are published for [MarkupSafe 3.0.4](https://pypi.org/project/MarkupSafe/3.0.4/), [Pydantic-core 2.50.5](https://pypi.org/project/pydantic-core/) and [RapidFuzz 3.14.7](https://pypi.org/project/RapidFuzz/3.14.7/). The full 3.14 runtime lock and desktop test coverage remain unverified; upstream core CI at the diagnostic pin covers 3.12/3.13, not full 3.14 (optional audio jobs are separate).
 
+**Independent packaging preparation:** [`candidate_freeze.py`](candidate_freeze.py) is a dormant, separately tested release-oriented recipe that reuses the established frozen layout and wheel recorder without changing the historical recipe or pin. It refuses the historical diagnostic commit, requires locally fetched `origin/main` ancestry, reviewed regular 3.14 installer bytes, exact retained wheel lock, and on freeze the selected Windows interpreter and installed closure. Tests use synthetic inputs only. The optional setuptools exclusion is explicit, off by default, and still requires actual frozen/notice review. No real candidate pin, Windows build or MSIX has been produced. See the [candidate procedure](README.md#release-oriented-candidate-preparation-dormant-separate-from-the-diagnostic).
+
 Ordered next release work:
 1. Coordinate exact integrated upstream source and actual model preservation with the concurrent AI work; this diagnostic remains fixed. Obtain the genuine new Store product identity, accepted scope and product graphics/listing before a real manifest. No duplicate product or fabricated identity; no submission.
 2. Select/review the serviced Python and runtime deployment proposal; preflight windows x64 wheel-only closure under final source constraints, Python full tests and dependency/security checks. Use disposable isolated build workspaces, keep exact installer/SBOM and locked wheels. Do not alter other Python installs or the previous candidate. If the source is not integrated or selected inputs change, don't use this as a production build.
@@ -46,3 +48,32 @@ Ordered next release work:
 5. Produce genuine full-trust x64 MSIX with least needed privileges only after release review; private signing/Store-managed test and install/update/uninstall/DPAPI checks through permitted channels, and separate Store upload/certification/publication approval. No server, developer key, subscription, model or paid signing introduced.
 
 This approach aims to make the next actual build count rather than repeat a known-good historical freeze, or recapitulate unrelated TransTools native investigations. There is no legal or security approval of a finished candidate yet.
+
+## First-edition compliance worklist (draft, no clearance)
+
+The hub's current [mandatory release compliance](../../docs/STORE_RELEASE_PLAYBOOK.md#mandatory-release-compliance) applies independently to MEP, its listing, support pages and enabled integrations. The intended application is MIT/free, without publisher-hosted services or credentials. The current diagnostic and source previews do not establish the final product scope, markets, installed behavior, consent or applicable provider terms. Keep all items below pending until the stated evidence or justified non-applicability is recorded for the actual candidate; do not make a release claim from this worklist.
+
+| Item | Status | Evidence/decision needed for the real candidate |
+| --- | --- | --- |
+| 1 Privacy | PENDING | Publish an accurate EN/ES policy for local data, DPAPI settings versus business data, optional external recipients, logging and retention. |
+| 2 Terms | PENDING | Review app terms separately from MIT and actual user-owned provider obligations; no publisher-operated API or service promised. |
+| 3 Refunds | PENDING | Confirm free listing and no in-app purchases; document any justified N/A for app refunds, distinct from external providers. |
+| 4 Cookie policy | PENDING | Review the actual local panel, support pages and external redirects for cookies and equivalent storage. |
+| 5 Cookie notice | PENDING | Evaluate applicable consent/exemptions for actual technologies in item 4; no preselected optional purposes. |
+| 6 Form checkboxes | PENDING | Installed check of remote inference/audio opt-ins, connector consent, cancellation and reset. |
+| 7 Data minimization | PENDING | Confirm selected message scopes, source preview, local retention, logs, review data and imports; no real user data in acceptance. |
+| 8 Third-party libraries | PENDING | Actual serviced-runtime closure, native imports, exact notices/source obligations and security review as above. |
+| 9 Deceptive design | PENDING | Installed onboarding and settings/restart review; disclose external provisioning, limitations and separately charged providers. |
+| 10 Hidden charges | PENDING | Free Store price, no paid features; disclose external inference, Meta/tunnel/speech costs and limits (not guaranteed monetary caps). |
+| 11 Fake reviews | PENDING | Verify actual listing/promotion does not solicit or fabricate misleading reviews. |
+| 12 Unsupported promises | PENDING | Match claims to tested demo, supported adapters, actual model and OS acceptance; do not advertise direct Gmail/Telegram or turnkey WhatsApp. |
+| 13 Alternative text | PENDING | Review actual listing assets, support pages and informative GUI elements. |
+| 14 Contrast | PENDING | Check launcher and local panel visual accessibility against the hub's reference. |
+| 15 Keyboard access | PENDING | Exercise setup, model/profile switches, source preview/review, start/stop, export and dialogs without a mouse. |
+| 16 Publisher identity | PENDING | Genuine Partner Center identity and accurate publisher/support contact on public surfaces. |
+| 17 Parental permission | PENDING | Review actual audience, IARC and handling of third-party message content; do not assume age or consent. |
+| 18 Email unsubscribe | PENDING | Confirm whether any application/support commercial communications are sent; document N/A only if none. |
+| 19 Asset licenses | PENDING | Verify actual icon, screenshots, fonts and other distributed/published assets. |
+| 20 Data deletion | PENDING | Test local data erasure/recovery, credential disconnect versus provider revocation, retention and installed uninstall/upgrade. |
+
+Scope is not approved by inference from a diagnostic. In particular, optional live Outlook/WhatsApp receipt and external speech remain subject to actual applicable provider/AI/data-processing policy, account permissions and live acceptance; disable or omit from a first public scope only with explicit product decisions, not by an undocumented packaging change. The offline demo/file import and local model route also require the same applicable product/privacy/accessibility gates. Before publishing, verify current official terms and applicable law for the chosen jurisdiction and actual features, record PASS/PENDING/N/A evidence in this existing review, and resolve applicable pending items. No certification, legal entitlement or release authorization is implied.

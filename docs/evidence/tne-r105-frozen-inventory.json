@@ -1,0 +1,2922 @@
+[
+  {
+    "bytes": 74096,
+    "path": "_internal/_asyncio.pyd",
+    "sha256": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d"
+  },
+  {
+    "bytes": 86896,
+    "path": "_internal/_bz2.pyd",
+    "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc"
+  },
+  {
+    "bytes": 181248,
+    "path": "_internal/_cffi_backend.cp312-win_amd64.pyd",
+    "sha256": "9af5e4f68a41f26b726f2e9424f9d58a4f5666189f6a48be95f406b257102aec"
+  },
+  {
+    "bytes": 127480,
+    "path": "_internal/_ctypes.pyd",
+    "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81"
+  },
+  {
+    "bytes": 262000,
+    "path": "_internal/_decimal.pyd",
+    "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d"
+  },
+  {
+    "bytes": 135160,
+    "path": "_internal/_elementtree.pyd",
+    "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca"
+  },
+  {
+    "bytes": 68976,
+    "path": "_internal/_hashlib.pyd",
+    "sha256": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba"
+  },
+  {
+    "bytes": 161136,
+    "path": "_internal/_lzma.pyd",
+    "sha256": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf"
+  },
+  {
+    "bytes": 37368,
+    "path": "_internal/_multiprocessing.pyd",
+    "sha256": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a"
+  },
+  {
+    "bytes": 57336,
+    "path": "_internal/_overlapped.pyd",
+    "sha256": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c"
+  },
+  {
+    "bytes": 33784,
+    "path": "_internal/_queue.pyd",
+    "sha256": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035"
+  },
+  {
+    "bytes": 85496,
+    "path": "_internal/_socket.pyd",
+    "sha256": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d"
+  },
+  {
+    "bytes": 179432,
+    "path": "_internal/_ssl.pyd",
+    "sha256": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040"
+  },
+  {
+    "bytes": 27128,
+    "path": "_internal/_uuid.pyd",
+    "sha256": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867"
+  },
+  {
+    "bytes": 40304,
+    "path": "_internal/_wmi.pyd",
+    "sha256": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2"
+  },
+  {
+    "bytes": 1333717,
+    "path": "_internal/base_library.zip",
+    "sha256": "ca0f1bb95c36d71d7e73f2d03045f60ce94e98775b9d1e03d637ff1b78dce124"
+  },
+  {
+    "bytes": 10752,
+    "path": "_internal/clr_loader/ffi/dlls/amd64/ClrLoader.dll",
+    "sha256": "07f62bcb1b70320f221ffb2cfc5ce6133815195f3e7cdb8d833222506188c2ac"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/contourpy-1.4.0.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1563,
+    "path": "_internal/contourpy-1.4.0.dist-info/licenses/LICENSE",
+    "sha256": "0e55e86a8fbf3e9b482ae8dc9e111e1b0dc09a7d300e7f480dda68c1125ed614"
+  },
+  {
+    "bytes": 3756,
+    "path": "_internal/contourpy-1.4.0.dist-info/METADATA",
+    "sha256": "40450acd747b288a5db999c435e1e921ffee0a38c7884a80cd46934c8004568f"
+  },
+  {
+    "bytes": 3040,
+    "path": "_internal/contourpy-1.4.0.dist-info/RECORD",
+    "sha256": "2b784d2541e47711750978155c339a2353a5134d08dd6242f73489daea0223c9"
+  },
+  {
+    "bytes": 85,
+    "path": "_internal/contourpy-1.4.0.dist-info/WHEEL",
+    "sha256": "e743de01ba6503a3e4234858398a1e69c07d512d51e8482ec9f3a7b1c707d165"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/cycler-0.12.1.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1497,
+    "path": "_internal/cycler-0.12.1.dist-info/LICENSE",
+    "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+  },
+  {
+    "bytes": 3779,
+    "path": "_internal/cycler-0.12.1.dist-info/METADATA",
+    "sha256": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36"
+  },
+  {
+    "bytes": 672,
+    "path": "_internal/cycler-0.12.1.dist-info/RECORD",
+    "sha256": "0dd0246dcaff5aaa3e9bbb1d8fb35134b6d04659180f94e77491162f0e1f2ab3"
+  },
+  {
+    "bytes": 7,
+    "path": "_internal/cycler-0.12.1.dist-info/top_level.txt",
+    "sha256": "0fc05554374001e94b6f614e133ee50e973af802f6d7294a3eb321b46eb2cf21"
+  },
+  {
+    "bytes": 92,
+    "path": "_internal/cycler-0.12.1.dist-info/WHEEL",
+    "sha256": "c903798389a0e00c9b4639208bef72cb889010589b1909a5cfbf0f8a4e4eafe0"
+  },
+  {
+    "bytes": 147,
+    "path": "_internal/fonttools-4.69.1.dist-info/entry_points.txt",
+    "sha256": "f2454775dc5f156038e05483e26069982fb8b82ca7427928cfff5a3496f6dbb6"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/fonttools-4.69.1.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1093,
+    "path": "_internal/fonttools-4.69.1.dist-info/licenses/LICENSE",
+    "sha256": "22bef80697ecfaa17f97e62b9a26dfa12820be05583e8dd12ad169b241274c99"
+  },
+  {
+    "bytes": 20410,
+    "path": "_internal/fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+    "sha256": "b082a5f86775b2641f01bccb8b9c82908481de5f502bb254b1e13bfc2a9f303d"
+  },
+  {
+    "bytes": 150512,
+    "path": "_internal/fonttools-4.69.1.dist-info/METADATA",
+    "sha256": "081e151d6ab2a7b832bc29590d4515142b9dc54aa5314f63aa7a14c6e81ad3dd"
+  },
+  {
+    "bytes": 55917,
+    "path": "_internal/fonttools-4.69.1.dist-info/RECORD",
+    "sha256": "e63a6f1daad3dff0f1db862cda64aea31919662c321891e6f316144cbbadead3"
+  },
+  {
+    "bytes": 10,
+    "path": "_internal/fonttools-4.69.1.dist-info/top_level.txt",
+    "sha256": "ad1811ca5ad7cde92a58eb2b87283389bd76a50ed620b7fb5068ea1309081433"
+  },
+  {
+    "bytes": 101,
+    "path": "_internal/fonttools-4.69.1.dist-info/WHEEL",
+    "sha256": "b2601f60075ce318a1cf4b08f2b52cc397e708f776ca360504cd2ea7a3a21031"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 3360,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+    "sha256": "b24c2bf6185f31a124ad6bacccae3071bdc7ad7882de00b00110aa62abb76a15"
+  },
+  {
+    "bytes": 5250,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/METADATA",
+    "sha256": "4e635948bf0b496e7e1bf6b8f7f577504670453459bd98e8dcfb0b919257d476"
+  },
+  {
+    "bytes": 1021,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/RECORD",
+    "sha256": "9b3e4dd524f43008c60b856abbfc2774cc06667e76a089ff425423fe078f1a93"
+  },
+  {
+    "bytes": 11,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/top_level.txt",
+    "sha256": "c6ac168fba121e5a488dcc3640c25bf29b9314f7630c13bbf00669f608d387d7"
+  },
+  {
+    "bytes": 101,
+    "path": "_internal/kiwisolver-1.5.1.dist-info/WHEEL",
+    "sha256": "547199cfb31450578b25778938b82f94e190e69e750e6c850e3b6d657fa1a30f"
+  },
+  {
+    "bytes": 5231472,
+    "path": "_internal/libcrypto-3.dll",
+    "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7"
+  },
+  {
+    "bytes": 39696,
+    "path": "_internal/libffi-8.dll",
+    "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+  },
+  {
+    "bytes": 794992,
+    "path": "_internal/libssl-3.dll",
+    "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/matplotlib-3.11.2.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 63442,
+    "path": "_internal/matplotlib-3.11.2.dist-info/LICENSE",
+    "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
+  },
+  {
+    "bytes": 80264,
+    "path": "_internal/matplotlib-3.11.2.dist-info/METADATA",
+    "sha256": "e5f532226d1025af2dd15ff951df27391f66d46403b8244ea61e6b8eb3e4d806"
+  },
+  {
+    "bytes": 74223,
+    "path": "_internal/matplotlib-3.11.2.dist-info/RECORD",
+    "sha256": "d8a88806725d980778747cf591a18ef100279f552323ec0fdc21a0eda429c112"
+  },
+  {
+    "bytes": 85,
+    "path": "_internal/matplotlib-3.11.2.dist-info/WHEEL",
+    "sha256": "e743de01ba6503a3e4234858398a1e69c07d512d51e8482ec9f3a7b1c707d165"
+  },
+  {
+    "bytes": 557728,
+    "path": "_internal/msvcp140.dll",
+    "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+  },
+  {
+    "bytes": 66048,
+    "path": "_internal/numpy/_core/_multiarray_tests.cp312-win_amd64.pyd",
+    "sha256": "0493a4809f9c427ad266d3b9a2bc1208247757395329fc38baafeff6a2dc3352"
+  },
+  {
+    "bytes": 3855872,
+    "path": "_internal/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd",
+    "sha256": "3bd50e8496eb0c86572c6694612da8754f6788e60fc0cc08bd090405febadcc0"
+  },
+  {
+    "bytes": 276480,
+    "path": "_internal/numpy/fft/_pocketfft_umath.cp312-win_amd64.pyd",
+    "sha256": "b2ca1b92bb98ae76c7efe2fc72d3db5e0507dd341f0ae734edd8a8ca7feb2708"
+  },
+  {
+    "bytes": 112640,
+    "path": "_internal/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd",
+    "sha256": "cae021d0778d9dfc900002916ed1284b252552b4139788098522a0abf4a15b82"
+  },
+  {
+    "bytes": 208896,
+    "path": "_internal/numpy/random/_bounded_integers.cp312-win_amd64.pyd",
+    "sha256": "9dc80bbfba29388cac97134a15dac0511cc75b7c30a53ba802bd780cde3d20d6"
+  },
+  {
+    "bytes": 177152,
+    "path": "_internal/numpy/random/_common.cp312-win_amd64.pyd",
+    "sha256": "8872db9eb8eb82368465293020d1467d1a345a4d963ecdb72262f1c3a4dea10a"
+  },
+  {
+    "bytes": 624640,
+    "path": "_internal/numpy/random/_generator.cp312-win_amd64.pyd",
+    "sha256": "8513c2d0b08481365e4980f3dcb9cd8bbe8e8a153026d5f50eaae46476e9f35c"
+  },
+  {
+    "bytes": 93184,
+    "path": "_internal/numpy/random/_mt19937.cp312-win_amd64.pyd",
+    "sha256": "fa73341778575309bd9634f96872ee4e266cd134ae7e241b42c82184f68739cb"
+  },
+  {
+    "bytes": 105984,
+    "path": "_internal/numpy/random/_pcg64.cp312-win_amd64.pyd",
+    "sha256": "03c2c316438742c28d01897a186a8ecfeb939de40836c6392b58a2b16440eb08"
+  },
+  {
+    "bytes": 92672,
+    "path": "_internal/numpy/random/_philox.cp312-win_amd64.pyd",
+    "sha256": "2c39a1ff19d02c696ac487f1d69d3aa690edaf071405d034a11d96ad2e63fe30"
+  },
+  {
+    "bytes": 64000,
+    "path": "_internal/numpy/random/_sfc64.cp312-win_amd64.pyd",
+    "sha256": "b7ebb2f54e0b6f5aac932a047a8250d29d591bc313169c3a97afdfa726bec7d6"
+  },
+  {
+    "bytes": 173568,
+    "path": "_internal/numpy/random/bit_generator.cp312-win_amd64.pyd",
+    "sha256": "79cad5a9390b7d946e70f67670abf302a1e9f2183f783fa92c8c90b8ec8b43cf"
+  },
+  {
+    "bytes": 522752,
+    "path": "_internal/numpy/random/mtrand.cp312-win_amd64.pyd",
+    "sha256": "c19336d2cd2c57fc3a046f3e3dcbf3f30b5fbed9db5d725019f16dac15397b6a"
+  },
+  {
+    "bytes": 462,
+    "path": "_internal/numpy-2.5.5.dist-info/DELVEWHEEL",
+    "sha256": "cc37620df30a7d0a7b9b48d47bd91f589f42cf40fe69703a769d5df1f8576ea5"
+  },
+  {
+    "bytes": 220,
+    "path": "_internal/numpy-2.5.5.dist-info/entry_points.txt",
+    "sha256": "ec26fade0c8bdac211a6c1dd003a65eb16885b925395423e93fcaa115af4052c"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/numpy-2.5.5.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 45831,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+    "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+  },
+  {
+    "bytes": 1039,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+    "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+  },
+  {
+    "bytes": 704,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+    "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+  },
+  {
+    "bytes": 21155,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+    "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+  },
+  {
+    "bytes": 1441,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+    "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+  },
+  {
+    "bytes": 1542,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+    "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+  },
+  {
+    "bytes": 1573,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+    "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+  },
+  {
+    "bytes": 1523,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+    "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+  },
+  {
+    "bytes": 2314,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+    "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+  },
+  {
+    "bytes": 1616,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+    "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+  },
+  {
+    "bytes": 3582,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+    "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+  },
+  {
+    "bytes": 2805,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+    "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+  },
+  {
+    "bytes": 2986,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+    "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+  },
+  {
+    "bytes": 1176,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+    "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+  },
+  {
+    "bytes": 1540,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+    "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+  },
+  {
+    "bytes": 1253,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+    "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+  },
+  {
+    "bytes": 340,
+    "path": "_internal/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+    "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+  },
+  {
+    "bytes": 6635,
+    "path": "_internal/numpy-2.5.5.dist-info/METADATA",
+    "sha256": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff"
+  },
+  {
+    "bytes": 113275,
+    "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+    "sha256": "2a9d9db0a36ba64cc9679949caa0cb61c08b66b0e1f720cbd088361be26e56f9"
+  },
+  {
+    "bytes": 85,
+    "path": "_internal/numpy-2.5.5.dist-info/WHEEL",
+    "sha256": "e743de01ba6503a3e4234858398a1e69c07d512d51e8482ec9f3a7b1c707d165"
+  },
+  {
+    "bytes": 20589568,
+    "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+    "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a"
+  },
+  {
+    "bytes": 834,
+    "path": "_internal/opt_einsum/__init__.py",
+    "sha256": "2cf20f5a8f5882526953bb28124f167bf00f76cbd95f8a790df0f35e66c2ddff"
+  },
+  {
+    "bytes": 411,
+    "path": "_internal/opt_einsum/_version.py",
+    "sha256": "6161aa418bde8e39729a68f38388e77320600c2efad239519b2a27fd177edae4"
+  },
+  {
+    "bytes": 614,
+    "path": "_internal/opt_einsum/backends/__init__.py",
+    "sha256": "6c402c204448e00813c042b1c3319014369b36722a8aa1a92647a71a6e26490c"
+  },
+  {
+    "bytes": 950,
+    "path": "_internal/opt_einsum/backends/cupy.py",
+    "sha256": "85af65d646712fce333ad00082fe22748e7042ff5ad473a59da74c55ccbce798"
+  },
+  {
+    "bytes": 4887,
+    "path": "_internal/opt_einsum/backends/dispatch.py",
+    "sha256": "311ffca734f48bd1ddc0a9fe7a4948938dec78b5106e7bd633da2d178253bada"
+  },
+  {
+    "bytes": 1085,
+    "path": "_internal/opt_einsum/backends/jax.py",
+    "sha256": "e1816e706e77b51f90af36ca3bf378ef29f629cd713e9ffd8cb8d9214fe54547"
+  },
+  {
+    "bytes": 2016,
+    "path": "_internal/opt_einsum/backends/object_arrays.py",
+    "sha256": "5bdd60e877f00c01c5006f2722c2ec8c9032ef952e067a3d00c7926fcc1817ed"
+  },
+  {
+    "bytes": 3891,
+    "path": "_internal/opt_einsum/backends/tensorflow.py",
+    "sha256": "3a06cba631b20f178551c623254a1515bf1b4b28a10e33ccd24515eae1278890"
+  },
+  {
+    "bytes": 1698,
+    "path": "_internal/opt_einsum/backends/theano.py",
+    "sha256": "7c125a2f614e9f1f7f07b8ece28d205f2de0e9dcce76bfdf4fd92a5e44820893"
+  },
+  {
+    "bytes": 3583,
+    "path": "_internal/opt_einsum/backends/torch.py",
+    "sha256": "defd74df75bc5f28c8e0e22a08cbc9299b123f5c4a1d1fbcfbf44945755402f2"
+  },
+  {
+    "bytes": 3500,
+    "path": "_internal/opt_einsum/blas.py",
+    "sha256": "b27de47af75380deb1614c4ba3440142a5d9e3bb5460042030478726dd0637f7"
+  },
+  {
+    "bytes": 40341,
+    "path": "_internal/opt_einsum/contract.py",
+    "sha256": "a42ad5ed83e0903ee9458d0a8973986c6bb2c12098f9c60ccb28f9ec7af9f0f2"
+  },
+  {
+    "bytes": 4270,
+    "path": "_internal/opt_einsum/helpers.py",
+    "sha256": "6353c7c4112ee3d0444ad9729b7bbc6a4f31537c9cc0156ee0250567baa2c000"
+  },
+  {
+    "bytes": 13269,
+    "path": "_internal/opt_einsum/parser.py",
+    "sha256": "3e850917962d6254be0b9dc21fbe1ec1727aa656bb2968a79d2aa33a7050b585"
+  },
+  {
+    "bytes": 14356,
+    "path": "_internal/opt_einsum/path_random.py",
+    "sha256": "daf904da8b215171e55ba82dabc6dc9df95f55f1d56b105262f900f704c3bd42"
+  },
+  {
+    "bytes": 51711,
+    "path": "_internal/opt_einsum/paths.py",
+    "sha256": "c6abee06b5d7ed7c1edb60fb2f53a6854b7c5949a087864576f4913f05cccccc"
+  },
+  {
+    "bytes": 6914,
+    "path": "_internal/opt_einsum/sharing.py",
+    "sha256": "3ef5a1379f5796fb4a6d023ace260ae6585ad874c8bcfcf2a735319318b9907c"
+  },
+  {
+    "bytes": 6352,
+    "path": "_internal/opt_einsum/testing.py",
+    "sha256": "31825c475aab132a889174527486a5a6ee41e77712011e7d51edbe24c9ec7c98"
+  },
+  {
+    "bytes": 0,
+    "path": "_internal/opt_einsum/tests/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 15562,
+    "path": "_internal/opt_einsum/tests/test_backends.py",
+    "sha256": "5dc2fa89f5789b153354072a83461ac62ddf63e2e1bc35c7d9c6a23d54e690a4"
+  },
+  {
+    "bytes": 3590,
+    "path": "_internal/opt_einsum/tests/test_blas.py",
+    "sha256": "af9f7c42d902c6a5c893ddde650befa160cc336aa0b16638853f7f880af253ba"
+  },
+  {
+    "bytes": 8589,
+    "path": "_internal/opt_einsum/tests/test_contract.py",
+    "sha256": "1ad8b41ab11675483e0d20abd814d936060c1c3720e457579a98e9b3de486261"
+  },
+  {
+    "bytes": 5283,
+    "path": "_internal/opt_einsum/tests/test_edge_cases.py",
+    "sha256": "db330d30add8a8e84463142ef77eea93f72c2b1502644cc45de5bf7dd7227994"
+  },
+  {
+    "bytes": 8275,
+    "path": "_internal/opt_einsum/tests/test_input.py",
+    "sha256": "2a55a8ed249f16cab299e4d5a544363ec3ea6c8b9d71c9a416c39210b34daa62"
+  },
+  {
+    "bytes": 2085,
+    "path": "_internal/opt_einsum/tests/test_parser.py",
+    "sha256": "b74a2a05f3c41ee5448901dc8c924361e4f08b0994545f95b37a608bd32ef13f"
+  },
+  {
+    "bytes": 19461,
+    "path": "_internal/opt_einsum/tests/test_paths.py",
+    "sha256": "69228f2600010a37346d7efa746c15a08c0f1ca32bfbf8890f76f2df08857441"
+  },
+  {
+    "bytes": 13125,
+    "path": "_internal/opt_einsum/tests/test_sharing.py",
+    "sha256": "863dcf0716ea5bc4d8ceec4d82876981b3ef8f79b007db82c9c4f2c506dd79fe"
+  },
+  {
+    "bytes": 937,
+    "path": "_internal/opt_einsum/typing.py",
+    "sha256": "06c73e98209e829811491b8c011b781777cf96109186f820e5119a20d62e551d"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/opt_einsum-3.4.0.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1080,
+    "path": "_internal/opt_einsum-3.4.0.dist-info/licenses/LICENSE",
+    "sha256": "7b26691a7c8ee48af425a53cbaeaabc9aa3a84ea2e93fe47a1ecc550c1de76db"
+  },
+  {
+    "bytes": 6345,
+    "path": "_internal/opt_einsum-3.4.0.dist-info/METADATA",
+    "sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b"
+  },
+  {
+    "bytes": 4351,
+    "path": "_internal/opt_einsum-3.4.0.dist-info/RECORD",
+    "sha256": "48a289eeb4879d9700b018e1c15adcfc84dea85d6b5573c717e567427521b4b7"
+  },
+  {
+    "bytes": 87,
+    "path": "_internal/opt_einsum-3.4.0.dist-info/WHEEL",
+    "sha256": "d7215d7625cc9af60aed0613aad44db57eba589d0ccfc3d8122114a0e514c516"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/packaging-26.4.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 197,
+    "path": "_internal/packaging-26.4.dist-info/licenses/LICENSE",
+    "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+  },
+  {
+    "bytes": 10174,
+    "path": "_internal/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "bytes": 1344,
+    "path": "_internal/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+    "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+  },
+  {
+    "bytes": 3520,
+    "path": "_internal/packaging-26.4.dist-info/METADATA",
+    "sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+  },
+  {
+    "bytes": 3582,
+    "path": "_internal/packaging-26.4.dist-info/RECORD",
+    "sha256": "4f68b0e6378d58f09c1e27aeea6a002c00771d8772e5b1647d6d5bdb8603e843"
+  },
+  {
+    "bytes": 81,
+    "path": "_internal/packaging-26.4.dist-info/WHEEL",
+    "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/pillow-13.0.0.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 78481,
+    "path": "_internal/pillow-13.0.0.dist-info/licenses/LICENSE",
+    "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+  },
+  {
+    "bytes": 9300,
+    "path": "_internal/pillow-13.0.0.dist-info/METADATA",
+    "sha256": "140f39cb31ec9b46109828a6286f034a4848621263d6aab38d2f142083dd06c5"
+  },
+  {
+    "bytes": 14161,
+    "path": "_internal/pillow-13.0.0.dist-info/RECORD",
+    "sha256": "2e49b5a233102e8c86f93084d773634151278db85da56db998928ea268d64629"
+  },
+  {
+    "bytes": 21892,
+    "path": "_internal/pillow-13.0.0.dist-info/sboms/pillow-13.0.0.cdx.json",
+    "sha256": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/pillow-13.0.0.dist-info/top_level.txt",
+    "sha256": "ae266aae4fa1c99aa1e5fd59d19c228b774a7f112c07286ef5c53d20e0c5f8d6"
+  },
+  {
+    "bytes": 101,
+    "path": "_internal/pillow-13.0.0.dist-info/WHEEL",
+    "sha256": "547199cfb31450578b25778938b82f94e190e69e750e6c850e3b6d657fa1a30f"
+  },
+  {
+    "bytes": 205304,
+    "path": "_internal/pyexpat.pyd",
+    "sha256": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/pyparsing-3.3.4.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1062,
+    "path": "_internal/pyparsing-3.3.4.dist-info/licenses/LICENSE",
+    "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e"
+  },
+  {
+    "bytes": 5846,
+    "path": "_internal/pyparsing-3.3.4.dist-info/METADATA",
+    "sha256": "63e3aa96000e8ef1e993ec5b54aaa63b389b6db12d1a7d7c1dac660a7dfdb504"
+  },
+  {
+    "bytes": 2902,
+    "path": "_internal/pyparsing-3.3.4.dist-info/RECORD",
+    "sha256": "1164963948fdeac6a4f9cfcf4006b463c3955277bfb3df015ba525e23f63f18d"
+  },
+  {
+    "bytes": 81,
+    "path": "_internal/pyparsing-3.3.4.dist-info/WHEEL",
+    "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
+  },
+  {
+    "bytes": 6945272,
+    "path": "_internal/python312.dll",
+    "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 7031,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+    "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640"
+  },
+  {
+    "bytes": 2889,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+    "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+  },
+  {
+    "bytes": 7341,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/METADATA",
+    "sha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907"
+  },
+  {
+    "bytes": 3299,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/RECORD",
+    "sha256": "cec411fc83ce19cdc12ab873bd73f2ba6f8f24395ae1d1af82e3ffd572808793"
+  },
+  {
+    "bytes": 87,
+    "path": "_internal/python_dateutil-4.0.0.dist-info/WHEEL",
+    "sha256": "da266b2640c891e0e1d24f528a428ca85b913feb9aea66f822bd40b04478044c"
+  },
+  {
+    "bytes": 5984,
+    "path": "_internal/pythonnet/runtime/Python.Runtime.deps.json",
+    "sha256": "1df8757c717cda3d84ba1059d6c0c8d728a64013afcb2564f0edb5fe4582053f"
+  },
+  {
+    "bytes": 451584,
+    "path": "_internal/pythonnet/runtime/Python.Runtime.dll",
+    "sha256": "2ebd4492e28442ef1f1af587afe5b3a090c2ebfa220758ded4f1450f2a27f13a"
+  },
+  {
+    "bytes": 189214,
+    "path": "_internal/pythonnet/runtime/Python.Runtime.xml",
+    "sha256": "e4f896b8c692f79c55a766c4269c74d0bb2149a7fcef327c4eaf9faff8d28677"
+  },
+  {
+    "bytes": 64,
+    "path": "_internal/pywebview-6.2.1.dist-info/entry_points.txt",
+    "sha256": "f4b0b8e4f0af704f8a11ff469c43a04689bf75e2ec0b1a215163ac5dfe34287f"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/pywebview-6.2.1.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1518,
+    "path": "_internal/pywebview-6.2.1.dist-info/licenses/LICENSE",
+    "sha256": "4a988dd3598832cd3653de20dc33cb677d0fb53ab5551c879ca31280ae653675"
+  },
+  {
+    "bytes": 4937,
+    "path": "_internal/pywebview-6.2.1.dist-info/METADATA",
+    "sha256": "8e7f87b5e50b992bc44d9f1dc03fb5218f0b6da5d6c4b9f21f93916bf44569c7"
+  },
+  {
+    "bytes": 8441,
+    "path": "_internal/pywebview-6.2.1.dist-info/RECORD",
+    "sha256": "a8192e231bc699a605dc6f7f665d4df7abbadd146f4a8b0739314c106e5091f9"
+  },
+  {
+    "bytes": 8,
+    "path": "_internal/pywebview-6.2.1.dist-info/top_level.txt",
+    "sha256": "7794a9695d720645a4ded6abf95ac4397f9b04cf635cf955755369379150af10"
+  },
+  {
+    "bytes": 91,
+    "path": "_internal/pywebview-6.2.1.dist-info/WHEEL",
+    "sha256": "69e6228a0d35958183cc1812f07c565ce837b95eb51bd8a33acba9fa4f68d6c9"
+  },
+  {
+    "bytes": 33136,
+    "path": "_internal/select.pyd",
+    "sha256": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a"
+  },
+  {
+    "bytes": 2,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER",
+    "sha256": "e6184ce10e266134fdcfa401e8f1a95005bcd4f18d16b62b757323e2833fe9a9"
+  },
+  {
+    "bytes": 10278,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+    "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+  },
+  {
+    "bytes": 4670,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
+    "sha256": "a3e38b9ee4326289d4864704f30e299ee769e2309ce9f4a75f0de1a50ad0a356"
+  },
+  {
+    "bytes": 1868,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD",
+    "sha256": "52a6b8ee0de15cf7fd99625f43b97cd2e3942ac86f16054ea90de48e66f29355"
+  },
+  {
+    "bytes": 0,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 19,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt",
+    "sha256": "08eddf0fdcb29403625e4acca38a872d5fe6a972f6b02e4914a82dd725804fe0"
+  },
+  {
+    "bytes": 91,
+    "path": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL",
+    "sha256": "ff309ddcdd65ebd02bc724dbf2bcc4a0ff53a5b61792a44548d383e4ebb19d3b"
+  },
+  {
+    "bytes": 1335,
+    "path": "_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+    "sha256": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b"
+  },
+  {
+    "bytes": 5793,
+    "path": "_internal/tensor_network_editor/__init__.py",
+    "sha256": "716e9f15e5d073e457dcbee5e6f56908f90c37894fa95a941bfb741cdd099a15"
+  },
+  {
+    "bytes": 167,
+    "path": "_internal/tensor_network_editor/__main__.py",
+    "sha256": "c5abf43eed2f0c23c6557a3b302d72fce2e038b43777adb53180d21c35aac838"
+  },
+  {
+    "bytes": 3129,
+    "path": "_internal/tensor_network_editor/_public_codegen.py",
+    "sha256": "0582b0be08c9cc37f3b9bc1ea7659cbdda18461ae05d62394886ada1832f03de"
+  },
+  {
+    "bytes": 994,
+    "path": "_internal/tensor_network_editor/_themes.py",
+    "sha256": "7fd1448f4a328c943c93665cf0cd33297d1eb154c242708532145b3c51231757"
+  },
+  {
+    "bytes": 167,
+    "path": "_internal/tensor_network_editor/_version.py",
+    "sha256": "6c53287454f98d6abacecf5d76e546e05c72276eed415ae2d3bf519a4bce2ff2"
+  },
+  {
+    "bytes": 2536,
+    "path": "_internal/tensor_network_editor/analysis.py",
+    "sha256": "f1506757cd479d65abebea0f39af07037322be8d60294359091d95d76cd190f6"
+  },
+  {
+    "bytes": 231,
+    "path": "_internal/tensor_network_editor/app/__init__.py",
+    "sha256": "504825205046bd8fcfd41381916d5672635408612fefc9e4981d6b6f9148bf92"
+  },
+  {
+    "bytes": 1982,
+    "path": "_internal/tensor_network_editor/app/_analysis_services.py",
+    "sha256": "1b8fe22720b5c32b16a51bd60ef87bf504bdec655261a03e3a9efd1457b1883e"
+  },
+  {
+    "bytes": 4067,
+    "path": "_internal/tensor_network_editor/app/_bootstrap_payloads.py",
+    "sha256": "419c801adbd6bd31ce14c3f24fb706186192d084f0b94436b08101ab52c1dba3"
+  },
+  {
+    "bytes": 6178,
+    "path": "_internal/tensor_network_editor/app/_drafts.py",
+    "sha256": "d66d388b1edeabe8475add4879d7388419a1bb0e18bd70afa2b3b2e394cb88ad"
+  },
+  {
+    "bytes": 6491,
+    "path": "_internal/tensor_network_editor/app/_limits.py",
+    "sha256": "3fb4654b47c06cf41be30f5a0ddf8e9ba028f7dda245e17cdf68ac298dab4e5d"
+  },
+  {
+    "bytes": 18957,
+    "path": "_internal/tensor_network_editor/app/_protocol.py",
+    "sha256": "dad1c5538d7e86c91a702cacb02e20540831be60ecdbd5154d79d32757ecd8c7"
+  },
+  {
+    "bytes": 2536,
+    "path": "_internal/tensor_network_editor/app/_services.py",
+    "sha256": "17ff9d69f4fbaf59bd5b8bbc0aa0172b108cd97ecd8df68f902e945a879f581e"
+  },
+  {
+    "bytes": 11438,
+    "path": "_internal/tensor_network_editor/app/_session_catalogs.py",
+    "sha256": "90d665ee465d3ef6239896cbd2ba0d357e42346cf1715c7f2747fef6e9b1b564"
+  },
+  {
+    "bytes": 3793,
+    "path": "_internal/tensor_network_editor/app/_session_requests.py",
+    "sha256": "ff2b8631f80b39ddc7b199095a54f5cdd0fe1be011fb1266cceb707609d82a20"
+  },
+  {
+    "bytes": 1764,
+    "path": "_internal/tensor_network_editor/app/_session_runtime.py",
+    "sha256": "d3902e8b6ca6210a93bdbed72d69d9dd24b736f091cb252557a414dbf89ac08b"
+  },
+  {
+    "bytes": 5191,
+    "path": "_internal/tensor_network_editor/app/_subnetwork_library_services.py",
+    "sha256": "1088368429b8d6307bb1129185bb155163bc4837e4edd10eabda42a23d1ff093"
+  },
+  {
+    "bytes": 2147,
+    "path": "_internal/tensor_network_editor/app/_subnetwork_services.py",
+    "sha256": "24790a10c5da002ce8a0a2b744d1cc83b5946170a22d0c84d658fa8920d0ea20"
+  },
+  {
+    "bytes": 6300,
+    "path": "_internal/tensor_network_editor/app/_template_services.py",
+    "sha256": "1072a83dccca454d430b19e98e2d7a537a5dab37cd03154126509476d79a43e0"
+  },
+  {
+    "bytes": 39145,
+    "path": "_internal/tensor_network_editor/app/routes.py",
+    "sha256": "10aa783cf9c37ab0e829c0c726b216e270aa5354b79f713694ba89bd52150472"
+  },
+  {
+    "bytes": 42584,
+    "path": "_internal/tensor_network_editor/app/server.py",
+    "sha256": "317f4c018f2cc230d45e6a68fbb0384a7f5971dc2d093ae004c13750a422267a"
+  },
+  {
+    "bytes": 31343,
+    "path": "_internal/tensor_network_editor/app/session.py",
+    "sha256": "3a352f87d32145f34bd19cc159ba97e024bae0dd1092b52efa575c5948082263"
+  },
+  {
+    "bytes": 106216,
+    "path": "_internal/tensor_network_editor/app/static/app.css",
+    "sha256": "f2d525e03eec886b668240ae9df711f54119e0750b2e9ce4ba27903e6d70033e"
+  },
+  {
+    "bytes": 226046,
+    "path": "_internal/tensor_network_editor/app/static/favicon.ico",
+    "sha256": "d95c4504acccdb87ac21c3d677fc0f44d6d2a5e5f816c26ba844214d0db7badc"
+  },
+  {
+    "bytes": 80936,
+    "path": "_internal/tensor_network_editor/app/static/index.html",
+    "sha256": "52bbb3d984906a5f7268cdbeb5cd90dea4886a1303bb0a15391b009c7e30a657"
+  },
+  {
+    "bytes": 4589,
+    "path": "_internal/tensor_network_editor/app/static/js/actions/designMutationPipeline.js",
+    "sha256": "a3fdc295d98899cce5d49840c7985a0c93d15d71c8654cff3f027073c0c1c849"
+  },
+  {
+    "bytes": 2062,
+    "path": "_internal/tensor_network_editor/app/static/js/actions/plannerCommands.js",
+    "sha256": "1a32e208e46ad0ff081771e4ba9d8ad602a9ca703f9e9760143baed3c373af99"
+  },
+  {
+    "bytes": 14962,
+    "path": "_internal/tensor_network_editor/app/static/js/actions/propertyCommands.js",
+    "sha256": "911a1211608ea4d1277f441469d85ee3818581563077d029e10ee7681f06ea44"
+  },
+  {
+    "bytes": 4525,
+    "path": "_internal/tensor_network_editor/app/static/js/actions/sessionCommands.js",
+    "sha256": "d061fa7622ed36720135428b7a5d8d9ec96180e4129ac4e2fc10c762b3dddc2c"
+  },
+  {
+    "bytes": 1587,
+    "path": "_internal/tensor_network_editor/app/static/js/bootstrap.js",
+    "sha256": "ee0112e1ce5356e95368555fb573517a0503f52efc375bfadeb0cfcb616f4d31"
+  },
+  {
+    "bytes": 2677,
+    "path": "_internal/tensor_network_editor/app/static/js/core/codeHighlighting.js",
+    "sha256": "5f04614ca248b565da6c0c2dff08088a80c9670be6de838cff2bc095f42a52b0"
+  },
+  {
+    "bytes": 600,
+    "path": "_internal/tensor_network_editor/app/static/js/core/constants.js",
+    "sha256": "2087718295d439fc8343620166471851d6dd7939d9d57735a9d61fc5d97f49e1"
+  },
+  {
+    "bytes": 13649,
+    "path": "_internal/tensor_network_editor/app/static/js/core/dom.js",
+    "sha256": "0ed9ae7074dd62a8d2b920febe91d2b298b89b129d1e9b2e5039aea4feb434ee"
+  },
+  {
+    "bytes": 2086,
+    "path": "_internal/tensor_network_editor/app/static/js/core/editorContext.js",
+    "sha256": "6699ba290430bd21d17a366c9d4b90489462c695927d75d4394abce63bfe604e"
+  },
+  {
+    "bytes": 16361,
+    "path": "_internal/tensor_network_editor/app/static/js/core/frontendLogger.js",
+    "sha256": "0dd512f519c837a0a6a563db89a48c5879f908b030edbf1e17d1a0997e9596d9"
+  },
+  {
+    "bytes": 8128,
+    "path": "_internal/tensor_network_editor/app/static/js/core/sidebarTabs.js",
+    "sha256": "c67e7affbcc0053dd701a866001e5d873b0cad3b5bf09aa62e18db18063af5dd"
+  },
+  {
+    "bytes": 6606,
+    "path": "_internal/tensor_network_editor/app/static/js/core/theme.js",
+    "sha256": "d15f7717ab6a2860cce94d0bbe30cbb0a7350f913e01cfb42848d99d0782535c"
+  },
+  {
+    "bytes": 6741,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/canvasContextMenu.js",
+    "sha256": "e8661ebb879689b6227950d38e3808782926176ff5c7a4a82b4051c19445d020"
+  },
+  {
+    "bytes": 21724,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/canvasContextMenuBindings.js",
+    "sha256": "aca486c3754d1c28e61dc3b705c027e210d94dbec7b249fec03527b7934a677a"
+  },
+  {
+    "bytes": 31532,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/canvasContextMenuMarkup.js",
+    "sha256": "707447b2d0a2c315f3cd21947b4021130284aca90912d3241654f3eebec298bd"
+  },
+  {
+    "bytes": 11226,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/canvasContextMenuTargets.js",
+    "sha256": "5dbe333e4fe8c0f8fa9f89681f1c245b96935f9aa82faae376274eb3b6197f7e"
+  },
+  {
+    "bytes": 5657,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/contractionScene.js",
+    "sha256": "f151cf2769d8c00c60cc49368c40e077c47e51a4744dfe3630a2521b9749b8fd"
+  },
+  {
+    "bytes": 16630,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/contractionSceneCache.js",
+    "sha256": "0bf69b1c39a7a772a5211c9c812a8ee5a5bcc04699995622c71bc13b254a6adc"
+  },
+  {
+    "bytes": 7873,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/contractionSceneEditing.js",
+    "sha256": "49eca146a09219446c85eed920b399be9d652a5a57db127b747e501b6389c570"
+  },
+  {
+    "bytes": 10099,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/contractionSceneOperands.js",
+    "sha256": "17eb1a5309fc15464f5825779a89fe399f77abcdfbd0b8594ee2be55b03a7959"
+  },
+  {
+    "bytes": 17007,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/exportMinimap.js",
+    "sha256": "fed06f97644754a9b392c84e9d0610c5e1a6c40ccd4c9b0900ff1f9f9c605e38"
+  },
+  {
+    "bytes": 25898,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/graphRender.js",
+    "sha256": "7335f9fec08a9166f20cb03e752407f470569709a3573cab1f15389b2431611e"
+  },
+  {
+    "bytes": 6373,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/graphRenderDrag.js",
+    "sha256": "478719efc898d0fa18c13d84c235368ce5338ae95b5e451d10cfec7b092240ef"
+  },
+  {
+    "bytes": 10675,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/graphRenderLifecycle.js",
+    "sha256": "a20d8fe5b349a6d0035068ffd0bb1281645b3f62d4dce10d588da1e2a8ef0a4a"
+  },
+  {
+    "bytes": 4861,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/graphRenderTooltips.js",
+    "sha256": "05dbdb2d8e4aeb0d112624b3ee8ae66d43084822613539c10dfccbeabd5c7f91"
+  },
+  {
+    "bytes": 9483,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/historySelection.js",
+    "sha256": "ce319da2a7a7ff34de9a55a7c91b9da6f878fc944d8df708ff16b8c967f5d68e"
+  },
+  {
+    "bytes": 5478,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/metadataFilters.js",
+    "sha256": "a7653d78f6013a2bc483efa8a59415e4f0b235273499f125d0d6e1c915083673"
+  },
+  {
+    "bytes": 7837,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/metadataFiltersBindings.js",
+    "sha256": "886be6e4a3f6b59ed19ce5df5966f21119832fcd373f861b849d813bb78a51d9"
+  },
+  {
+    "bytes": 8331,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/metadataFiltersRenderers.js",
+    "sha256": "109b026317ad1306a7c05ccf0cff2ffc1e34a8f80a8218a52b4b99a32786db85"
+  },
+  {
+    "bytes": 13275,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/metadataFiltersState.js",
+    "sha256": "526f6051e51a06d0b0f98ace266f74e1833467dc6671b9518a06436907590243"
+  },
+  {
+    "bytes": 12807,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/notes.js",
+    "sha256": "d8a8928ba9687cf9e04ff0ed6a122d63aaa7a3dd2633ff07c411ceb4e7366f0c"
+  },
+  {
+    "bytes": 4512,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/notesClipboard.js",
+    "sha256": "559f6652ff2506c2de447475579eb053784c08bc349c0fcbe34b9c5685a4efa2"
+  },
+  {
+    "bytes": 14797,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/notesSupport.js",
+    "sha256": "fb9ff55963d53ae73bc472b1b67dadd3a58c42d0e4c0ab74f63e110775021d60"
+  },
+  {
+    "bytes": 26618,
+    "path": "_internal/tensor_network_editor/app/static/js/graph/overlaysLayoutTemplates.js",
+    "sha256": "593eafe5dc5d1209569626d3c7c2da106c384f4a7d1deba2ff78acbe07ff23b6"
+  },
+  {
+    "bytes": 8778,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/editorActionGroups.js",
+    "sha256": "f73d8a924d0da0051995c17935133db58448e49bac49546e6742d6ed3192054a"
+  },
+  {
+    "bytes": 1465,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/interactions.js",
+    "sha256": "01deccf31c56e9ab64614d8884397284c89f782a02531ffb7a80ebccef1060dc"
+  },
+  {
+    "bytes": 7686,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/interactionsCanvas.js",
+    "sha256": "a58ed6f1cf07e0163c68c625579b4e09117425757409cb94d992025164e395f4"
+  },
+  {
+    "bytes": 20616,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/interactionsEditor.js",
+    "sha256": "32e818fee71b1b066507124665ee0003d81a58cc7eb5a13c90efe2d9a168ddc4"
+  },
+  {
+    "bytes": 1382,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/interactionsSession.js",
+    "sha256": "5f9e486a030cd86f7556aa3cf6d7fe271187e0ddb5f3ddfbafa03c19aacaec95"
+  },
+  {
+    "bytes": 24916,
+    "path": "_internal/tensor_network_editor/app/static/js/interactions/interactionsShortcuts.js",
+    "sha256": "ac3231ae82f19061dc6114913726250e9fdd5159c6674be23a8535aa667a5b73"
+  },
+  {
+    "bytes": 1738,
+    "path": "_internal/tensor_network_editor/app/static/js/main.js",
+    "sha256": "bfd2e3b412ba2dc38e4f88214e3a262e08e44ac786814fb85639b13169a3e934"
+  },
+  {
+    "bytes": 227,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/notesPlanner.js",
+    "sha256": "3fc4772b474204964f500a3a96781a3b8a2264f3bb733704b84ec480073fa08e"
+  },
+  {
+    "bytes": 3085,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/planner.js",
+    "sha256": "75c593bbea740265ce2fc892ae433d83d6146528da893e8f65834c300df9d631"
+  },
+  {
+    "bytes": 2492,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerAnalysisFormatting.js",
+    "sha256": "a1b4645794edd6ef7275774fbdfea388c3aa8c357e23117cfbe9b6dc596c8e6d"
+  },
+  {
+    "bytes": 8975,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerAutomaticSupport.js",
+    "sha256": "29351a2fbda12e2bb1709b14e70b83826269bb0bdfec1d704ed564b4b1c8349c"
+  },
+  {
+    "bytes": 1758,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerPanelBindings.js",
+    "sha256": "c6f8525a3af48fe341dce1d0b4a818bf0f7d8ad5708cebfea49fe7e690c6c1de"
+  },
+  {
+    "bytes": 2139,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerRenderers.js",
+    "sha256": "9686ccf9a6e90aa2eb1b69eb4e052fb9d6629d700f68c7119e61eb6a8dc1e77b"
+  },
+  {
+    "bytes": 11617,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerRenderersAutomatic.js",
+    "sha256": "f30003c23df8315f12b2b9598381b04d8764e06ce707dcf134cd7046072aaae5"
+  },
+  {
+    "bytes": 3333,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerRenderersCommon.js",
+    "sha256": "9f4f4e96ef6a0eba06ee0e68aa95a349650399a32673a6ae3f1049b4175c855a"
+  },
+  {
+    "bytes": 4031,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerRenderersManual.js",
+    "sha256": "232318320e8f219d0aa20e9143416d46ec38f923e8eb8d957fd475e4fb01ba06"
+  },
+  {
+    "bytes": 8595,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerRenderersPanel.js",
+    "sha256": "cf5724d8b03bf0ad137704ddc5f1d96acb9fcfe02ce81ec6d8cd57579daefecf"
+  },
+  {
+    "bytes": 3972,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerSupport.js",
+    "sha256": "1d97a39dd4b9ee686653ab3b99c2e3714e50b10327c64b9412ffb89d2d785b1d"
+  },
+  {
+    "bytes": 6239,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerSupportActions.js",
+    "sha256": "682026f649f0069539318942384aeb9835c94baaf43d1e698be968f2eb05bce9"
+  },
+  {
+    "bytes": 6261,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerSupportAnalysis.js",
+    "sha256": "fee41f7dee0318efb32317b6526d7b5120191e81ba181ee5c432d6ccac9f410b"
+  },
+  {
+    "bytes": 2391,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerSupportGuards.js",
+    "sha256": "9eede67a87f41d76dbf1f249eed320c29690a011f9181cd45ee53871b87525bf"
+  },
+  {
+    "bytes": 11029,
+    "path": "_internal/tensor_network_editor/app/static/js/planner/plannerSupportOperands.js",
+    "sha256": "d23bb158919804b08e495020ab021ea17d15a8e10848a25515795b4b7795b197"
+  },
+  {
+    "bytes": 9088,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/entityPropertiesBindings.js",
+    "sha256": "c006f4b77c413239d47ad6a94a844438bb488fe849691ae80ff408e859bd8a42"
+  },
+  {
+    "bytes": 11048,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/entityPropertiesMarkup.js",
+    "sha256": "4fb7f2fd8fffa8393a8c87a035033d0b4f46460946f74d0ff9d38904dc5ef498"
+  },
+  {
+    "bytes": 17109,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/metadataEditors.js",
+    "sha256": "190d4d7ecf8181ca1fcc1ac75aa1d0dc284509808b8f9ca7e59635b5be15a863"
+  },
+  {
+    "bytes": 4341,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/overviewPropertiesBindings.js",
+    "sha256": "3e7a735e7bc75d21eff9cd84a9ada390acfd8ceb0e407e5366b42116af19f892"
+  },
+  {
+    "bytes": 9553,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/overviewPropertiesMarkup.js",
+    "sha256": "0a28b70ea39e39ccf01fdab868eb89c1ae912bc989d1f5ac2b7ca31b6237e65a"
+  },
+  {
+    "bytes": 8804,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/properties.js",
+    "sha256": "e7c6d19b271c06b4e72c4754efcdb0da459c18a9ca29466802220c697bc57096"
+  },
+  {
+    "bytes": 3102,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertiesRenderers.js",
+    "sha256": "0746f9acee6e4ebb745eef2fae27bae81762d36b686c85e4064fdc7465bfdc0e"
+  },
+  {
+    "bytes": 4934,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertiesRenderersEntities.js",
+    "sha256": "c9c1baffa8ffc3de4a4c75dafafdde028ab98e83f4e954a8eb99a98ae1a1514c"
+  },
+  {
+    "bytes": 5691,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertiesRenderersOverview.js",
+    "sha256": "d8dec3fc459f93eb74784f4435773aa65a4d505276ddef325a2767cbf62423a2"
+  },
+  {
+    "bytes": 2580,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertiesRenderersTensor.js",
+    "sha256": "97d994b5db2fe507d212e85a324c6bb997b737361f48a6aeeae2650d847e1b55"
+  },
+  {
+    "bytes": 8233,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertiesSupport.js",
+    "sha256": "e1e7c4cb58199915bcf10e352e9004a59ee65b586451578c374bab8c79f4faba"
+  },
+  {
+    "bytes": 1949,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertyAutosave.js",
+    "sha256": "72781d5c72006b08fd3618d062a01e95230b7fa3e77b712cd681040dd2e9cb5b"
+  },
+  {
+    "bytes": 2110,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertyInvalidation.js",
+    "sha256": "1e8f67ff77473de20bfa2cfcf93525fedf45c692974d623515729b6646941b27"
+  },
+  {
+    "bytes": 2466,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/propertySummaries.js",
+    "sha256": "404020c09b3a8db0aa38d9f8f8af1d4bc6d7149882278ce1a9d59eb3b0190514"
+  },
+  {
+    "bytes": 8199,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesBoundary.js",
+    "sha256": "863974dc0f4826f77f9ad8487afffd94a24eeedf49bfbb6081655b2bcb10700f"
+  },
+  {
+    "bytes": 4063,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesContraction.js",
+    "sha256": "68dda5b37a37bdff75e7b29c69e3002547af41cc08f70e743dc55a80c0da1180"
+  },
+  {
+    "bytes": 1592,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesStandard.js",
+    "sha256": "f4cfa48763a6c537084b3bb72183fe40567b83ac4cd62ef5c44e9cd875935d6b"
+  },
+  {
+    "bytes": 21580,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesStandardBindings.js",
+    "sha256": "b9239b4ac2a610cea424a6bbfabe83fc1f51b52287515bf510095e82c3a2cae8"
+  },
+  {
+    "bytes": 10731,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesStandardData.js",
+    "sha256": "66a5f3f8e6965f0f77c344767e41f9a4a01d830296168805f17f50e28ac499d6"
+  },
+  {
+    "bytes": 18827,
+    "path": "_internal/tensor_network_editor/app/static/js/properties/tensorPropertiesStandardMarkup.js",
+    "sha256": "1feda9ca82bc6d1942c503610444e6b43f374b4c42d81de9a9d49d002d1b2a9b"
+  },
+  {
+    "bytes": 6200,
+    "path": "_internal/tensor_network_editor/app/static/js/services/api.js",
+    "sha256": "a78b784d1cade53e6fb0d35166fbda4014f29fc852243988055b1e37df7a57ca"
+  },
+  {
+    "bytes": 5513,
+    "path": "_internal/tensor_network_editor/app/static/js/services/editorSessionService.js",
+    "sha256": "58b5b55dae79794d01130623aaeaae4f6f8bdb74d445b4f2282a5879d5008152"
+  },
+  {
+    "bytes": 4811,
+    "path": "_internal/tensor_network_editor/app/static/js/services/plannerAnalysisService.js",
+    "sha256": "029d65d1b50c25c442a4c955e8b3f47ef7e6d5644dc126c669676dda495e6f26"
+  },
+  {
+    "bytes": 3907,
+    "path": "_internal/tensor_network_editor/app/static/js/services/subnetworkService.js",
+    "sha256": "9dbf426f6545ba8427389f6cad5255490c90200a7e117ae68c29fbd32be0ea41"
+  },
+  {
+    "bytes": 2353,
+    "path": "_internal/tensor_network_editor/app/static/js/services/templateCatalogService.js",
+    "sha256": "f7ad9624e60bc15d7678ffbd939ebf5f45f419e61459c9bd60d7146ff902fd5f"
+  },
+  {
+    "bytes": 22716,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionEditorFlows.js",
+    "sha256": "b97188f78bd9944460c1be0805a3f4c4c49fc51a4ca8c41218ce8a85bb95223e"
+  },
+  {
+    "bytes": 1798,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionTemplateDialogs.js",
+    "sha256": "0ce6cceb948e285d99e9a60aa626044d59f6efbf885a60c7069d9ebf7d8fe2c4"
+  },
+  {
+    "bytes": 33992,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionTemplateFlows.js",
+    "sha256": "c2e65c6e7bb737812f39a853fc2a4121c41927679ccac69f16fd7b32ca55ad4f"
+  },
+  {
+    "bytes": 16911,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionTemplateFlowSubnetworkLibrary.js",
+    "sha256": "9d1925491cee9b8a3977c162578ea18dfdc5810f975636613f1ffb8cb166e0e3"
+  },
+  {
+    "bytes": 7208,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionTemplateImports.js",
+    "sha256": "458a99ad01ce91937f988f8210528c6c38df4b2d136efee810fc2ed8f6a17c28"
+  },
+  {
+    "bytes": 8661,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionTemplateManager.js",
+    "sha256": "f64b2f20062d7ada672a6551620dee26997ac602c9926304c45dc41292b844ff"
+  },
+  {
+    "bytes": 9328,
+    "path": "_internal/tensor_network_editor/app/static/js/session/sessionUiAdapters.js",
+    "sha256": "aa07301e6a78eb4bdeac7dc7ec49767849ff4f713d815f2da50951561c9d1fc1"
+  },
+  {
+    "bytes": 8383,
+    "path": "_internal/tensor_network_editor/app/static/js/shell/editorBootstrapFlow.js",
+    "sha256": "a238097729e5f14f2786f33d64528571f732003d7e179e96897ed059e83af9ba"
+  },
+  {
+    "bytes": 29915,
+    "path": "_internal/tensor_network_editor/app/static/js/shell/editorShellBindings.js",
+    "sha256": "bf2396f920f0119744488e8b2d2cccfe7ceb2402cc6a7eca3e6f1da3787dcc16"
+  },
+  {
+    "bytes": 7822,
+    "path": "_internal/tensor_network_editor/app/static/js/shell/shellActions.js",
+    "sha256": "9f6abfdd33dc24668b1f2d9eaa0565ccba2d08afdd9871e4b2494ba1c6408eec"
+  },
+  {
+    "bytes": 11469,
+    "path": "_internal/tensor_network_editor/app/static/js/shell/shortcutTooltip.js",
+    "sha256": "837ba7a6e1bab5ab7dd7feff2367a7cb4d0cc1836d2c767e99d7ebb213a6396e"
+  },
+  {
+    "bytes": 10006,
+    "path": "_internal/tensor_network_editor/app/static/js/spec/specLookups.js",
+    "sha256": "f2d0453bd043b52248966411ec52803125b3fa78988f6d2ac6d680b1073a33bb"
+  },
+  {
+    "bytes": 14930,
+    "path": "_internal/tensor_network_editor/app/static/js/spec/specMutations.js",
+    "sha256": "64e995e5c63e873f0a5f15cc951865671eaedc66c166a78ff6f4a028c0198aff"
+  },
+  {
+    "bytes": 19308,
+    "path": "_internal/tensor_network_editor/app/static/js/spec/specNormalization.js",
+    "sha256": "ba27a20c43a67ec7f5324db6aac972c9541fc7b4bff5ee49c867dee4a4b66759"
+  },
+  {
+    "bytes": 415,
+    "path": "_internal/tensor_network_editor/app/static/js/state/benchmarkState.js",
+    "sha256": "141aa78388cde62abb0a30485b9b2397207058a4884335ef1203de71c5ba562c"
+  },
+  {
+    "bytes": 7418,
+    "path": "_internal/tensor_network_editor/app/static/js/state/contractionSceneProgression.js",
+    "sha256": "81a26ed78c57e173f8ab8e47d04be58dfe7c32e9e0fe05c00d7f3aea4faf0eed"
+  },
+  {
+    "bytes": 3784,
+    "path": "_internal/tensor_network_editor/app/static/js/state/contractionSceneSnapshots.js",
+    "sha256": "2d731edcdd067661126888674f91261450789c5605c88ca3a6e1d02e5dd3cc1a"
+  },
+  {
+    "bytes": 1377,
+    "path": "_internal/tensor_network_editor/app/static/js/state/editorSelectors.js",
+    "sha256": "967b6b2b1220b637bf6385c7dcd9fe82ea3cad010cbae924ea4ca62e0d5546e1"
+  },
+  {
+    "bytes": 5436,
+    "path": "_internal/tensor_network_editor/app/static/js/state/editorStore.js",
+    "sha256": "14fefd66a062c0f96c9eebccfe07cdedf28c26fafcfbf0b879b6bd9e15f95f21"
+  },
+  {
+    "bytes": 7132,
+    "path": "_internal/tensor_network_editor/app/static/js/state/historySnapshots.js",
+    "sha256": "cf4180b8675ffd6f21d27eb21d062e7c75d4deac257e538b5bbb13ab51af2103"
+  },
+  {
+    "bytes": 9115,
+    "path": "_internal/tensor_network_editor/app/static/js/state/plannerSelectors.js",
+    "sha256": "efb5c9d7983e1b7f34d33680b192e5b99aeade7eeb5e9775d7ed959c21c7892d"
+  },
+  {
+    "bytes": 8770,
+    "path": "_internal/tensor_network_editor/app/static/js/state/selectionEntries.js",
+    "sha256": "43ee218e53f732c34569d00b06f03aeb0333a676ab9a90d40469fd2545ff94f4"
+  },
+  {
+    "bytes": 5520,
+    "path": "_internal/tensor_network_editor/app/static/js/state/state.js",
+    "sha256": "662686901776d0d03147091b158ad58a6aab31741777d5041fb0ceb11634418d"
+  },
+  {
+    "bytes": 2012,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilities.js",
+    "sha256": "84e6b15b991adfdb6b0bb5b4574d4a387a4d6678cfe93d47773f136282b8e34a"
+  },
+  {
+    "bytes": 8836,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBase.js",
+    "sha256": "6cbcce8936374964bdd2094a603117ed79cf0b016dca22b6c41923a635bc8f70"
+  },
+  {
+    "bytes": 689,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBenchmark.js",
+    "sha256": "62fa758e7f6722ec1a46338b8c50af1965ee40d70ffa94a52fab0b0dd967fa07"
+  },
+  {
+    "bytes": 2472,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBenchmarkExports.js",
+    "sha256": "a236004d4edc2ecd5c34c1a45132e526912f2932d0881cfbd3056dec21bbfd16"
+  },
+  {
+    "bytes": 31541,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBenchmarkSession.js",
+    "sha256": "ea133177108ae07d327b657acc94c52e2183b2b2eae5e195c478d6818039cc11"
+  },
+  {
+    "bytes": 6059,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBenchmarkSessionState.js",
+    "sha256": "c4ae9b5e9ecd48ea5223e80bbd9d8c437edf7fd97aef53c158e185e33cbdb147"
+  },
+  {
+    "bytes": 4136,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesBenchmarkTable.js",
+    "sha256": "9de5937d89fdc38f0974d7e3a8de3d92c557824b8edbd71884cd2e68514748df"
+  },
+  {
+    "bytes": 18390,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesGeometry.js",
+    "sha256": "348b1172116e65178b4c1dc39aa2bdde9cff367c14dd99fe3e5f14e4145dbb59"
+  },
+  {
+    "bytes": 2642,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesGridPeriodic.js",
+    "sha256": "8d60bc1381eb352b09dd2912505b7e749bd65e7a2196e94528501ac846feccf3"
+  },
+  {
+    "bytes": 13989,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesGridPeriodicBoundaries.js",
+    "sha256": "94768b99870a8c1eac31b2ccf14d19f56184bf2662d392e24ceb2d5f7dc5f5b9"
+  },
+  {
+    "bytes": 10996,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesGridPeriodicFlow.js",
+    "sha256": "b902ce1d927b67e27e02e8f5b8ca89f9d15478686247f1dbf5904aab1d5b43ad"
+  },
+  {
+    "bytes": 8926,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesGridPeriodicState.js",
+    "sha256": "49144b55b4c309a42b2c38217672500ae7c095af174054d1f14a75c6556284eb"
+  },
+  {
+    "bytes": 10612,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayout.js",
+    "sha256": "50a38b66fdb28cdf755c5e78f9b0cfdab93188829bb2fbf1631801ab79e07f93"
+  },
+  {
+    "bytes": 1760,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayoutAlgorithms.js",
+    "sha256": "fd0ed72d8670b5988324e327d4bb1f4dd2e33c7444df0f5e9b233f5b5fbff143"
+  },
+  {
+    "bytes": 14267,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayoutAlgorithmsGraph.js",
+    "sha256": "976332d92bd109283477a4eb7b24e912f51dd85eabdb7e66644172cf421e37ce"
+  },
+  {
+    "bytes": 14377,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayoutAlgorithmsPositions.js",
+    "sha256": "d5705f9bc8f3f236f23b946d813ca582f438d3280b2ba9a8716d7f91a5b9d7d7"
+  },
+  {
+    "bytes": 3342,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayoutIndices.js",
+    "sha256": "c939a514e88a72f14e2a13bef99ec038beca3a1aba6bd16341a9c9eaf35dc929"
+  },
+  {
+    "bytes": 3152,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLayoutSelection.js",
+    "sha256": "4ee7e20de0ecf124fce1fc8ccd038da33cf9278f1de6dfb7022fee129d738c0f"
+  },
+  {
+    "bytes": 2725,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLinearPeriodic.js",
+    "sha256": "99fd53736818e46123cb2806ad206fadc321c479ae88a0ff8af2cf17143976b3"
+  },
+  {
+    "bytes": 11104,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLinearPeriodicBoundaries.js",
+    "sha256": "6850b14ef3191c59e11e5eeced56322bbc6a688c8318bece63ae7e1e52cdc85e"
+  },
+  {
+    "bytes": 10584,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLinearPeriodicFlow.js",
+    "sha256": "cf74940b2ac9fad140739c7262403b2d81d1277c7da02339786ad6b6c660baf0"
+  },
+  {
+    "bytes": 8272,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesLinearPeriodicState.js",
+    "sha256": "63d6af900620348c4633309771885f2447361ef66635be23e1779c06ba5f97cb"
+  },
+  {
+    "bytes": 4200,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesSpec.js",
+    "sha256": "71b92aa78a14e8f9904d55d97bdccc909eba11a96967d0fe898166fb64369a38"
+  },
+  {
+    "bytes": 29678,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesTemplates.js",
+    "sha256": "54aee675519ab8338a1049fc0443ceecedcf5f86b3b1357f8e86770209aa1654"
+  },
+  {
+    "bytes": 2400,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesTreePeriodic.js",
+    "sha256": "80463848a9e6cc9f642e2707d4f7ca520ec4fdc8efc518f1604abcc1b1e53b21"
+  },
+  {
+    "bytes": 16494,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesTreePeriodicBoundaries.js",
+    "sha256": "4d714e016225ae65dd1d11910813e369840d78cc86e1eaf6a4577ab1dd3607d8"
+  },
+  {
+    "bytes": 11817,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesTreePeriodicFlow.js",
+    "sha256": "ddfe2657963acf1e48c8286cd28f4e64c8eff2b9da7f07d0bec1d39c6a95f72a"
+  },
+  {
+    "bytes": 5331,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesTreePeriodicState.js",
+    "sha256": "9ce7f352b3f3587303cbaaad2ee3c02ce0e614f96007bc3caf89bde89d849e45"
+  },
+  {
+    "bytes": 5035,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUi.js",
+    "sha256": "e8825feb78fd12d7a876a95597e7ac19b5b5b8c0f049a871d35b2feeebf5c3eb"
+  },
+  {
+    "bytes": 5881,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiDom.js",
+    "sha256": "208085d3c78f73a74daa68119e3e82006d5de032c52e4748c97b5fbae141a452"
+  },
+  {
+    "bytes": 3319,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiGeneratedCode.js",
+    "sha256": "7c13f89e37c973594ed7f69908268e486bf1d14ae49fe834299f99324b9f319e"
+  },
+  {
+    "bytes": 13451,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiPanels.js",
+    "sha256": "8685b7a40e8b145cab147f2b45f08cb18b141ca1d380e2e9bd16e49285459b18"
+  },
+  {
+    "bytes": 749,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiStatus.js",
+    "sha256": "6a3ae56928e67ed3a00a8ca2922bf1498d7ec2d9fa08dcca66703c319698c2a7"
+  },
+  {
+    "bytes": 2457,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiToolbar.js",
+    "sha256": "651bb0b79c63e1333b8cd4ddc4b63c0438143c0eebcf7a367faf4b88d32786e9"
+  },
+  {
+    "bytes": 9940,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiToolbarActionState.js",
+    "sha256": "152f14c5b34deca95df09666e0252f156eb29f06e711c9ecc71c7d3845b63f85"
+  },
+  {
+    "bytes": 6103,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiToolbarDerivedState.js",
+    "sha256": "6f4881e2bcb9406ea282e284663356b48990fe7624356c11476ec7cd18f74263"
+  },
+  {
+    "bytes": 9677,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiToolbarModeControls.js",
+    "sha256": "1d08afd759942665789b15032878c5226a11140eae603cb5826f4f40b88110e3"
+  },
+  {
+    "bytes": 3236,
+    "path": "_internal/tensor_network_editor/app/static/js/utils/utilitiesUiToolbarWarnings.js",
+    "sha256": "99809ef36b2a2a7ed19298a3b453cf3a201076d113d6238bcd97ab68e8f471e6"
+  },
+  {
+    "bytes": 3009,
+    "path": "_internal/tensor_network_editor/app/static/js/views/cytoscapeGraphAdapter.js",
+    "sha256": "b45922fc808cc226515e7bd464be5c4410814ad8433fe32252ddd838379758ca"
+  },
+  {
+    "bytes": 1587,
+    "path": "_internal/tensor_network_editor/app/static/js/views/graphDescriptors.js",
+    "sha256": "b569324bf3f54c8f235161e8e6cfe4a32e8e07da334de56773ae350db600f76a"
+  },
+  {
+    "bytes": 12873,
+    "path": "_internal/tensor_network_editor/app/static/js/views/graphElementModel.js",
+    "sha256": "a395047e918688fa59251faa5df6f22c519b7bbcfe8775840589c797d283a5c6"
+  },
+  {
+    "bytes": 1816,
+    "path": "_internal/tensor_network_editor/app/static/js/views/graphModelDiff.js",
+    "sha256": "57642ce3b0f3aa3a41278605479c4b9992f45a795e42d7674a4a7a22da8097a4"
+  },
+  {
+    "bytes": 373336,
+    "path": "_internal/tensor_network_editor/app/static/vendor/cytoscape.min.js",
+    "sha256": "e697ccaba4f102d1a59c49c95a595352580c6046bd0b2b4cc6c8febff6bb234f"
+  },
+  {
+    "bytes": 7461,
+    "path": "_internal/tensor_network_editor/app/static/vendor/prism-core.min.js",
+    "sha256": "6caad316dd991f24f8004e0b9c19c055cb5829ff65e973fbee406f96d81b8e7e"
+  },
+  {
+    "bytes": 2113,
+    "path": "_internal/tensor_network_editor/app/static/vendor/prism-python.min.js",
+    "sha256": "ed4385685bcf2d4935c8dbbab4bde16603da1329e092d2bf36c3dadd67e9a85c"
+  },
+  {
+    "bytes": 9543,
+    "path": "_internal/tensor_network_editor/builder.py",
+    "sha256": "ac88b08b43ac53d3cb920356f003a7369dcabe2ffa59be0edf77ee3ab5b57882"
+  },
+  {
+    "bytes": 225,
+    "path": "_internal/tensor_network_editor/canonicalization.py",
+    "sha256": "a29e0d5b79a4902df5fb8709e45672d4ffcfffc3cecb6527083dd9ebe2d818ee"
+  },
+  {
+    "bytes": 12607,
+    "path": "_internal/tensor_network_editor/cli.py",
+    "sha256": "c4c449fec943ef45016874bb69a967b37949bcdd60260eaa3400200d12b257ff"
+  },
+  {
+    "bytes": 302,
+    "path": "_internal/tensor_network_editor/codegen/__init__.py",
+    "sha256": "da6054672f1051cae85e5a51448b4a1f6e19eaf67d3db5813293284229e1beb4"
+  },
+  {
+    "bytes": 59,
+    "path": "_internal/tensor_network_editor/codegen/backends/__init__.py",
+    "sha256": "700e3e9dcfc4cb34317eb3263faf4ee29bc49afce0f6c00fb3cff625b1102e11"
+  },
+  {
+    "bytes": 27592,
+    "path": "_internal/tensor_network_editor/codegen/backends/einsum.py",
+    "sha256": "613e72cf23d104a0b13a34b25aa4c4f774003d4fa194751061d016f533966972"
+  },
+  {
+    "bytes": 475,
+    "path": "_internal/tensor_network_editor/codegen/backends/einsum_numpy.py",
+    "sha256": "9d6caae3e499f09f7d894095bc163d8fd03e4234022bf0f920651a3e095e0c96"
+  },
+  {
+    "bytes": 496,
+    "path": "_internal/tensor_network_editor/codegen/backends/einsum_torch.py",
+    "sha256": "68f70f4976fbb6ec0e88020348d0b921264f2886a83a5e2c9a092eda09d0f3c6"
+  },
+  {
+    "bytes": 9710,
+    "path": "_internal/tensor_network_editor/codegen/backends/quimb.py",
+    "sha256": "cb175346a1cd0cd27bee95c31a8e5f77d4812decc66e12a6eec4d85083fa1cb1"
+  },
+  {
+    "bytes": 9828,
+    "path": "_internal/tensor_network_editor/codegen/backends/tensorkrowch.py",
+    "sha256": "b7e6683ccc99366f559621a172b225049bd1377f9efb9cc3ca4a5b999f2933c2"
+  },
+  {
+    "bytes": 10799,
+    "path": "_internal/tensor_network_editor/codegen/backends/tensornetwork.py",
+    "sha256": "ee2113a3bef7b9e7ba7bcadbf8617d13befab6b864e1ca77eeec190daf418cfd"
+  },
+  {
+    "bytes": 59,
+    "path": "_internal/tensor_network_editor/codegen/modes/__init__.py",
+    "sha256": "700e3e9dcfc4cb34317eb3263faf4ee29bc49afce0f6c00fb3cff625b1102e11"
+  },
+  {
+    "bytes": 58,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/__init__.py",
+    "sha256": "f739943deb1a5da689a64859e97763c296c972935dc1481f4757c0e5c6011118"
+  },
+  {
+    "bytes": 14383,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/array_common.py",
+    "sha256": "4583963cebbb2d134ee93b5ed368db5372f707abd06dfcf9f7455a8b95a02db8"
+  },
+  {
+    "bytes": 5450,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/array_einsum.py",
+    "sha256": "a2ee8386fc9a3d4bd9dba13e1c7e542cdc267c7cb0458b8dc46f500c33fdddfd"
+  },
+  {
+    "bytes": 4720,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/array_helpers.py",
+    "sha256": "6e8419cf4c6c852164b1e68f5a1f7600b50dbe527904eb960494223349d8df11"
+  },
+  {
+    "bytes": 4701,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/array_quimb.py",
+    "sha256": "f3c8ad4830ca720650be321fdc6a26ad5b8cfddb95dc62ac738854638ea6f7bc"
+  },
+  {
+    "bytes": 2821,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/array_shared.py",
+    "sha256": "01620d7228cb257a522bd119aeb2094efafc0dffa214975f9843a384f52ff274"
+  },
+  {
+    "bytes": 2264,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/common.py",
+    "sha256": "3445cc88b60ba91f4c394e26149537a99838d0c5679837a56b8c280bb6237f6c"
+  },
+  {
+    "bytes": 4996,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/graph_cells.py",
+    "sha256": "676a7047ecbbd189aa6a2c7c8e73dfb71c0f63c5b486291cd15121f5bea28905"
+  },
+  {
+    "bytes": 8096,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/graph_common.py",
+    "sha256": "7ecdde2cb4255eb9b36d223b730527c54eef89c7fa2ef42049193aebd9f0b4f6"
+  },
+  {
+    "bytes": 3818,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/graph_expressions.py",
+    "sha256": "25b0341c170b03574abeb305d8a7121336b105f5be02833adf4b6ed231ce0bc2"
+  },
+  {
+    "bytes": 5138,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic/shared.py",
+    "sha256": "384a1fbe5ee5e512b2612ff8464e559509bab41d6786b05113a8adc76f54b27a"
+  },
+  {
+    "bytes": 227,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic_array_renderers.py",
+    "sha256": "a61ab28ee3b6051e8b568144bc8fe6ba78fdfe97e97487a9363118d06e220a07"
+  },
+  {
+    "bytes": 227,
+    "path": "_internal/tensor_network_editor/codegen/modes/_grid_periodic_graph_renderers.py",
+    "sha256": "019f18c5f8a3cafd5176adfff918561b315fcabc05d6d14b2c1c45b193baebe9"
+  },
+  {
+    "bytes": 49,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/__init__.py",
+    "sha256": "c523e8634097f5aaf0db143b5e60f995122198cd48dff018738260ec23e45578"
+  },
+  {
+    "bytes": 24641,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/array_carry.py",
+    "sha256": "b72517a76231e4cc3c5130971bfad963af741d0159a8c8b446f384ad734c1a0a"
+  },
+  {
+    "bytes": 13496,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/array_common.py",
+    "sha256": "2d91b2c4ebc9c87da2d194e3b7882f96ed99a34b68a718ac001307d5962e4792"
+  },
+  {
+    "bytes": 16024,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/array_standard.py",
+    "sha256": "2933da7a0adb614f5487b04b4195eefc55e49856757139cbb2ff14e04adc5935"
+  },
+  {
+    "bytes": 24585,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/carry.py",
+    "sha256": "6f3c1e31a6219b4aa14d1e5b9cb0b419522383553d082192c5a3a0b67445d68e"
+  },
+  {
+    "bytes": 2806,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/common.py",
+    "sha256": "87bc91ec0db72e75dd134cd5656e280fb503bd17ccac7310cd9ab43bbd5e47ed"
+  },
+  {
+    "bytes": 15089,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/graph_carry.py",
+    "sha256": "fc669cf4e49957fbb721da704ad0e0148293aee10f63c7bb79c3956e0988c80f"
+  },
+  {
+    "bytes": 18185,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/graph_common.py",
+    "sha256": "2d5efdd1b3c529bb9b1aca75b74efa9c6ff0093298b88207a409959a90af66f5"
+  },
+  {
+    "bytes": 5615,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic/graph_standard.py",
+    "sha256": "a8a45d800b87d31404e2225ae9becd20f26ffb3a1127337d8fd20793b5cd18e4"
+  },
+  {
+    "bytes": 245,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic_array_renderers.py",
+    "sha256": "200b9cfd48fd1b096c8f33915576f8189fe40b0ff07279b780837fd9aab332f0"
+  },
+  {
+    "bytes": 245,
+    "path": "_internal/tensor_network_editor/codegen/modes/_linear_periodic_graph_renderers.py",
+    "sha256": "afe52f02ab539a091f2a160a58ffdbdcc4afdaa6fec00068b3fd906a4cb7b7cc"
+  },
+  {
+    "bytes": 1737,
+    "path": "_internal/tensor_network_editor/codegen/modes/_periodic_codegen.py",
+    "sha256": "6f545fa629f3343954235e28b1e4b22a49bb5cb535d6435f76a12ee9ec453e40"
+  },
+  {
+    "bytes": 58,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/__init__.py",
+    "sha256": "4444b5c22794d6f4499752d89113eb52b57735b1c110ac5dbd90742c7e8f20ba"
+  },
+  {
+    "bytes": 11192,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/array_common.py",
+    "sha256": "03eac67b95548ba27734d2eef6dd88d1a3666d8379e482309c9fa726fc63f484"
+  },
+  {
+    "bytes": 3900,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/array_einsum.py",
+    "sha256": "068c2c5d7aea13b1fb9d7f3344fa6d18d4bcda9da0c6baeab025c38659c9b3d4"
+  },
+  {
+    "bytes": 6942,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/array_helpers.py",
+    "sha256": "b63048066975080a07118eac694b4f851bdefa4e7c9e22ecfc489fca11d22a11"
+  },
+  {
+    "bytes": 3484,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/array_quimb.py",
+    "sha256": "918049ab80b41711f08d65a8e8dad4436b33f7d1d67ae0b1d58f53e4c96a2a14"
+  },
+  {
+    "bytes": 3311,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/array_shared.py",
+    "sha256": "068b9ee7e90f0975981b2638eda9a2c45ca952b94c41e7d3a23c707f9bd1e354"
+  },
+  {
+    "bytes": 3686,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/common.py",
+    "sha256": "06ccb38c2ba0209f07cd77052c923fa54e8c7f1cb3032228f3156dab3461194b"
+  },
+  {
+    "bytes": 4598,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/graph_cells.py",
+    "sha256": "ccd41d98354c563f0317ab283b75f05622563870d280d06293abf605c02e1683"
+  },
+  {
+    "bytes": 4879,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/graph_common.py",
+    "sha256": "3a9cff5995e59f9af9aa55190ca5607a9f765857dfb6118ac4cd09cee0571193"
+  },
+  {
+    "bytes": 2336,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/graph_expressions.py",
+    "sha256": "9d3998388be005fb16e5d6b2c3ec9155e9f7795065350b642cb9c122fb1c9d2f"
+  },
+  {
+    "bytes": 3633,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic/shared.py",
+    "sha256": "97187bb2d0a885f8cbfbe7e6c786c235cfb066c6f77970b600406a60097ad4c5"
+  },
+  {
+    "bytes": 227,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic_array_renderers.py",
+    "sha256": "ee82193667d33412dbe44ae5d0ceb9a17cfa8aa19f4a149922bef99404b1c8f9"
+  },
+  {
+    "bytes": 227,
+    "path": "_internal/tensor_network_editor/codegen/modes/_tree_periodic_graph_renderers.py",
+    "sha256": "b662e6aa0d613f960eec536700bac0f0a06583491f9b57b14bba88e556de3472"
+  },
+  {
+    "bytes": 1756,
+    "path": "_internal/tensor_network_editor/codegen/modes/grid_periodic.py",
+    "sha256": "333c0fbdf0c5e49c7bad9c60fd470fbad9fa357c6c6c70a7d543ff9defbcb02d"
+  },
+  {
+    "bytes": 2042,
+    "path": "_internal/tensor_network_editor/codegen/modes/linear_periodic.py",
+    "sha256": "98ee8c3c4c596c73fe28e5305ddcd4363966f63ceebb0c2f826bd35fc42c267b"
+  },
+  {
+    "bytes": 1733,
+    "path": "_internal/tensor_network_editor/codegen/modes/tree_periodic.py",
+    "sha256": "e36090f72a2ad31b8f9761cb8034a4f95999697f64d68db9ee6766cbc63778be"
+  },
+  {
+    "bytes": 6350,
+    "path": "_internal/tensor_network_editor/codegen/registry.py",
+    "sha256": "890692882d64a67520b46e6f5f3bd2d3e9dbb8371fb449ea005ddfa3d3dee533"
+  },
+  {
+    "bytes": 59,
+    "path": "_internal/tensor_network_editor/codegen/shared/__init__.py",
+    "sha256": "700e3e9dcfc4cb34317eb3263faf4ee29bc49afce0f6c00fb3cff625b1102e11"
+  },
+  {
+    "bytes": 10504,
+    "path": "_internal/tensor_network_editor/codegen/shared/_linear_periodic_expressions.py",
+    "sha256": "a85057a4b0aca6e2a5a590c8e9bf29e7fd5ed172cc8c2336aa7f8d6a8087fef3"
+  },
+  {
+    "bytes": 750,
+    "path": "_internal/tensor_network_editor/codegen/shared/base.py",
+    "sha256": "6662e311f802737581a7f4643ac016edd6647e6d526b3212dddcfa28ef38edac"
+  },
+  {
+    "bytes": 30223,
+    "path": "_internal/tensor_network_editor/codegen/shared/common.py",
+    "sha256": "7d7e84c4077b8136dae8bea986d593773e5abb089cba3caf09c46fc78999c153"
+  },
+  {
+    "bytes": 1505,
+    "path": "_internal/tensor_network_editor/codegen/shared/roundtrip.py",
+    "sha256": "d8d7729d0658d86f8f40415db8a6e034589987d811f8581b9fed570f67b8bf9d"
+  },
+  {
+    "bytes": 9568,
+    "path": "_internal/tensor_network_editor/editor.py",
+    "sha256": "3cf3e3304edc459e768b2bdc0289ebf4a1c2398920ccf2618cce06d4985a056e"
+  },
+  {
+    "bytes": 1344,
+    "path": "_internal/tensor_network_editor/errors.py",
+    "sha256": "d48778f0b38b3a23d511adc4d84e9531bf44675b22724a2638a8f694a7afff31"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 15731,
+    "path": "_internal/tensor_network_editor/internal/_logging.py",
+    "sha256": "a8241909f3f21f34e2c1b067fa95fcc8dff7ff808a73fff3925feae0422032f4"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/analysis/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 4615,
+    "path": "_internal/tensor_network_editor/internal/analysis/_analysis.py",
+    "sha256": "c39f9de27ca53fd1a6644b469271e133084ec251f8d4a5b969f94e652eaa7fe2"
+  },
+  {
+    "bytes": 8695,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_analysis.py",
+    "sha256": "ac3c1e64535eafb13ed612b4dc6ac7221b8d43e3a8bbc07373e2c8fbc5df174d"
+  },
+  {
+    "bytes": 14776,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_analysis_automatic.py",
+    "sha256": "74712fdf08bcce3dc60f232d037dd7155c0cd2d97ae0e2860e408302079aa4cb"
+  },
+  {
+    "bytes": 4974,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_analysis_compare.py",
+    "sha256": "2a412f95a7604cad023aaae88a9f98897c9b950aeee110238087a4b8c9602fb6"
+  },
+  {
+    "bytes": 5286,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_analysis_manual.py",
+    "sha256": "f3678fca782bb7fc103d5419bd4f1e174725f6c43a40c7748ad0787ac0db760e"
+  },
+  {
+    "bytes": 9563,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_analysis_types.py",
+    "sha256": "0eafded533fd4b30b800f08edd1b085740b507ad78dacf7debc1b47e51d27e5a"
+  },
+  {
+    "bytes": 9362,
+    "path": "_internal/tensor_network_editor/internal/analysis/_contraction_plan.py",
+    "sha256": "a72392685f160dd364f634f89a7cf4ab92175d4133b59922edad6bee7bfdf438"
+  },
+  {
+    "bytes": 5749,
+    "path": "_internal/tensor_network_editor/internal/analysis/_hyperedge_lowering.py",
+    "sha256": "041fe17a21df1aed3036c16632b488625ffc2060a8ef268f7390e1c27578b654"
+  },
+  {
+    "bytes": 663,
+    "path": "_internal/tensor_network_editor/internal/analysis/_memory_dtypes.py",
+    "sha256": "238b81d1192d94a921627b765126394faca6cead574cddae5c931cf91385e2b0"
+  },
+  {
+    "bytes": 987,
+    "path": "_internal/tensor_network_editor/internal/analysis/_network_analysis.py",
+    "sha256": "350a0b4176d68c32067a458cbb1b35e8e6e3dfbf5347a475c45f9bec938d4786"
+  },
+  {
+    "bytes": 8018,
+    "path": "_internal/tensor_network_editor/internal/analysis/_prepared_network.py",
+    "sha256": "f866ab238a8bee39d2107dc7c79fbd8b5f4a4fe1f574606bfc591f6314e5d6a0"
+  },
+  {
+    "bytes": 42,
+    "path": "_internal/tensor_network_editor/internal/canonicalization/__init__.py",
+    "sha256": "cc24fef2e0cfd93faf9d1e4a1704d133e6991fffd5caa9c702bb7dd146d0a683"
+  },
+  {
+    "bytes": 20217,
+    "path": "_internal/tensor_network_editor/internal/canonicalization/_canonicalization.py",
+    "sha256": "08144920ec39be32a2a519f3575f417a87a53592df28e23f669f8d144adfcc44"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/cli/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 8436,
+    "path": "_internal/tensor_network_editor/internal/cli/_cli_benchmark.py",
+    "sha256": "a71cc64c57b5758c70d8f209fe47ef0d21c908f4c4d6f40e7a8beab125a8cfdd"
+  },
+  {
+    "bytes": 19650,
+    "path": "_internal/tensor_network_editor/internal/cli/_cli_doctor.py",
+    "sha256": "94534a958e88e4ce34ef2d8941c774a46f7d6e452982eec61db8aef5e0e65476"
+  },
+  {
+    "bytes": 11256,
+    "path": "_internal/tensor_network_editor/internal/cli/_cli_formatters.py",
+    "sha256": "661c8e6072610d56c340cd4b1f12d89c71dc41fb4b41e309a3eec7880cb104ab"
+  },
+  {
+    "bytes": 24165,
+    "path": "_internal/tensor_network_editor/internal/cli/_cli_handlers.py",
+    "sha256": "568dd2e3f160be2e92e442155613770be977ab10c0ecad1dad115053e46c0f0d"
+  },
+  {
+    "bytes": 22028,
+    "path": "_internal/tensor_network_editor/internal/cli/_cli_parser.py",
+    "sha256": "b54667300b84812727e6f7dfcfbb4b5bdf7b9cd627d51ed62ce1bc640953803c"
+  },
+  {
+    "bytes": 6163,
+    "path": "_internal/tensor_network_editor/internal/cli/_logging.py",
+    "sha256": "bdd318fe7d836523fdff02c95700bbae5c9b971bf4de4d30dd05a7b7cecb49e4"
+  },
+  {
+    "bytes": 33,
+    "path": "_internal/tensor_network_editor/internal/diffing/__init__.py",
+    "sha256": "d3a8d7e4530ef27a396a2f932eb00f08602ed6febdbbdcf53847f5626ba825f3"
+  },
+  {
+    "bytes": 23307,
+    "path": "_internal/tensor_network_editor/internal/diffing/_diffing.py",
+    "sha256": "232594de90a3601dfbab7440c60db83a04fc743aad831e86311bd777606773f3"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/io/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 1633,
+    "path": "_internal/tensor_network_editor/internal/io/_io.py",
+    "sha256": "fe9285bdfb6b47f06013189f5958fab6c251a32ff57f9e68b567c6dd66c7ef4e"
+  },
+  {
+    "bytes": 4393,
+    "path": "_internal/tensor_network_editor/internal/io/_payloads.py",
+    "sha256": "ba1abc8bb01a300e7d02d45087b8550f176b21d3017875659ea67d0bc2132813"
+  },
+  {
+    "bytes": 25441,
+    "path": "_internal/tensor_network_editor/internal/io/_python_import_profiles.py",
+    "sha256": "cacf552516fa49e8309722287258efcfa088af588f5dbbb34fc936821a135adc"
+  },
+  {
+    "bytes": 8203,
+    "path": "_internal/tensor_network_editor/internal/io/_python_import_shared.py",
+    "sha256": "48026c6a882359135a82810640e56b7fa59becc82361fc4cc4bf6d1e21b0f9a4"
+  },
+  {
+    "bytes": 24640,
+    "path": "_internal/tensor_network_editor/internal/io/_python_live_import.py",
+    "sha256": "4a6e510dd30d6e19439cb6428f4e8bddd40f32702f20fe63906edf760a1d1bcb"
+  },
+  {
+    "bytes": 4474,
+    "path": "_internal/tensor_network_editor/internal/io/_python_live_import_runner.py",
+    "sha256": "e18720c8f8d974360e0ce82622723e2722ec8c3325eb3502ead6a15c4e7cd714"
+  },
+  {
+    "bytes": 5364,
+    "path": "_internal/tensor_network_editor/internal/io/_python_live_import_runtime.py",
+    "sha256": "f3beb734c7c33736ffae2f9d595051091d1b7886a1c6f93aef367984cbb535d6"
+  },
+  {
+    "bytes": 5346,
+    "path": "_internal/tensor_network_editor/internal/io/_python_live_import_tensor_data.py",
+    "sha256": "8c9005fb5be02a10c7330a0d5bb9e231079fc8b7515f5ebf08233d886c6b8de8"
+  },
+  {
+    "bytes": 5286,
+    "path": "_internal/tensor_network_editor/internal/io/_python_roundtrip.py",
+    "sha256": "2149f5389b226e88bd9b5a69867e3ad2bc2808ef0bfe0971a8717fe746a159fa"
+  },
+  {
+    "bytes": 20265,
+    "path": "_internal/tensor_network_editor/internal/io/_python_roundtrip_ast.py",
+    "sha256": "74e4f6371d154108ab6e2b3e50169a39abdaaf22a9494ac85002e0d11f37c2c0"
+  },
+  {
+    "bytes": 25314,
+    "path": "_internal/tensor_network_editor/internal/io/_python_roundtrip_build.py",
+    "sha256": "8a6c1eaa99623a4db30319d342e8bacf115dce47e87f1fe735cbe48f0a510fa8"
+  },
+  {
+    "bytes": 22908,
+    "path": "_internal/tensor_network_editor/internal/io/_python_roundtrip_collect.py",
+    "sha256": "99b65811ccfe65e1b827aa8c64d4796fe6fbc868abf006967a66ae341d5f9c8d"
+  },
+  {
+    "bytes": 2708,
+    "path": "_internal/tensor_network_editor/internal/io/_python_roundtrip_helpers.py",
+    "sha256": "d9e73e0bebb377da1970c6d4a6c3655c954786ff62801ea05121dd02e4516a65"
+  },
+  {
+    "bytes": 19176,
+    "path": "_internal/tensor_network_editor/internal/io/_serialization.py",
+    "sha256": "113375188140659ce33a219c68f193c674685cdac7505a69aaaceaa870617f47"
+  },
+  {
+    "bytes": 33,
+    "path": "_internal/tensor_network_editor/internal/linting/__init__.py",
+    "sha256": "139dd4b6bd7d94666ac699684644c2bd29b631e438652dc12027e08e39114d2e"
+  },
+  {
+    "bytes": 24284,
+    "path": "_internal/tensor_network_editor/internal/linting/_linting.py",
+    "sha256": "0e1a2cfa24fa11b0d77fc96d6cdaf0aff40007305b6e1acf29372ed7a3810053"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/models/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 5954,
+    "path": "_internal/tensor_network_editor/internal/models/_headless_models.py",
+    "sha256": "cc20bf5489005b8ba6a12e5dc17d46eafc6fcf3fa3f686f34ad10dd08c039de9"
+  },
+  {
+    "bytes": 6341,
+    "path": "_internal/tensor_network_editor/internal/models/_model_contraction.py",
+    "sha256": "8d9f018902b227985a90851d249d2e55f693658350689c44f0ef1687b96f1769"
+  },
+  {
+    "bytes": 12962,
+    "path": "_internal/tensor_network_editor/internal/models/_model_entities.py",
+    "sha256": "3500ab8d21187cf58140eef48152874afa8c2d2d7e0405e7d96e04ca96184a6b"
+  },
+  {
+    "bytes": 1530,
+    "path": "_internal/tensor_network_editor/internal/models/_model_geometry.py",
+    "sha256": "61a20e309631beca0d450cb5f0ce3ae2daa92297a0ede21c440d2ca1638f8386"
+  },
+  {
+    "bytes": 7355,
+    "path": "_internal/tensor_network_editor/internal/models/_model_network.py",
+    "sha256": "dd5a10ff2b63b110bb36f78c8e6db434fbd06601bd959e32dad3af5fbd4cf028"
+  },
+  {
+    "bytes": 11740,
+    "path": "_internal/tensor_network_editor/internal/models/_model_periodic.py",
+    "sha256": "3a0033a33ed52284b1d5fb9ab5302b2578d921c1d9d903323df852d749f8e4d1"
+  },
+  {
+    "bytes": 4449,
+    "path": "_internal/tensor_network_editor/internal/models/_model_periodic_types.py",
+    "sha256": "5ee6f52c15f4bacb05211160eb0cac350c808807057aeeb1d3387f7545989ae0"
+  },
+  {
+    "bytes": 1510,
+    "path": "_internal/tensor_network_editor/internal/models/_model_results.py",
+    "sha256": "65bc5ee4a229e4e65cab4e29dabce8b47fa03e4800e9ab8ca566e556b58ee188"
+  },
+  {
+    "bytes": 10960,
+    "path": "_internal/tensor_network_editor/internal/models/_model_tensor_data.py",
+    "sha256": "dd7b4a255f79e80cf081425d0f09d9b52f968fe10228575c5df09f12410bc38c"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/modes/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 518,
+    "path": "_internal/tensor_network_editor/internal/modes/_common.py",
+    "sha256": "63336da79d572fd18a8ee6df56f70ff9bbfe5b32fc158d64988e60580c1d08b0"
+  },
+  {
+    "bytes": 11203,
+    "path": "_internal/tensor_network_editor/internal/modes/_grid_periodic.py",
+    "sha256": "92cca4b52d2fd9aec46a4e9338945e200b4aad02c5aab36c89016de9e1565222"
+  },
+  {
+    "bytes": 12793,
+    "path": "_internal/tensor_network_editor/internal/modes/_linear_periodic.py",
+    "sha256": "a5f399faa4a6066bce5c6b907be6d8582613c2642d3ea18e0bb3a8f2b393f3ed"
+  },
+  {
+    "bytes": 2917,
+    "path": "_internal/tensor_network_editor/internal/modes/_linear_periodic_carry.py",
+    "sha256": "2e88a057ccea1e8c708beec93b60b29fba72c8f4c52d9a143b32225ede815edf"
+  },
+  {
+    "bytes": 11378,
+    "path": "_internal/tensor_network_editor/internal/modes/_tree_periodic.py",
+    "sha256": "1c39b3298d59eb0f8bc3580c5cbd88444f58678a2b24faad13ce86cb3b854443"
+  },
+  {
+    "bytes": 36,
+    "path": "_internal/tensor_network_editor/internal/subnetworks/__init__.py",
+    "sha256": "e389fa236205a5e5d30748c3316dd136466523d01c1669fb86fdd5022542dce5"
+  },
+  {
+    "bytes": 15320,
+    "path": "_internal/tensor_network_editor/internal/subnetworks/_catalog.py",
+    "sha256": "b8ba059ea06c1746f425eea61599ef3f2567b06ad7568ddc27728599b5c46faf"
+  },
+  {
+    "bytes": 7101,
+    "path": "_internal/tensor_network_editor/internal/subnetworks/_subnetworks.py",
+    "sha256": "d7c23ec37b9b7b7ff30bee8071d77e9f498596a18beedf5c31e626831d8fb323"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/templates/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 3145,
+    "path": "_internal/tensor_network_editor/internal/templates/_annotation_catalog.py",
+    "sha256": "8d84e0e44382ec252b0051e000166fd5ad3e549791ce9cf230436a089c6df697"
+  },
+  {
+    "bytes": 15581,
+    "path": "_internal/tensor_network_editor/internal/templates/_project_templates.py",
+    "sha256": "4a248d39d6fe3ecce44a7b48528648fa2c3e97621066ab26baa1c1f7c6cb694d"
+  },
+  {
+    "bytes": 2598,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_builders.py",
+    "sha256": "89ae5986cf2401c131db31513c9c6096f92e0db536b65fe1c6b3075cd07cd372"
+  },
+  {
+    "bytes": 4384,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_builders_common.py",
+    "sha256": "8e71b0bbb3018c057ffdf02811980ce20b779daeac1e62a9d64eabf1d4f46bc7"
+  },
+  {
+    "bytes": 11621,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_builders_grid.py",
+    "sha256": "2ce33215027f11849be791ad0fa6a3cbdf91085c2a616d6538daf3ed3193b9de"
+  },
+  {
+    "bytes": 8115,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_builders_linear.py",
+    "sha256": "dfc716008511ee3703240d3b7a8e2624f42776fee432460c4d1e574a6fb9b2b2"
+  },
+  {
+    "bytes": 10127,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_builders_tree.py",
+    "sha256": "699b69e90ccd1540609ed1a0b6b2d66d23dcd8169f71f7e5a7a5b76a729f3fb8"
+  },
+  {
+    "bytes": 25306,
+    "path": "_internal/tensor_network_editor/internal/templates/_template_catalog.py",
+    "sha256": "5a964418f4df68aac26db346493a838f549bce8e64434abb45d3e2a701b6baed"
+  },
+  {
+    "bytes": 2794,
+    "path": "_internal/tensor_network_editor/internal/templates/_templates.py",
+    "sha256": "ad704e8fe2d784082f4428e970af2cfd009a919cbdc24a824a6246a0a1db9085"
+  },
+  {
+    "bytes": 66,
+    "path": "_internal/tensor_network_editor/internal/validation/__init__.py",
+    "sha256": "a72d2e608414ce7d0c3c2e198e2b80282200a815291478eaa62f48a40c46ba2c"
+  },
+  {
+    "bytes": 3373,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_common.py",
+    "sha256": "222f4da0f5b2b76d9508e944e80fea575d2b346ef449a14f75f351450d204bf7"
+  },
+  {
+    "bytes": 7613,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_contraction.py",
+    "sha256": "af2b46fdbec385459467bba0a3e5520b7b16e44851ec1976f218eb8f56fc863c"
+  },
+  {
+    "bytes": 3340,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_edges.py",
+    "sha256": "27f5cca3f1262f9acaa04922d2182ceb868ce6614c63739d72126e597d8c7497"
+  },
+  {
+    "bytes": 17648,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_entities.py",
+    "sha256": "a0391e55887a15c2f5abea8d3cb34714d92bd67185b6cc0d7c49ad592a50e7cb"
+  },
+  {
+    "bytes": 10576,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_grid_periodic.py",
+    "sha256": "72f2403db59c4c0f38745e24a8b3abae272ec3a5d006095cf38443050fddb271"
+  },
+  {
+    "bytes": 3792,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_hyperedges.py",
+    "sha256": "dabe9a34f946e6ec9f0e64a1d9a7c9ba6bbb4a5e276a6cd3a7cce04e8c1692a8"
+  },
+  {
+    "bytes": 26197,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_linear_periodic.py",
+    "sha256": "8fea0a59ebad7596407cbfa465be1fcba9d554d8958de4f13f4693dddd86761f"
+  },
+  {
+    "bytes": 6789,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_spec.py",
+    "sha256": "0503b68ecdd9dc1ebda9bb788e14206c20c2d88b6f69704389f36ae1933ca589"
+  },
+  {
+    "bytes": 7345,
+    "path": "_internal/tensor_network_editor/internal/validation/_validation_tree_periodic.py",
+    "sha256": "b4b00cd8fb043a49542d05ac5ac60cf306858ed1ba3665aec34e1aa092a05faa"
+  },
+  {
+    "bytes": 3196,
+    "path": "_internal/tensor_network_editor/io.py",
+    "sha256": "384efe9e0f12def8062608ac6f203d2fb71039d95cd597d356d83945d6b1b703"
+  },
+  {
+    "bytes": 233,
+    "path": "_internal/tensor_network_editor/linting.py",
+    "sha256": "a62e080cf70d832214f113eedb4ebfd1426ff42a6c5198cd0668ff8d37f19a10"
+  },
+  {
+    "bytes": 3222,
+    "path": "_internal/tensor_network_editor/models.py",
+    "sha256": "bd136a196c74d50bc17f9372fe815e8e15ecc0cd083aaf380c5689c6ad4e2d97"
+  },
+  {
+    "bytes": 2,
+    "path": "_internal/tensor_network_editor/py.typed",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  {
+    "bytes": 113550,
+    "path": "_internal/tensor_network_editor/rendering.py",
+    "sha256": "dd5c53ed634ebca5da5dce8a0638cac77a52ff7c098841771babda862744a374"
+  },
+  {
+    "bytes": 316,
+    "path": "_internal/tensor_network_editor/subnetworks.py",
+    "sha256": "257f87a68bff75ffcd7c2967d892dc9c84c057a0b903ecc3a6f6e11f8aa06f78"
+  },
+  {
+    "bytes": 668,
+    "path": "_internal/tensor_network_editor/templates.py",
+    "sha256": "ba468154f76b1517297547cdbabb4033c2291fbabbab7e5fb56ab9f1da6be81f"
+  },
+  {
+    "bytes": 386,
+    "path": "_internal/tensor_network_editor/types.py",
+    "sha256": "ae2e49ebd6af1a209d61efbd6a37f14552a388749b1cea7b37fc8660d6582477"
+  },
+  {
+    "bytes": 383,
+    "path": "_internal/tensor_network_editor/validation.py",
+    "sha256": "fda23faf3e29477f14df71fa116079375dcfe6aaccc88cadf934f8b418d43d7a"
+  },
+  {
+    "bytes": 96,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/direct_url.json",
+    "sha256": "5d405804aca4536ecf07904084bf3c9b10e717b0e770c1103cc163549efc3c9a"
+  },
+  {
+    "bytes": 73,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/entry_points.txt",
+    "sha256": "5de5f2af48df32df2b2c5dd5c550666f79756f374c593b2fb5567ec917d86116"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 1096,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/licenses/LICENSE",
+    "sha256": "d143b39e6e41f36a050784cb67163d9f121b7254b7a15a992167d9ba09c43bef"
+  },
+  {
+    "bytes": 4613,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/licenses/THIRD_PARTY_LICENSES",
+    "sha256": "d8d6d03708c4a956d0c7ab8428111cda075d8786c51f48fbd08db060edb564e8"
+  },
+  {
+    "bytes": 23179,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/METADATA",
+    "sha256": "ff7d6489a7dc598f22b7cb8c4c1a20adb6526dca7caf4b290691229b05ec2fcd"
+  },
+  {
+    "bytes": 53698,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/RECORD",
+    "sha256": "b44e4cc319409186726d409298be3e7f0f0635d6d90199926371024ac9b4f0bf"
+  },
+  {
+    "bytes": 0,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/REQUESTED",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 22,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/top_level.txt",
+    "sha256": "6e7779fb76bcd1660351139d0e381fe548bdf93a46f774eb9eed8776e6706ac4"
+  },
+  {
+    "bytes": 91,
+    "path": "_internal/tensor_network_editor-1.1.1.dist-info/WHEEL",
+    "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa"
+  },
+  {
+    "bytes": 4,
+    "path": "_internal/tzdata-2026.6.dist-info/INSTALLER",
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "bytes": 625,
+    "path": "_internal/tzdata-2026.6.dist-info/licenses/LICENSE",
+    "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+  },
+  {
+    "bytes": 11357,
+    "path": "_internal/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "bytes": 1358,
+    "path": "_internal/tzdata-2026.6.dist-info/METADATA",
+    "sha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8"
+  },
+  {
+    "bytes": 56828,
+    "path": "_internal/tzdata-2026.6.dist-info/RECORD",
+    "sha256": "4ded0bc398a4d8b50650abc68d788057794efa1375c8c75f0e37e0ec647fe95f"
+  },
+  {
+    "bytes": 7,
+    "path": "_internal/tzdata-2026.6.dist-info/top_level.txt",
+    "sha256": "30ee90a82d3146b37aec687dc54fe732669dc015656333cd92afe1e2062ecda4"
+  },
+  {
+    "bytes": 109,
+    "path": "_internal/tzdata-2026.6.dist-info/WHEEL",
+    "sha256": "52f960d9a36510a76296cc85489b75417e667b47846c28d0cd1de765e164bf2e"
+  },
+  {
+    "bytes": 1140592,
+    "path": "_internal/unicodedata.pyd",
+    "sha256": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488"
+  },
+  {
+    "bytes": 124544,
+    "path": "_internal/vcruntime140.dll",
+    "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+  },
+  {
+    "bytes": 49792,
+    "path": "_internal/vcruntime140_1.dll",
+    "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+  },
+  {
+    "bytes": 8612,
+    "path": "_internal/webview/js/api.js",
+    "sha256": "cb68b8bed427fa356aea26376e497552f55d91329c093c026a65230d074e2b27"
+  },
+  {
+    "bytes": 4443,
+    "path": "_internal/webview/js/customize.js",
+    "sha256": "ed14d0b594266dfe3834cc8565b44a8157420432aeef4f733ab505bd6ed89b8a"
+  },
+  {
+    "bytes": 357,
+    "path": "_internal/webview/js/finish.js",
+    "sha256": "751443083dd1d2b2ef4142692f25bc4f6e04f8de4d82c455c73473700f00c8cb"
+  },
+  {
+    "bytes": 26097,
+    "path": "_internal/webview/js/lib/dom_json.js",
+    "sha256": "70fae2a8a8ebc790dc616aa7976074cedd802275c173c90ad4bf3bd14163f9c4"
+  },
+  {
+    "bytes": 27434,
+    "path": "_internal/webview/js/lib/polyfill.js",
+    "sha256": "481a08f5337a770acf49b38c2f58dd0c95f92bf9dbd92bf82b596836ea343ab5"
+  },
+  {
+    "bytes": 1828,
+    "path": "_internal/webview/js/state.js",
+    "sha256": "68ee87ec01563cbcab77a57704a32f19b47436c9d5e254bfba9675a51c132075"
+  },
+  {
+    "bytes": 649800,
+    "path": "_internal/webview/lib/Microsoft.Web.WebView2.Core.dll",
+    "sha256": "8219a3135436c147f8eb02fb831e99596103eebc18b6d7b794ca93f4c67018a2"
+  },
+  {
+    "bytes": 39016,
+    "path": "_internal/webview/lib/Microsoft.Web.WebView2.WinForms.dll",
+    "sha256": "c48f8d729dc531288d2c53a6241effe7922ed1b947850b2442008a945c098c48"
+  },
+  {
+    "bytes": 14309,
+    "path": "_internal/webview/lib/pywebview-android.jar",
+    "sha256": "3f9d3eeeda09ce58badbd742a981a463c067c339c8b4e70b404c00ebb4ec73a3"
+  },
+  {
+    "bytes": 80,
+    "path": "_internal/webview/lib/runtimes/win-arm64/native/ARCHITECTURE.txt",
+    "sha256": "7cfbb94658b74c4b351745c2e4f02ed87a44a73723cbfcd4258f4ffe35e9755d"
+  },
+  {
+    "bytes": 161864,
+    "path": "_internal/webview/lib/runtimes/win-x64/native/WebView2Loader.dll",
+    "sha256": "eb5335edeaa6f2122c044e82aab2351dc8c9b4e0fe5e578c71922fb61be285e7"
+  },
+  {
+    "bytes": 80,
+    "path": "_internal/webview/lib/runtimes/win-x86/native/ARCHITECTURE.txt",
+    "sha256": "7cfbb94658b74c4b351745c2e4f02ed87a44a73723cbfcd4258f4ffe35e9755d"
+  },
+  {
+    "bytes": 0,
+    "path": "_internal/webview/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 33252,
+    "path": "licenses/bootloader/COPYING.txt",
+    "sha256": "2f71515511f67e3102ae9ba0d3ec0d3a513295262dec1fa0ab0bb2e23e9f2a77"
+  },
+  {
+    "bytes": 32604,
+    "path": "licenses/bootloader/wheel/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt",
+    "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+  },
+  {
+    "bytes": 1066,
+    "path": "licenses/python/bottle/bottle-0.13.5.dist-info/licenses/LICENSE",
+    "sha256": "af150257b1f7cce92b6207854f2e8f90ea9ae52d7cac758d13a47bd12e2a2443"
+  },
+  {
+    "bytes": 1123,
+    "path": "licenses/python/cffi/cffi-2.1.1.dist-info/licenses/LICENSE",
+    "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+  },
+  {
+    "bytes": 1079,
+    "path": "licenses/python/clr-loader/clr_loader-0.3.1.dist-info/licenses/LICENSE",
+    "sha256": "dd6bdca10cdc3b24c6b0b6cef5fd611b7feb6917f127833283ddcdb310d3b453"
+  },
+  {
+    "bytes": 1563,
+    "path": "licenses/python/contourpy/contourpy-1.4.0.dist-info/licenses/LICENSE",
+    "sha256": "0e55e86a8fbf3e9b482ae8dc9e111e1b0dc09a7d300e7f480dda68c1125ed614"
+  },
+  {
+    "bytes": 1497,
+    "path": "licenses/python/cycler/cycler-0.12.1.dist-info/LICENSE",
+    "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+  },
+  {
+    "bytes": 1093,
+    "path": "licenses/python/fonttools/fonttools-4.69.1.dist-info/licenses/LICENSE",
+    "sha256": "22bef80697ecfaa17f97e62b9a26dfa12820be05583e8dd12ad169b241274c99"
+  },
+  {
+    "bytes": 3360,
+    "path": "licenses/python/kiwisolver/kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+    "sha256": "b24c2bf6185f31a124ad6bacccae3071bdc7ad7882de00b00110aa62abb76a15"
+  },
+  {
+    "bytes": 4816,
+    "path": "licenses/python/matplotlib/matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+    "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+  },
+  {
+    "bytes": 5476,
+    "path": "licenses/python/matplotlib/matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+    "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+  },
+  {
+    "bytes": 63442,
+    "path": "licenses/python/matplotlib/matplotlib-3.11.2.dist-info/LICENSE",
+    "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
+  },
+  {
+    "bytes": 1039,
+    "path": "licenses/python/numpy/numpy/_core/include/numpy/random/LICENSE.txt",
+    "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+  },
+  {
+    "bytes": 1616,
+    "path": "licenses/python/numpy/numpy/ma/LICENSE",
+    "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+  },
+  {
+    "bytes": 3582,
+    "path": "licenses/python/numpy/numpy/random/LICENSE.md",
+    "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+  },
+  {
+    "bytes": 45831,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+    "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+  },
+  {
+    "bytes": 1039,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+    "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+  },
+  {
+    "bytes": 704,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+    "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+  },
+  {
+    "bytes": 21155,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+    "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+  },
+  {
+    "bytes": 1441,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+    "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+  },
+  {
+    "bytes": 1542,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+    "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+  },
+  {
+    "bytes": 1573,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+    "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+  },
+  {
+    "bytes": 1523,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+    "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+  },
+  {
+    "bytes": 2314,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+    "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+  },
+  {
+    "bytes": 1616,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+    "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+  },
+  {
+    "bytes": 3582,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+    "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+  },
+  {
+    "bytes": 2805,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+    "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+  },
+  {
+    "bytes": 2986,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+    "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+  },
+  {
+    "bytes": 1176,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+    "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+  },
+  {
+    "bytes": 1540,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+    "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+  },
+  {
+    "bytes": 1253,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+    "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+  },
+  {
+    "bytes": 340,
+    "path": "licenses/python/numpy/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+    "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+  },
+  {
+    "bytes": 1080,
+    "path": "licenses/python/opt-einsum/opt_einsum-3.4.0.dist-info/licenses/LICENSE",
+    "sha256": "7b26691a7c8ee48af425a53cbaeaabc9aa3a84ea2e93fe47a1ecc550c1de76db"
+  },
+  {
+    "bytes": 197,
+    "path": "licenses/python/packaging/packaging-26.4.dist-info/licenses/LICENSE",
+    "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+  },
+  {
+    "bytes": 78481,
+    "path": "licenses/python/pillow/pillow-13.0.0.dist-info/licenses/LICENSE",
+    "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+  },
+  {
+    "bytes": 1459,
+    "path": "licenses/python/proxy-tools/source-review/LICENSE.txt",
+    "sha256": "eb3541ebb15f2d043fa7604cc81faa564286e066332af87047e1eb30558b7bce"
+  },
+  {
+    "bytes": 1090,
+    "path": "licenses/python/proxy-tools/source-review/README.md",
+    "sha256": "3f209a377751758df0f1d65c9c23e171dde92456fee5bf059a4f386d2d6f3560"
+  },
+  {
+    "bytes": 1543,
+    "path": "licenses/python/pycparser/pycparser-3.12.dist-info/licenses/LICENSE",
+    "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+  },
+  {
+    "bytes": 1062,
+    "path": "licenses/python/pyparsing/pyparsing-3.3.4.dist-info/licenses/LICENSE",
+    "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e"
+  },
+  {
+    "bytes": 7031,
+    "path": "licenses/python/python-dateutil/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+    "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640"
+  },
+  {
+    "bytes": 2889,
+    "path": "licenses/python/python-dateutil/python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+    "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+  },
+  {
+    "bytes": 5096,
+    "path": "licenses/python/pythonnet/pythonnet-3.2.1.dist-info/licenses/AUTHORS.md",
+    "sha256": "65a13631f078bed51e9a4033dea257e57a7f23097f3003b1ce1ba1c8a9136c93"
+  },
+  {
+    "bytes": 1104,
+    "path": "licenses/python/pythonnet/pythonnet-3.2.1.dist-info/licenses/LICENSE",
+    "sha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369"
+  },
+  {
+    "bytes": 1518,
+    "path": "licenses/python/pywebview/pywebview-6.2.1.dist-info/licenses/LICENSE",
+    "sha256": "4a988dd3598832cd3653de20dc33cb677d0fb53ab5551c879ca31280ae653675"
+  },
+  {
+    "bytes": 1096,
+    "path": "licenses/python/tensor-network-editor/tensor_network_editor-1.1.1.dist-info/licenses/LICENSE",
+    "sha256": "d143b39e6e41f36a050784cb67163d9f121b7254b7a15a992167d9ba09c43bef"
+  },
+  {
+    "bytes": 4613,
+    "path": "licenses/python/tensor-network-editor/tensor_network_editor-1.1.1.dist-info/licenses/THIRD_PARTY_LICENSES",
+    "sha256": "d8d6d03708c4a956d0c7ab8428111cda075d8786c51f48fbd08db060edb564e8"
+  },
+  {
+    "bytes": 13936,
+    "path": "licenses/python/typing-extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+  },
+  {
+    "bytes": 625,
+    "path": "licenses/python/tzdata/tzdata-2026.6.dist-info/licenses/LICENSE",
+    "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+  },
+  {
+    "bytes": 11357,
+    "path": "licenses/python/tzdata/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "bytes": 46462,
+    "path": "licenses/reference/scipy-openblas64/scipy_openblas64-0.3.34.237.2.dist-info/licenses/LICENSE.txt",
+    "sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
+  },
+  {
+    "bytes": 36874,
+    "path": "licenses/runtime/CPython.txt",
+    "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+  },
+  {
+    "bytes": 1144,
+    "path": "licenses/runtime/Expat/LICENSE.txt",
+    "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534"
+  },
+  {
+    "bytes": 10352,
+    "path": "licenses/runtime/OpenSSL/LICENSE.txt",
+    "sha256": "ed72ce2b51ee58f117e5a021e2e04af158857f40269fbc03491f0b2a99dbcc96"
+  },
+  {
+    "bytes": 1487,
+    "path": "licenses/runtime/WebView2-SDK/LICENSE.txt",
+    "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+  },
+  {
+    "bytes": 1002,
+    "path": "licenses/runtime/zlib/LICENSE.txt",
+    "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+  },
+  {
+    "bytes": 1439,
+    "path": "licenses/THIRD_PARTY_BINARY_MODIFICATIONS.txt",
+    "sha256": "1e1e02f079678179a91ce56fed6e584b7db2fca005fec37e8002e36fcab6af68"
+  },
+  {
+    "bytes": 1096,
+    "path": "licenses/upstream/LICENSE",
+    "sha256": "d143b39e6e41f36a050784cb67163d9f121b7254b7a15a992167d9ba09c43bef"
+  },
+  {
+    "bytes": 4613,
+    "path": "licenses/upstream/THIRD_PARTY_LICENSES",
+    "sha256": "d8d6d03708c4a956d0c7ab8428111cda075d8786c51f48fbd08db060edb564e8"
+  },
+  {
+    "bytes": 7874639,
+    "path": "TensorNetworkEditor.exe",
+    "sha256": "659d0ea12a7853222a55e917a2ec3b300f18caa95938251a65dcc46cf4687991"
+  }
+]

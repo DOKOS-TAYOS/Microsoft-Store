@@ -16,6 +16,8 @@ Check current branch, relevant PRs, evidence and the actual recipe before execut
 
 ## Operational invariants
 
+- For every application and update, review and satisfy all applicable requirements in the [mandatory release compliance checklist](docs/STORE_RELEASE_PLAYBOOK.md#mandatory-release-compliance), including associated listings, websites and services. Record evidence or justified non-applicability; unresolved applicable requirements block public publication. Reuse valid evidence for unchanged inputs. Store certification does not replace legal compliance.
+
 - Preserve scientific source and licenses, user data, unrelated work and repository safeguards. Do not delete original or earlier private repositories without checking unique work and authorization.
 - Start each continuation at the latest checkpoint's current-state summary and the relevant permanent guide. Reuse verified evidence for unchanged inputs; do not repeat resolved owner confirmations, broad tests, unchanged legal searches, or completed packaging work just because a new conversation starts. Record the exact trigger for any retest, new legal review or rebuild. Keep the checkpoint current, promote reusable lessons into the permanent guide, and retain irreplaceable evidence privately with archive hashes before temporary artifacts expire.
 - Reuse the current supported build workflow. Do not trigger equivalent CI solely to repeat successful evidence. Scope changes and tests to actual changed inputs. For new apps prefer the simplest supported packaging model; the current native import-normalization recipe is conditional and is not a universal requirement.
