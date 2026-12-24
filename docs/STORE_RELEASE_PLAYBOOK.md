@@ -1,6 +1,6 @@
 # Store release playbook
 
-Last reviewed: 2026-12-13. This is the maintainer and AI operating guide for Microsoft Store (Windows), not Google Play (Android). Read [BUILD.md](../BUILD.md), [RELEASE_LICENSE_CHECKLIST.md](../RELEASE_LICENSE_CHECKLIST.md), and the [current release checkpoint](RELEASE_STATUS.md) before acting. The actual package, current repository and current official terms prevail over historical observations. Do not treat this guide as legal advice or certification.
+Last broad review: 2026-12-13; external-service and security guidance updated: 2026-12-24. This is the maintainer and AI operating guide for Microsoft Store (Windows), not Google Play (Android). Read [BUILD.md](../BUILD.md), [RELEASE_LICENSE_CHECKLIST.md](../RELEASE_LICENSE_CHECKLIST.md), and the [current release checkpoint](RELEASE_STATUS.md) before acting. The actual package, current repository and current official terms prevail over historical observations. Do not treat this guide as legal advice or certification.
 
 For the detailed reusable new-application and portal procedure, including the observed private-session workaround, read [PARTNER_CENTER_GUIDE.md](PARTNER_CENTER_GUIDE.md). The latest state is in the current checkpoint, not the historical examples in this guide.
 
@@ -97,10 +97,47 @@ For every new application and update, review the following requirements across t
 
 Record each item in existing release evidence as **PASS** (supported by evidence), **PENDING** (applicable but unresolved or not verified), or **N/A** (brief justification). Unknown applicability remains pending. Resolve all applicable pending items before public publication; do not treat private testing as an exemption from applicable law or Store policy. Reuse verified evidence for unchanged inputs and reassess affected items when functionality, dependencies, data flows, assets, markets or requirements change. Store certification does not establish legal compliance. Preserve all existing submission, installation and publication approval gates.
 
+### External-service applicability and local-first products
+
+For each candidate, review the data flow, not just its dependencies or the
+fact that the Store price is zero. Separate on-device processing, loopback
+interfaces, explicitly opened external links/support, OS-managed runtimes
+and updates, and application-initiated external requests. For an actual
+external connector record the recipient/controller, purpose, data and consent
+scope, credentials, permissions, retention/deletion/revocation, terms,
+charges, authorized test and behavior when unavailable. Review the current
+provider rules for the selected integration; a user-owned account or key
+does not by itself resolve the provider terms or downstream data rights.
+Where available, a genuinely local/manual workflow may avoid API registration,
+paid processing and public listeners; do not imply that it waives obligations
+for imported data. Make any cloud processing an informed independent opt-in,
+not an undisclosed fallback, and check third-party or noncustomer data rights
+where applicable. See the [Store personal-information policy](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies#105-personal-information).
+
+For local-only candidates, establish the actual boundary in the frozen/installed
+app: declared capabilities, no unintended remote requests, loopback-only
+listeners where used, user-selected file/link actions, and failure/offline
+behavior. Test explicit consent separately from recording, saving, readable
+exports and deletion when those purposes differ. Describe what protection
+actually covers; DPAPI or encrypted configuration does not automatically
+protect plaintext exports, backups or other files. Uninstall, deleting a
+profile, disconnecting a service and erasing all copies are different actions.
+Keep separately obtained runtimes/models, external fees, website technologies,
+support forms and privacy terms within their actual scope; do not introduce
+accounts, tunnels, billing, telemetry, new consent dialogs or provider
+dependencies merely because another product uses them.
+
+The independent [Message Extraction Pipeline desktop distribution review](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/blob/8b22331e97c481b7578b6ff1def08f6122c366b2/docs/DESKTOP_DISTRIBUTION.md)
+is useful as a concrete example (development preview, not compliance
+clearance). Its provider/connector obligations do not transfer to unrelated
+offline scientific apps. Record justified non-applicability within the
+existing twenty-item review instead of duplicating a second checklist.
+
 ## Maintenance and efficient agent behavior
 
 - Keep the hub as a single distribution source of truth. Maintain BUILD, this guide, release checklist and current checkpoint rather than producing a new repository, workflow or ZIP at every iteration.
 - Investigate concrete blockers first using current official documentation and exact release evidence. Reuse already-established conclusions unless versions, rules, actual files or requirements change. Do not open support tickets solely to repeat public documentation; escalate a material unresolved issue if evidence warrants it. A clean private browsing session with the original owner account overcame the first submission blocker on 2026-12-12; root cause remains unproven and the prepared support ticket was not sent.
+- Recheck current security advisories against exact pinned release inputs before an expensive retained build and again before publication. A failing source-environment audit is not proof that the vulnerable implementation is in a frozen payload; examine the actual file/archive inventories and relevant feature path before deciding. Conversely, a passing functional CI run or Store certification is not a security clearance. Record affected versions, exact candidate applicability, remediation or documented review, and perform a targeted rebuild/re-review when the selected input changes. Do not ignore a CVE merely to complete a merge or publish an unchanged candidate.
 - Do not repeatedly run equivalent Windows CI or change code solely to silence optional WACK findings. Required checks, runtime/security updates, changed inputs and actual functional failures still require validation. Documentation-only changes should not launch expensive packaging builds unless repository policy requires them.
 - Use a compact evidence ledger with the candidate SHA, exact package digests, CI run, archive names and hashes, installed environment, scope and PASS/FAIL/NOT TESTED results. Retain raw evidence privately, before artifact expiration. Keep the current summary and next action at the top of the checkpoint; historical checkpoint sections explain decisions but do not override the current summary. For repeated work, compare material inputs first and use a targeted delta check. Distinguish required acceptance from optional enhancements; do not turn an untested optional feature into a demonstrated failure or silently waive applicable requirements.
 - Use explicit statuses: prepared, source-tested, built, installed, functional-tested, legally reviewed, submitted, certified, published. Never conflate them. Keep current checkpoint small, with evidence links and exact next action; superseded reports are historical.
