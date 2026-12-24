@@ -10,7 +10,39 @@ Runtime conventional Python 3.14.11 x64, PyInstaller 6.22.3, Tcl 9.0.5. 136 file
 
 The wrapper pins exact recipe bytes, shared TransTools wheel recorder and closed-tree ledger, R4 lock/inventory/report. It downloads hash-required binary wheels into a separate private folder **before** running the existing recipe and denies the index during recipe wheel resolution/install. It compares the new closure and stable synthetic oracles and records the actual local retained ledger. Frozen executable hash need not equal CI's. No independent Windows test of this wrapper yet; local unit tests cover input hashes, wheel completeness/tampering and pip configuration isolation. No repeated identical Windows CI just for metadata.
 
-## 2. Owner-approved Windows test (one new build only)
+## Recovery-only branch: already-built R4 candidate
+
+The owner-reported Windows attempt used the original exact #137 checkout
+`c79ac97bdd9274b3c15689d185fc2e08f60c1e57`, reached freeze/diagnostic PASS
+and stopped at closed-tree capture. The owner-reported isolated correction
+passed 11 focused tests (one symlink test unavailable), then two independent
+closed-tree captures matched the original local report and canonical provisional
+ledger. This branch carries the exact corrected Windows comparison and a
+recovery-only entry point. The original wrapper and its pins are deliberately
+unchanged: **do not run retain_private.py from either checkout again.**
+
+Use a separate clean checkout of this recovery revision, with the original
+clean checkout, existing Work, and existing provisional ledger preserved.
+Use explicit conventional Windows CPython 3.14.11 x64. If the known pinned
+CRLF report needs the local-only Git attributes exception, use the same
+verified exception in this new checkout; do not normalize the pinned bytes.
+
+~~~powershell
+py -3.14 -B -m unittest discover -s release/MarketingWebAnalytics -p test_recover_private.py -v
+py -3.14 -B release/MarketingWebAnalytics/recover_private.py --original-hub "$OriginalHub" --work "$Work" --provisional-ledger "$ProvisionalLedger" --report-sha256 "$LocalReportSHA256" --ledger-sha256 "$ProvisionalLedgerSHA256" --owner-authorized-private-test
+~~~
+
+Use the exact original pre-failure local report hash and provisional ledger
+hash from the private evidence, not the CI reference hash. The recovery
+entry point checks original pins, both local wheel closures, lock, diagnostic
+oracles, original local report, provisional canonical ledger and a fresh
+closed-tree capture. It exclusively creates the two final retention files
+only when they match; never overwrites evidence. On failure preserve all
+outputs and stop. No private paths, candidate bytes or real data enter Git.
+On successful formal retention, proceed only with §3 under the existing
+owner-controlled test authorization. No MSIX/sign/install/upload/publish.
+
+## 2. Owner-approved Windows test (historical; one build already consumed)
 
 Use a fresh nonconcurrent checkout with Git autocrlf disabled (do not change global settings), exact conventional official Python 3.14.11 x64 and a new unsynced local folder outside source/hub. Check installed interpreter and sufficient space first. No administrator request, security bypass, paid tooling, model setup or other apps. If trusted exact runtime is absent, obtain owner confirmation to install from the official [installer release page](https://www.python.org/downloads/release/python-31411/); no change to default Python required. Use an existing suitable local interpreter when present. Do not launch an existing old freeze.
 

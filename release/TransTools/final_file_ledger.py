@@ -190,13 +190,35 @@ def hash_regular_file(path: Path) -> tuple[int, str]:
                  | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        if file_identity(opened) != file_identity(before):
+        if os.name == "nt":
+            def same_file_across_interfaces(path_info: os.stat_result,
+                                            handle_info: os.stat_result) -> bool:
+                return (
+                    path_info.st_ino != 0 and handle_info.st_ino != 0
+                    and path_info.st_dev == handle_info.st_dev
+                    and path_info.st_ino == handle_info.st_ino
+                    and stat.S_ISREG(path_info.st_mode)
+                    and stat.S_ISREG(handle_info.st_mode)
+                    and path_info.st_size == handle_info.st_size
+                    and path_info.st_mtime_ns == handle_info.st_mtime_ns
+                    and path_info.st_nlink == handle_info.st_nlink
+                )
+
+            if not same_file_across_interfaces(before, opened):
+                raise ValueError(f"File changed before hashing: {path}")
+        elif file_identity(opened) != file_identity(before):
             raise ValueError(f"File changed before hashing: {path}")
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
         after = os.fstat(stream.fileno())
         if file_identity(after) != file_identity(opened):
             raise ValueError(f"File changed during hashing: {path}")
-    if file_identity(safe_stat(path, directory=False)) != file_identity(after):
+    path_after = safe_stat(path, directory=False)
+    if os.name == "nt":
+        if file_identity(path_after) != file_identity(before):
+            raise ValueError(f"File changed after hashing: {path}")
+        if not same_file_across_interfaces(path_after, after):
+            raise ValueError(f"File changed after hashing: {path}")
+    elif file_identity(path_after) != file_identity(after):
         raise ValueError(f"File changed after hashing: {path}")
     return after.st_size, digest
 
