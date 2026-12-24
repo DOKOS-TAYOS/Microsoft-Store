@@ -1,5 +1,7 @@
 # Message Extraction Pipeline: first Store edition (draft)
 
+**EU/Store agreement update (2026-12-24):** see [policy decision §10](RELEASE_POLICY_DECISION.md#10-follow-up-2026-12-24-eu-transparency-and-non-monetised-foss-store-agreement). Commission AI Act guidance point 65 supports narrow internal extraction without summarisation; actual model-authored ambiguity text, derived values and operator interaction require separate review. No blanket legal exemption, no source changes. Decline unnecessary personal crash reports/telemetry and record actual publisher non-commercial status, exact public source and scope.
+
 **Distribution boundary update (2026-12-24):** the original stays fully functional. The hub selects its candidate profile with a fixed Store entrypoint, not by altering the full source or deleting code. The keyless-local candidate is private evaluation only; broader Store scope remains open. See [policy decision §9](RELEASE_POLICY_DECISION.md#9-follow-up-2026-12-24-distribution-boundary-and-candidate-scope).
 
 **Policy decision update:** [First-edition policy decision and activation gates](RELEASE_POLICY_DECISION.md) (2026-12-24). Proposed local-first public scope and independent connector/recipient gates; no legal clearance or implementation. Preserve historical test evidence.
@@ -38,6 +40,8 @@ The [source and provider privacy review](PROVIDER_PRIVACY_REVIEW.md) documents a
 ## Candidate bilingual listing copy (not approved)
 
 ### Restricted private keyless-local candidate
+
+Proposed transparency disclosure for both listing and first use: AI-assisted extraction of existing message facts; review uncertain, incomplete or incorrect proposals before use. Do not claim every record is verified or all AI output is purely extraction; assess the model-authored ambiguity/issue text and actual output evidence. Keep intended purpose bounded to ordinary order processing. A visible notice is not machine-readable marking if the latter is required. Add actual private user-initiated report route/follow-up, exact privacy link and MIT/third-party notices before publication. No contact details are invented.
 
 If this scope is later selected for public release, lead the description with the separately installed compatible local runtime/model requirement for connected inference (Store §10.2.4) and describe the actual narrower scope, not the full upstream product. Example text to verify against installed behavior:
 
