@@ -227,3 +227,18 @@ if ($LASTEXITCODE) { throw 'Target wheel closure review failed; do not freeze' }
 ```
 
 The 2026-12-24 passive [review evidence](dependency_preflight_evidence.json) records both current draft inputs independently; it is not an approved recipe pin or replacement for a new exact candidate. A successful result does not verify external provenance, component rights, actual Windows installs, native loader imports/exports or PyInstaller's collected modules. Retain the report privately alongside the wheel inventory and lock; still install offline with hashes, run `pip check`, full source and frozen/installed tests, attribute every distributed component and review notices. Do not copy candidate wheels into the Store hub or downloaded apps. Run `python -m unittest -v test_review_target_wheels.py` for ten synthetic guard cases; 47 combined portable recipe tests passed on Linux including this gate, no new runtime dependency or active CI.
+
+## Private external runtime contract smoke
+
+Only for a deliberately authorized private test, after the exact source has been selected and its requirements installed in the appropriate isolated environment. The helper uses the selected checkout's actual `LlamaCppProvider`, makes **one fictional** structured request with no external credential, does not install or launch any runtime/model, and reports only a sanitized outcome and source commit. It refuses redirects, environment proxies, non-literal loopback URLs, dirty/wrong source checkouts (including ignored files) and existing report paths; source bytecode writing is disabled to keep the checkout pristine. It cannot prove the separately running process keeps data on-device. A local endpoint can relay to an external cloud, so first independently confirm the specific runtime/model is already provisioned, cloud forwarding disabled and egress appropriately restricted. Do not use this as a route to exercise an unapproved provider or make paid calls. The actual production release remains pending.
+
+From the same candidate-preparation PowerShell session after the source and build environment are established, with a genuine offline local runtime already running and specifically authorized for this one synthetic request:
+
+```powershell
+$RuntimeEndpoint = Read-Host 'Literal loopback API URL, e.g. http://127.0.0.1:8080/v1'
+$RuntimeModel = Read-Host 'Exact already available local model name or alias'
+& $Py "$Recipe\probe_runtime_contract.py" --source $Source --source-commit $Pin.commit --endpoint $RuntimeEndpoint --model $RuntimeModel --report "$Work\runtime-contract-smoke.json" --confirm-one-synthetic-call
+if ($LASTEXITCODE) { throw 'Private runtime smoke failed or refused; do not accept runtime' }
+```
+
+Expected successful report: `PASS / fictional_record_matched` only when the adapter parses the expected fictional record (P001, 2 kg). This is a minimal response-format/parse smoke, not proof of constrained decoding, whole-order model accuracy, no network egress, license compliance, installed acceptance or certification. A failed/incomplete/empty report is not a pass; do not repeatedly call a model or disable validation to obtain one. Record actual runtime version, model license and tested offline behavior separately without exporting raw model outputs or model paths; run the full fixture/review/export and installed acceptance on the exact candidate later. `python -m unittest -v test_probe_runtime_contract.py` uses in-memory doubles, no sockets. [Additional source-adapter and lifecycle evidence](runtime_privacy_evidence.json) was mocked/selective source-method evidence only (57 combined portable tests passed on Linux).
