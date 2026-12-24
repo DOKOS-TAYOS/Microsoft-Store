@@ -83,6 +83,32 @@ license permission to distribute it. Record any path normalization, environment
 and actual tool preflights. A change to this retention/adaptation code is a
 reviewed recipe change, not the previously validated binary recipe.
 
+### Two-host builder decision (r199)
+
+The publisher-relayed preflight established the current host is Windows 11
+x64 build 26300 with Python 3.12.10 x64, but did not find the required Visual
+Studio/vswhere, MSVC/VC145 references, exact Rtools or SDK/MakeAppx in
+inspected standard locations. Do not substitute the available MinGW-W64
+13.2.0 for the historical Rtools toolchain. A separate owner computer has
+Visual Studio Community installed (owner report); its exact version and all
+other prerequisites are unknown. Check that alternate host first when
+accessible, instead of provisioning both computers.
+
+On the chosen host, verify the exact toolset/compiler/linker and four REDIST
+file identities and signatures, SDK/CMake and other required tools, exact
+Rtools archive/extracted toolchain, CPython x64 and OS, private retention
+root/capacity and ability to run independently of other builds. Verify
+applicable terms separately; existing Community installation does not
+imply eligibility or the required toolset. Host compatibility is not
+minimum-OS functional acceptance. If a necessary input is lacking there,
+identify the exact official acquisition/installation route and obtain
+authorization; do not silently use newer substitutes. No further speculative
+local scan or duplicate installation on the current host. Preserve its
+dirty r189 checkout; use a distinct approved clean checkout for reviewed
+future execution. Do not assume any input checked on one host is verified
+on the other. The owner report and prior local preflight do not authorize
+a build or acquisition.
+
 ## 1. Acquire and pin inputs before compilation
 
 Use exact checkout/object inputs from workflow lines 26–56 and exact source /
