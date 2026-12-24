@@ -18,6 +18,20 @@ delta blobs before use. Never invoke TNE scripts with TT inputs.
 
 ## 0. Stop before a build: confirm the reviewed route and retention
 
+The r195 [owner decision in the current checkpoint](RELEASE_STATUS.md)
+confirms the intended technical route and durable private retention, not
+candidate-specific rights or execution. Prepare the separate controlled
+ILP64 fallback following [r174](TT_ILP64_CONTROLLED_SOURCE_PREPARATION.md)
+unless specific review resolves the original route. Acquire and verify all
+required source bytes and tool inputs, retain the actual raw/generated/link
+materials in the same private build, and require separate ILP64 ABI,
+integer-width and numerical results. Do not treat the r168 LP64 result as
+ILP64 evidence or run the historical destructive upstream script verbatim.
+
+Before any actual build also resolve the r195 source security-audit finding
+and review the exact pinned component versions against current advisories.
+A dependency that changes cannot inherit old hashes, notices or acceptance.
+
 Required explicit decisions before constructing a private production recipe:
 
 - Permission and place to perform **one retained private build** on a trusted
@@ -50,7 +64,10 @@ Required explicit decisions before constructing a private production recipe:
 - A reviewed retention plan resolving which artifacts are generated/material
   sources, object/relink inputs and review records, and who will retain and
   review them. Verify available disk and write permissions before bootstrapping;
-  no destructive cleanup during acquisition/build/verification.
+  no destructive cleanup during acquisition/build/verification. Verify the
+  retention archive can be read back and validate its manifest before
+  cleaning any temporary build material. Review delivery and servicing
+  separately; private retention does not provide recipient access.
 
 Use a new private work tree with the same relative `.work` names as the tested
 blocks where possible; distinct immutable/retained selected app root, asset
