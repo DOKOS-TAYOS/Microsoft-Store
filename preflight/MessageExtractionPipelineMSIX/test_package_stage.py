@@ -53,6 +53,9 @@ class StageTests(unittest.TestCase):
         self.contract_file = self.root / "contract.json"
         self.contract = {
             "schema": package.SCHEMA,
+            "distribution": {"profile": "keyless-local", "entrypoint": "store_launcher.py",
+                             "executable_sha256": hashlib.sha256(synthetic_pe()).hexdigest(),
+                             "review_ref": "fictional scope review"},
             "identity": {"name": "TestPublisher.MessageExtractionPipeline", "publisher": "CN=Test Publisher",
                          "publisher_display_name": "Test Publisher", "store_id": "9ZZZZZZZZZZZ",
                          "display_name": "Message Extraction Pipeline", "version": "1.0.0.0"},
@@ -87,6 +90,7 @@ class StageTests(unittest.TestCase):
 
     def test_readonly_plan_exact_xml(self) -> None:
         plan, raw, rows = self.plan()
+        self.assertEqual(plan["distribution"], self.contract["distribution"])
         xml = ET.fromstring(raw)
         f = "{" + package.FOUNDATION + "}"
         self.assertEqual(xml.find(f + "Identity").attrib["ProcessorArchitecture"], "x64")
@@ -157,6 +161,28 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Unexpected package-owned path"):
                     self.plan()
                 path.unlink()
+
+    def test_refuses_unreviewed_distribution_or_substituted_executable(self) -> None:
+        original = copy.deepcopy(self.contract)
+        for key, value in (("profile", "full"), ("entrypoint", "launcher.py"),
+                           ("executable_sha256", "0" * 64), ("review_ref", "TBD")):
+            with self.subTest(key=key):
+                self.contract = copy.deepcopy(original)
+                self.contract["distribution"][key] = value
+                self.write_contract()
+                with self.assertRaises(ValueError):
+                    self.plan()
+        self.contract = copy.deepcopy(original)
+        self.contract["schema"] = "mep-private-stage-v1"
+        self.write_contract()
+        with self.assertRaisesRegex(ValueError, "schema"):
+            self.plan()
+        self.contract = copy.deepcopy(original)
+        # Keep a valid PE header; update the payload ledger but not the scope review.
+        (self.payload / package.EXECUTABLE).write_bytes(synthetic_pe() + b"changed")
+        self.record()
+        with self.assertRaisesRegex(ValueError, "distribution review"):
+            self.plan()
 
     def test_rejects_invalid_executable_even_if_reviewed(self) -> None:
         (self.payload / package.EXECUTABLE).write_bytes(b"wrong PE")

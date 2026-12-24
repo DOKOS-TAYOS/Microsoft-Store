@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import importlib.metadata
 import json
 import os
@@ -24,9 +25,11 @@ finally:
     sys.path.pop(0)
 
 REPOSITORY = freeze.PIN["repository"]
+DISTRIBUTION_PROFILE = "keyless-local"
+STORE_LAUNCHER = freeze.HERE / "store_launcher.py"
 PIN_FIELDS = {
     "repository", "commit", "tree", "review", "purpose", "python",
-    "python_installer_sha256", "freezer", "exclude_setuptools",
+    "python_installer_sha256", "freezer", "exclude_setuptools", "distribution_profile",
 }
 
 
@@ -48,6 +51,8 @@ def load_pin(path: Path) -> dict:
         raise ValueError("exclude_setuptools must be an explicit boolean")
     if pin["repository"] != REPOSITORY or pin["purpose"] != "private release candidate":
         raise ValueError("Expected the canonical MEP repository and private candidate purpose")
+    if pin["distribution_profile"] != DISTRIBUTION_PROFILE:
+        raise ValueError("This Store candidate requires the reviewed keyless-local distribution profile")
     if any(not re.fullmatch(r"[0-9a-f]{40}", pin[key]) for key in ("commit", "tree")):
         raise ValueError("Candidate commit and tree must be full Git object identifiers")
     if pin["commit"] == freeze.PIN["commit"]:
@@ -78,7 +83,22 @@ def verify_integrated_source(source: Path, pin: dict) -> dict[str, str]:
     if result.returncode:
         raise ValueError("Candidate is not proven integrated in locally fetched origin/main; "
                          "fetch the real default branch and necessary ancestry")
+    verify_profile_entrypoint(source / "scripts" / "desktop.py")
     return hashes
+
+
+def verify_profile_entrypoint(path: Path) -> None:
+    # Parse, never import or execute the pinned application during planning.
+    # A compatible signature is necessary, not proof of actual enforcement.
+    functions = [node for node in ast.parse(path.read_bytes()).body
+                 if isinstance(node, ast.FunctionDef) and node.name == "main"]
+    if len(functions) == 1:
+        args = functions[0].args
+        for param, default in zip(args.kwonlyargs, args.kw_defaults):
+            if (param.arg == "local_only" and isinstance(default, ast.Constant)
+                    and default.value is False):
+                return
+    raise ValueError("Pinned source lacks the reviewed optional main(*, local_only=False) entrypoint")
 
 
 def verify_installer(installer: Path, pin: dict) -> None:
@@ -117,6 +137,7 @@ def require_windows(pin: dict) -> None:
 
 def candidate_command(source: Path, output: Path, pin: dict) -> list[str]:
     command = freeze.build_command(source, output)
+    command[-1] = str(STORE_LAUNCHER)
     if pin["exclude_setuptools"]:
         # An explicit candidate experiment, not evidence that setuptools is
         # unnecessary. Require real frozen tests and archive review afterwards.
@@ -135,6 +156,7 @@ def prepare(source: Path, output: Path, pin_path: Path, installer: Path,
     plan = {
         "scope": "private candidate preparation only; no rights, MSIX or release approval",
         "pin": pin,
+        "distribution_profile": DISTRIBUTION_PROFILE,
         "pin_sha256": freeze.sha256(pin_path),
         "resources_sha256": resources,
         "dependency_inputs_sha256": {
@@ -143,7 +165,7 @@ def prepare(source: Path, output: Path, pin_path: Path, installer: Path,
         "wheel_lock_sha256": freeze.sha256(lock),
         "recipe_sha256": {
             path.name: freeze.sha256(path) for path in (
-                Path(__file__), freeze.HERE / "freeze.py", freeze.HERE / "launcher.py",
+                Path(__file__), freeze.HERE / "freeze.py", STORE_LAUNCHER,
                 RECORDER_DIR / "record_wheelhouse.py",
             )
         },

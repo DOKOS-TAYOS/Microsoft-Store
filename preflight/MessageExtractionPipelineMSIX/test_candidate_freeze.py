@@ -7,12 +7,14 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
 import candidate_freeze as candidate
 import freeze
+import store_launcher
 
 
 class CandidateTests(unittest.TestCase):
@@ -34,7 +36,8 @@ class CandidateTests(unittest.TestCase):
         for relative in (*freeze.RESOURCES, "requirements.txt", "constraints.txt", "scripts/desktop.py"):
             path = self.source / relative
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(relative.encode())
+            path.write_bytes(b"def main(*, local_only=False): pass\n"
+                             if relative == "scripts/desktop.py" else relative.encode())
         self.git("add", ".")
         self.git("commit", "-qm", "Synthetic candidate")
         self.git("remote", "add", "origin", candidate.REPOSITORY)
@@ -57,7 +60,7 @@ class CandidateTests(unittest.TestCase):
             "review": "https://github.com/DOKOS-TAYOS/message-extraction-pipeline/pull/999999",
             "purpose": "private release candidate", "python": "3.14.11",
             "python_installer_sha256": freeze.sha256(self.installer), "freezer": "6.22.3",
-            "exclude_setuptools": False,
+            "exclude_setuptools": False, "distribution_profile": candidate.DISTRIBUTION_PROFILE,
         }
         self.write_pin()
 
@@ -80,6 +83,10 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(inventory["wheels"][0]["sha256"], freeze.sha256(self.wheel))
         self.assertEqual(inventory["requirements_sha256"],
                          plan["dependency_inputs_sha256"]["requirements.txt"])
+        self.assertEqual(plan["distribution_profile"], "keyless-local")
+        self.assertEqual(plan["command"][-1], str(candidate.STORE_LAUNCHER))
+        self.assertEqual(plan["recipe_sha256"]["store_launcher.py"], freeze.sha256(candidate.STORE_LAUNCHER))
+        self.assertNotIn("launcher.py", plan["recipe_sha256"])
         self.assertIn("--onedir", plan["command"])
         self.assertNotIn("--exclude-module", plan["command"])
         self.assertFalse(self.output.exists())
@@ -98,7 +105,7 @@ class CandidateTests(unittest.TestCase):
         for changes in ({"commit": freeze.PIN["commit"]}, {"purpose": "unmerged diagnostic only"},
                         {"python": "3.12.10"}, {"python": "3.14.11t"},
                         {"exclude_setuptools": "false"}, {"tree": "short"},
-                        {"repository": "https://example.invalid/repo"}, {"extra": 1}):
+                        {"repository": "https://example.invalid/repo"}, {"distribution_profile": "full"}, {"extra": 1}):
             with self.subTest(changes=changes):
                 self.write_pin(**changes)
                 with self.assertRaises(ValueError):
@@ -151,8 +158,39 @@ class CandidateTests(unittest.TestCase):
         plan, _ = self.prepare()
         command = plan["command"]
         self.assertEqual(command[command.index("--exclude-module") + 1], "setuptools")
-        self.assertEqual(command[-1], str(freeze.HERE / "launcher.py"))
+        self.assertEqual(command[-1], str(candidate.STORE_LAUNCHER))
         self.assertFalse(self.output.exists())
+
+    def test_refuses_missing_profile_api_even_if_integrated(self) -> None:
+        (self.source / "scripts/desktop.py").write_text("def main(): pass\n")
+        self.git("add", "scripts/desktop.py")
+        self.git("commit", "-qm", "Old entrypoint")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.write_pin(commit=self.git("rev-parse", "HEAD"), tree=self.git("rev-parse", "HEAD^{tree}"))
+        with self.assertRaisesRegex(ValueError, "optional main"):
+            self.prepare()
+
+    def test_store_wrapper_forces_profile_without_parsing_arguments(self) -> None:
+        desktop = types.ModuleType("scripts.desktop")
+        scripts = types.ModuleType("scripts")
+        scripts.desktop = desktop
+        calls = []
+        desktop.main = lambda *, local_only=False: calls.append(local_only)
+        with patch.dict(sys.modules, {"scripts": scripts, "scripts.desktop": desktop}), \
+                patch.object(sys, "argv", ["MessageExtractionPipeline.exe", "--full", "--cloud"]):
+            store_launcher.main()
+        self.assertEqual(calls, [True])
+
+    def test_store_wrapper_never_falls_back_to_full_mode(self) -> None:
+        desktop = types.ModuleType("scripts.desktop")
+        scripts = types.ModuleType("scripts")
+        scripts.desktop = desktop
+        calls = []
+        desktop.main = lambda: calls.append("full")
+        with patch.dict(sys.modules, {"scripts": scripts, "scripts.desktop": desktop}):
+            with self.assertRaises(TypeError):
+                store_launcher.main()
+        self.assertEqual(calls, [])
 
     def test_output_must_be_disjoint_and_new(self) -> None:
         for path in (self.source / "out", self.wheelhouse / "out", self.root,

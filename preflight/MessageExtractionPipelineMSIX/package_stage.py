@@ -24,7 +24,7 @@ finally:
     sys.path.pop(0)
 
 EXECUTABLE = "MessageExtractionPipeline.exe"
-SCHEMA = "mep-private-stage-v1"
+SCHEMA = "mep-private-stage-v2"
 FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 UAP = "http://schemas.microsoft.com/appx/manifest/uap/windows10"
 UAP10 = UAP + "/10"
@@ -74,9 +74,17 @@ def compact_name(value: str) -> str:
 def validate_contract(value: object) -> dict:
     c = mapping(value, {"schema", "identity", "identity_review_ref", "os", "resource_languages",
                         "description", "capability_review_ref", "runtime", "payload_ledger_sha256",
-                        "asset_ledger_sha256", "notice_review_ref", "asset_review_ref"}, "review contract")
+                        "asset_ledger_sha256", "notice_review_ref", "asset_review_ref", "distribution"}, "review contract")
     if c["schema"] != SCHEMA:
         raise ValueError("Invalid candidate contract schema")
+    distribution = mapping(c["distribution"], {"profile", "entrypoint", "executable_sha256", "review_ref"},
+                           "distribution review")
+    if distribution["profile"] != "keyless-local" or distribution["entrypoint"] != "store_launcher.py":
+        raise ValueError("Expected the reviewed keyless-local Store entrypoint")
+    if (type(distribution["executable_sha256"]) is not str
+            or not ledger.SHA256.fullmatch(distribution["executable_sha256"])):
+        raise ValueError("Expected the exact reviewed candidate executable digest")
+    checked_text(distribution["review_ref"], "distribution review")
     ident = mapping(c["identity"], {"name", "publisher", "publisher_display_name", "store_id",
                                     "display_name", "version"}, "Partner Center identity")
     for key in ident:
@@ -211,12 +219,16 @@ def reviewed_plan(contract_file: Path, contract_sha256: str, payload: Path, payl
     if ledger.capture_tree(payload) != frozen_rows or ledger.capture_tree(assets) != asset_rows:
         raise ValueError("Actual payload/assets differ from closed reviewed ledgers")
     check_payload(frozen_rows, payload)
+    executable = next(row for row in frozen_rows if row["path"] == EXECUTABLE)
+    if executable["sha256"] != c["distribution"]["executable_sha256"]:
+        raise ValueError("Payload executable differs from the distribution review")
     additions = check_assets(asset_rows, assets)
     xml = render_manifest(c)
     rows = ledger.canonical_rows(frozen_rows + additions + [{"path": "AppxManifest.xml", "bytes": len(xml),
                                                               "sha256": hashlib.sha256(xml).hexdigest()}])
     plan = {"scope": "private stage only; no rights, pack, signing, install or release approval",
             "contract_sha256": contract_sha256, "identity": c["identity"],
+            "distribution": c["distribution"],
             "manifest_sha256": hashlib.sha256(xml).hexdigest(),
             "stage_ledger_sha256": ledger.ledger_digest(ledger.encode_ledger(rows)),
             "stage_files": len(rows), "stage_bytes": sum(row["bytes"] for row in rows)}
