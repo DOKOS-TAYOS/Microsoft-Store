@@ -4,7 +4,66 @@
 Recheck live branches, CI, review requirements and repository instructions before
 acting. Do not copy the historical diagnostic pin into a release.
 
-## Verified source integration
+## Current continuation — 2026-12-25 (Phase A partial; correction published)
+
+Owner-relayed sanitized interactive receipt on MEP `7992a7e3b3d010a8a7a86ff91a31fd756061293b`
+(tree `1099dfeaf3c444670c9c7867b9263991bebb8e0a`): Windows 11 Home build
+26300 x64, non-elevated, CPython 3.12.10 / Tcl/Tk 8.6, pinned dependencies
+and pip check PASS, RapidFuzz 3.14.7. No real data, GPU, external services,
+model or MSIX. See [the upstream acceptance record](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/pull/49#issuecomment-8049535570).
+The evidence is the owner's report, not independent observation of Windows.
+
+| Criterion | Owner-relayed result on 7992a7e |
+|---|---|
+| A1 | PASS — usable real GUI and normal lifecycle. |
+| A2 | PASS — offline DEMO-01 reviewed manually, P001 3 kg / P003 2 boxes in the XLSX, isolated demo state. |
+| A3 | PASS — literal 127.0.0.1:8765, start/stop/restart and owned port conflict. |
+| A4 | BLOCKED — demo/local persisted; no cloud/connected persistence or pending change confirmed. |
+| A5 | FAIL — native DPAPI marker protected and ordinary/local-only roots separate; corrupted disposable snapshot exited before a visible error. |
+| A6 | BLOCKED — local-only profile and absent connectors/8766 observed, remaining rejection checks pending. |
+| A7 | BLOCKED — no EML selected. |
+
+A small, scoped correction is now on the **existing upstream draft #49**:
+[`57f366d86d17215f467e1cd2227164d9e7e90bd1`](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/commit/57f366d86d17215f467e1cd2227164d9e7e90bd1),
+tree `34cddecfc82e5a7609c5a4a1ecfe20219e337576`, parent 7992a7e.
+Only `scripts/desktop.py`, `tests/test_desktop_startup.py`,
+`docs/DESKTOP.md` and `CHANGELOG.md` changed. The launcher now presents a
+sanitized startup dialog for invalid protected state, inaccessible state
+directory or single-instance conflict; no automatic deletion/reset, plaintext
+fallback or business-data change. Manual recovery is a compatible backup
+restore or explicit preservation of the encrypted file in a private location
+then creation of fresh offline settings with new authentication secrets.
+The original portable control-flow stub showed silent exit and the correction
+passed the two variant, lock, directory, Tk-failure and normal paths; compilation
+passed. The new native Windows regression tests are to be qualified by fresh CI
+and actual interactive retest, not by those mocked checks.
+
+New upstream CI runs were observed in progress: Tests 51686482959, dependency
+and image security 51686482858, Windows installer 51686482865, Cohere native
+51686482852 and optional CPU audio 51686482869. The five green runs below are
+historical at 7992a7e; do not claim new-head CI until observed successful.
+
+**Next:** use the exact corrected source SHA and new CI state to finish
+Phase A, retaining A1–A3 as prior-SHA evidence for unchanged functionality
+and checking startup/lifecycle narrowly because the launcher was changed.
+Retest corrupt DPAPI on both isolated variants: actual error visible, no service,
+file untouched, manual recovery by preserving it and restarting to offline
+demo; test real second-instance conflict visibly and safely. Complete A4
+without remote execution: save a synthetic cloud profile with a non-real
+destination and marker only, inspect persistence and pending status without
+starting a cloud service; switch to local before starting/restarting and
+verify the active local settings/mode after restart. Keep A6 negative checks
+and A7 fictional EML preview/cancel (no ingestion) on a fresh connected local
+fixture with no queued inputs. No model or GPU required. Close test processes,
+record PASS/FAIL/BLOCKED per criterion and exact receipt hashes. Do not rerun
+campaigns or access holdouts; resolve the documented upstream preservation
+gate from already-authorized summary receipts or request maintainer decision.
+Phase B and merge remain blocked. No source release pin or shared hub docs
+changed, no new scope or build authorization.
+
+## Historical checkpoint — 2026-12-24 (superseded for operational status/pins)
+
+## Verified source integration at the historical checkpoint
 
 | Reference | Commit | Tree |
 |---|---|---|
