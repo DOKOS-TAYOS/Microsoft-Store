@@ -1,0 +1,65 @@
+{
+  "schema": "tt-r198-square-artwork-draft-v1",
+  "status": "draft, not selected; publisher authorized preparing square variants, not approval of generated artwork",
+  "source": {
+    "commit": "0261d4a07a5ccb5fb5b942e3a53d369d99ae626b",
+    "path": "images/TransTools_logo.png",
+    "git_blob": "62e570d9fda25bbe0c31aaa06b561d4a39c4fda2",
+    "sha256": "af2e4f1bb7958da47e05099be63bf5be7282946212d5ca45ce594adaf5f13bd1",
+    "bytes": 148066,
+    "dimensions": "1011x423 RGBA"
+  },
+  "derivation": {
+    "tool": "ImageMagick 7.1.1-43",
+    "method": "Lanczos proportional scaling to rounded 90% of square width, centered transparent padding, no crop, no distortion, no recolor",
+    "command_template": "magick original -filter Lanczos -resize INNERxINNER -background none -gravity center -extent SIZExSIZE -strip -define png:exclude-chunks=date,time PNG32:output"
+  },
+  "assets": [
+    {
+      "file": "Assets/Square150x150Logo.png",
+      "dimensions_and_channels": "150x150 srgba 4.0",
+      "bytes": 10917,
+      "sha256": "bd63ecfaf849d5e80f6ea5f72017362e907cdbbf89af9c3d148468657faf9c10"
+    },
+    {
+      "file": "Assets/Square150x150Logo.scale-200.png",
+      "dimensions_and_channels": "300x300 srgba 4.0",
+      "bytes": 32362,
+      "sha256": "4219433667067c9d83a69700f58b394c8474725d64244adf98286a7fb4549ab3"
+    },
+    {
+      "file": "Assets/Square44x44Logo.png",
+      "dimensions_and_channels": "44x44 srgba 4.0",
+      "bytes": 1885,
+      "sha256": "060a952e1e2a52fd9fd1523ee0786759fa5fcfddf0aba829adae14276416591d"
+    },
+    {
+      "file": "Assets/Square44x44Logo.scale-200.png",
+      "dimensions_and_channels": "88x88 srgba 4.0",
+      "bytes": 4858,
+      "sha256": "5d62bd23c37d44feaa1a17c1fb517249643b1af34433ebbd1e200205577278e7"
+    },
+    {
+      "file": "Assets/StoreLogo.png",
+      "dimensions_and_channels": "50x50 srgba 4.0",
+      "bytes": 2165,
+      "sha256": "ae8dec974b8627ce643d47dbbf0a0aeaaf94b53915d3e4f4a32ca45a5ef82bdd"
+    },
+    {
+      "file": "Assets/StoreLogo.scale-200.png",
+      "dimensions_and_channels": "100x100 srgba 4.0",
+      "bytes": 6096,
+      "sha256": "34caeac75098dd1fbb6275a597df6492b0ac39b772ae5f74fd7ea071b7711727"
+    }
+  ],
+  "visual_review": "Full logo loses small-size text legibility (particularly 44/50 px and light background); large variants more readable on dark background. Separate exact owner approval needed. No resource selected for packaging.",
+  "private_preview": {
+    "filename": "TransTools-square-preview.png",
+    "sha256": "fffb2ad1753f42156ee1f988fe2b9d32ba160bc2492309acd78a741a68eaa036"
+  },
+  "private_draft_bundle": {
+    "filename": "TransTools-logos-cuadrados-propuesta.zip",
+    "sha256": "7778f96d79e3be22b7c38c1a13b2cc891b4181114b28b15bca492bbfcddab2e9",
+    "bytes": 272249
+  }
+}

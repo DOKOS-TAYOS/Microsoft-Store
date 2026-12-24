@@ -41,6 +41,9 @@ Required explicit decisions before constructing a private production recipe:
 - Exact final app/source and native recipes, including the actual license and
   source/relink/servicing route for libsndfile (incl. ALAC), SoXR, ILP64/LP64 and
   GCC runtime, MSVC 2026 REDIST eligibility and any other shipped component.
+  The publisher selected the proposed [versioned recipient-materials channel](TT_SOURCE_MATERIAL_DELIVERY.md)
+  and individual Visual Studio Community 2026 route, subject to actual
+  terms/eligibility review, not a license grant or publication authorization.
   Prior exact reference identities and technical diagnostics do not settle
   these choices. Neither SoXR nor ILP64 is newly built by r168; do not silently
   promise their object files or source closure. The later r171 [isolated SoXR
@@ -264,6 +267,14 @@ route requires additional source/build/relink material, that requirement
 must have been resolved at step 0; merely keeping the output tree does not
 satisfy it automatically.
 
+### Controlled ILP64 fallback
+
+If the original ILP64 route cannot be closed and the controlled route is
+selected, use the [r196 retained ILP64 recipe](TT_ILP64_CONTROLLED_SOURCE_PREPARATION.md#r196--private-retained-ilp64-recipe-prepared).
+Keep the actual emitted material; require the full export/ordinal and
+consumer-symbol controls and guarded 64-bit numerical/export acceptance.
+Do not select historical diagnostic hashes as newly emitted output pins.
+
 ## 3. Build real windowed onedir and pair diagnostics; never package the probe
 
 Use exact line blocks 149–219 (tool closure, source probe, actual onedir and
@@ -279,6 +290,15 @@ parents. `--clean` is scoped to fresh trees; no second freeze that invalidates
 material evidence. Verify archive contains exact `store_portaudio` and
 `store_portaudio_hook`; review actual entry `store_main`, resource paths,
 metadata contents and tool-derived shipped modules against actual archive.
+The [r198 literal source review](evidence/tt-r198-pillow-source-literal-review.json)
+of the exact PR #99 head found Pillow's image/logo use, no direct ImageMath
+or _imagingmath references. Prefer the fixed compatible wheel once available;
+re-review that pin, the actual native graph, notices and retained materials.
+Do not remove Pillow wholesale or suppress the dependency audit. If an
+independently reviewed affected-version disposition is ever authorized,
+evaluate explicit PIL.ImageMath and PIL._imagingmath exclusion on the actual
+archive and native inventory (not just source literal search); this is not
+a waiver or evidence of transitive non-reachability. No freeze is now authorized.
 Use `prune-portaudio` on each fresh tree as tested; selected sole non-ASIO
 x64 DLL must be 307,712 bytes /
 `ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481`.
@@ -313,18 +333,33 @@ Map exact blocks 230–336:
    built candidate hash checked before replacing isolated venv copy; use
    unchanged r157/r158 fixture acceptance model, no blanket 1-LSB tolerance.
    Actual MAT4 and protected synthetic-data checks must pass.
-5. Copy actual app/probe UCRT stage records to combined evidence, run
-   `stage_candidates.py` (305–316), creating fresh .work/tt-combined-staged
-   with actual fresh libsndfile and LP64. Require complete same-run PE graph,
-   no unreviewed adds/removals/changes or import regressions, correct selected
-   CRT/system provider scopes and retained ILP64/PortAudio. Review direct
-   provider symbols and exact staged hashes against the newly emitted outputs;
-   never use prior ephemeral DLL hashes as expected new output identities.
-6. Re-run paired baseline/combined frozen probe (317–336) with explicit
-   approved expected report paths, then compare_runtime.py. Keep all report
-   evidence; preserve app's actual full graph separately from probe. App GUI,
-   current-host vs minimum-OS compatibility, actual physical device, installed
-   lifecycle and privacy are still separate tests.
+5. Before authorizing the one selected build, adapt and review the private
+   combined staging inputs/recipe for the actual reviewed source and selected
+   native component route. The historical `stage_candidates.py` (305–316)
+   hardcodes two replacements (libsndfile and LP64), unchanged ILP64, and
+   the r163 2,507 files/282 x64 PE baseline and prior graph identities.
+   Do not execute it unchanged for a new lock or SoXR/controlled ILP64 route,
+   weaken the historical gates, or assume a historical count is a new pin.
+   Preserve the old diagnostic; bind the reviewed real baseline tree and
+   replacement slots to exact freshly emitted inputs. Stage the same actual
+   reviewed replacements in app and probe, including SoXR and controlled
+   ILP64 if selected (unchanged exact ILP64 otherwise). Require complete
+   actual pre/post inventories and PE graphs, expected delta only, correct
+   architecture/export and provider-symbol coverage with no unreviewed
+   additions/removals/import regressions and retained CRT/system/PortAudio
+   scopes. Bind provider identities to actual bytes and reject competing
+   copies, unintended host fallback or paths outside reviewed scope.
+6. Adapt the candidate-specific `combined_probe.py` and `compare_runtime.py`
+   contract before the paired baseline/combined frozen probe (317–336).
+   The historical four-module identity check expects original ILP64 and
+   does not establish a loaded SoXR identity. Keep its exact WAV, scoped PCM
+   and protected-source/DPAPI gates; add actual SoXR and selected ILP64
+   path/hash/loaded identity checks and reuse focused r197 exact resample
+   and r196 native numerical and export checks in the selected route. Keep
+   actual app graph separate from probe graph. Do not claim a new provider
+   is loaded merely because it was staged. Retain all actual reports;
+   app GUI, minimum-OS compatibility, physical device, installed lifecycle
+   and privacy remain separate tests.
 
 **Retention checkpoint before any cleanup:** keep exact complete
 `.work/tt-combined-staged/TransTools` app bytes, separate probes/parents,
