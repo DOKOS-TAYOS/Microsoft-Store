@@ -1,5 +1,7 @@
 # Message Extraction Pipeline: dormant Windows preflight
 
+**Current integration checkpoint (2026-12-24):** [Current pins, native CI evidence, standard-user Windows acceptance and remaining gates](INTEGRATION_CHECKPOINT.md). This supersedes older operational next steps, not the historical receipts. Do not run the old diagnostic recipe as acceptance of the current draft.
+
 **Policy decision update:** [First-edition policy decision and activation gates](RELEASE_POLICY_DECISION.md) (2026-12-24). Proposed local-first public scope and independent connector/recipient gates; no legal clearance or implementation. Preserve historical test evidence.
 
 Status, 2026-12-22: the maintainer reports successful private Windows one-folder validation of the exact diagnostic input. Local Codex later verified all retained payload/wheel bytes, and the coordinator independently reconciled the three reports; see [Windows diagnostic receipt](WINDOWS_DIAGNOSTIC.md) and [release-oriented review](RELEASE_REVIEW.md). [Upstream PR #49](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/pull/49) is unmerged. [source_pin.json](source_pin.json) pins its exact reviewed test input, not a released version. Do not turn this into an active Store build until upstream integration and release gates are satisfied. No Partner Center product identity or manifest has been assigned here.
