@@ -47,8 +47,9 @@ Required explicit decisions before constructing a private production recipe:
   diagnostic](TT_SOXR_CONTROLLED_SOURCE_PREPARATION.md#r171-execution-outcome-2026-12-22)
   passed but retained identities only, not emitted binary/object bytes. If
   a controlled SoXR route is selected, adapt and review the separate r171
-  recipe for actual private retention and final candidate revalidation; never
-  use the marked diagnostic extension in the release. Resolve a route needing any
+  recipe for actual private retention and final candidate revalidation using
+  the [r197 baseline-only adapter](#soxr-retain-only-the-unmarked-baseline);
+  never use the marked diagnostic extension in the release. Resolve a route needing any
   missing material before build authorization. A different native recipe or
   altered lock requires review and tailored validation, not a bypass.
 - Selected reservation/version, metadata and real executable file/icon version
@@ -120,8 +121,9 @@ python -m unittest discover -s release/TransTools -p "test_*.py" -v
 
 ## 2. Build approved native replacements **once** and retain actual materials
 
-Conditional: only if the publisher-approved route uses these exact r168
-recipes. No substituted historical binaries from text evidence. Reuse build
+Conditional: only for the publisher-approved exact native routes, including
+the r168 and later reviewed adaptations. No substituted historical binaries
+from text evidence. Reuse build
 and checks from workflow 82–148, adapting retention before execution. Use
 `$ErrorActionPreference='Stop'` and
 `$PSNativeCommandUseErrorActionPreference=$true` for PowerShell blocks;
@@ -184,6 +186,49 @@ even though the diagnostic text artifact normalizes paths. Preserve the
 actual tool identity/configuration and relevant permitted relink inputs;
 objects/maps alone are **not a legal sufficiency/relink guarantee**. The
 validated result had 144 static upstream tests; exercise actual DLL below.
+
+### SoXR: retain only the unmarked baseline
+
+r171 already demonstrated the deliberately marked recombination diagnostic.
+Do not rebuild the marker or repeat the unchanged reference's upstream test
+suite. The pure r197
+[`retained_soxr_recipe.derive_retained_recipe`](../release/TransTools/retained_soxr_recipe.py)
+adapter accepts the exact raw Git runner blob
+`044b9d8c8f3f4d46cfe0139cf46158c55a094b91` (SHA-256
+`712e066700d30f4df626abfc7e93120b0c41f9f480c29b8eaaa3f9bf6974e901`)
+and derives 15,282 bytes, SHA-256
+`33a2b040da6b4719893c51a0a3d295ebf0d62745f4e99bcabbf4a8213a6b2a5d`.
+The original probe is separately pinned to SHA-256
+`fb3cb0ab5b899ed618161fbcd0694b884ec70638df52f17e28cc6fb31e118db2`.
+The historical runner, probe and hosted workflow are unchanged.
+
+Only after independent review and explicit private-build authorization,
+obtain the runner bytes from `git show HEAD:preflight/TransToolsSoXR/run_diagnostic.py`
+via a binary Python subprocess, derive and verify the exact bytes, and write
+a **new** file beside the original, e.g.
+`preflight/TransToolsSoXR/run_diagnostic.retained.py`, with exclusive binary
+creation. Confirm all input/tool/REDIST pins and the fresh private root
+outside the checkout. Run this derived script once with `--root` pointing
+to that approved private root; capture its console/build logs privately.
+Keep all downloads, pristine sdist, baseline prepared source, actual entire
+build tree, generated configuration/objects/link material and wheel,
+reference normalized package and evidence; no cleanup by this recipe.
+The original pinned wheel/CRT reference and the actual unmarked loaded
+candidate extension receive the same five focused probes. The adapter
+reuses the exact report guards, requires bitwise sample and stream behavior
+equality, matches engine/runtime/CRT/libsoxr identities, and runs upstream
+regressions only on the newly built baseline. Verify the wheel/materials
+receipts and actual retained bytes before any deletion. Do not copy the
+historical marked build into the app. Actual compiler, source closure,
+artifact identities, frozen candidate checks, and component-specific
+recipient delivery/recombination/servicing review remain separate gates.
+
+Portable verification: three new adapter tests passed, including fail-closed
+input/report/runtime/sample controls. The strict comparison of the retained
+r171 reference and unmarked probe reports passed all five cases, 90,448
+scalar outputs across one-shot and streaming; no new native run, build or
+rights conclusion. A fresh private candidate must still produce its own
+valid reports.
 
 ### LP64 OpenBLAS: preserve exact prebuild/patched source and generated inputs
 
