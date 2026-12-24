@@ -61,8 +61,12 @@ No assets or tags exist for this proposed release at r198.
 
 ## Microsoft runtime route is a separate gate
 
-The publisher identifies their intended individual Community 2026 route;
-actual eligibility and acceptance of the terms are still pending. The
+The publisher explicitly confirmed individual Community 2026 use and
+acceptance of the applicable terms and related redistribution/maintenance
+obligations on 2026-12-25 (see the [current checkpoint](RELEASE_STATUS.md)).
+This is the publisher's confirmation, not a legal determination or final
+candidate-specific redistributable approval. Effective scoped downstream terms,
+selected binary identities, material review and servicing remain required. The
 official [Visual Studio license directory](https://visualstudio.microsoft.com/license-terms/)
 and [2026 REDIST list](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution)
 identify applicable edition-specific terms and permit eligible redistribution
