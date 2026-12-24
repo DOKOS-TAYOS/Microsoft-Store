@@ -77,3 +77,110 @@ app-local aliases bound to the same reviewed bytes. Authenticode and hashes
 identify files, not a license grant. Do not copy System32 or compiler files
 into the materials channel. Review the actual tool/REDIST version, servicing
 and scoped downstream terms independently of TNE.
+
+## LGPL recombination and Store terms — working review route
+
+2026-12-25; **proposed review route only**, not a license grant, final selected
+license, qualified legal determination, customer terms, source offer or
+approval to distribute. Reuse the exact r158/r159/r167/r171 evidence. Keep
+the selected WAV application scope and existing tested native configurations;
+do not change codecs, algorithms or package protections just to address
+uncertain compliance. Stop if review identifies an actual incompatibility.
+
+### Component and applicable-license review
+
+- **libsndfile**: r158 verified the exact upstream `COPYING` (LGPL 2.1),
+  `src/ALAC/LICENSE` (Apache 2.0) and `src/GSM610/COPYRIGHT`, and the Sun
+  G72x and public C++ header notices. The observed 76 LGPL-2.1-or-later
+  and two LGPL-2-or-later declarations and nine ALAC object names provide
+  a concrete basis to evaluate the LGPLv3/GPLv3 combination; the Apache
+  Software Foundation's [compatibility guidance](https://apache.org/licenses/GPL-compatibility.html)
+  supports the Apache-2.0/GPLv3 direction, not a blanket determination for
+  libsndfile. The [LGPLv3 text](https://opensource.org/license/lgpl-3-0)
+  supplements GPLv3; its section 6 allows an indicated later-version
+  choice. Confirm all actually included source/header/linked terms and the
+  chosen branch, preserve both applicable GNU texts and original upstream
+  declarations and notices (do not relicense upstream files or erase
+  earlier attributions). The pinned [GSM610 notice](https://github.com/libsndfile/libsndfile/blob/9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a/src/GSM610/COPYRIGHT)
+  permits use subject to retaining the notice and disclaimers; its request
+  for notification is courtesy. Retain the distinct Sun G72x terms and
+  any applicable BSD-style header notices. Reconcile actual linked objects
+  rather than equating reduced external formats with absence of internal
+  ALAC/GSM610/G72x. Preserve the existing reviewed MAT4 patch and dated
+  modification attribution. Exact references:
+  [r158 review](TT_AUDIO_NATIVE_SOURCE_REVIEW.md#exact-notice-inputs-and-compliance-route-review),
+  [r167 source closure](TT_NATIVE_SOURCE_REFERENCE_CLOSURE.md).
+- **Python-SoXR/libsoxr**: source/notice evidence in r159 identifies both
+  LGPL-2.1-or-later. The separately tested r171 unmarked-baseline route
+  builds a statically combined extension, not a dynamically replaceable
+  libsoxr DLL. Review the applicable LGPL branch explicitly; if choosing
+  v3, apply the same source/recombination delivery route below, not the
+  shared-library alternative. Preserve the original wrapper/license,
+  libsoxr, PFFFT, nanobind and robin-map source and applicable notices,
+  generated version/configuration, actual compiler/link material and
+  rebuild instructions. Reuse the r171 marker test as feasibility evidence
+  only; the candidate-specific independent demonstration must use the
+  actual retained unmarked selected build. The marker is not a distributable
+  material artifact. See [r171 review](TT_SOXR_CONTROLLED_SOURCE_PREPARATION.md).
+
+### Conservative candidate-specific delivery and acceptance
+
+If the selected LGPLv3 review permits the combined works, plan for section
+4(d)(0) rather than asserting that section 4(d)(1) applies to a protected
+Store installation. Supply the Minimal Corresponding Source and Corresponding
+Application Code in a usable form under terms that allow recipient
+recombination/relinking. This can include the MIT app source, the exact
+selected freeze recipe and required material rather than infringing or
+unnecessary proprietary tool binaries; qualified review must establish the
+actual sufficient content. Preserve full selected source, exact modifications,
+generated inputs, applicable object/relink material, locks, commands, and
+notices; verify a user-owned independent build using a benign modified
+library and synthetic WAV/resampling cases. Do not edit or bypass the signed
+Store package or WindowsApps, assume a source repository URL is sufficient,
+or treat a technical rebuild as legal clearance.
+
+Review [GPLv3 section 6](https://spdx.org/licenses/GPL-3.0-only.html) for the
+actual delivery model. Section 6(d) permits equivalent network access to
+corresponding source without an extra charge, including a different server
+with clear directions and continued required availability. The pre-agreed
+versioned GitHub materials channel can be assessed for this route; its
+actual accessible release, immutable version/checksum index and old-version
+retention still need review and separate publication authorization. Confirm
+whether the specific transaction triggers installation-information duties
+under GPLv3 section 6 and LGPLv3 section 4(e); do not infer an exemption
+from MSIX signing or from a successful independent rebuild. If the selected
+license branch has different corresponding-source/application-code and
+installation requirements, follow those instead. No unapproved downstream
+restriction on applicable OSS rights; do not extend OSS permissions to
+proprietary REDIST files.
+
+### Spain-only Store listing and effective terms gate
+
+The public [App Developer Agreement v8.11, p. 10](https://learn.microsoft.com/en-us/legal/windows/agreements/app-developer-agreement#page=10)
+assigns third-party/FOSS compliance and necessary Store-distribution rights
+to the publisher; [p. 12](https://learn.microsoft.com/en-us/legal/windows/agreements/app-developer-agreement#page=12)
+allows publisher terms conveyed with listing materials, with usage rights
+no narrower than Microsoft Usage Rules. Its [EEA standard terms](https://learn.microsoft.com/en-us/legal/windows/agreements/app-developer-agreement#page=39)
+are the applicable default-market reference to review for Spain. The
+[MSIX listing guide](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information)
+permits supplying bespoke terms as a single URL or up to 10,000 characters
+in Additional license terms. Do not leave this field blank solely because
+the portal calls it optional; design explicit ES/EN terms for the reviewed
+release and verify that the effective listing and accompanying notices
+actually convey them. Those terms must:
+
+- Preserve the MIT app license and applicable third-party license rights,
+  including modification, redistribution and debugging/recombination rights
+  as required by the selected LGPL terms; no global restriction on reverse
+  engineering that cancels them.
+- Protect the selected Microsoft REDIST code within the scope of its
+  applicable EULA, not restrict OSS under that clause. Respect applicable
+  mandatory consumer law and Store usage rights.
+- Identify the actual versioned materials access path and required notices
+  next to distribution, with no fictitious live URL/offer; provide needed
+  rebuild/recombination and, where required, installation information.
+- Receive final qualified review against the actual candidate, actual
+  applicable account/market agreement and separately confirmed publisher
+  conditions. Verify the customer-visible ES and EN terms before any
+  authorized availability. No live terms or material assets prepared here.
+
