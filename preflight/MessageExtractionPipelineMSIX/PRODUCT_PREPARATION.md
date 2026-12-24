@@ -1,5 +1,7 @@
 # Message Extraction Pipeline: first Store edition (draft)
 
+**Policy decision update:** [First-edition policy decision and activation gates](RELEASE_POLICY_DECISION.md) (2026-12-24). Proposed local-first public scope and independent connector/recipient gates; no legal clearance or implementation. Preserve historical test evidence.
+
 **Status (2026-12-23):** product and acceptance worksheet, not a reservation, approved listing, privacy policy publication, legal review, package build or submission. Source basis: [desktop distribution preview](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/blob/6d3a7bbec274a7387b9f2326e51d3e0ddfb9680b/docs/DESKTOP_DISTRIBUTION.md) and its [desktop guide](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/blob/6d3a7bbec274a7387b9f2326e51d3e0ddfb9680b/docs/DESKTOP.md). Reconcile against the actual integrated candidate before adopting any customer-facing claims. Use the existing [mandatory compliance worklist](RELEASE_REVIEW.md#first-edition-compliance-worklist-draft-no-clearance).
 
 ## Product decisions

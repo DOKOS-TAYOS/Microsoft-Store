@@ -1,5 +1,7 @@
 # MEP desktop: data paths, permissions and first-edition release gates
 
+**Policy decision update:** [First-edition policy decision and activation gates](RELEASE_POLICY_DECISION.md) (2026-12-24). Proposed local-first public scope and independent connector/recipient gates; no legal clearance or implementation. Preserve historical test evidence.
+
 **2026-12-23. Static source and official-policy review only.** Reviewed the exact [upstream PR #49 head](https://github.com/DOKOS-TAYOS/message-extraction-pipeline/tree/6d3a7bbec274a7387b9f2326e51d3e0ddfb9680b) (37 changed paths, still draft). No real messages, external accounts, network probes, models, production secrets or installed MSIX were used. This is not a legal opinion, a passed compliance gate or an authorization to distribute. Recheck only materially changed code, scope, terms or deployment at the final integrated pin. The historic diagnostic pin/receipts are unchanged.
 
 ## Source boundary: observed versus unresolved

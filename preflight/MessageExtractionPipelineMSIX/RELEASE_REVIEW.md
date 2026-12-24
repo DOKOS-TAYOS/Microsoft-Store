@@ -1,5 +1,7 @@
 # Release-oriented MEP review, 2026-12-23
 
+**Policy decision update:** [First-edition policy decision and activation gates](RELEASE_POLICY_DECISION.md) (2026-12-24). Proposed local-first public scope and independent connector/recipient gates; no legal clearance or implementation. Preserve historical test evidence.
+
 **Scope:** reviewed reports from the successful private CPython 3.12.10 diagnostic, not a released package, a final runtime selection or legal clearance. The next build should be a release-oriented candidate, not another recreation of the historical diagnostic. The original source PR #49 remains a draft; coordinate integration and model-preservation review with the concurrent AI work. Never publish a binary from this preflight.
 
 ## Independently checked evidence
