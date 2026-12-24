@@ -89,10 +89,28 @@ The publisher-relayed preflight established the current host is Windows 11
 x64 build 26300 with Python 3.12.10 x64, but did not find the required Visual
 Studio/vswhere, MSVC/VC145 references, exact Rtools or SDK/MakeAppx in
 inspected standard locations. Do not substitute the available MinGW-W64
-13.2.0 for the historical Rtools toolchain. A separate owner computer has
-Visual Studio Community installed (owner report); its exact version and all
-other prerequisites are unknown. Check that alternate host first when
-accessible, instead of provisioning both computers.
+13.2.0 for the historical Rtools toolchain. The owner clarified in r200 this
+is the same machine used for the successful TNE r179/r181 replacement
+freeze/pack. [TNE private build evidence](TNE_PRIVATE_BUILD.md) documents the
+retained official VC143 VSIX extraction (three exact signed DLLs), SDK
+BuildTools 10.0.28000.3231 NuGet with signed x64 MakeAppx and successful
+pack/unpack. The r199 scan did not cover those known private caches. For
+the actual TT pack step, check the existing TNE MakeAppx cache first
+rather than install/download again, verify the actual tool bytes/version/
+signature and record applicability to the reviewed TT recipe. Do not use
+TNE's identity, payload, CRT or artwork. The prebuilt TNE runtime + VC143
+route and a standalone packaging tool are not the complete native
+compiler/SDK 26100 and VC145 route required to build TT's selected native
+replacements; the SDK BuildTools NuGet is not evidence that the full
+compiler SDK is installed.
+
+A separate owner computer has Visual Studio Community installed (owner
+report); its exact version and all other prerequisites are unknown. Do
+not rule out the current host or provision both computers. Compare only
+specific missing requirements of accessible hosts and choose one trusted
+private builder with the required exact toolchain, minimum disturbance
+and sufficient retained space. Existing TNE evidence is valid for TNE,
+not TT build/pack acceptance.
 
 On the chosen host, verify the exact toolset/compiler/linker and four REDIST
 file identities and signatures, SDK/CMake and other required tools, exact
@@ -102,12 +120,12 @@ applicable terms separately; existing Community installation does not
 imply eligibility or the required toolset. Host compatibility is not
 minimum-OS functional acceptance. If a necessary input is lacking there,
 identify the exact official acquisition/installation route and obtain
-authorization; do not silently use newer substitutes. No further speculative
-local scan or duplicate installation on the current host. Preserve its
-dirty r189 checkout; use a distinct approved clean checkout for reviewed
-future execution. Do not assume any input checked on one host is verified
-on the other. The owner report and prior local preflight do not authorize
-a build or acquisition.
+authorization; do not silently use newer substitutes. No speculative
+local scan or duplicate installation; the known cache check is bounded
+and distinct. Preserve the current host's dirty r189 checkout; use a
+distinct approved clean checkout for reviewed future execution. Do not
+assume any input checked on one host is verified on the other. The owner
+report and prior preflight do not authorize a build or acquisition.
 
 ## 1. Acquire and pin inputs before compilation
 
