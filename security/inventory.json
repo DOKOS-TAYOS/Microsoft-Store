@@ -1,0 +1,1885 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-12-25",
+  "native_reference": [
+    {
+      "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+      "path": "licenses/runtime/cpython-3.12.10/README.md",
+      "sha256": "6c1250b090e272e86ce366fdaeb830becf6a710fa0cc1b32d8b68813fb7f6094"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "regressionlab-published",
+      "app": "RegressionLab",
+      "stage": "published_reference",
+      "version": "1.1.5.0",
+      "evidence_scope": "Historical r29 build constraints, not final r65b published inventory. r77 archive / r94 unchanged packages documented.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "docs/local-build-r29/RegressionLab-constraints-r29.txt",
+          "sha256": "00fa44bec5013fa798d908ede4686abcdaf98ba7d1d139b177762f797bdbe035"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altair",
+          "version": "6.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.21",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "itsdangerous",
+          "version": "2.2.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "jinja2",
+          "version": "3.1.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "markupsafe",
+          "version": "3.0.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.30.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pip",
+          "version": "25.0.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyarrow",
+          "version": "26.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pydeck",
+          "version": "0.9.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.34",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "streamlit",
+          "version": "1.68.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.56.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "watchdog",
+          "version": "7.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "websockets",
+          "version": "17.4",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.12.10",
+          "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.0.16",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.0.16:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.1",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Obtain sanitized exact r65b inventory; confirm installed identity, PIL.ImageMath and _imagingmath presence and reachability."
+      ]
+    },
+    {
+      "id": "differentiallab-published",
+      "app": "DifferentialLab",
+      "stage": "published_reference",
+      "version": "1.0.2.0",
+      "evidence_scope": "Historical r29 build constraints, not final r65b published inventory. r77 archive / r94 unchanged packages documented.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "docs/local-build-r29/DifferentialLab-constraints-r29.txt",
+          "sha256": "a678a7d05b368d0d341234d54a37b2aff965fd6eca3ccb5c96093450678c45d7"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pip",
+          "version": "25.0.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.12.10",
+          "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.0.16",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.0.16:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.1",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Obtain sanitized exact r65b inventory; confirm installed identity, PIL.ImageMath and _imagingmath presence and reachability."
+      ]
+    },
+    {
+      "id": "tne-certified",
+      "app": "Tensor Network Editor",
+      "stage": "certified_reference",
+      "version": "certified private candidate (r200)",
+      "evidence_scope": "Historical r105 / r65-style runtime constraints; certified candidate not re-extracted.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "release/TensorNetworkEditor/runtime-constraints.txt",
+          "sha256": "92e96d9dbb4d035270b3a1667116e43baef94b14e350cf694f11b8abf83847a8"
+        }
+      ],
+      "packages": [
+        {
+          "name": "bottle",
+          "version": "0.13.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "clr-loader",
+          "version": "0.3.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "opt-einsum",
+          "version": "3.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "proxy-tools",
+          "version": "0.1.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pythonnet",
+          "version": "3.2.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywebview",
+          "version": "6.2.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.12.10",
+          "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.0.16",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.0.16:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.1",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Exact certified archive reportedly may be unavailable; confirm candidate inventory or controlled replacement."
+      ]
+    },
+    {
+      "id": "tne-cp314-proposed",
+      "app": "Tensor Network Editor",
+      "stage": "proposed",
+      "version": "CP314 replacement review",
+      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "docs/evidence/tne-cp314-wheel-metadata-2026-12-25.json",
+          "sha256": "4a98371700e1ebd887741e657783dd7de7f1e353698a0e2d7950c75b9851acd7"
+        }
+      ],
+      "packages": [
+        {
+          "name": "bottle",
+          "version": "0.13.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "clr-loader",
+          "version": "0.3.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "opt-einsum",
+          "version": "3.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "proxy-tools",
+          "version": "0.1.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pythonnet",
+          "version": "3.2.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywebview",
+          "version": "6.2.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Exact final lock, wheel/installer hashes, native rights and actual payload pending."
+      ]
+    },
+    {
+      "id": "tt-historical",
+      "app": "TransTools",
+      "stage": "diagnostic_reference",
+      "version": "CP312 historical freeze",
+      "evidence_scope": "Historical locked wheel/freezer inputs, not public package.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt",
+          "sha256": "2f5ff23549cc1ea30f2d2aee69189b4635e478700f714ee0a9ed22d429c63c7c"
+        },
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt",
+          "sha256": "6061fea797e9a8654b57911f7ff9ec23e5ab158e8418f158cdb5815a7ba96fb6"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cloudpickle",
+          "version": "3.1.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "decorator",
+          "version": "5.3.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.22",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "joblib",
+          "version": "1.6.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "lazy-loader",
+          "version": "0.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "librosa",
+          "version": "1.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "llvmlite",
+          "version": "0.50.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "msgpack",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.31.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numba",
+          "version": "0.68.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pooch",
+          "version": "1.9.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "reportlab",
+          "version": "5.1.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.10.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "sounddevice",
+          "version": "0.5.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "soundfile",
+          "version": "0.14.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "soxr",
+          "version": "1.2.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "xlsxwriter",
+          "version": "3.3.6",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.12.10",
+          "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.0.16",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.0.16:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.1",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes."
+      ]
+    },
+    {
+      "id": "tt-cp314-proposed",
+      "app": "TransTools",
+      "stage": "proposed",
+      "version": "CP314 replacement review",
+      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build.",
+      "sources": [
+        {
+          "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
+          "path": "docs/evidence/tt-cp314-wheel-metadata-2026-12-25.json",
+          "sha256": "d8083f2df3e78934766f7d1ec3d65c4625f9344647799d0fb2395bb64c8991ea"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cloudpickle",
+          "version": "3.1.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "decorator",
+          "version": "5.3.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.22",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "joblib",
+          "version": "1.6.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "lazy-loader",
+          "version": "0.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "librosa",
+          "version": "1.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "llvmlite",
+          "version": "0.50.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "msgpack",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.31.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numba",
+          "version": "0.68.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pooch",
+          "version": "1.9.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "reportlab",
+          "version": "5.1.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.10.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "sounddevice",
+          "version": "0.5.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "soundfile",
+          "version": "0.14.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "soxr",
+          "version": "1.2.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "xlsxwriter",
+          "version": "3.3.6",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Exact final lock, native material/rights, source change selection and final private candidate pending."
+      ]
+    },
+    {
+      "id": "mwa-r4",
+      "app": "Marketing Web Analytics",
+      "stage": "private_reference",
+      "version": "R4 retained development freeze",
+      "evidence_scope": "Exact 34-wheel R4 input lock; not final Store candidate. No model included.",
+      "sources": [
+        {
+          "ref": "c79ac97bdd9274b3c15689d185fc2e08f60c1e57",
+          "path": "release/MarketingWebAnalytics/evidence/requirements.lock.txt",
+          "sha256": "94cfa3a1374115229cd504c01a66a812aa789ce65bec0e6311129cec316937f9"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cryptography",
+          "version": "51.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.168.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "google-auth",
+          "version": "2.63.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "google-auth-oauthlib",
+          "version": "1.5.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.22",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "oauthlib",
+          "version": "4.0.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.3",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyasn1",
+          "version": "0.6.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyasn1-modules",
+          "version": "0.4.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.12",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pydantic-core",
+          "version": "2.50.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "requests-oauthlib",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "starlette",
+          "version": "1.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.58.0",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Review R5/final candidate changes independently and verify actual retained inventory."
+      ]
+    },
+    {
+      "id": "mep-diagnostic",
+      "app": "Message Extraction Pipeline",
+      "stage": "diagnostic_reference",
+      "version": "CP312 diagnostic freeze",
+      "evidence_scope": "Historical 32-wheel diagnostic evidence, not final Store candidate.",
+      "sources": [
+        {
+          "ref": "f2e73fad9e8aa72ed60b58808c74cd5fcdab5ad6",
+          "path": "preflight/MessageExtractionPipelineMSIX/diagnostic_license_evidence.json",
+          "sha256": "35d0ad6d6bf96c0a6c881e54e5fc513361f8c5c2619c5cc7726cb676de0fc57d"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.163.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "httpx",
+          "version": "0.29.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.21",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "jinja2",
+          "version": "3.1.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "markupsafe",
+          "version": "3.0.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pydantic-core",
+          "version": "2.50.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "rapidfuzz",
+          "version": "3.14.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.55.0",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.12.10",
+          "cpe": "cpe:2.3:a:python:python:3.12.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.0.16",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.0.16:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.1",
+          "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Review separate optional llama.cpp/model runtime, its exact commit and acquisition independently from the base app."
+      ]
+    },
+    {
+      "id": "mep-cp314-proposed",
+      "app": "Message Extraction Pipeline",
+      "stage": "proposed",
+      "version": "CP314 proposed closure",
+      "evidence_scope": "32 proposed wheel candidates, not installed or selected final closure; separate RapidFuzz alternative not adopted.",
+      "sources": [
+        {
+          "ref": "f2e73fad9e8aa72ed60b58808c74cd5fcdab5ad6",
+          "path": "preflight/MessageExtractionPipelineMSIX/dependency_preflight_evidence.json",
+          "sha256": "88e825a722030df4aa5f262cd85d2fe83b786e71d5f9d94d9c2679e1a3efebde"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.163.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "httpx",
+          "version": "0.29.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "idna",
+          "version": "3.21",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "jinja2",
+          "version": "3.1.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "markupsafe",
+          "version": "3.0.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pydantic-core",
+          "version": "2.50.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "rapidfuzz",
+          "version": "3.14.7",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.55.0",
+          "role": "environment_or_candidate"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
+        "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
+        "Review final integrated pin/closure, isolated artwork tools and separately obtained model/runtime."
+      ]
+    }
+  ],
+  "release_watch": [
+    {
+      "name": "pillow",
+      "version": "13.1.0",
+      "abi": [
+        "cp312",
+        "cp314"
+      ],
+      "reason": "GHSA-rr9w-vmjp-9cg9"
+    }
+  ]
+}

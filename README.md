@@ -48,6 +48,8 @@ For maintainers and AI agents, start with [AGENTS.md](AGENTS.md), the [Store rel
 
 ## Release compliance
 
+See [Security maintenance and compliance worklist](docs/SECURITY_MAINTENANCE.md) for ongoing advisory surveillance, exact inventory gaps and prioritized follow-up. Report vulnerabilities via [SECURITY.md](SECURITY.md).
+
 Each Store publication or update must pass the [release license checklist](RELEASE_LICENSE_CHECKLIST.md), including inspection of the actual distributed packages.
 
 ## Support
