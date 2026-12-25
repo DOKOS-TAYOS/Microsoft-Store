@@ -127,6 +127,118 @@ distinct approved clean checkout for reviewed future execution. Do not
 assume any input checked on one host is verified on the other. The owner
 report and prior preflight do not authorize a build or acquisition.
 
+
+### Maintained-runtime preparation (2026-12-25; supersedes old runtime selection only)
+
+The intended host has the previously reported toolchain/VC145/Rtools/CMake
+preflight and approved separate TT retention direction. Its recent TNE
+preflight also reports conventional CPython 3.14.11 x64 / OpenSSL 3.5.10.
+Use an explicitly selected interpreter in an independent TT environment;
+not TNE's venv, a default PATH/py selection, or another project's checkout.
+No further broad local preflight or duplicate tool installation is requested.
+The historical r168 inputs below remain evidence, **not an executable
+current 3.12.10 recipe**.
+
+- [CPython 3.14 official-release wheel metadata ledger](evidence/tt-cp314-wheel-metadata-2026-12-25.json):
+  42/42 previous non-Pillow runtime pins and 7/7 freezer/tool pins (one
+  overlap, 48 unique) have conventional Windows x64 compatible file tags.
+  Captured exact published SHA-256 metadata; **35/48 match** the old lock
+  hashes (including all seven tools, cryptography cp311-abi3, soundfile
+  Windows-specific wheel, sounddevice, SoXR cp312-abi3); 13 differ:
+  cffi, charset-normalizer, contourpy, fonttools, kiwisolver, llvmlite,
+  matplotlib, msgpack, numba, numpy, pandas, scikit-learn and scipy.
+  The visible release Requires-Python ranges permit 3.14.11 for 47/48;
+  altgraph's range was not displayed. This is not a resolver, individual
+  wheel METADATA, byte acquisition, security audit or complete usable lock.
+  Soundfile's alternative generic wheel and cryptography's extra cp39-abi3
+  wheel are not selected; preserve the previously reviewed Windows/abi3
+  hashes as candidates. No new dependency version change proposed except
+  the required fixed Pillow and any actual resolver/security discrepancy.
+  Do not install Pillow 13.0.0 or materialize this ledger as an active lock.
+- Before a private retained freeze, update the exact compatible fixed
+  Pillow source/runtime requirements and audit the actual final TT draft
+  source pin. Resolve and verify complete runtime and freezer/tool
+  closures (markers, dependencies, exact official wheel identities,
+  offline hash-locked install, pip check), then bind changed native/media,
+  security/material scope and actual source pins. Reuse unchanged exact
+  wheel/input references and previous review only where actual bytes
+  match; no repeated audit of their historical bytes merely for breadth.
+  The ledger also supplies relevant matching-version TNE metadata but
+  is not its complete lock or permission to mix app workspaces.
+- CPython's [official x64 installer SBOM](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json)
+  and [external-input refs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat)
+  are candidates for the selected interpreter's origin review. Unlike TNE,
+  TT uses Tkinter: historical r175 covered 926 Tcl/Tk 8.6.15 data paths;
+  3.14.11 Windows inputs specify Tcl/Tk **9.0.5.0**. Tcl
+  [license.terms](https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/license.terms)
+  Git blob `d8049cd9e7ca055f7e584a76f88861a294b30c9c` and Tk
+  [license.terms](https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/license.terms)
+  blob `01264352c87ca7e34771bd1ee18bed5201ef139f` equal the distinct
+  historical r175 source notice blobs. Preserve separate attributions;
+  actual new installer distributed notices, DLL/data/module contents,
+  additional notices and loaded identities still require candidate binding.
+  Also reuse the [CPython 3.14 notice source references](TNE_PRIVATE_BUILD.md#2026-12-25--maintained-runtime-recipe-delta-and-cpython-material-references)
+  for OpenSSL/Expat/zlib-ng and other relevant native/static libraries,
+  with TT-specific SQLite, decimal and Tcl/Tk data applicability review.
+  Verify actual Tk 9 UI behavior, bilingual text, dialogs, DPAPI/privacy
+  default-No/close, protected backup/export, WAV/device controls and
+  Matplotlib drawing in targeted compatibility/acceptance stages. Do not
+  repeat the entire r175 old installer attribution or assume Tk compatibility.
+
+### Actual native recipe adaptation after the selected wheel bytes
+
+Keep the existing r168/r196/r197 architecture, exact source retention and
+narrow numerical/PCM tolerances. The old stage cannot accept a new closure:
+
+- [stage_candidates.py](../preflight/TransToolsCombined/stage_candidates.py)
+  requires the r163 281 non-entry PE path/identity digest and two replacement
+  paths, the historical 15 LP64 consumers/1,644 names and old reviewed
+  reference DLL hashes. Bind actual cp314 wheel member paths, hashes,
+  consumer imports/exports/ordinals and the separately reviewed baseline
+  tree, including selected SoXR and conditional ILP64; never relax the closed
+  graph or generate approval pins merely from an unreviewed same-run output.
+  Source-built LP64/ILP64 native recipes are not CPython extension builds;
+  preserve their source/map/tool references where unchanged, but match
+  actual selected SciPy/NumPy new wheel native members and requirements
+  before choosing original vs controlled replacements. If an OpenBLAS
+  member hash is unchanged, reuse the exact historical evidence within its
+  scope. Do not apply a historical export-name count to a changed consumer
+  closure without comparing the actual set.
+- [run_diagnostic.py](../preflight/TransToolsSoXR/run_diagnostic.py)
+  fixes a 3.12.10 input manifest and the cp312-abi3 wheel output, and
+  [soxr_diagnostic.py](../preflight/TransToolsSoXR/soxr_diagnostic.py)
+  explicitly requires Python 3.12. The reference wheel is an unchanged
+  CPython 3.12 stable-ABI-tagged wheel by published metadata. Evaluate
+  retaining the validated isolated build-only r171/r197 route with
+  CPython 3.12 (trusted, bounded offline inputs, separately assessed
+  servicing risk; never deliver that interpreter) if appropriate, then
+  verify the actual retained unmarked built extension AND exact reference
+  in the selected target 3.14 environment. Otherwise scope the actual
+  CP314 controlled build/lock/ABI change. In both paths the new probe must
+  bind actual selected CPython/NumPy/runtime and extension/CRT identities
+  in both roles; keep bit-exact reference/retained output & stream
+  comparisons and actual retained-library upstream regressions. Do not
+  repeat marker or unchanged reference regression or silently change
+  interpreter/schema/required wheel-tag guards.
+- [combined_probe.py](../preflight/TransToolsCombined/combined_probe.py)
+  and [compare_runtime.py](../preflight/TransToolsCombined/compare_runtime.py)
+  currently bind four modules; adapt the actual staged/loaded identity
+  roster to include SoXR and the chosen ILP64 route, actual narrowed
+  provider/alias/VC145 and system import closure. Keep validated signed
+  unmodified REDIST payload identities and unsigned-only import
+  normalization, real LP64/ILP64 and audio synthetic calls, no competing
+  native images, protected entry, and complete raw source/notice/object
+  retention. New runtime labels and native pins must come from reviewed
+  actual data, not a bypass of the historical controls. Stage and verify
+  the independently reviewed actual output only after authorized build.
+
+No recipe code, lock, input installation or build is selected/authorized
+by this metadata preparation. The next observable result is the complete
+fixed-dependency source/lock/material and actual compatibility review,
+then a separately authorized private freeze; separately approve exact
+stage/pack, installation and publication.
+
+
 ## 1. Acquire and pin inputs before compilation
 
 Use exact checkout/object inputs from workflow lines 26–56 and exact source /
