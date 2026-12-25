@@ -7,7 +7,7 @@ on:
     paths:
       - 'preflight/TensorNetworkEditorMSIX/**'
       - 'preflight/TransToolsMSIX/store_identity.json'
-      - '.github/workflows/tne-msix-recipe-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

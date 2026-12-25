@@ -8,7 +8,7 @@ on:
       - 'preflight/TransToolsFrozen/**'
       - 'preflight/TransToolsMSIX/freeze_source_pin.json'
       - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
-      - '.github/workflows/tt-frozen-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

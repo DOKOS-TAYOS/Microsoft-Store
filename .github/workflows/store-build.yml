@@ -8,7 +8,6 @@ on:
       - 'apps/**'
       - 'scripts/**'
       - 'licenses/runtime/**'
-      - '.github/workflows/store-build.yml'
   workflow_dispatch:
     inputs:
       app:

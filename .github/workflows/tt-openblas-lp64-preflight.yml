@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsOpenBLAS/**'
-      - '.github/workflows/tt-openblas-lp64-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
