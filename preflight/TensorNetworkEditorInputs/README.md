@@ -42,6 +42,33 @@ Keep full wheelhouse/hash/notice and build-source review separate; the future
 CP314 runtime capture must bind this result before approving a production recipe
 rather than weakening the historical `capture_runtime` sdist check.
 
+## Bind the actual TNE application wheel to the reviewed source
+
+Build the privately retained application wheel only from a new, empty source
+workspace populated from the independently reviewed Git tree (for example via
+`git archive`). Never reuse a previous `build/`, `dist/` or egg-info directory.
+A successfully built wheel, correct filename or matching Git checkout alone
+can conceal stale source bytes from an earlier build. Use Git and the existing
+reviewed `packaging` build-tool dependency; no additional runtime dependency.
+
+Before installation, compare the actual source wheel SHA-256 from the separately
+reviewed runtime lock and the exact Git tree from the source review:
+
+```powershell
+python preflight/TensorNetworkEditorInputs/verify_source_wheel.py <source-repository> <reviewed-tree-sha1> <retained-app-wheel> <reviewed-wheel-sha256> <new-source-wheel-binding.json>
+```
+
+This checks every tracked package member (including static JavaScript, CSS,
+HTML and the icon), both exact source notice files, pure-Python wheel tags,
+version, dependency/extra metadata, entry points, generated metadata roster,
+and every RECORD row. Git objects, not a mutable checkout, establish identity.
+Only exact byte equality is accepted; review any line-ending or content delta
+rather than normalizing it silently. The tool neither builds nor installs the
+wheel, proves causal build provenance, nor authorizes a freeze or release.
+The report binds the application wheel digest to the selected source tree; use
+that same application digest in the independent runtime lock and installation
+review below. Do not select a review-only tree as a production release pin.
+
 ## Reconcile the complete actual runtime installation
 
 Before installing freezer/build-only tools, preserve the independently reviewed
