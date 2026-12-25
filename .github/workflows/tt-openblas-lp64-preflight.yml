@@ -23,16 +23,16 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: OpenMathLib/OpenBLAS
           ref: 5ffbf38b41a1fe494d038efcb09cf22f4d527c22
           path: .work/openblas-checkout
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: MacPython/openblas-libs
           ref: 606fd9de93e44edfc20366c9be1a6a2667abdc01
