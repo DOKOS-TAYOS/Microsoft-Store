@@ -1,0 +1,513 @@
+{
+  "schema": "tt-cp314-native-security-source-review-v1",
+  "date": "2026-12-25",
+  "scope": "Bounded source and upstream-advisory applicability evidence; no installed runtime/candidate binary inspection or general vulnerability pass. No acquisition, build, application execution, test, or changes to source.",
+  "runtime_reference": {
+    "official_installer_sbom": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json",
+    "python": "3.14.11",
+    "xz_source_tag": "xz-5.2.5",
+    "bzip2_source_tag": "bzip2-1.0.8",
+    "sqlite_source_tag": "sqlite-3.50.4.0"
+  },
+  "transtools_direct_sql_literal_review": {
+    "source": {
+      "repository": "DOKOS-TAYOS/TransTools",
+      "commit": "0261d4a07a5ccb5fb5b942e3a53d369d99ae626b",
+      "tree": "7e25a5c6fc7620fa72634bec927693e77302abba"
+    },
+    "roster_reference": "tt-r198-pillow-source-literal-review.json",
+    "verified_files": 69,
+    "verified_bytes": 620451,
+    "patterns": [
+      "sqlite/sqlite3/_sqlite3/.db/.sqlite[3] (case-insensitive)",
+      "executescript/read_sql[_query/_table]/to_sql/sqlalchemy/apsw (case-insensitive)",
+      "uppercase SELECT/INSERT INTO/UPDATE … SET/CREATE TABLE/PRAGMA/ATTACH DATABASE",
+      "common dynamic import and eval/exec spelling"
+    ],
+    "zero_matching_files": true,
+    "limitation": "Literal review only; does not prove absence of all SQL, transitive calls or arbitrary database inputs; historical TT _sqlite3 and actual new frozen module/provider closure remain distinct.",
+    "rows": [
+      {
+        "path": "src/audio/__init__.py",
+        "git_blob": "591b933c96ff0ab1301f5cb47b20b6db31d1938b",
+        "bytes": 219,
+        "matches": []
+      },
+      {
+        "path": "src/audio/analyzer.py",
+        "git_blob": "30b9ea54f5a8b01292bfb02725d6f1dcdaeb3ef8",
+        "bytes": 3606,
+        "matches": []
+      },
+      {
+        "path": "src/audio/recorder.py",
+        "git_blob": "ca6216b560548e29dbceb1660d9426d7a736870d",
+        "bytes": 2317,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap_cli.py",
+        "git_blob": "9ad4aa05e05e4f0c44a8bce7fd0e57c069642524",
+        "bytes": 2061,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/__init__.py",
+        "git_blob": "fdcc515951c3eb01c844fc37d95b38c887dca921",
+        "bytes": 68,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/messages.py",
+        "git_blob": "a0aeb97a6be88525a1ed0ffc79df0f5dd2c3b13d",
+        "bytes": 665,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/run_workflow.py",
+        "git_blob": "1cfacb27e10a93677b5534466fa30df9c9b83a64",
+        "bytes": 3534,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/runtime.py",
+        "git_blob": "d7aeb658ce7f76eeeeb6cd03c49389f5e6e17f4a",
+        "bytes": 1951,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/setup_workflow.py",
+        "git_blob": "5e089746761f565e0fc6e280947c13c4feb635c1",
+        "bytes": 5966,
+        "matches": []
+      },
+      {
+        "path": "src/bootstrap/types.py",
+        "git_blob": "d9d69004f46d7bc0f9bc195699cb54ac1297f256",
+        "bytes": 946,
+        "matches": []
+      },
+      {
+        "path": "src/config/__init__.py",
+        "git_blob": "281af10c144300a13320ee983c48fb2ba2a5f00e",
+        "bytes": 602,
+        "matches": []
+      },
+      {
+        "path": "src/config/constants.py",
+        "git_blob": "4be146bb632396e0a9e39f94d80db105af931d5c",
+        "bytes": 320,
+        "matches": []
+      },
+      {
+        "path": "src/config/env.py",
+        "git_blob": "27f38d70ef7f7669424d3b3b79c0296dc9803b81",
+        "bytes": 8649,
+        "matches": []
+      },
+      {
+        "path": "src/config/paths.py",
+        "git_blob": "46402d6852360f9551812a85176f841c6fbf6dcb",
+        "bytes": 4278,
+        "matches": []
+      },
+      {
+        "path": "src/config/protected_preferences.py",
+        "git_blob": "3b667ff6d47c645be3124ca43a493afb971fff48",
+        "bytes": 6582,
+        "matches": []
+      },
+      {
+        "path": "src/config/runtime_preferences.py",
+        "git_blob": "51711211e04b7de5c5f8934809e655b378e87a89",
+        "bytes": 2660,
+        "matches": []
+      },
+      {
+        "path": "src/config/theme.py",
+        "git_blob": "bda31f87f1c188c99bbff3e6da63c1736cd943d0",
+        "bytes": 25004,
+        "matches": []
+      },
+      {
+        "path": "src/core/__init__.py",
+        "git_blob": "82de11b7ee6d60891931b13d7acfb5fd4ae7a946",
+        "bytes": 1962,
+        "matches": []
+      },
+      {
+        "path": "src/core/active_profile_crypto.py",
+        "git_blob": "305d3430070a476cd771db81c522a2bab00d66d5",
+        "bytes": 5585,
+        "matches": []
+      },
+      {
+        "path": "src/core/context.py",
+        "git_blob": "be74a6cd5cf19ef8d3bf93a45e9dace298e56ead",
+        "bytes": 442,
+        "matches": []
+      },
+      {
+        "path": "src/core/exporters.py",
+        "git_blob": "a67f747180fed75fb105d590f5f105c26ac65cdc",
+        "bytes": 8928,
+        "matches": []
+      },
+      {
+        "path": "src/core/legacy_profile_migration.py",
+        "git_blob": "74d9817f413eced07a0786609a4f1eb3d56f5df8",
+        "bytes": 11629,
+        "matches": []
+      },
+      {
+        "path": "src/core/privacy.py",
+        "git_blob": "f8cbff65844f3bc408abcb3bded28850beadc95e",
+        "bytes": 4286,
+        "matches": []
+      },
+      {
+        "path": "src/core/profile_transfer.py",
+        "git_blob": "36c0c270d0481463122ed5915e35d26e4dfb0699",
+        "bytes": 16138,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_administration.py",
+        "git_blob": "103f74014c006e3ff3c06ddd06245227e75e4b7b",
+        "bytes": 20857,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_audio_recovery.py",
+        "git_blob": "3d10bedb91075e64876077ec150de27d30c43c49",
+        "bytes": 5733,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_backup.py",
+        "git_blob": "3e011140e4d11b60e01232c133079dc4d00ff635",
+        "bytes": 8746,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_deletion.py",
+        "git_blob": "bc15f835159986409c3cfe4e1eae9c0f5aee8830",
+        "bytes": 4555,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_legacy_audio_mapping.py",
+        "git_blob": "ec852c92655a9b5908b61da772ec77e658be8ab3",
+        "bytes": 8226,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_profile_backup.py",
+        "git_blob": "e4b979d218e5df711aac943fd385da4bfa752dfd",
+        "bytes": 8817,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_profile_selection.py",
+        "git_blob": "a300624d87f541f1b7db09ad0a4f32b3b9a3268d",
+        "bytes": 70318,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_readable_export.py",
+        "git_blob": "5b63f27d3678f17bcdbfb2990ee8016fae8b3086",
+        "bytes": 9481,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_repository.py",
+        "git_blob": "a14544aa0ddd46b41bde5d62167a890caf0efb51",
+        "bytes": 12262,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_startup.py",
+        "git_blob": "902bc42b44b4dad9af6f520e6869dc3e5227e41b",
+        "bytes": 6912,
+        "matches": []
+      },
+      {
+        "path": "src/core/protected_state_store.py",
+        "git_blob": "1534442c0ecedf83e9a76294fb72859957c8d16c",
+        "bytes": 19790,
+        "matches": []
+      },
+      {
+        "path": "src/core/repository.py",
+        "git_blob": "60c3e66e8d666aa1cad7a64d46ef42abce41763e",
+        "bytes": 27682,
+        "matches": []
+      },
+      {
+        "path": "src/core/service.py",
+        "git_blob": "c8afee3953607c3196c4385d82bf81ad74689a13",
+        "bytes": 59426,
+        "matches": []
+      },
+      {
+        "path": "src/core/types.py",
+        "git_blob": "34a88b2f7d43f626d0a9b1cb51275765e954208e",
+        "bytes": 2612,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/__init__.py",
+        "git_blob": "d4ceb0bafb91982a9305786f860f6f6a72af045c",
+        "bytes": 112,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/date_widgets.py",
+        "git_blob": "7fcd925a9ef53ddbff4d17e1a4c961d4225c9823",
+        "bytes": 11470,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/error_reporting.py",
+        "git_blob": "c6928cad8ff2f36804b08a4642e2136a606e8983",
+        "bytes": 2146,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/input_widgets.py",
+        "git_blob": "6123144c3a7df3da9c2ad1a3307d40f358e405e8",
+        "bytes": 1831,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/readable_export.py",
+        "git_blob": "665eacc4aca86bcd58b7d914d3dff723347a4d6a",
+        "bytes": 1618,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/recording_activity.py",
+        "git_blob": "893694ad4f17749d139788eaefbbddd812c57160",
+        "bytes": 4163,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/text_widgets.py",
+        "git_blob": "8a95d905fec7220314f69ecfef8597c531054e4d",
+        "bytes": 874,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/__init__.py",
+        "git_blob": "efa293ee97bae6395c686f2a329e65fd274cd12c",
+        "bytes": 33,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/app_info_dialog.py",
+        "git_blob": "d3a592bf9b41eb9ce54a4d08c1bcbd2ef0c3593d",
+        "bytes": 2644,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/companion_dialog.py",
+        "git_blob": "416d1276f15d1df64a6b59ce05c15ffb7502c8fe",
+        "bytes": 33208,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/config_dialog.py",
+        "git_blob": "a6a4e4901f2b1541aeb245223fb098f6ce0699a9",
+        "bytes": 17100,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/contacts_dialog.py",
+        "git_blob": "53ab3b4c99b69b09201afd91da6a13eec8b1bda1",
+        "bytes": 11134,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/data_view_dialog.py",
+        "git_blob": "659c52b2463dfc0574620011d33ad786813d9d1c",
+        "bytes": 26585,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/habits_dialog.py",
+        "git_blob": "6cf0b8d3e91907e282833220e80d3d45c72203ec",
+        "bytes": 4506,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/medication_dialog.py",
+        "git_blob": "5f3db8998e896e043da76345981696e5e1597484",
+        "bytes": 7308,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/onboarding_dialog.py",
+        "git_blob": "6082920a4b4c1305e3b96caeac124dc6f293dcd5",
+        "bytes": 13240,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/other_records_dialog.py",
+        "git_blob": "c83360007135a71951468f058cf38cf0a59ae53d",
+        "bytes": 10525,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/protected_administration_dialog.py",
+        "git_blob": "9289ce9422b9cc4f4a21b64d4625d96e8fc3901d",
+        "bytes": 14250,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/protected_preferences_dialog.py",
+        "git_blob": "7d956aa3eab5d8460b6f0e8b09c6982546c8680c",
+        "bytes": 5025,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/recording_dialog.py",
+        "git_blob": "294bb56eb445287cd2458a7afb63d41208b21acc",
+        "bytes": 13717,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_dialogs/section_widgets.py",
+        "git_blob": "5ffd9f5159124570ba5eecb8f3368be484fe0b78",
+        "bytes": 5516,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/ui_main_menu.py",
+        "git_blob": "3c5ee02685965ab3778ddd0a5323368d79c55600",
+        "bytes": 16619,
+        "matches": []
+      },
+      {
+        "path": "src/frontend/window_utils.py",
+        "git_blob": "70a1ef54f82439736968deba67fb055c11596233",
+        "bytes": 5317,
+        "matches": []
+      },
+      {
+        "path": "src/i18n.py",
+        "git_blob": "0bf828d2ad1b6292e8802ef33daf9f9436233504",
+        "bytes": 2577,
+        "matches": []
+      },
+      {
+        "path": "src/main.py",
+        "git_blob": "fbbac4552e658206ea8574ac4bd8a48b7293bd2c",
+        "bytes": 7425,
+        "matches": []
+      },
+      {
+        "path": "src/store_main.py",
+        "git_blob": "8446714fbea2f063db6548771edf71f4faafdfc7",
+        "bytes": 12828,
+        "matches": []
+      },
+      {
+        "path": "src/utils/__init__.py",
+        "git_blob": "29f0b90887983af37b419dd9fa19f38ec797fe79",
+        "bytes": 335,
+        "matches": []
+      },
+      {
+        "path": "src/utils/datetime_utils.py",
+        "git_blob": "d563be0f09e8721d888541aa11fcf74588c7795e",
+        "bytes": 284,
+        "matches": []
+      },
+      {
+        "path": "src/utils/exceptions.py",
+        "git_blob": "2419504c4af1dac314c89b6151483c56cd9f012e",
+        "bytes": 509,
+        "matches": []
+      },
+      {
+        "path": "src/utils/logging_config.py",
+        "git_blob": "1730165889efd8a77bdafeb7b36256ef5ccf3cf6",
+        "bytes": 2954,
+        "matches": []
+      },
+      {
+        "path": "src/utils/text_normalization.py",
+        "git_blob": "3fe52598c036531713073b9a2e12cad771fe48e7",
+        "bytes": 783,
+        "matches": []
+      }
+    ]
+  },
+  "bounded_advisory_review": [
+    {
+      "component": "SQLite",
+      "reference": "https://www.sqlite.org/cves.html",
+      "scope": "Official list includes CVE-2026-119371 through CVE-2026-119374 fixed in 3.54.0, with specific SQL/untrusted database/FTS feature preconditions. Older reference source version is not a blanket pass. Direct TT literal results narrow source-level evidence; actual loaded sqlite3 version, compile options, dependencies and external database/SQL entrypoints, applicability and servicing disposition still required. Historical TNE r105 has no named sqlite path; exact r182 archive and new candidate not inspected."
+    },
+    {
+      "component": "XZ/liblzma",
+      "reference": "https://github.com/tukaani-project/xz/security/advisories/GHSA-x872-m794-cxhv",
+      "advisory": "CVE-2026-34743",
+      "affected_source": "Official affected range includes 5.2.5; CPython source-deps tag index.c matches exact upstream v5.2.5 Git blob a41e8f33083b8bfa815f1f2fc5d9a01f76dd07a7. CPython PCbuild static liblzma project includes index.c/index_decoder.c; version or source presence alone is not reachability.",
+      "narrow_source_observation": "CPython _lzmamodule.c calls normal/raw/auto/stream/alone decoders, not the specific index API combination. Pinned stream decoder uses index_hash functions; separately reviewed stream encoder calls index_append. No complete linked call-graph/reachability, actual candidate or backport disposition established.",
+      "source_refs": [
+        {
+          "repo": "python/cpython",
+          "ref": "v3.14.11",
+          "path": "Modules/_lzmamodule.c",
+          "blob": "bad524803d2d7bf134397fdb8e6435f6e54c8b25"
+        },
+        {
+          "repo": "python/cpython",
+          "ref": "v3.14.11",
+          "path": "PCbuild/liblzma.vcxproj",
+          "blob": "9793869232849596ef99413d7737ac8a73549d12"
+        },
+        {
+          "repo": "python/cpython-source-deps",
+          "ref": "xz-5.2.5",
+          "path": "src/liblzma/common/stream_decoder.c",
+          "blob": "fdd8ff2f9a3e3bc40c695f87410d571d8fbc5b99"
+        },
+        {
+          "repo": "python/cpython-source-deps",
+          "ref": "xz-5.2.5",
+          "path": "src/liblzma/common/stream_encoder.c",
+          "blob": "858cba473ad49b81b5942a44ca80a0eee317f6e0"
+        }
+      ]
+    },
+    {
+      "component": "XZ/liblzma",
+      "reference": "https://tukaani.org/xz-backdoor/",
+      "advisory": "CVE-2024-3094",
+      "scope": "Identified compromised releases 5.6.0/5.6.1, not reference 5.2.5; exact final binary still to bind."
+    },
+    {
+      "component": "XZ/liblzma",
+      "reference": "https://www.cve.org/CVERecord?id=CVE-2025-31115",
+      "advisory": "CVE-2025-31115",
+      "scope": "Affected upstream release range 5.3.3alpha–5.8.0, not reference 5.2.5; not a blanket liblzma security pass."
+    },
+    {
+      "component": "bzip2",
+      "reference": "https://cert.pl/en/posts/2026/05/CVE-2026-42250/",
+      "advisory": "CVE-2026-42250",
+      "scope": "Specific bzip2recover utility; CPython pinned _bz2.vcxproj compiles library sources and Python wrapper, not bzip2recover. Verify actual frozen utility absence; no inference for other bzip2 findings.",
+      "source_refs": [
+        {
+          "repo": "python/cpython",
+          "ref": "v3.14.11",
+          "path": "PCbuild/_bz2.vcxproj",
+          "blob": "e0dc6ec187a08d4b7afe95ccfee47b36760f89ce"
+        }
+      ]
+    }
+  ],
+  "next": "Bind exact actual target-runtime and freeze component versions, source/patch provenance, actual wrapper/dependency/loaded and input reachability, review per advisory (applicable/remediate, documented scoped nonapplicability, or unresolved). No general audit waiver; do not rebuild merely on hypothetical presence."
+}
