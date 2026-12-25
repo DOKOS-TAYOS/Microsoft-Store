@@ -28,8 +28,13 @@ materials in the same private build, and require separate ILP64 ABI,
 integer-width and numerical results. Do not treat the r168 LP64 result as
 ILP64 evidence or run the historical destructive upstream script verbatim.
 
-Before any actual build also resolve the r195 source security-audit finding
-and review the exact pinned component versions against current advisories.
+Before any actual build review the exact pinned component versions against
+current advisories. The owner-selected conditional Pillow route in the
+[current checkpoint](RELEASE_STATUS.md) supersedes waiting for the fixed
+release solely for private candidate preparation; protected source CI is
+still blocked on its actual finding. A separately reviewed private freeze
+still requires explicit approval; an affected wheel must not be treated as
+fixed or the candidate cleared without exact payload applicability evidence.
 A dependency that changes cannot inherit old hashes, notices or acceptance.
 
 Required explicit decisions before constructing a private production recipe:
@@ -154,19 +159,30 @@ current 3.12.10 recipe**.
   wheel METADATA, byte acquisition, security audit or complete usable lock.
   Soundfile's alternative generic wheel and cryptography's extra cp39-abi3
   wheel are not selected; preserve the previously reviewed Windows/abi3
-  hashes as candidates. No new dependency version change proposed except
-  the required fixed Pillow and any actual resolver/security discrepancy.
-  Do not install Pillow 13.0.0 or materialize this ledger as an active lock.
-- Before a private retained freeze, update the exact compatible fixed
-  Pillow source/runtime requirements and audit the actual final TT draft
-  source pin. Resolve and verify complete runtime and freezer/tool
-  closures (markers, dependencies, exact official wheel identities,
-  offline hash-locked install, pip check), then bind changed native/media,
-  security/material scope and actual source pins. Reuse unchanged exact
-  wheel/input references and previous review only where actual bytes
-  match; no repeated audit of their historical bytes merely for breadth.
-  The ledger also supplies relevant matching-version TNE metadata but
-  is not its complete lock or permission to mix app workspaces.
+  hashes as candidates. This is historical metadata, not an active lock.
+- The [2026-12-26 private acquisition candidate](evidence/tt-cp314-acquisition-candidate-2026-12-26.json)
+  binds the current review-only source commit
+  `9924732e674939a7b876cc4085f561f1812a1a71`, tree
+  `54ed11b10e3582c90decc37440f6df81aa78b90c`. XlsxWriter must be 3.3.7
+  (not the older ledger's 3.3.6), setuptools 84.2.1, and the exact affected
+  Pillow 13.0.0 wheel is included for conditional preparation only. Of
+  49 distinct files (43 runtime and 7 tools, packaging shared), reuse
+  19 exact TNE copies after rehashing; acquire only 30 new wheels.
+  Preserve separate TT wheelhouse and proposed locks, inspect real
+  METADATA, native members and notices and audit the changed identities.
+  No TT runtime installation is authorized by this acquisition step.
+- After independent lock review, install only the runtime offline in a
+  separate exact CP314 venv and reconcile its report, exact roster and
+  pip check. The later approved freeze environment must contain the
+  reviewed runtime plus reviewed tool closure with identical overlaps.
+  Build the Store entry from the exact selected source tree
+  (`src/store_main.py` deliberately is not in the standalone wheel);
+  do not replace that source-entry recipe with a standalone wheel.
+  Prefer a fixed Pillow wheel if available and review only the changed
+  inputs. Otherwise preserve the source finding and require the exact
+  conditional payload exclusion and functionality gates. Do not integrate
+  the failing protected source PRs, reuse TNE's environment, or repeat
+  previously verified native tool acquisition.
 - CPython's [official x64 installer SBOM](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json)
   and [external-input refs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat)
   are candidates for the selected interpreter's origin review. Unlike TNE,
@@ -234,9 +250,9 @@ narrow numerical/PCM tolerances. The old stage cannot accept a new closure:
   actual data, not a bypass of the historical controls. Stage and verify
   the independently reviewed actual output only after authorized build.
 
-No recipe code, lock, input installation or build is selected/authorized
-by this metadata preparation. The next observable result is the complete
-fixed-dependency source/lock/material and actual compatibility review,
+No production recipe code, approved install lock or build is selected by
+this acquisition preparation. The next observable result is the complete
+actual input/lock reconciliation, native/material and compatibility review,
 then a separately authorized private freeze; separately approve exact
 stage/pack, installation and publication.
 
