@@ -1,6 +1,6 @@
-# TransTools 0.2.2.0 — proposed versioned recipient materials channel
+# TransTools Store package 1.0.0.0 — proposed versioned recipient materials channel
 
-**Preparation only, 2026-12-24 (r198).** The publisher confirms the intent
+**Preparation only, 2026-12-24 (r198); Store version updated 2026-12-25.** Upstream application version remains 0.2.2. The publisher confirms the intent
 to use a free, durable, versioned delivery channel on this support repository
 and identifies the individual Visual Studio Community 2026 licensing route,
 subject to their actual terms review and confirmation. No source offer, live
@@ -11,7 +11,7 @@ action is authorized. This is a technical delivery plan, not legal advice.
 
 After the actual release-specific component/rights review and separate
 publication authorization, use a dedicated materials-only GitHub Release in
-this repository, proposed tag `transtools-0.2.2.0-source-materials`. Link
+this repository, proposed tag `transtools-1.0.0.0-source-materials`. Link
 the exact versioned release from support, the app's applicable notices, and
 any other location required by the reviewed terms. There is no live release
 or download URL yet. Do not imply that GitHub's automatic source archive
@@ -244,8 +244,8 @@ The original separate privacy draft remains private and is not included.
 
 **ES — propuesta de cláusulas**
 
-- Alcance. TransTools 0.2.2.0 se ofrece gratuitamente mediante Microsoft
-  Store. El código propio identificado bajo licencia MIT conserva todos
+- Alcance. TransTools (paquete Microsoft Store 1.0.0.0; aplicación 0.2.2)
+  se ofrece gratuitamente mediante Microsoft Store. El código propio identificado bajo licencia MIT conserva todos
   los derechos y condiciones de esa licencia. Los componentes de terceros
   se rigen por sus respectivas licencias y avisos, incluidos en la
   distribución o accesibles mediante [URL de avisos y materiales de la
@@ -279,8 +279,8 @@ The original separate privacy draft remains private and is not included.
 
 **EN — proposed equivalent clauses**
 
-- Scope. TransTools 0.2.2.0 is made available free of charge through the
-  Microsoft Store. The publisher's code identified as MIT-licensed retains
+- Scope. TransTools (Microsoft Store package 1.0.0.0; application 0.2.2)
+  is made available free of charge through the Microsoft Store. The publisher's code identified as MIT-licensed retains
   all rights and conditions of that license. Third-party components are
   governed by their respective licenses and notices, included with the
   distribution or accessible at [approved version-specific notices and
