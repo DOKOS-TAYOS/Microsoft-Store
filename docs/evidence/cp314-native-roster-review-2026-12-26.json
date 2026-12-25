@@ -1,0 +1,178 @@
+{
+  "schema": "cp314-operator-wheel-native-delta-review-v1",
+  "scope": "Operator-reported wheel-member identities from exact proposed TT roster versus historical frozen inventories and selected reference bytes. Not a current freeze, current physical binary inspection, selected payload, import graph, source proof, security or redistribution clearance.",
+  "roster_sha256": "23b78a60fd58bf0d978922e3a62a62c9d47f005537969e129ea29310f0949914",
+  "historical_references": {
+    "TT_r152": "3d1b999c5ee6f0dd461cf716805be7777a0c1678",
+    "TNE_r105": "3120496b0cc0f3a49fc7b343f1c080b521f3b28f",
+    "TT_r152_PortAudio": "ea540bc295abc2a23d3d6190c4db7b8a565c2c0c",
+    "TT_r159_SoXR": "f500816aa23410fb3f1494958ddf5de29b95b273"
+  },
+  "tt_runtime_wheel_pe_comparison": {
+    "rows": 299,
+    "counts": {
+      "no_historical_path_or_digest_match": 286,
+      "same_path_same_bytes": 11,
+      "historical_path_different_bytes": 1,
+      "same_bytes_elsewhere": 1
+    }
+  },
+  "tne_shared_runtime_only_pe_comparison": {
+    "rows": 47,
+    "counts": {
+      "no_historical_path_or_digest_match": 46,
+      "same_path_same_bytes": 1
+    }
+  },
+  "openblas_and_libsndfile_originals": [
+    {
+      "package": "numpy",
+      "wheel_member": "numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "bytes": 20589568,
+      "historical_match": true
+    },
+    {
+      "package": "scipy",
+      "wheel_member": "scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+      "bytes": 20262912,
+      "historical_match": true
+    },
+    {
+      "package": "soundfile",
+      "wheel_member": "_soundfile_data/libsndfile_x64.dll",
+      "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+      "bytes": 2364416,
+      "historical_match": true
+    }
+  ],
+  "portaudio_original_dlls": [
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+      "sha256": "ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481",
+      "bytes": 307712,
+      "historical_match": true
+    },
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudio32bit-asio.dll",
+      "sha256": "b96d817debe1747d8ca3a5e5b57d1021bf0207ebbd907242331357b97c65e6d7",
+      "bytes": 280576,
+      "historical_match": true
+    },
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudio32bit.dll",
+      "sha256": "3d27383a00397dae64b266189791ac20f84a19820778724e05705c2f6012dfd9",
+      "bytes": 260608,
+      "historical_match": true
+    },
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudio64bit-asio.dll",
+      "sha256": "e38618a0cb83a0287bee3b8bd68a710ae0d34178217ef4fa21ed56f765111943",
+      "bytes": 343040,
+      "historical_match": true
+    },
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudioarm64-asio.dll",
+      "sha256": "57b7826fd3883daabbb8951814655a4ec253acb822c0ff6ce4002da9463064f5",
+      "bytes": 316416,
+      "historical_match": true
+    },
+    {
+      "package": "sounddevice",
+      "wheel_member": "_sounddevice_data/portaudio-binaries/libportaudioarm64.dll",
+      "sha256": "e39e95e95c0cb262c70ca4e676e440cf34be5643fe5a31cdfe23e8ab6f1422cb",
+      "bytes": 293888,
+      "historical_match": true
+    }
+  ],
+  "soxr_original_wheel": {
+    "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+    "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+    "bytes": 394527,
+    "native_members": [
+      {
+        "package": "soxr",
+        "wheel_member": "soxr/soxr_ext.pyd",
+        "sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b",
+        "bytes": 422912,
+        "historical_match": true
+      },
+      {
+        "package": "soxr",
+        "wheel_member": "soxr.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+        "bytes": 575056,
+        "historical_match": true
+      }
+    ]
+  },
+  "tne_numpy_alias": {
+    "member": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    "pe_arch": "x64",
+    "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+    "size": 575056
+  },
+  "tne_numpy_cp314_consumers": [
+    {
+      "member": "numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "pe_arch": "x64",
+      "sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+      "size": 3865600
+    },
+    {
+      "member": "numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "pe_arch": "x64",
+      "sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+      "size": 276480
+    }
+  ],
+  "notice_roster_note": "89 reported new notice member rows include 5 empty ZIP directory entries; 84 nonempty rows are not necessarily 84 independent legally applicable notices. Do not copy entire roster as a notice bundle.",
+  "disposition": "Reuse exact historic input identity and bounded source/notice evidence where bytes match. Do not inherit normalized output hashes, provider/import acceptance, actual feature validation or rights clearance; retain controlled native source route selected by owner. Same PortAudio non-ASIO and SoXR wheel identities are not a new authorization. Actual CP314 native paths/consumers and final selection require comparison.",
+  "tne_operator_install_receipt": {
+    "scope": "Operator-reported successful private offline input and runtime installation checks; actual report bytes not supplied for independent rehash in this review.",
+    "runtime_lock_sha256": "42aacc2b4ad96703fb1743d4c774d8bf2ba6a637e7a21dfc69a788db6e92d527",
+    "tools_lock_sha256": "2095450f236294a2db8b4862764d478c1860aff64230d0abf2e450a1e389d28d",
+    "roster_sha256": "9581ae4ee6eddffff928d99aac736c352b0542ae4bcb9e54308cbf2684a89a66",
+    "report_sha256": {
+      "install-inputs-verification.json": "9a62003c3ea1c80efe44318f01717f8bfc7b8beaa4dd9e6621a97ba9f359f2da",
+      "runtime-install-report.json": "2ba6a678edf11d2c7b519575ad1e21703b3781138a58094ce10d5fa1314a9efb",
+      "proxy-tools-install-binding.json": "aa8d1fab8888783bf32581ef265420431a3baa4c23c98e3b305c39217f8413f2",
+      "runtime-install-review.json": "e76bcf2bea29ac6d9980442041fd9f02594b9258fd9fb8dcfbaf445c458b6469",
+      "pip-check.txt": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "tne-source-wheel-binding-final.json": "433899d5d47c23a3d44a0c6aef33c34b3d103662fad21a50ab13845f38f76207"
+    },
+    "observed_reported": "Conventional CPython 3.14.11 x64 isolated runtime, offline hash checked, pip check PASS, source wheel and proxy binding PASS; no freezer installed. Pillow affected and proxy original source notice absent inside wheel, retained separately. No freeze.",
+    "pending_actual_report_bytes": [
+      "runtime-install-review.json",
+      "wheel-metadata-native-notices.json",
+      "cpython-3.14.11-base-reference.json"
+    ]
+  },
+  "tt_independent_lock_review": {
+    "scope": "Exact supplied lock/roster bytes, published wheel identities previously reviewed, compatible tags, source dependency closure based on release metadata and operator roster structural checks; actual wheel bytes and installed runtime not available here. Accepted for private offline runtime installation only.",
+    "source_commit": "9924732e674939a7b876cc4085f561f1812a1a71",
+    "source_tree": "54ed11b10e3582c90decc37440f6df81aa78b90c",
+    "runtime_lock_sha256": "fae7db64663057a6aae87a404b73e3620e1a8cc27247bd63e6ff61e58de6f063",
+    "tools_lock_sha256": "0fbb4e012330e6778a7603f460824494fc7bbbd8a93d0bd410d737b4eef1ede7",
+    "roster_sha256": "23b78a60fd58bf0d978922e3a62a62c9d47f005537969e129ea29310f0949914",
+    "counts": {
+      "runtime": 43,
+      "tools": 7,
+      "unique_wheels": 49,
+      "reused_matching_tne_rows": 19,
+      "new_official_rows": 30,
+      "new_pe": 252,
+      "new_notice_rows": 89,
+      "empty_notice_directory_rows": 5
+    },
+    "operator_acquisition_report_sha256": "d1792f376ce181be771e01a073d43bc3dfca9e5ed6b1c641d83bf5a610131d40",
+    "operator_lock_preparation_report_sha256": "08ea943a0669d810203f8b3bdc761c0d453fb6bf1571fe06f04c7d84932d2382",
+    "operator_osv": "Zero newly reported advisories across 30 newly acquired versions; inherited Pillow 13.0.0 remains affected. No global security clearance."
+  }
+}
