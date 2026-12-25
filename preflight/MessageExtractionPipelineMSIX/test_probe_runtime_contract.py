@@ -208,7 +208,67 @@ class ProbeTests(unittest.TestCase):
             result = self.run_probe(
                 lambda _request, body=body: httpx.Response(200, json=body)
             )
-            self.assertEqual(result, {"status": "FAIL", "reason": "response_contract"})
+            self.assertEqual(result, {
+                "status": "FAIL", "reason": "response_contract",
+                "diagnostic": "schema_or_json_validation",
+            })
+
+    def test_sanitized_model_error_classification(self) -> None:
+        class ModelError(ValueError):
+            def __init__(self, code: str) -> None:
+                self.code = code
+                super().__init__("private-fixture-not-to-persist")
+
+        for code, expected in (
+            ("output_limit", "output_limit"),
+            ("response_refused", "response_refused"),
+            ("response_incomplete", "response_incomplete"),
+            ("sensitive-fixture", "response_incomplete"),
+        ):
+            class FailingProvider(ContractDouble):
+                def generate(self, model: str, request: Request):
+                    raise ModelError(code)
+
+            with self.subTest(code=code):
+                result = probe(
+                    "http://127.0.0.1:8080/v1", "fixture", 5,
+                    FailingProvider, Request, response_error_class=ModelError,
+                    transport=httpx.MockTransport(
+                        lambda _request: self.fail("unexpected request")
+                    ),
+                )
+                self.assertEqual(result, {
+                    "status": "FAIL", "reason": "response_contract",
+                    "diagnostic": expected,
+                })
+                self.assertNotIn("sensitive-fixture", json.dumps(result))
+                self.assertNotIn("private-fixture", json.dumps(result))
+
+    def test_bad_envelope_diagnostics(self) -> None:
+        for error, expected in (
+            (ValueError("private-fixture"), "unclassified_value_error"),
+            (KeyError("private-fixture"), "invalid_response_shape"),
+            (IndexError("private-fixture"), "invalid_response_shape"),
+            (TypeError("private-fixture"), "invalid_response_shape"),
+            (json.JSONDecodeError("private-fixture", "", 0), "invalid_response_json"),
+        ):
+            class FailingProvider(ContractDouble):
+                def generate(self, model: str, request: Request):
+                    raise error
+
+            with self.subTest(expected=expected):
+                result = probe(
+                    "http://127.0.0.1:8080/v1", "fixture", 5,
+                    FailingProvider, Request,
+                    transport=httpx.MockTransport(
+                        lambda _request: self.fail("unexpected request")
+                    ),
+                )
+                self.assertEqual(result, {
+                    "status": "FAIL", "reason": "response_contract",
+                    "diagnostic": expected,
+                })
+                self.assertNotIn("private-fixture", json.dumps(result))
 
     def test_valid_schema_wrong_quantity(self) -> None:
         result = self.run_probe(

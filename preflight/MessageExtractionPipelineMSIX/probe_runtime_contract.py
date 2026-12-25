@@ -74,6 +74,7 @@ def probe(
     request_class: type,
     *,
     transport: httpx.BaseTransport | None = None,
+    response_error_class: type[ValueError] | None = None,
 ) -> dict[str, str]:
     """Issue one bounded synthetic request through the selected source adapter."""
     endpoint = loopback_endpoint(endpoint)
@@ -112,8 +113,24 @@ def probe(
         return {"status": "FAIL", "reason": "http_status"}
     except httpx.RequestError:
         return {"status": "FAIL", "reason": "transport_error"}
-    except (ValidationError, ValueError, KeyError, IndexError, TypeError):
-        return {"status": "FAIL", "reason": "response_contract"}
+    except (ValidationError, ValueError, KeyError, IndexError, TypeError) as exc:
+        # Only closed, non-payload diagnostic labels. Never retain exception
+        # messages, model text, response JSON, headers or validation locations.
+        if response_error_class is not None and isinstance(exc, response_error_class):
+            code = getattr(exc, "code", None)
+            diagnostic = (
+                code if code in ("output_limit", "response_refused", "response_incomplete")
+                else "response_incomplete"
+            )
+        elif isinstance(exc, ValidationError):
+            diagnostic = "schema_or_json_validation"
+        elif isinstance(exc, json.JSONDecodeError):
+            diagnostic = "invalid_response_json"
+        elif isinstance(exc, (KeyError, IndexError, TypeError)):
+            diagnostic = "invalid_response_shape"
+        else:
+            diagnostic = "unclassified_value_error"
+        return {"status": "FAIL", "reason": "response_contract", "diagnostic": diagnostic}
     return {"status": "PASS", "reason": "fictional_record_matched"}
 
 
@@ -162,6 +179,7 @@ def main() -> int:
                 args.timeout,
                 providers.LlamaCppProvider,
                 providers.StructuredRequest,
+                response_error_class=providers.ModelResponseError,
             )
             json.dump(
                 {
