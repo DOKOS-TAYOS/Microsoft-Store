@@ -229,3 +229,95 @@ transfer LP64's attribution to it.
   evidence where identities are unchanged; do not recompile merely to
   repeat diagnostics or ship Rtools archives. Any unsatisfied material
   or rights requirement is a stop, not a waiver.
+
+## Draft bilingual additional-license clauses (internal review only)
+
+2026-12-25. This is a working clause proposal, **not customer terms, a
+published source offer, final legal conclusion or permission to distribute**.
+Do not place it in Partner Center or link customers to this draft. Resolve
+all bracketed values, review the actual seat/REDIST EULA, Store Usage Rules,
+EEA terms, relevant mandatory consumer law and actual final component
+licenses with qualified review. Preserve the MIT app license and source
+notices; the Microsoft REDIST-specific clause needs confirmation against
+the actual approved scope and must not extend to other components.
+The original separate privacy draft remains private and is not included.
+
+**ES — propuesta de cláusulas**
+
+- Alcance. TransTools 0.2.2.0 se ofrece gratuitamente mediante Microsoft
+  Store. El código propio identificado bajo licencia MIT conserva todos
+  los derechos y condiciones de esa licencia. Los componentes de terceros
+  se rigen por sus respectivas licencias y avisos, incluidos en la
+  distribución o accesibles mediante [URL de avisos y materiales de la
+  versión aprobada]. Estas condiciones adicionales no reducen los derechos
+  otorgados por dichas licencias ni por las reglas de uso aplicables de
+  Microsoft Store.
+- Materiales de software libre. Se respetan los derechos de uso, copia,
+  modificación y redistribución, y, cuando corresponda, de recombinación,
+  reenlazado e ingeniería inversa necesaria para depurar modificaciones
+  de las partes cubiertas por LGPL. Los materiales y las instrucciones
+  correspondientes a la versión exacta se ofrecen en [URL definitiva
+  versionada y accesible], sin coste adicional cuando así se exija, durante
+  [periodo de acceso y conservación revisado], con la información de
+  instalación que legalmente corresponda. Ninguna cláusula limita
+  derechos concedidos por las licencias aplicables. La vía de reconstrucción
+  independiente no presupone modificar el paquete firmado de la Store.
+- Componentes de Microsoft. Solo para los componentes redistribuibles
+  de Microsoft identificados como tales en los avisos, y sin limitar
+  derechos legales, de Store o de una licencia propia aplicable, se
+  prevé su utilización como parte de TransTools; no
+  se autoriza su redistribución independiente, modificación, descompilación,
+  desensamblaje ni ingeniería inversa salvo cuando esté permitido por
+  la ley o por la licencia aplicable. Esta cláusula no se aplica al código
+  MIT ni a los componentes libres/de terceros sujetos a sus licencias.
+- Uso y derechos. TransTools ayuda a organizar información y hacer
+  seguimiento personal; no diagnostica, prescribe ni sustituye el
+  asesoramiento profesional. Nada en estas condiciones excluye ni limita
+  derechos irrenunciables del consumidor, remedios legales, obligaciones
+  de actualización aplicables ni derechos de uso de Microsoft Store.
+  Para información de licencias, materiales y soporte: [canal aprobado].
+
+**EN — proposed equivalent clauses**
+
+- Scope. TransTools 0.2.2.0 is made available free of charge through the
+  Microsoft Store. The publisher's code identified as MIT-licensed retains
+  all rights and conditions of that license. Third-party components are
+  governed by their respective licenses and notices, included with the
+  distribution or accessible at [approved version-specific notices and
+  materials URL]. These additional terms do not reduce rights granted by
+  those licenses or applicable Microsoft Store Usage Rules.
+- Open-source materials. Rights to use, copy, modify and redistribute,
+  and where applicable to recombine, relink and reverse engineer for
+  debugging modifications of LGPL-covered portions, are preserved. The
+  corresponding materials and instructions for the exact version are
+  provided at [final versioned accessible URL], without extra charge
+  where required, for [reviewed access and retention period], with
+  installation information where legally required. No clause restricts
+  rights granted by the applicable licenses. The independent rebuild
+  route does not presume altering the signed Store package.
+- Microsoft components. Only for Microsoft redistributable components
+  identified as such in the notices, without restricting statutory rights,
+  Store rights or any separately applicable license, their use as part of TransTools is contemplated; independent redistribution,
+  modification, decompilation, disassembly or reverse engineering is not
+  authorized except where permitted by applicable law or license. This
+  clause does not apply to MIT code or open-source/third-party components
+  governed by their respective licenses.
+- Use and rights. TransTools supports personal organization and tracking;
+  it does not diagnose, prescribe or replace professional advice. Nothing
+  in these terms excludes or limits mandatory consumer rights, statutory
+  remedies, applicable update obligations or Microsoft Store Usage
+  Rules. For license, materials and support information: [approved
+  channel].
+
+**Review before adoption:** match the actual [Community 2026 EULA](https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/)
+and exact selected eligible REDIST (protect Microsoft code as required,
+not other code; the publisher's contractual obligations are not transferred
+to users by implication). Review actual LGPL version, source/application-code
+and no-cost access, installation-information and recombination rights against
+recipient deliverables after independent access verification. Preserve
+applicable [Spain consumer-law mandatory protections](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555)
+without asserting their applicability or extinguishing rights because the app
+is free. Confirm effective ES/EN terms under applicable account/market
+agreement, minimum Store Usage Rules and actual [Additional license terms field](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information);
+resolve all placeholders, choose final text/URL, verify customer display and
+separately obtain authorization. No operative terms or materials link exists.
