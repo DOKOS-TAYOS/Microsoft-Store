@@ -58,12 +58,14 @@ Required explicit decisions before constructing a private production recipe:
 - Selected reservation/version, metadata and real executable file/icon version
   policy, resources/languages, manifest capability including actual microphone
   policy, privacy/product and licensing text, approved square artwork, intended
-  Windows floor and servicing. The owner selected version `0.2.2.0` and
-  Windows 11 x64 with proposed technical minimum 26100 in
+  Windows floor and servicing. The owner selected Store package `1.0.0.0`
+  on 2026-12-25 (application version 0.2.2 unchanged), superseding the
+  original r192 version decision; Windows 11 x64 with proposed technical
+  minimum 26100 remains as selected in
   [r192](TT_RELEASE_OWNER_DECISION_PACKET.md#r192--confirmed-first-edition-scope-and-proposed-component-route).
-  The previous 1.0.0.0 / 19041 proposal and reserved identity snapshot are
-  historical; verify actual reservation and recipe/version inputs before
-  adopting them. Validate the minimum on a matching clean OS; the build host
+  The 19041 proposal is historical. The reservation snapshot already matches
+  the selected package version; verify actual reservation/version availability
+  and recipe inputs before building/staging. Validate the minimum on a matching clean OS; the build host
   is not minimum-support evidence.
 - A reviewed retention plan resolving which artifacts are generated/material
   sources, object/relink inputs and review records, and who will retain and
