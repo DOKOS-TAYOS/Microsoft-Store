@@ -598,12 +598,17 @@
       "app": "Tensor Network Editor",
       "stage": "proposed",
       "version": "CP314 replacement review",
-      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build.",
+      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build. Native CPE additions are selected official CPython 3.14.11 Windows x64 installer references only, not verified frozen inclusion.",
       "sources": [
         {
           "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
           "path": "docs/evidence/tne-cp314-wheel-metadata-2026-12-25.json",
           "sha256": "4a98371700e1ebd887741e657783dd7de7f1e353698a0e2d7950c75b9851acd7"
+        },
+        {
+          "ref": "dfb3a5bb524452c0a2b9eaeca5566776e310841e",
+          "path": "docs/evidence/tne-tt-cp314-native-monitor-reference-2026-12-25.json",
+          "sha256": "7fdf679c884069e94850b2d6f44aada3e04530dd38aeeb4d6b7a31b5307ab419"
         }
       ],
       "packages": [
@@ -718,12 +723,48 @@
           "name": "CPython",
           "version": "3.14.11",
           "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.5.10",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Expat",
+          "version": "2.11.0",
+          "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "bzip2",
+          "version": "1.0.8",
+          "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "libffi",
+          "version": "3.4.4",
+          "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "xz",
+          "version": "5.2.5",
+          "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib-ng",
+          "version": "2.2.5",
+          "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zstd",
+          "version": "1.6.0",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*"
         }
       ],
       "gaps": [
         "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
         "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
-        "Exact final lock, wheel/installer hashes, native rights and actual payload pending."
+        "Exact final lock, wheel/installer hashes, native rights and actual payload pending.",
+        "Native CPE version strings copied from official installer SBOM; resolved or missing exact NVD mappings do not determine actual applicability. Follow Expat upstream #1160, SQLite/XZ and uncovered libraries separately."
       ]
     },
     {
@@ -1018,12 +1059,17 @@
       "app": "TransTools",
       "stage": "proposed",
       "version": "CP314 replacement review",
-      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build.",
+      "evidence_scope": "Metadata candidates only; Pillow 13.0.0 is a historical blocked dependency, not approved for a new build. Native CPE additions are selected official CPython 3.14.11 Windows x64 installer references only, not verified frozen inclusion.",
       "sources": [
         {
           "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
           "path": "docs/evidence/tt-cp314-wheel-metadata-2026-12-25.json",
           "sha256": "d8083f2df3e78934766f7d1ec3d65c4625f9344647799d0fb2395bb64c8991ea"
+        },
+        {
+          "ref": "dfb3a5bb524452c0a2b9eaeca5566776e310841e",
+          "path": "docs/evidence/tne-tt-cp314-native-monitor-reference-2026-12-25.json",
+          "sha256": "7fdf679c884069e94850b2d6f44aada3e04530dd38aeeb4d6b7a31b5307ab419"
         }
       ],
       "packages": [
@@ -1278,12 +1324,58 @@
           "name": "CPython",
           "version": "3.14.11",
           "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.5.10",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Expat",
+          "version": "2.11.0",
+          "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "bzip2",
+          "version": "1.0.8",
+          "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "libffi",
+          "version": "3.4.4",
+          "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "xz",
+          "version": "5.2.5",
+          "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib-ng",
+          "version": "2.2.5",
+          "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zstd",
+          "version": "1.6.0",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "SQLite",
+          "version": "3.50.4.0",
+          "cpe": "cpe:2.3:a:sqlite:sqlite:3.50.4.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Tcl/Tk",
+          "version": "9.0.5.0",
+          "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5.0:*:*:*:*:*:*:*"
         }
       ],
       "gaps": [
         "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
         "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
-        "Exact final lock, native material/rights, source change selection and final private candidate pending."
+        "Exact final lock, native material/rights, source change selection and final private candidate pending.",
+        "Native CPE version strings copied from official installer SBOM; resolved or missing exact NVD mappings do not determine actual applicability. Follow Expat upstream #1160, SQLite/XZ and uncovered libraries separately."
       ]
     },
     {
