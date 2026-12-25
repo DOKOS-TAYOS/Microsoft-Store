@@ -1,10 +1,10 @@
 # DifferentialLab para Windows: política de privacidad
 
-Fecha de entrada en vigor: 12 de diciembre de 2026.
+Fecha de entrada en vigor: 12 de diciembre de 2026. Última actualización: 25 de diciembre de 2026.
 
 ## Responsable y alcance
 
-DifferentialLab es una aplicación científica gratuita para ordenador desarrollada por Alejandro Mata Ali (DOKOS-TAYOS). Utiliza únicamente datos científicos no identificativos. La aplicación no está destinada al tratamiento de datos personales sensibles; no los introduzcas.
+DifferentialLab es una aplicación científica gratuita para ordenador desarrollada por Alejandro Mata Ali (DOKOS-TAYOS). Está diseñada para trabajar con datos científicos no identificativos. Utiliza datos que no permitan identificar a personas; la aplicación puede procesar localmente los datos que decidas aportar y no garantiza que estos carezcan de información personal. No introduzcas datos personales sensibles.
 
 ## Información tratada en tu dispositivo
 
@@ -42,7 +42,7 @@ Esta política puede actualizarse para reflejar cambios en la edición Store.
 
 # DifferentialLab for Windows — Privacy policy
 
-Effective date: December 12, 2026.
+Effective date: December 12, 2026. Last updated: December 25, 2026.
 
 ## Developer and scope
 
@@ -50,7 +50,7 @@ DifferentialLab is developed by Alejandro Mata Ali (DOKOS-TAYOS). It is a free s
 
 ## Information processed on your device
 
-The application processes mathematical expressions, parameters, initial or boundary conditions, simulation results and other values that you enter or select. Computation and visualization take place locally. You choose whether and where to export results.
+The application processes mathematical expressions, parameters, initial or boundary conditions, simulation results and other values that you enter or select. Computation and visualization take place locally. You choose whether and where to export results. Files or values you provide may contain personal information depending on their content; the application does not guarantee that they are non-identifying.
 
 The revised Store edition does not create persistent diagnostic logs automatically. Previous versions' files, if present, are not automatically deleted by this change. Preferences that you explicitly save may remain in per-user application data storage. Custom file paths or text you choose to save may contain identifying information.
 
