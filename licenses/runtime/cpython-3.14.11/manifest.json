@@ -1,0 +1,91 @@
+{
+  "schema": "cpython-3.14.11-windows-source-notice-references-v1",
+  "python": "3.14.11",
+  "scope": "Public source reference texts, not actual installed or frozen payload, attribution selection, redistribution or license clearance. Exact Git blobs and raw SHA-256 independently verified. Tcl/Tk applicable to TT only if actual bundled and selected; no requirement to ship every entry.",
+  "files": [
+    {
+      "path": "CPython/LICENSE",
+      "size_bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "git_blob": "20cf39097c68baa17cc566b64e76d34ebf034044",
+      "source": "https://github.com/python/cpython/blob/v3.14.11/LICENSE"
+    },
+    {
+      "path": "OpenSSL/LICENSE.txt",
+      "size_bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "git_blob": "49cc83d2ee29d13453188217f0e4edd70c7f842f",
+      "source": "https://github.com/python/cpython-source-deps/blob/openssl-3.5.10/LICENSE.txt"
+    },
+    {
+      "path": "Expat/COPYING",
+      "size_bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "git_blob": "c6d184a8aae845ce7bf4d195b214d8244d457f8f",
+      "source": "https://github.com/python/cpython/blob/v3.14.11/Modules/expat/COPYING"
+    },
+    {
+      "path": "zlib-ng/LICENSE.md",
+      "size_bytes": 867,
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "git_blob": "e866d7ac18620a2229727e3a0512ab688176cbd8",
+      "source": "https://github.com/python/cpython-source-deps/blob/zlib-ng-2.2.5/LICENSE.md"
+    },
+    {
+      "path": "bzip2/LICENSE",
+      "size_bytes": 1896,
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "git_blob": "81a37eab7a5be1a34456f38adb74928cc9073e9b",
+      "source": "https://github.com/python/cpython-source-deps/blob/bzip2-1.0.8/LICENSE"
+    },
+    {
+      "path": "libffi/LICENSE",
+      "size_bytes": 1132,
+      "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388",
+      "git_blob": "75d1bce11f9118ccfd96b24a2e49af078da1b469",
+      "source": "https://github.com/python/cpython-source-deps/blob/libffi-3.4.4/LICENSE"
+    },
+    {
+      "path": "mpdecimal/COPYRIGHT.txt",
+      "size_bytes": 1285,
+      "sha256": "2713324211652ce4a60e6e21e54f9dc3004299e591b0933a352f1a89c5fb53c2",
+      "git_blob": "a78c3f6abf749f384a54d1fad0a2800457cfead7",
+      "source": "https://github.com/python/cpython-source-deps/blob/mpdecimal-4.0.0/COPYRIGHT.txt"
+    },
+    {
+      "path": "xz/COPYING",
+      "size_bytes": 2775,
+      "sha256": "bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c",
+      "git_blob": "20e60d5b2427334e1fec6701e7c5ad0da0bc8a5d",
+      "source": "https://github.com/python/cpython-source-deps/blob/xz-5.2.5/COPYING"
+    },
+    {
+      "path": "zstd/LICENSE",
+      "size_bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "git_blob": "75800288cc243f164b9d130f125e2ffae28f8e39",
+      "source": "https://github.com/python/cpython-source-deps/blob/zstd-1.6.0/LICENSE"
+    },
+    {
+      "path": "zstd/COPYING",
+      "size_bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "git_blob": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "source": "https://github.com/python/cpython-source-deps/blob/zstd-1.6.0/COPYING"
+    },
+    {
+      "path": "Tcl/license.terms",
+      "size_bytes": 2255,
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "git_blob": "d8049cd9e7ca055f7e584a76f88861a294b30c9c",
+      "source": "https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/license.terms"
+    },
+    {
+      "path": "Tk/license.terms",
+      "size_bytes": 2267,
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "git_blob": "01264352c87ca7e34771bd1ee18bed5201ef139f",
+      "source": "https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/license.terms"
+    }
+  ]
+}
