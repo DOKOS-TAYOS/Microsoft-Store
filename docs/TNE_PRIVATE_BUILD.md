@@ -23,9 +23,13 @@ establishes a clean pinned source checkout, separate user-owned private
 workspace and empty conventional 3.14.11 x64 venv; the interpreter reports
 OpenSSL 3.5.10. Original r181/r182 MSIX/frozen payload unavailable in scoped
 checks. Preserve the certified submission and manual hold; do not rebuild
-3.12.10 as a workaround. Keep the approved source pin
-`bf42778b909861884142192a69e7a278b016a773`, product identity, UI/artwork,
-privacy and scope unless a specific reviewed delta requires change.
+3.12.10 as a workaround. The historical approved source pin
+`bf42778b909861884142192a69e7a278b016a773` remains evidence for the old
+candidate. The current review-only maintained tree is
+`9ff7d3eae19b0cc36e80366268e1a3191ba2bf92` /
+`c6e588dcaa3956aa996b0def7216923d8e0ed66a`; it is not an integrated or
+production source pin. Preserve product identity, UI/artwork, privacy and
+scope unless a specific reviewed delta requires change.
 
 ### Reference inputs (not an actual candidate inventory)
 
@@ -68,28 +72,63 @@ license texts are not blanket rights or complete attribution determinations.
 
 | Existing control | Required candidate-dependent delta |
 | --- | --- |
-| [runtime-constraints.txt](../release/TensorNetworkEditor/runtime-constraints.txt) and historical [workflow](../.github/workflows/tne-release-preparation.yml) | 20 recorded old runtime pins. Keep versions where compatible and secure, resolve complete conventional cp314 Windows x64 runtime and separate build-tool closure with exact official input hashes. Pillow 13.0.0 stays blocked; require the released fixed official compatible wheel. Retain the exact source provenance for proxy-tools and app wheel/build inputs, not invented wheel hashes. |
+| [runtime-constraints.txt](../release/TensorNetworkEditor/runtime-constraints.txt) and historical [workflow](../.github/workflows/tne-release-preparation.yml) | 20 recorded old runtime pins. Keep versions where compatible and secure, resolve complete conventional cp314 Windows x64 runtime and separate build-tool closure with exact official input hashes. Prefer the released fixed official compatible wheel. Until available, the owner-selected conditional route permits private preparation with Pillow 13.0.0, not source-audit clearance or release approval. Retain the exact source provenance for proxy-tools and app wheel/build inputs, not invented wheel hashes. |
 | [evidence.py](../release/TensorNetworkEditor/evidence.py) | Explicitly stops outside 3.12.10; old OpenSSL/Expat/zlib Git blob constants are not valid approval for the new runtime. Bind actual installer/runtime and new notices; retain exact runtime closure/installed-version checks, exact existing PyInstaller 6.22.3 bootloader exception if the selected bytes match, source/vendor notice and missing-notice gates. |
 | [native_review.py](../release/TensorNetworkEditor/native_review.py) and [openblas_crt_review.py](../release/TensorNetworkEditor/openblas_crt_review.py) | Reuse unchanged WebView2 SDK/pywebview/clr-loader source and pruning controls only after exact identity match. Compare actual new NumPy wheel/frozen OpenBLAS DLL with retained exact scipy-openblas64 reference; prior match not transferable to a changed DLL. Compare actual native consumers/exports/dynamic provider leads. Keep independent Evergreen WebView2 route. |
 | [normalize_crt.py](../release/TensorNetworkEditor/normalize_crt.py) | Historical input guard pins two cp312 unsigned NumPy consumers, three original CRT input identities, three exact VC143 redists and exact path. Determine actual cp314 consumers, original DLLs and eligible serviced app-local provider; do not reuse TT VC145 bytes or old VC143 eligibility without review. If normalization remains needed, adapt only the verified input/postimage and provider values, preserve unsigned-only import-name edits, full symbol/delay-import checks, exact unchanged OpenBLAS bytes, Microsoft signature verification and modification attribution. |
 | [prepare_msix.py](../preflight/TensorNetworkEditorMSIX/prepare_msix.py), [sanitizer](../preflight/TensorNetworkEditorMSIX/sanitize_private_freeze.py) and [packer](../preflight/TensorNetworkEditorMSIX/pack_private.py) | Ten historical r101 reference pins include cp312 postimages, actual VC143 files and modification notice; select the new independently reviewed native/artwork/notice identities rather than weakening them. Preserve full inventory digest/closed-tree, private-origin exclusion, identity, manifest/asset derivation, exact payload/CRC/unpack gates. Recheck actual signed SDK MakeAppx. Do not select or substitute a new Store version without recorded product/version decision. |
 
-When the official fixed Pillow wheel is available, authorize only the
-necessary private input acquisition, clean exact-hash resolution/installation
-and affected source compatibility checks first. Capture full resolver
-markers, pip check, actual native wheel file/notice hashes and official
-installer/SBOM provenance; inspect changed wheel/stdlib PE bytes and
-advisories before selecting the smallest reviewed provider route. Reuse all
-unchanged historical evidence; do not trigger the old hosted workflow or
-modify a historical pin merely to make a preflight pass. Only after the
-actual inputs and adapted recipe are reviewed, request the single retained
-freeze authorization. New generated frozen postimages/complete inventory
-are measurable only after that build; keep them private and require
-separate reviewed digest and pack authorization. The subsequent passive
-CArchive/PYZ and provider/notice checks, actual unpackaged startup, installed
-functional and accessibility acceptance remain distinct. No code change,
-dependency installation, candidate, legal determination or portal action
-in this review.
+### Candidate recipe selection (2026-12-26; preparation only)
+
+Follow the [reviewed private input handoff](RELEASE_STATUS.md#2026-12-26--reviewed-private-input-handoff-tne-install-tt-acquisition-in-parallel).
+The actual private runtime reconciliation must pass before selecting a freeze
+recipe. Prefer a fixed compatible Pillow wheel if released; re-review the
+changed inputs only. Otherwise apply the owner's [conditional applicability
+route](../preflight/PillowApplicability/README.md). The affected source/wheel
+audit remains a finding; do not suppress it or use the draft for source
+integration. No freeze is authorized here.
+
+For the later single retained freeze, the minimal PyInstaller delta to review
+against the exact 6.22.3 historical workflow is:
+
+- Use a separate, fresh conventional CPython 3.14.11 x64 build venv with both
+  independently selected exact-hash locks. Install offline and reconcile the
+  union of the two rosters plus bootstrap pip, identical shared packaging
+  26.4, and pip check. Do not contaminate the already captured runtime-only
+  venv, resolve from the network, install the source checkout or use an
+  editable distribution.
+- Preserve the normal `release/TensorNetworkEditor/main.py` entry,
+  `--onedir --windowed`, existing data/metadata collection, preflight launcher
+  path, Agg renderer and alternate-backend exclusions. Use the exact
+  installed application wheel assets (including favicon.ico), verified
+  against the reviewed Git tree; do not add upstream source directories to
+  PyInstaller's search path. Confirm collected code originates from the
+  selected wheel, not a stale build tree.
+- If the affected Pillow wheel remains selected, add exactly
+  `--exclude-module PIL.ImageMath --exclude-module PIL._imagingmath`.
+  Preserve the rest of Pillow. Record the generated spec, warnings, complete
+  raw onedir inventory and executable SHA-256. Run the existing passive
+  CArchive/PYZ, loose-file and base_library.zip applicability check on the
+  actual final payload, and exercise existing native/editor/image-export
+  functionality. Missing, incomplete or adverse results block this
+  conditional route; argument flags alone are not evidence of absence.
+- Preserve the raw freeze before any pruning, provider normalization or
+  notice assembly. The historical `evidence.py` runtime/finish functions
+  must not be used unchanged: the former expects the old constraints and
+  sdist route, and the latter hard-stops on CP312 and old notice blobs.
+  Reuse the new input verifiers and existing inventory/finish controls
+  with independently selected CP314 component and notice identities.
+  Do not repin `normalize_crt.py` or the MSIX guards until actual native
+  PE identities and unchanged/changed provider requirements are known.
+
+Capture actual wheel/stdlib PE bytes, notices, resolver markers and CPython
+installer/SBOM provenance before selecting the smallest reviewed provider
+route. Reuse unchanged exact evidence. No historical pins or hosted workflow
+changed. The actual recipe and inputs require review and separate one-build
+authorization; new postimages and closed inventory require separate pack
+authorization. Unpackaged startup, installed functional/accessibility
+acceptance, legal/redistribution, certification and publication remain
+distinct. No new dependency installation or build performed here.
 
 
 ## 2026-12-23 — exact replacement MSIX text review PASS; conditional upload-only authorization (r182)
