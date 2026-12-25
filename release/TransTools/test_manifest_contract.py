@@ -56,7 +56,7 @@ class ManifestTests(unittest.TestCase):
             "version_review_ref": "synthetic review version",
             "architecture": "x64", "entry": capture_tree(self.freeze)[0],
             "process": {"application_id": "App", "runtime_behavior": "win32App", "trust_level": "mediumIL"},
-            "os": {"device_family": "Windows.Desktop", "min_version": "10.0.19041.0",
+            "os": {"device_family": "Windows.Desktop", "min_version": "10.0.26100.0",
                    "max_version_tested": "10.0.26100.0", "review_ref": "synthetic review OS"},
             "capabilities": ["runFullTrust", "microphone"], "capability_review_ref": "synthetic review capabilities",
             "resource_languages": ["en-US", "es-ES"], "metadata_review_ref": "synthetic review metadata",
@@ -116,7 +116,7 @@ class ManifestTests(unittest.TestCase):
         self.assertIn(b"&lt;example&gt;", xml)
         self.assertIn(b"&quot;quoted&quot;", xml)
         self.assertEqual(root.find("m:Dependencies/m:TargetDeviceFamily", ns).attrib,
-                         {"Name": "Windows.Desktop", "MinVersion": "10.0.19041.0",
+                         {"Name": "Windows.Desktop", "MinVersion": "10.0.26100.0",
                           "MaxVersionTested": "10.0.26100.0"})
         self.assertEqual([r.attrib["Language"] for r in root.findall("m:Resources/m:Resource", ns)],
                          ["en-US", "es-ES"])
@@ -207,7 +207,8 @@ class ManifestTests(unittest.TestCase):
         self.assertRaisesRegex(ValueError, "collides", self.verify)
 
     def test_unreviewed_or_invalid_os(self):
-        for key, value in (("min_version", "10.0.19040.0"), ("max_version_tested", "10.0.1.0"),
+        for key, value in (("min_version", "10.0.19041.0"), ("min_version", "10.0.26099.0"),
+                           ("max_version_tested", "10.0.26099.0"),
                            ("min_version", "10.0.019041.0"), ("min_version", "10.0.65536.0"),
                            ("min_version", "10.0.19041"), ("device_family", "Windows.Universal"),
                            ("review_ref", "TBD")):
