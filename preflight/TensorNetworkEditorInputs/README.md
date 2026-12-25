@@ -101,3 +101,32 @@ texts separately; do not treat a notice hash as redistribution clearance.
 No build tools or optional tensor-network backends enter this runtime lock.
 If the input scope or interpreter changes, review the exact delta rather than
 relaxing the checks or borrowing the historical CP312 pins.
+
+## Separate future freeze environment (preparation only)
+
+The earlier runtime-only report remains valid for the scope of its check.
+The notice collector also recognizes text-license suffixes `LICENSE.external`,
+`LICENSE.APACHE` and `LICENSE.BSD`; it still does not select Python source
+files merely because they occur under a directory named `licenses`.
+
+For a separately authorized private freeze, use a **new** conventional
+CPython 3.14.11 x64 venv, not the preserved runtime-only venv. Verify both
+independently reviewed lock file hashes against the private handoff. Install
+the union in one offline, hash-checked transaction, using only the reviewed
+retained wheelhouses and both exact requirements files. Perform the existing
+proxy-tools proof bound to this new installation report, then:
+
+```powershell
+python preflight/TensorNetworkEditorInputs/verify_runtime_install.py <reviewed-runtime-lock> <actual-freeze-pip-report> <new-proxy-binding.json> <new-freeze-review.json> --tools-lock <reviewed-tools-lock>
+```
+
+With this explicit option, the helper permits only the reviewed tool-name
+roster and an exactly identical shared packaging entry in both locks. The
+full installation report and actual venv roster must match their union plus
+bootstrap pip; pip check must pass. The distinct freeze-input report schema
+records both lock hashes and tool identities. The default mode remains
+runtime-only and rejects build tools. Neither mode performs a freeze or
+establishes redistribution rights. A separate exact raw recipe and the
+private evidence are retained with the operator; no private inventory is
+required in the repository. Do not run the historical hosted release recipe
+or reuse its normalization/pack pins for CP314.
