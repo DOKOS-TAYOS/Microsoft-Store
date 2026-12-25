@@ -83,6 +83,8 @@ A batch OSV check of 89 unique installed source/development package versions fou
 
 The publisher also requests a targeted local diagnosis of DifferentialLab result-window sizes/proportions (especially 3D), slow or non-convergent default examples, and a way to cancel compute or close an unresponsive app. The independent diagnosis is in progress; wait for its concrete evidence and publisher decisions before implementing UI/numerical/cancellation changes. Consolidate justified fixes with the runtime update instead of building intermediate Store packages.
 
+**Support decision (publisher confirmation, 2026-12-25; RegressionLab and DifferentialLab only).** Target security fixes at the latest stable source and Store release in their respective channels, on a best-effort basis, without promising fixed patch deadlines. Triage severity, applicability/reachability, actual incidents and affected versions independently. Prioritize a verified remedy and coordinate a single justified release; acknowledge and route reports privately through the maintainer's existing security channels. This support choice does not reduce binding statutory or contractual duties. Align the original source repositories' security policies at the next necessary source update (RegressionLab has no root SECURITY.md; DifferentialLab's existing document refers to development/release branches). Verify GitHub private reporting and actual security settings; record the remaining incident-response and reporting coverage separately. No commitment is made for other Store apps.
+
 ### P0 — surveillance and remediation
 
 - [x] Establish recorded component/version surveillance for the six active Store tracks (reference and candidate metadata, not exact payload clearance).
