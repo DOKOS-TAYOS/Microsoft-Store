@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsSystemProviders/**'
-      - '.github/workflows/tt-historical-system-provider-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

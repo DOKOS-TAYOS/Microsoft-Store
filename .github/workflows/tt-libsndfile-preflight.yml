@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsAudio/**'
-      - '.github/workflows/tt-libsndfile-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

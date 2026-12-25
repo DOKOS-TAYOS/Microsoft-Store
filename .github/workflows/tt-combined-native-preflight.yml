@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsCombined/**'
-      - '.github/workflows/tt-combined-native-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

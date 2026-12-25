@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsCRT/**'
-      - '.github/workflows/tt-crt-reference-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

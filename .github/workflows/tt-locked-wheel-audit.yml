@@ -8,7 +8,7 @@ on:
       - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
       - 'preflight/TransToolsMSIX/inspect_locked_wheels.py'
       - 'preflight/TransToolsMSIX/test_inspect_locked_wheels.py'
-      - '.github/workflows/tt-locked-wheel-audit.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

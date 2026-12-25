@@ -10,7 +10,7 @@ on:
       - 'preflight/TransToolsMSIX/validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/test_validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/runtime_pin.json'
-      - '.github/workflows/tt-wheel-inventory-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

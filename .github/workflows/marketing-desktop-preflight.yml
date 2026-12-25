@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - 'preflight/MarketingWebAnalyticsMSIX/**'
-      - '.github/workflows/marketing-desktop-preflight.yml'
       - 'preflight/TransToolsMSIX/record_wheelhouse.py'
   workflow_dispatch:
     inputs:
