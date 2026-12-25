@@ -13,8 +13,10 @@ Run the passive, synthetic unit tests from the hub root on Linux or Windows:
 python -m unittest discover -s preflight/TensorNetworkEditorInputs -v
 ```
 
-Once a complete candidate input preparation is authorized and there is a fixed
-Pillow wheel, retain the exact reviewed original sdist, approved derived-wheel
+Once complete candidate input preparation is authorized, prefer the reviewed
+fixed official Pillow wheel when available. The [owner-selected conditional
+route](../PillowApplicability/README.md) applies if the affected official wheel
+is still needed for a separately approved private build. Retain the exact reviewed original sdist, approved derived-wheel
 digest, independently locked build inputs and build log. Use a fresh, isolated
 candidate venv with a genuine offline, hash-checked installation report. From
 the hub root, in that venv, set the three paths and expected digest to the actual
@@ -39,3 +41,36 @@ wheelhouse, grant third-party redistribution rights, or authorize a freeze.
 Keep full wheelhouse/hash/notice and build-source review separate; the future
 CP314 runtime capture must bind this result before approving a production recipe
 rather than weakening the historical `capture_runtime` sdist check.
+
+## Reconcile the complete actual runtime installation
+
+Before installing freezer/build-only tools, preserve the independently reviewed
+runtime SHA-256 lock, including the actual app wheel, and perform one offline,
+hash-checked runtime installation in the dedicated conventional Windows CPython
+3.14.11 x64 venv. The lock format is one canonical name, exact version and SHA
+per line: `package-name==version --hash=sha256:<64 lowercase hex characters>`.
+All runtime wheels must have been acquired and reviewed separately. Reuse the
+existing portable [wheelhouse recorder](../TransToolsMSIX/record_wheelhouse.py)
+and [wheel inspector](../TransToolsMSIX/inspect_locked_wheels.py) with dedicated
+TNE inputs, never a TransTools lock. No source build or pip resolution is
+authorized by this helper.
+
+After the proxy-tools check above, with that same venv:
+
+```powershell
+python preflight/TensorNetworkEditorInputs/verify_runtime_install.py <reviewed-runtime-lock> <actual-pip-report> <proxy-tools-binding.json> <new-runtime-review.json>
+```
+
+The check requires the selected conventional CP314 host/venv, an exact
+wheel-only offline installation report (no source or remote inputs), the same
+locked version roster in the actual venv plus the separately recorded bootstrap
+pip, the matching proxy-tools proof bound to this installation, and a passing
+`pip check`. It records notice-file names, byte lengths and SHA-256 (not their
+contents or private paths), and flags missing wheel notices for review.
+It does not compare every installed binary/source byte with its wheel or
+replace the independent wheelhouse, installed payload, native, license-text,
+security, source, and release review. Preserve the actual reviewed notice
+texts separately; do not treat a notice hash as redistribution clearance.
+No build tools or optional tensor-network backends enter this runtime lock.
+If the input scope or interpreter changes, review the exact delta rather than
+relaxing the checks or borrowing the historical CP312 pins.
