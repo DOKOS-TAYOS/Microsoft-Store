@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-12-25",
+  "scope": "Selected official CPython 3.14.11 conventional Windows AMD64 installer SBOM version/CPE references for proposed TNE/TT snapshots only; not a frozen payload inventory, source or binary hash, license conclusion or applicability decision.",
+  "source": {
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json",
+    "spdx_version": "SPDX-2.3",
+    "created": "2026-12-08T14:34:48Z",
+    "read_method": "Official structured JSON excerpts viewed remotely; raw-file digest and installed identities pending.",
+    "pcbuild": "https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat"
+  },
+  "components": [
+    {
+      "name": "OpenSSL",
+      "version": "3.5.10",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-openssl"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "Expat",
+      "version": "2.11.0",
+      "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-expat-2.11.0"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-bzip2"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "libffi",
+      "version": "3.4.4",
+      "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-libffi"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "xz",
+      "version": "5.2.5",
+      "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-xz"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "zlib-ng",
+      "version": "2.2.5",
+      "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-zlib-ng"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-zstd"
+      ],
+      "snapshots": [
+        "tne-cp314-proposed",
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "SQLite",
+      "version": "3.50.4.0",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.50.4.0:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-sqlite"
+      ],
+      "snapshots": [
+        "tt-cp314-proposed"
+      ]
+    },
+    {
+      "name": "Tcl/Tk",
+      "version": "9.0.5.0",
+      "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5.0:*:*:*:*:*:*:*",
+      "spdx_ids": [
+        "SPDXRef-PACKAGE-tcl",
+        "SPDXRef-PACKAGE-tk"
+      ],
+      "snapshots": [
+        "tt-cp314-proposed"
+      ]
+    }
+  ],
+  "limits": [
+    "Historical inventories contain _ssl, pyexpat, _bz2, _lzma and libffi paths for both. Historical TT includes _sqlite3 and _tkinter; historical TNE does not. zlib-ng replaces legacy zlib in the pinned Windows recipe; zstd is a new library reference, actual inclusion unresolved.",
+    "SBOM version strings are copied as published, including the four-part Tcl/Tk and SQLite values; a provider may use a different CPE scheme, and an empty NVD query is not proof of absence. SQLite upstream advisories and Expat tracker remain manual sources.",
+    "Do not conflate wheel-vendored copies (including cryptography's OpenSSL) with CPython's runtime. Do not copy all installer packages, duplicate mpdecimal entries, or pip environment into the app. Actual locked wheel/native/PE and archive closure still required."
+  ],
+  "manual_upstream": [
+    {
+      "component": "OpenSSL",
+      "url": "https://www.openssl-library.org/news/openssl-3.5-notes/",
+      "note": "3.5.10 is the 1 Dec 2026 security patch release."
+    },
+    {
+      "component": "Expat",
+      "url": "https://github.com/libexpat/libexpat/issues/1160",
+      "note": "Publisher tracks unresolved problems not necessarily indexed by NVD; follow the current upstream disposition, not an all-clear based on a version."
+    },
+    {
+      "component": "zstd",
+      "url": "https://github.com/meta/zstd/releases/tag/v1.6.0",
+      "note": "1.6.0 includes remediation of CVE-2026-124851, check actual shipped version."
+    }
+  ],
+  "tcl_tk_notice_references": [
+    {
+      "component": "Tcl",
+      "source": "https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/license.terms",
+      "upstream": "https://github.com/tcltk/tcl/blob/core-9-0-5/license.terms",
+      "git_blob": "d8049cd9e7ca055f7e584a76f88861a294b30c9c"
+    },
+    {
+      "component": "Tk",
+      "source": "https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/license.terms",
+      "upstream": "https://github.com/tcltk/tk/blob/core-9-0-5/license.terms",
+      "git_blob": "01264352c87ca7e34771bd1ee18bed5201ef139f"
+    }
+  ]
+}
