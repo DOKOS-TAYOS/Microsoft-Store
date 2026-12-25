@@ -10,10 +10,9 @@ import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import struct
 import zipfile
-
+from pathlib import Path
 
 PINS = {
     "r168": "6b354a19c8f55aa88825aa4728d0cc1cd5e54805b8f9a1c249e41ffdffad5cf9",
@@ -133,7 +132,7 @@ def afm_names(raw):
     return meta
 
 
-def classify(member, raw):
+def classify(member: str, raw: bytes) -> dict[str, object]:
     name = member.rsplit("/", 1)[-1]
     row = {}
     if member in NOTICE_MEMBERS or member in (PDF_README, SAMPLE_README):
@@ -175,8 +174,14 @@ def classify(member, raw):
     elif member.startswith(DATA + "sample_data/"):
         row.update(category="sample-asset", reference_ids=["wheel-license", "sample-readme"])
         if name == "Stocks.csv":
-            line = raw.splitlines(keepends=True)[0]
-            need(b"https://finance.yahoo.com" in line and line.startswith(b"# Data source:"), "Stock data source comment missing")
+            lines = raw.splitlines(keepends=True)
+            need(bool(lines), "Stock data source comment missing")
+            line = lines[0]
+            # Match the complete pinned provenance comment; never treat it as a URL allowlist.
+            need(
+                line.rstrip(b"\r\n") == b"# Data source: https://finance.yahoo.com",
+                "Stock data source comment missing",
+            )
             row["provenance_comment_lead"] = {"label": "Yahoo Finance data source (not a grant)", "line_numbers": [1], **identity(line)}
     elif member.startswith(DATA + "images/"):
         row.update(category="image-resource", reference_ids=["wheel-license"])
