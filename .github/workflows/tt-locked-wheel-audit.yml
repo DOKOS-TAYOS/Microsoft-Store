@@ -25,10 +25,10 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: ad5ccb3e0bac2692bb452bffe64a4151a1b734bf

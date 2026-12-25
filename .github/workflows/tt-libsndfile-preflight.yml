@@ -23,16 +23,16 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: libsndfile/libsndfile
           ref: 9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a
           path: .work/libsndfile-checkout
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: bf741382ab2c4202d33339acede164f1371d7e9f

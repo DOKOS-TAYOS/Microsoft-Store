@@ -23,28 +23,28 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: libsndfile/libsndfile
           ref: 9d22c2a71d06a2d23c6c2e1bf55a4b806368f25a
           path: .work/libsndfile-checkout
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: OpenMathLib/OpenBLAS
           ref: 5ffbf38b41a1fe494d038efcb09cf22f4d527c22
           path: .work/openblas-checkout
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: MacPython/openblas-libs
           ref: 606fd9de93e44edfc20366c9be1a6a2667abdc01
           path: .work/openblas-recipe
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: bf741382ab2c4202d33339acede164f1371d7e9f
