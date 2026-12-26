@@ -416,3 +416,29 @@ stop that app, no retry. Repeat exact stage and raw fingerprints after
 inspection; do not launch the accepted stage itself if a separate smoke
 copy can be used. Actual rights, functional/native/loader evidence and
 specific stage SHA review precede any separate MSIX pack authorization.
+
+### Retained stage follow-up — 2026-12-27
+
+Both stage invocations succeeded (owner-relayed Windows reports).
+The exact initial/final hashes and reports are bound in
+[maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
+Both stage authorizations consumed; do not re-stage. Since the operator
+could not find the physical raw paths for the subsequent recount, recover
+them from prior private task context and compare the exact expected
+ledger. New passive report-only utility (same per-app CP314 venv and
+wheel roots, no builder or application invocation):
+
+```powershell
+python preflight/RLDLInputs/review_retained_stage_materials.py --app rl --raw RAW --stage FINAL --report STAGE_JSON --wheel-root WHEEL_PARENT --raw-sha256 RAW_SHA --stage-sha256 FINAL_SHA --entry-sha256 EXE_SHA --report-sha256 REPORT_SHA
+```
+
+All hashes are the owner-relayed immutable references in the checkpoint.
+The utility refuses a different physical raw, stage or report, maps native
+PE hashes (including exact reviewed import-name postimages) to locked
+wheel members, the selected installed Python runtime or official CRT,
+and lists unmatched files explicitly. Matching installed runtime bytes
+are not independent component version/linked-source proof. Preserve the
+private report; share only bounded sanitized summaries or unresolved
+rows. Use a separate smoke copy for manual GUI checks and loaded-path
+observations; never modify/re-stage the accepted final tree. No pack
+authorization yet.

@@ -880,3 +880,66 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   Additional license terms remain pending and should only be
   re-checked when service recovers. No change or new command for
   Luna until the stage report is received.
+
+## 2026-12-27 — both native stages retained; targeted acceptance still pending
+
+Owner-relayed Windows report: exact stage wrapper `fc420bb7a4ba667d28e991bd0e80c03ec61b5e78`,
+conventional CPython 3.14.11 x64, both read-only preflights PASS and one
+private stage invocation per app PASS; both staging authorizations consumed.
+No freeze retry, MSIX, signing, installation or publishing. The later
+surveillance/document-only commit `42a357c5654db329b06978c50d7cd84f6f55c2e6`
+passed workflow validation [52021043685](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52021043685)
+and security offline validation [52021043687](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52021043687).
+
+| Evidence (SHA-256) | RL | DL |
+|---|---|---|
+| Raw count / fingerprint | 1263 / `b05654a972109191bbf368fa9e450b711ec3b42ce8a4397fd78ce084c61a1598` | 1184 / `0bb118062681787f5b5506912370019eef9f5c019a10133b04b9bc1fb6645e44` |
+| Preflight report | `364f157624e5818739472943138db91c5a3b97ff88845038ad99a295b99a766d` | `8a17d6ebad064aa231bd18931c8b5dff71a2fa7dc10a8dacf43d42094499a77e` |
+| Initial count / fingerprint | 1276 / `561f3e9451449ebd446acae955fff4a1cf9f4d3e6be3807a085060a6d8420ebe` | 1197 / `93bc7622a7bd1291262cdc51d8e2d4afbc48984a004b70e8cf56f30d4020ff4d` |
+| Final count / fingerprint | 1232 / `65d6b99ec8ca05e6ab2a7e77cf9dd727fd89ccaddd1d5287a2695351cc581e82` | 1154 / `950160e328b465424bff77ab6312ff98cf73d1ef90748abad5d2ac3fa096eb99` |
+| Entry (unchanged) | `b87f1f971c6799bb39a45540d7354eb707bd49f07c47b9194034998123ba7f7b` | `ed3941f3b3544a199d72445ebd291f206b5ec7b8bca044588d7360a588ee335a` |
+| Stage review JSON | `e0b9f84ff6ba4b24007a0ac6b05a554d88e37d2a09c9c23dfb724d80052499b0` | `2e65344e34361fea7d252a1e08550c0ae05ce9aae0c47ef985e992ac96cf3acb` |
+
+Both initial/final inventories were independently recounted with matching
+fingerprints; raw verified by wrapper during operation, but physical
+raw location not independently reconciled afterward. Do not equate any
+other source output with the raw; recover exact paths from the prior
+private task records and compare ledger (including recovered DL), not
+a basename. Stage gates report notice preservation (86 RL / 61 DL
+required preflight notice entries), exact OpenBLAS/MinGW/winpthreads
+references, allowed native delta and final Pillow/SQLite NOT_FOUND within
+the verifier's scope. Both stages contain the three selected official
+Microsoft files (`msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`)
+with correct hashes and Authenticode Valid. This closes the selected
+technical provider/notice identity check, not overall loader, legal or
+minimum-OS clearance. Keep actual material and policy evidence separate;
+OpenBLAS exact reference/exception basis strengthened but any material
+source/relink obligation must be evaluated before distribution, and
+actual Partner Center additional terms/assent remain unverified.
+
+- RL staged copy starts and opens synthetic XLSX; exact linear fit slope
+  2/intercept 3, finite intervals. Non-exact fit and Hermite not tested.
+  Normal exit request left a process running (FAIL/needs reproduction).
+  On reviewed source, Exit prompts confirmation then calls
+  `_close_application` (`menu.destroy(); sys.exit()`). Prior raw smoke
+  closed normally, so distinguish actual confirmed lingering process
+  from incomplete modal interaction; not grounds to rebuild until
+  demonstrated. Do not force-terminate unrelated processes.
+- DL staged copy starts, but clipped/offscreen UI prevented interaction,
+  numeric and graphic validation. No calculation failure observed.
+  Last check found no process. No DLL loaded-path observations for either.
+  A short owner-assisted manual check on separate private smoke copies
+  is preferable to repeated unreliable GUI automation.
+- New read-only `review_retained_stage_materials.py` binds saved report
+  SHA, exact physical raw/final hashes/ledgers and entry, uses reviewed
+  wheel SHA-256s and native member hashes, original wheel preimages of
+  edited consumers, currently selected CP314 installed-runtime byte
+  matches and selected official REDIST. Records relative native paths,
+  PE machine/file version, attribution categories and unmatched rows;
+  not a complete SBOM, load-path/ABI or rights result. 32 focused
+  synthetic tests PASS; Ruff PASS; local exact wheel index validated
+  215 RL/170 DL native distinct hashes and all 3/2 consumer preimages.
+  No Windows candidate actual execution by Chat. Do not rerun stage,
+  freezer or pack to collect evidence. Actual raw revalidation,
+  native crosswalk/review, owner-assisted smoke (including RL exit),
+  legal/security review and separate pack authorization are next.
