@@ -495,3 +495,38 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   authorization remain; do not repeatedly review unchanged reference
   inputs. No build, pack, publication, workflow dispatch or unrelated app
   change. This PR continues to be the remote handoff.
+
+## 2026-12-26 — focused pre-build closure, awaiting fixed Pillow
+
+- Source PR heads remain the exact RL/DL candidates in the preceding
+  checkpoint; no source changes or tags here. Store validation for
+  prior head `456dfef64754dc9712c12aac52d2bb4c0b43c74e`
+  [passed](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51966685491).
+- Pillow upstream [fix #10641](https://github.com/python-pillow/Pillow/pull/10641)
+  merged; [13.1.0 planning](https://github.com/python-pillow/Pillow/issues/10276)
+  targets 2027-01-02. The official advisory still has last affected
+  13.0.0 and no fixed event. A release schedule does not establish a
+  fixed official artifact. Wait rather than build against the current
+  red source audits.
+- Added read-only `review_pillow_delta.py` and seven tests. Compared
+  the actual old official wheel with the exact two recorded inventories
+  (one notice and eight AMD64 native members); a same-version candidate
+  is refused. Future wheel tests use synthetic fixtures, not a released
+  13.1.0 artifact. The future delta report checks canonical fixed
+  boundary, public PyPI hash, both dependency graphs and native/notice
+  changes; no auto-update or waiver. See [recipe](../preflight/RLDLInputs/INTEGRATED_RECIPE.md#focused-pillow-update-before-freeze).
+- GCC runtime exception texts corroborated against reference source
+  headers and composite notice; exact winpthreads rwlock.c attribution
+  added and pinned in both stage and pack gates. This improves reference
+  matching without establishing linked-object identity, exception
+  eligibility or final redistribution rights. Historical terms are not
+  current localized listing evidence. Actual recipient terms and
+  remaining applicable material obligations must be resolved.
+- 26 focused tests PASS, Ruff PASS (existing pytest plugin deprecation
+  warning). No app build, freeze, package, tag, dispatch or unrelated
+  app update. Preparation for known inputs is complete as far as
+  these focused gates go; construction is **not authorized or ready**.
+  Next: official fixed wheel, focused delta/repin and current CI,
+  resolve remaining material/recipient-terms gate, then obtain
+  separate private freeze authorization. No repetitive review of
+  unchanged inputs and no new Luna task solely for this checkpoint.

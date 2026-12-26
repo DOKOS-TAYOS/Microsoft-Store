@@ -120,7 +120,8 @@ the single integrated source materialization above for the three overlays:
    remains immutable; inspect modules, PE closure, notices, behavior.
 4. Create separate stage; verify both unchanged original OpenBLAS DLLs
    and preserve exact upstream notices, including the four corroborated
-   MinGW/winpthreads reference texts added by copy-stage, and the
+   MinGW/winpthreads reference texts and exact rwlock.c attribution
+   added by copy-stage, and the
    exact source/wrapper attribution and readable source references. Generate
    version/manifest/assets.
    Use authorized app-local CRT stage helper for the exact official
@@ -140,6 +141,45 @@ No package was created to prepare this recipe. If the selected inputs
 change (e.g. a fixed Pillow wheel), rederive the relevant manifests and
 retest only affected gates. Keep earlier historical evidence intact.
 
+
+## Focused Pillow update before freeze
+
+As of 2026-12-26, the upstream fix is merged
+([Pillow #10641](https://github.com/python-pillow/Pillow/pull/10641)).
+[Release planning](https://github.com/python-pillow/Pillow/issues/10276)
+targets 2027-01-02 for 13.1.0; this is not a published or verified fixed
+wheel. The [canonical advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+still identifies 13.0.0 as affected and contains no fixed event. Wait
+for an official fixed wheel instead of approving a stale source audit
+or constructing an immediately obsolete candidate. Keep the existing
+Store-only ImageMath exclusion and final frozen verification.
+
+Once the official stable Windows CP314 x64 wheel is published, obtain
+only that wheel without installing it. Reuse the previously verified
+13.0.0 reference wheel and existing review environment with packaging
+available. From this directory:
+
+```text
+python review_pillow_delta.py --old-wheel OLD_WHEEL --new-wheel NEW_WHEEL --output NEW_PRIVATE_REPORT.json
+```
+
+The read-only checker verifies PyPI artifact metadata and the canonical
+advisory's explicit fixed boundary; checks the exact old inventory and
+both locked dependency graphs with only Pillow substituted; compares
+native PE and notice hashes. It refuses incompatible dependencies,
+changed/ambiguous advisory ranges, nonofficial artifacts and a missing
+fixed boundary. A result is a delta review, not build authorization.
+If advisory data lags the release, resolve it by official evidence;
+do not silently waive the gate.
+
+Review new native versions and notices and fresh applicable advisories,
+then update both production locks, wheel inventories, PyPI/target
+verification, wheel-notice gate, exact recipe references and preview
+digests. Update source constraints only after verifying availability
+across the supported Python versions, and rerun required current-head
+CI/audits and affected package-free gates. Preserve prior evidence
+and unchanged wheel/toolchain/runtime references. No automatic freeze,
+tag or release.
 
 ## Coordinated final review and publication gates
 

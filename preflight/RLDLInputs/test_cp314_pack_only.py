@@ -166,8 +166,8 @@ def test_stage_copy_and_review(prepared):
     raw, stage, expected = prepared
     report = gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
     assert report["raw_sha256"] == expected
-    assert len(report["change"]) == 14
-    assert len(report["openblas_compiler_notice_files"]) == 4
+    assert len(report["change"]) == 15
+    assert len(report["openblas_compiler_notice_files"]) == 5
     assert set(report["official_app_local_crt"]) == {"msvcp140.dll", "vcruntime140.dll"}
     assert gate.fingerprint(gate.ledger(raw)) == expected
     assert (stage / "licenses/native/OpenBLAS/ilp64/LICENSE.txt").is_file()
@@ -361,7 +361,9 @@ def test_refuse_modified_notice_reference(prepared, monkeypatch):
 
 def test_refuse_compiler_notice_loss_or_substitution(prepared):
     raw, stage, expected = prepared
-    relative = next(iter(gate.COMPILER_NOTICES))
+    relative = next(
+        path for path in gate.COMPILER_NOTICES if path.endswith("rwlock.c.LICENSE.txt")
+    )
     path = stage / gate.COMPILER_DESTINATION / relative
     before = path.read_bytes()
     path.unlink()

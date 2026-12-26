@@ -234,3 +234,18 @@ or new native build is not needed merely to produce this crosswalk.
 See the [coordinated final review gates](INTEGRATED_RECIPE.md#coordinated-final-review-and-publication-gates)
 for the exact remaining approval order. No final assent, legal clearance,
 source offer, application build, or publication was performed.
+
+### Focused remaining evidence
+
+The specific GCC and winpthreads source-header corroboration and
+additional exact attribution are recorded in
+[NATIVE_RELEASE_DECISIONS.md](NATIVE_RELEASE_DECISIONS.md).
+No new demonstrated rights blocker was found in those reference
+headers; this does not establish exact linked-object coverage or
+eligibility for the runtime exception. Reuse checked reference
+materials and review only remaining material questions for the actual
+candidate. Historical published-recipe records describe protective
+Microsoft terms and acceptance by download/install/use; these are not
+proof of what the current localized listing fields contain. Verify
+actual delivery and recipient terms when Partner Center is available.
+No private account evidence is included here.

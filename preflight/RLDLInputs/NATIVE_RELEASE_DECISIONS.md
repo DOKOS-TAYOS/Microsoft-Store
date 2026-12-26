@@ -432,3 +432,22 @@ one existing pytest plugin deprecation warning. The four real
 reference notice bytes matched; both exact integrated source recipe
 validators passed. Ruff and diff checks on changed code passed. No
 Windows candidate was frozen, modified, installed, packed or published.
+
+### Additional linked-source notice corroboration (2026-12-26)
+
+The GCC reference commit
+[`f00b5710a30f22efc3171c393e56aeb335c3cd39`](https://github.com/gcc-mirror/gcc/tree/f00b5710a30f22efc3171c393e56aeb335c3cd39)
+has GPLv3-or-later headers with GCC Runtime Library Exception 3.1 in
+`libgfortran/io/read.c`, `libgfortran/io/unit.c` and
+`libgfortran/runtime/error.c`. The reviewed composite wheel notice
+contains both complete normalized `COPYING3` and `COPYING.RUNTIME`
+reference texts. The MinGW reference
+[`rwlock.c`](https://github.com/mingw-w64/mingw-w64/blob/acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679/mingw-w64-libraries/winpthreads/src/rwlock.c)
+has a permissive MIT-style header with a 2011–2016 copyright range,
+more specific than the generic 2011 notice. Preserve that exact header
+as a fifth supplemental compiler notice; stage and pack check its
+SHA-256 alongside the four previously reviewed files. This is
+conservative attribution for observed binary indicators, not proof
+of the precise linked object/source inventory. The GCC exception's
+eligibility conditions and any separately linked-source obligations
+remain subject to actual product/material review.

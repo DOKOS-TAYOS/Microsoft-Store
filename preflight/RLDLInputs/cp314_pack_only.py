@@ -37,6 +37,7 @@ CRT_REFERENCE = Path(__file__).with_name("windows-redist-reference.json")
 COMPILER_NOTICES = {
     "mingw-w64/COPYING": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
     "mingw-w64/mingw-w64-libraries/winpthreads/COPYING": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+    "mingw-w64/mingw-w64-libraries/winpthreads/src/rwlock.c.LICENSE.txt": "88efe6215c31d388c1a18eb849f34746206d675281d96fbe8441b2d9537d48a2",
     "mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
     "mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
 }
