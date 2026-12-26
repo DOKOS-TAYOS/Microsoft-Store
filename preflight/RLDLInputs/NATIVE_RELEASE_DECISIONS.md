@@ -163,3 +163,43 @@ Suggested content for later review (not operative customer terms):
 
 Do not publish this draft, represent conditional terms as legal advice
 or infer that free price/Store certification establishes compliance.
+
+## Exact source archives and separate notice recovery
+
+The [reproducible reference](openblas-source-reference/source-and-notice-evidence.json)
+includes exact public archive URLs/bytes/SHA-256, Git trees,
+wrapper submodule pins, consumer/publisher wheel crosswalk and
+per-notice hashes. Both corresponding upstream source archives and both
+wrapper archives were retrieved, without compilation. Every source file
+and mode was independently hashed to reproduce the pinned Git trees
+(ILP64: 12,622 files; LP64: 12,550; wrappers: 49 and 41 blobs).
+[Verifier](verify_openblas_source.py) reads tar archives without extraction
+and reconstructs Git trees including wrapper Gitlinks; two synthetic
+tests passed. Both official standalone wheels were retrieved as data
+and their DLL bytes exactly match those in the locked NumPy/SciPy wheels.
+
+Both standalone wheels include the same 46,462-byte
+[Windows notice](openblas-source-reference/openblas-win-amd64-LICENSE.txt),
+SHA-256 `7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe`.
+Reconstructed independently from the wrapper LICENSE.txt and
+tools/LICENSE_win32.txt (CRLF conversion and documented separator),
+it matches both original wheel notices byte-for-byte. The new
+[pack staging helper](cp314_pack_only.py) requires exactly the expected
+two DLLs, matches both hashes and copies the original notice under
+separate ILP64/LP64 attributions without modifying raw payload. The notice
+is protected from Git line-ending conversion. This preserves exact
+upstream notices, rather than relying solely on consumer-wheel metadata.
+
+This closes recovery of the public tree and combined notice bytes.
+The LP64 source/wrapper remain **corroborating references** rather than
+proof of the original publication job. Exact linked compiler/runtime
+members, exception applicability and whether/how corresponding materials
+need to be provided remain separate release decisions. No claim of
+sufficient rights, original link map or final inclusion. Archive references
+and verifier are durable here; large source/wheel archives themselves
+are not committed or published as a recipient source offer. Reacquire by
+exact hash if actual material delivery is required.
+
+The stage/pack separation is now implemented. A scoped pre-pack adaptation
+and validation of the generic native normalizer remain conditional on
+the actual CRT provider selected from the pending Windows preflight.

@@ -1,0 +1,16 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "source_commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
+  "previous_cp314_builder_patch_sha256": "e71c4c6a205ac93e58aec44d099e44bec98e7e72fc28373430c8be1c649324fc",
+  "preimage_git_blob": "acd5e7dace715b553aedac693378f2baee1a6cef",
+  "postimage_git_blob": "a457a20c705b421cad992bad4c7fad25b02f1554",
+  "patch_sha256": "bfdfb4644fe3fad8606a4748c80a5983f4f223c1ff88624dce5d25bc68e6ee6a",
+  "path": "scripts/build_store.py",
+  "construction_authorized": false,
+  "modes": [
+    "freeze-only",
+    "listing-assets-only",
+    "stage-metadata"
+  ],
+  "pack_implemented_separately": "cp314_pack_only.py"
+}

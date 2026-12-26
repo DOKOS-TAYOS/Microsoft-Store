@@ -1,0 +1,149 @@
+diff --git a/scripts/build_store.py b/scripts/build_store.py
+--- a/scripts/build_store.py
++++ b/scripts/build_store.py
+@@ -1,7 +1,7 @@
+-"""Build the Windows x64 frozen application and an unsigned Store MSIX.
++"""Freeze the Windows x64 application; prepare metadata separately from packaging.
+ 
+ Run from a dedicated build environment with the project's runtime dependencies,
+-PyInstaller and Pillow installed. This script never signs or submits a package.
++PyInstaller and Pillow installed. This draft never packs, signs or submits a package.
+ """
+ 
+ from __future__ import annotations
+@@ -443,18 +443,25 @@
+ def main() -> None:
+     """Build into a new output directory; never overwrite existing releases."""
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--makeappx", type=Path, help="Path to MakeAppx.exe")
++    modes = parser.add_mutually_exclusive_group(required=True)
++    modes.add_argument(
++        "--freeze-only", action="store_true", help="Freeze once; no MSIX"
++    )
++    modes.add_argument("--listing-assets-only", action="store_true")
++    modes.add_argument(
++        "--stage-metadata",
++        type=Path,
++        help="Generate metadata in the independently copied stage",
++    )
+     parser.add_argument(
+-        "--freeze-only", action="store_true", help="Skip MSIX packaging"
+-    )
+-    parser.add_argument(
+-        "--listing-assets-only",
+-        action="store_true",
+-        help="Generate the Store listing icon without building the Windows executable",
++        "--vclibs-min-version",
++        help="Reviewed Desktop VCLibs minimum; only for stage metadata",
+     )
+     args = parser.parse_args()
+     if os.environ.get("STORE_CP314_CONSTRUCTION_AUTHORIZED") != "1":
+         parser.error("Draft CP314 recipe: separate authorized construction required.")
++    if args.vclibs_min_version and args.stage_metadata is None:
++        parser.error("VCLibs minimum is only for stage metadata.")
+     if args.listing_assets_only:
+         destination = ROOT / "dist" / "store-listing"
+         destination.mkdir(parents=True, exist_ok=True)
+@@ -477,11 +484,6 @@
+         parser.error(
+             "Use conventional CPython 3.14.11 for the reviewed Windows x64 inputs."
+         )
+-    makeappx = (
+-        None if args.freeze_only else (args.makeappx or find_makeappx()).resolve()
+-    )
+-    if makeappx is not None and not makeappx.is_file():
+-        parser.error(f"MakeAppx not found: {makeappx}")
+     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+     version = project["project"]["version"]
+     package_version(version)
+@@ -490,6 +492,62 @@
+     identity = json.loads(
+         (ROOT / "packaging" / "store_identity.json").read_text(encoding="utf-8")
+     )
++    if args.stage_metadata is not None:
++        stage = args.stage_metadata
++        if (
++            not (stage / f"{APP}.exe").is_file()
++            or not (stage / "licenses/native/OpenBLAS/ATTRIBUTION.json").is_file()
++        ):
++            parser.error(
++                "Require the independently copied stage with reviewed OpenBLAS attribution."
++            )
++        if (stage / "AppxManifest.xml").exists() or (stage / "Assets").exists():
++            parser.error("Refusing to overwrite stage manifest or assets.")
++        make_assets(stage / "Assets")
++        manifest = stage / "AppxManifest.xml"
++        write_manifest(manifest, identity, version)
++        root = ET.parse(manifest).getroot()
++        uap10 = UAP + "/10"
++        ET.register_namespace("uap10", uap10)
++        application = root.find(
++            f"{{{FOUNDATION}}}Applications/{{{FOUNDATION}}}Application"
++        )
++        if (
++            application is None
++            or application.attrib.pop("EntryPoint", None)
++            != "Windows.FullTrustApplication"
++        ):
++            raise ValueError("Unexpected original activation metadata")
++        application.set(f"{{{uap10}}}RuntimeBehavior", "win32App")
++        application.set(f"{{{uap10}}}TrustLevel", "mediumIL")
++        root.set("IgnorableNamespaces", root.get("IgnorableNamespaces", "") + " uap10")
++        if args.vclibs_min_version:
++            value = args.vclibs_min_version
++            if (
++                not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", value)
++                or any(int(v) > 65535 for v in value.split("."))
++                or tuple(map(int, value.split("."))) < (14, 0, 0, 0)
++            ):
++                parser.error(
++                    "Require reviewed four-part Desktop VCLibs minimum version."
++                )
++            dependencies = root.find(f"{{{FOUNDATION}}}Dependencies")
++            if dependencies is None:
++                raise ValueError("Missing manifest Dependencies")
++            ET.SubElement(
++                dependencies,
++                f"{{{FOUNDATION}}}PackageDependency",
++                Name="Microsoft.VCLibs.140.00.UWPDesktop",
++                Publisher=(
++                    "CN=Microsoft Corporation, O=Microsoft Corporation, "
++                    "L=Redmond, S=Washington, C=US"
++                ),
++                MinVersion=value,
++            )
++        ET.indent(root)
++        ET.ElementTree(root).write(manifest, encoding="utf-8", xml_declaration=True)
++        print(f"Stage metadata (review required): {stage}")
++        return
+     output = ROOT / "dist" / "store"
+     output.mkdir(parents=True, exist_ok=True)
+     destination = Path(tempfile.mkdtemp(prefix=f"{APP}-{version}-", dir=output))
+@@ -499,27 +557,6 @@
+         work = Path(tmp)
+         frozen = freeze(work, destination)
+         print(f"Standalone distribution: {frozen}")
+-        if makeappx is None:
+-            return
+-        staging = work / "package"
+-        shutil.copytree(frozen, staging)
+-        make_assets(staging / "Assets")
+-        write_manifest(staging / "AppxManifest.xml", identity, version)
+-        target = destination / f"{APP}_{package_version(version)}_x64.msix"
+-        subprocess.run(
+-            [str(makeappx), "pack", "/d", str(staging), "/p", str(target)],
+-            check=True,
+-        )
+-        if not target.is_file():
+-            raise FileNotFoundError(target)
+-        digest = validate_msix(target, identity, version)
+-        target.with_suffix(".msix.sha256").write_text(
+-            f"{digest}  {target.name}\n", encoding="ascii"
+-        )
+-        print(
+-            f"Unsigned MSIX (structural checks passed; Windows validation pending): {target}"
+-        )
+-        print(f"SHA-256: {digest}")
+ 
+ 
+ if __name__ == "__main__":

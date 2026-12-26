@@ -126,3 +126,9 @@ authorization. No further source-only Luna task is presently needed.
 ## Later CP314 implementation drafts (2026-12-26)
 
 See [private recipe staging](CP314_PRIVATE_RECIPE_DRAFT.md) and [native decisions](NATIVE_RELEASE_DECISIONS.md). The new builder overlays, exact runtime/lock checked notice preflight and frozen exclusion gate are draft-only, tested without construction. Retain the current source, exact input, provider, rights and separate authorization gates. Owner confirmed individual Community 2026 route and asset rights; final distribution/terms and actual selected provider not cleared.
+
+The later [one-pack draft](CP314_PRIVATE_RECIPE_DRAFT.md) implements explicit
+freeze-only plus independent immutable raw/stage ledger, OpenBLAS notice
+insertion, stage metadata and reviewed hash-gated one-pack validation.
+The final CRT/provider adjustment remains conditional; no workflow
+activation or construction.

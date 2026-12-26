@@ -15,10 +15,11 @@ preflight authorizes construction, installation, signing or publication.
   a new directory, marked NOT_APPROVED_FOR_BUILD. The source subset is
   committed verbatim to avoid repeatedly retrieving all 13 source
   archives. This is not a final payload license bundle.
-- The two sequential overlays under `recipe-drafts/{App}/` are bound to
+- The three sequential overlays under `recipe-drafts/{App}/` are bound to
   the exact original adapters and Git postimage hashes. Apply
   `sqlite-exclusions.patch` first, then `cp314-builder.patch` on an
-  isolated temporary checkout. Verify each hash before and after.
+  isolated temporary checkout, then apply freeze-only-stage-metadata.patch.
+  Verify each patch SHA-256 and exact Git preimage/postimage before and after.
   The second overlay requires conventional CP314.11, checks the exact
   notice-preview index fingerprint and file roster/hashes, preserves the
   source notices, adds Pillow analysis exclusions, keeps RL's web
@@ -27,7 +28,11 @@ preflight authorizes construction, installation, signing or publication.
   The draft notice index identifies conservative conditional source
   notices; reconcile actual collected components before distribution.
   Historical CP312 helper retained solely for old compatibility tests,
-  not selected by the new notice path.
+  not selected by the new notice path. The third overlay removes packing
+  from the builder CLI; it requires an explicitly selected freeze-only,
+  listing-assets-only or stage-metadata mode. Stage metadata uses the
+  reserved identity, new stable version and win32App/mediumIL; optional
+  Desktop VCLibs is never selected by default.
 - New passive [exclusion gate](verify_frozen_exclusions.py) checks later
   actual onedir before MSIX packaging. No frozen payload exists now.
   Exact wheel alias report and provider/rights [decision record](NATIVE_RELEASE_DECISIONS.md)
@@ -47,9 +52,9 @@ preflight authorizes construction, installation, signing or publication.
 3. Complete the Microsoft provider decision and OpenBLAS source/material/
    rights review in the decision record. Confirm actual official provider
    references, terms and scopes. Source evidence and notices are not an
-   affirmative redistribution approval. Prepare the eventual one-pack
-   staging path: use reviewed PE normalization or VCLibs binding only
-   if selected; ensure exact provider and imports before packing.
+   affirmative redistribution approval. The one-pack staging path is now implemented as a dormant draft. Use
+   reviewed PE normalization or VCLibs binding only if selected; concrete
+   provider and scoped native staging changes are still open.
 4. Materialize the exact approved adapter plus sequential overlays in
    an isolated Windows checkout. Lock wheel filenames and hashes;
    use separate verified runtime and tooling wheel sets (19/14 and 9,
@@ -87,9 +92,13 @@ Run the exclusion gate with the actual entry SHA-256. Test representative
 numerical, plotting and settings flows. Stage a separate copy only for
 approved CRT/provider adjustment, final notices and manifest/assets.
 Verify the altered files and full native closure; preserve raw evidence.
-Pack the validated staging directory once with packaging-only logic
-reusing the existing manifest/MakeAppx/validation routines (implementation
-of the pack-only integration is still pending). Do not invoke the freezer
+Pack the validated staging directory once with the new independent
+[pack-only gate](cp314_pack_only.py). It checks reserved identity,
+activation, version, capabilities, provider selection, exact SHA-256 of
+the reviewed stage and MakeAppx.exe, and verifies all staged bytes
+in the unsigned MSIX. It permits only SDK-created block map and content
+types entries, rejects missing/extra/changed payload, and verifies both
+raw and staged trees remain unchanged. No retries or freezer calls. Do not invoke the freezer
 again to package an unchanged onedir. Verify exact payload and installed
 tests, WACK and licensing before separately authorized Store distribution.
 No public artifact retention for unpublished executables/MSIX.
@@ -113,3 +122,46 @@ archive download is necessary. A changed hash, missing wheel or unexpected
 runtime layout is a review signal; do not relax checks. No need to run
 the draft builders or PyInstaller. Record only PASS/FAIL, exact interpreter,
 counts and PREVIEW_ONLY.json hashes; do not upload private local files.
+
+## Later authorized private candidate command order
+
+Documentation only; do not execute now. Bind exact approved source and three
+overlay postimages, locks, notice reference, version and CRT selection first.
+All paths are private, separate disposable locations, never WindowsApps.
+
+1. With explicit construction authorization only, invoke the adapted
+   `scripts/build_store.py --freeze-only`. The third overlay prevents
+   the old initial-pack path.
+2. Run `cp314_pack_only.py inventory --root RAW`; retain report outside RAW
+   and record the full raw SHA-256. Run independent frozen exclusion, PE
+   closure and representative functional checks at the exact raw bytes.
+3. Run `cp314_pack_only.py copy-stage --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA`.
+   The copy has no hardlinks and checks both exact OpenBLAS DLLs and
+   stages verified upstream notices under distinct ABI attributions.
+   A changed, missing or additional OpenBLAS DLL stops staging.
+4. Only on NEW_STAGE perform separately reviewed native/provider changes
+   and final notice reconciliation. Never normalize raw onedir.
+   `scripts/build_store.py --stage-metadata NEW_STAGE` generates assets and
+   win32App metadata without calling the freezer/SDK. For an explicitly
+   validated Desktop VCLibs route only, supply
+   `--vclibs-min-version REVIEWED_VERSION`. Do not infer this minimum
+   from the arbitrary installed framework version.
+5. Run `cp314_pack_only.py review-stage --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA --app APP --version SELECTED_VERSION --route ROUTE`
+   (APP rl/dl; ROUTE app-local/vclibs). Review every added, removed or
+   altered file, full PE imports/exports, redistribution rights, manifest,
+   notices and exclusion results on the exact stage; record stage SHA-256.
+6. Only with separate approval for packaging set
+   `STORE_CP314_PACK_AUTHORIZED=1` for one operation, then run
+   `cp314_pack_only.py pack --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA --stage-sha256 REVIEWED_STAGE_SHA --app APP --version SELECTED_VERSION --route ROUTE --makeappx SDK_EXE --makeappx-sha256 REVIEWED_SDK_SHA --output NEW_PRIVATE_OUTPUT`.
+   Verify official SDK provenance/signature first. New output must not
+   exist. No automatic retry. On failure inspect evidence before
+   authorizing replacement. Output is unsigned private bytes, not a
+   signed/certified package or final rights approval. SDK block-map
+   semantics, WACK and installed acceptance remain separate.
+
+Both third overlays applied to exact isolated preimages; checks of resulting
+blobs, syntax, app-specific Ruff and refusal of unauthorized freeze passed.
+Nine synthetic pack/stage and two source archive verifier tests passed;
+the SDK call was mocked. No actual Windows SDK layout verified, no real
+MSIX, PyInstaller or workflow construction. Old workflow stays unactivated
+pending the provider decision, final selection and approval.

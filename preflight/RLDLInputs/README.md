@@ -98,3 +98,12 @@ capabilities and actual Store listing, authorize private candidate(s) separately
   checks remain; the historical active recipe and version guards are unchanged.
 
 - [CP314 private recipe draft](CP314_PRIVATE_RECIPE_DRAFT.md) and [native decisions](NATIVE_RELEASE_DECISIONS.md): checked CP314 runtime/notice preparation, exact wheel/lock preflight, 11 verified public source notice files, sequential CP314 builder overlays, conditional Pillow exclusions, narrowed CRT alias symbols and native redistribution gates. Source/license variants confirmed by owner; actual provider and source/material scope still open. No construction authorized.
+
+- [OpenBLAS source and notice reference](openblas-source-reference/source-and-notice-evidence.json):
+  full public source/wrapper trees verified, standalone wheel DLL hashes
+  matched and identical original Windows notices recovered. LP64 original
+  build provenance and GCC runtime rights/material scope still open.
+  [Pack-only gate](cp314_pack_only.py) and third recipe overlay separate
+  raw freeze, notice/metadata staging, provider review and one explicitly
+  approved SDK pack. Eleven synthetic tests passed; not activated or run
+  on actual packages.

@@ -1,0 +1,287 @@
+{
+  "ilp64": {
+    "source": {
+      "commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+      "git_tree": "e7f527d234c6d020962007ecf039ea72203a569f",
+      "archive_sha256": "416fb9c60c551ae2dc36124e092948274931acf6af49e9d64e9fdf558d51be93",
+      "archive_bytes": 25578277,
+      "files": 12622,
+      "subtrees": 119,
+      "uncompressed_bytes": 186026368,
+      "member_roster_sha256": "fc0f088e42fe9c494a0be6a203384e3feb0725fe1850a476e7f327357a801248",
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "blob": "22745000fc9132da66655b83e0a1659155db4f51",
+          "bytes": 1548,
+          "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+        },
+        {
+          "path": "ctest/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        },
+        {
+          "path": "lapack-netlib/LAPACKE/LICENSE",
+          "mode": "100644",
+          "blob": "2c954cd605ce885eeb5b0018882cc74026ef689e",
+          "bytes": 1545,
+          "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843"
+        },
+        {
+          "path": "lapack-netlib/LICENSE",
+          "mode": "100644",
+          "blob": "96b04c9885751071d9513ee9871b400d75379ea8",
+          "bytes": 2266,
+          "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e"
+        },
+        {
+          "path": "reference/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        },
+        {
+          "path": "relapack/LICENSE",
+          "mode": "100644",
+          "blob": "edeb4046e18322226ff17f2d2fbb51cc93b1cc0b",
+          "bytes": 1079,
+          "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a"
+        },
+        {
+          "path": "test/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        }
+      ],
+      "scope": "exact public source tree verified, not original linked-object identity, toolchain, build or rights clearance"
+    },
+    "wrapper": {
+      "commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+      "git_tree": "c2ef989a093a65b0d1907486348299487cbf139f",
+      "archive_sha256": "2b5c5ce203fa20a6f70931a87c112e721b8563f960847362cbe066cb4dcee94f",
+      "archive_bytes": 406948,
+      "files": 49,
+      "subtrees": 10,
+      "uncompressed_bytes": 2205911,
+      "member_roster_sha256": "1cbfa83abe02a9fc339026e8630a4f0f6abe2be0c701f98f36ec1e9caad08de4",
+      "notice_candidates": [
+        {
+          "path": "LICENSE.txt",
+          "mode": "100644",
+          "blob": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+          "bytes": 1319,
+          "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8"
+        },
+        {
+          "path": "objconv/LICENSE.txt",
+          "mode": "100644",
+          "blob": "e0df3b8c98b712553842ae1c8e47f95119917ed2",
+          "bytes": 1735,
+          "sha256": "5ae05de7f12a45d8df1234b954cc8923bc9befbd1ae4d2a48eecbc2e1f152011"
+        },
+        {
+          "path": "tools/LICENSE_posix.txt",
+          "mode": "100644",
+          "blob": "59b7095af4e777f8f08c48884367628408019cee",
+          "bytes": 44254,
+          "sha256": "257cd78e5ced388193c90d72535edf6f7ea1f30063e0c32d29b1f1570e8bf992"
+        },
+        {
+          "path": "tools/LICENSE_win32.txt",
+          "mode": "100644",
+          "blob": "686114181ae99af3e14673455bf4c7b9f1c96008",
+          "bytes": 44231,
+          "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c"
+        }
+      ],
+      "gitlinks": [
+        {
+          "path": "OpenBLAS",
+          "mode": "160000",
+          "type": "commit",
+          "sha": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b"
+        }
+      ],
+      "documented_archive_line_ending_transforms": [],
+      "scope": "exact public source tree verified, not original linked-object identity, toolchain, build or rights clearance"
+    },
+    "reference_wheel": {
+      "filename": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+      "sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d",
+      "dll_member": "scipy_openblas64/lib/libscipy_openblas64_.dll",
+      "dll_sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "dll_bytes": 20589568,
+      "notice_member": "scipy_openblas64-0.3.34.237.2.dist-info/licenses/LICENSE.txt",
+      "notice_sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe",
+      "notice_bytes": 46462
+    },
+    "consumer_wheel": {
+      "filename": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "dll_member": "numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll"
+    },
+    "notice_assembly": {
+      "raw_LICENSE_sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+      "raw_LICENSE_win32_sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c",
+      "separator": "LF + four hyphens + LF LF",
+      "both_texts_line_endings": "CRLF",
+      "exact_match": true
+    },
+    "source_archive_url": "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+    "wrapper_archive_url": "https://codeload.github.com/MacPython/openblas-libs/tar.gz/596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+    "scope": "exact public source and wrapper trees; original ILP64 publication attested"
+  },
+  "lp64": {
+    "source": {
+      "commit": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+      "git_tree": "e516cf1a43009760c60dbf0cb6254c83bb6afa1c",
+      "archive_sha256": "51257fb2f0aa7b4c23d9cf0302500b817dc82c0022ee681b24f9ab82dfd10312",
+      "archive_bytes": 25268137,
+      "files": 12550,
+      "subtrees": 117,
+      "uncompressed_bytes": 183689785,
+      "member_roster_sha256": "5a7f6778fb3ca3debbc7d7675378c021004d564831992fd3c11ce92c014720e6",
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "blob": "22745000fc9132da66655b83e0a1659155db4f51",
+          "bytes": 1548,
+          "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+        },
+        {
+          "path": "ctest/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        },
+        {
+          "path": "lapack-netlib/LAPACKE/LICENSE",
+          "mode": "100644",
+          "blob": "2c954cd605ce885eeb5b0018882cc74026ef689e",
+          "bytes": 1545,
+          "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843"
+        },
+        {
+          "path": "lapack-netlib/LICENSE",
+          "mode": "100644",
+          "blob": "96b04c9885751071d9513ee9871b400d75379ea8",
+          "bytes": 2266,
+          "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e"
+        },
+        {
+          "path": "reference/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        },
+        {
+          "path": "relapack/LICENSE",
+          "mode": "100644",
+          "blob": "edeb4046e18322226ff17f2d2fbb51cc93b1cc0b",
+          "bytes": 1079,
+          "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a"
+        },
+        {
+          "path": "test/LICENSE",
+          "mode": "100644",
+          "blob": "85061f29fe7a173e634837f80a42a999b904092f",
+          "bytes": 963,
+          "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+        }
+      ],
+      "scope": "exact public source tree verified, not original linked-object identity, toolchain, build or rights clearance"
+    },
+    "wrapper": {
+      "commit": "7e852506b8b5bbc36a19e3da4e57b81241b73174",
+      "git_tree": "88357b2e68ecdb80e294029af01196c745fe950d",
+      "archive_sha256": "54ed337d8ba614c0433b06693032a7730be910242c069e3f4c171eeb39d0cd13",
+      "archive_bytes": 408392,
+      "files": 41,
+      "subtrees": 9,
+      "uncompressed_bytes": 2215705,
+      "member_roster_sha256": "8d3cd47aea4614b97e6e88b0ac1ea366c9cbe4089a5e335932909a955bcf53f0",
+      "notice_candidates": [
+        {
+          "path": "LICENSE.txt",
+          "mode": "100644",
+          "blob": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+          "bytes": 1319,
+          "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8"
+        },
+        {
+          "path": "objconv/LICENSE.txt",
+          "mode": "100644",
+          "blob": "e0df3b8c98b712553842ae1c8e47f95119917ed2",
+          "bytes": 1735,
+          "sha256": "5ae05de7f12a45d8df1234b954cc8923bc9befbd1ae4d2a48eecbc2e1f152011"
+        },
+        {
+          "path": "tools/LICENSE_linux.txt",
+          "mode": "100644",
+          "blob": "a7fa0721dddb2800fbb72ca2feb6f58ef95f0b73",
+          "bytes": 45243,
+          "sha256": "d853154e6fe80fc7c8c6f50f25fa187935ca9498c3104c78db6fd0d3c1afd35a"
+        },
+        {
+          "path": "tools/LICENSE_osx.txt",
+          "mode": "100644",
+          "blob": "7e8796c81df6cce95ddf755ef267152333c52e6f",
+          "bytes": 45274,
+          "sha256": "a902b8556094fde8b8c882c4bd11ce533c1ddb7ac925e98c7e4628a100eed877"
+        },
+        {
+          "path": "tools/LICENSE_win32.txt",
+          "mode": "100644",
+          "blob": "686114181ae99af3e14673455bf4c7b9f1c96008",
+          "bytes": 44231,
+          "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c"
+        }
+      ],
+      "gitlinks": [
+        {
+          "path": "OpenBLAS",
+          "mode": "160000",
+          "type": "commit",
+          "sha": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22"
+        }
+      ],
+      "documented_archive_line_ending_transforms": [],
+      "scope": "exact public source tree verified, not original linked-object identity, toolchain, build or rights clearance"
+    },
+    "reference_wheel": {
+      "filename": "scipy_openblas32-0.3.31.22.0-py3-none-win_amd64.whl",
+      "sha256": "c45f36fbfd6a20245c4a0dc18ef95ed4557e28089736c6aa51b40f8bb9a3405f",
+      "dll_member": "scipy_openblas32/lib/libscipy_openblas.dll",
+      "dll_sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+      "dll_bytes": 20262912,
+      "notice_member": "scipy_openblas32-0.3.31.22.0.dist-info/licenses/LICENSE.txt",
+      "notice_sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe",
+      "notice_bytes": 46462
+    },
+    "consumer_wheel": {
+      "filename": "scipy-1.18.1-cp314-cp314-win_amd64.whl",
+      "sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+      "dll_member": "scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll"
+    },
+    "notice_assembly": {
+      "raw_LICENSE_sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+      "raw_LICENSE_win32_sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c",
+      "separator": "LF + four hyphens + LF LF",
+      "both_texts_line_endings": "CRLF",
+      "exact_match": true
+    },
+    "source_archive_url": "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+    "wrapper_archive_url": "https://codeload.github.com/MacPython/openblas-libs/tar.gz/7e852506b8b5bbc36a19e3da4e57b81241b73174",
+    "scope": "verified corroborating LP64 source/wrapper trees; original wheel job not attested"
+  }
+}
