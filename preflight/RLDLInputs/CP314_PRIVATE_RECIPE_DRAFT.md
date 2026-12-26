@@ -139,13 +139,23 @@ All paths are private, separate disposable locations, never WindowsApps.
    The copy has no hardlinks and checks both exact OpenBLAS DLLs and
    stages verified upstream notices under distinct ABI attributions.
    A changed, missing or additional OpenBLAS DLL stops staging.
-4. Only on NEW_STAGE perform separately reviewed native/provider changes
-   and final notice reconciliation. Never normalize raw onedir.
-   `scripts/build_store.py --stage-metadata NEW_STAGE` generates assets and
+4. `scripts/build_store.py --stage-metadata NEW_STAGE` generates assets and
    win32App metadata without calling the freezer/SDK. For an explicitly
    validated Desktop VCLibs route only, supply
    `--vclibs-min-version REVIEWED_VERSION`. Do not infer this minimum
-   from the arbitrary installed framework version.
+   from the arbitrary installed framework version. On the proposed
+   app-local route, the separate [CRT stage helper](stage_app_local_crt.py)
+   requires the exact official provider bytes, the original stage
+   fingerprint and separate native staging approval:
+   `stage_app_local_crt.py --source NEW_STAGE --destination NEW_NATIVE_STAGE --redist APPROVED_REDIST --app APP --version SELECTED_VERSION --stage-sha256 REVIEWED_INITIAL_STAGE_SHA`
+   with STORE_CP314_NATIVE_STAGE_AUTHORIZED=1 only for this authorized
+   operation. It preserves NEW_STAGE and the raw freeze, checks exact
+   consumer preimages and existing guarded import/export normalization,
+   and prepares the native stage and exact binary modification notice.
+   Inspect provider, system-copy removal, changed bytes and remaining
+   dynamic references before accepting. Final notice reconciliation
+   and subsequent review/pack steps refer to NEW_NATIVE_STAGE instead
+   of NEW_STAGE. Actual future Windows execution is still required.
 5. Run `cp314_pack_only.py review-stage --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA --app APP --version SELECTED_VERSION --route ROUTE`
    (APP rl/dl; ROUTE app-local/vclibs). Review every added, removed or
    altered file, full PE imports/exports, redistribution rights, manifest,
@@ -165,3 +175,21 @@ Nine synthetic pack/stage and two source archive verifier tests passed;
 the SDK call was mocked. No actual Windows SDK layout verified, no real
 MSIX, PyInstaller or workflow construction. Old workflow stays unactivated
 pending the provider decision, final selection and approval.
+
+### Owner-relayed Windows preflight result
+
+Both apps passed the exact earlier draft preflight at
+22c01dbeb6297c74c1665a0dd778aa0640999c16, conventional CP314.11 x64,
+19/14 runtime and nine tool wheels; identical reviewed reference
+notice index SHA-256 fba88a043af25338166ff52cb7802f455627e7e29620542bdf271cc5b18fc0d5.
+No dependencies installed or packages built. See the [sanitized exact
+report](windows-redist-reference.json). The original checkout had
+CRLF-translated locks; the operator used unmodified committed bytes.
+New scoped attributes keep byte-addressed input data from translation;
+a synthetic checkout with core.autocrlf=true kept all six exact
+lock/inventory artifacts unchanged. No weakened checks or broad repeat
+Windows preflight needed. The official VS Community 2026 REDIST candidate
+14.52.37029.0 was signature/hash/symbol checked by the owner; the actual
+stage tool was tested only with four synthetic tests, not on Windows
+candidate binaries. The selected provider remains conditional on rights,
+full closure and final runtime evidence.

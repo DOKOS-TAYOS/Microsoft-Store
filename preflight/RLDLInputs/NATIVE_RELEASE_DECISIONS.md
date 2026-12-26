@@ -203,3 +203,32 @@ exact hash if actual material delivery is required.
 The stage/pack separation is now implemented. A scoped pre-pack adaptation
 and validation of the generic native normalizer remain conditional on
 the actual CRT provider selected from the pending Windows preflight.
+
+## Windows provider evidence received
+
+The [sanitized operator report](windows-redist-reference.json) confirms
+the exact 19/14 runtime + nine tool wheel preflight, and reference notice
+roster, for conventional CPython 3.14.11 x64 at the earlier draft. All
+ten files in the official VS Community 2026 VC145 x64 REDIST directory
+reported valid Microsoft Authenticode and PE file/product version
+14.52.37029.0. Their exact SHA-256 and the three required alias symbols
+were recorded; the symbols matched. This is stronger technical provider
+evidence than assuming the installed VCLibs framework is sufficient.
+The publisher's previously confirmed individual licensing route and
+existing win32App model support evaluating this app-local path. This
+does not determine independent legal eligibility, ABI, policy or final
+provider suitability.
+
+The dormant [app-local staging helper](stage_app_local_crt.py) reuses the
+existing guarded PE normalization, exact import/export and system-copy
+checks, and modification notice, without running the legacy initial
+pack/repack CLI. It hash-checks all ten provider files, validates the
+required exports, refuses changed/unknown alias consumers, copies only
+actual chosen unmodified official DLLs and checks the exact file changes
+on a new independent stage. The input stage is preserved. No Windows
+candidate exists; four synthetic tests passed, including authorization
+refusal, hash and export gates, and expected app-specific alias consumer
+sets. Actual normal/delay/dynamic import compatibility, system DLL
+resolution on minimum supported Windows and applicable REDIST terms
+remain mandatory before distribution. The framework route remains
+unselected, not proven impossible.

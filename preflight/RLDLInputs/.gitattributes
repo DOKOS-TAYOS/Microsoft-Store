@@ -1,0 +1,10 @@
+# Byte-addressed evidence and patches: never translate line endings on checkout.
+rl-evidence/** -text !eol
+dl-evidence/** -text !eol
+tools-evidence/** -text !eol
+draft-adapters/** -text !eol
+recipe-drafts/** -text !eol
+cp314-native-reference/** -text !eol
+openblas-source-reference/** -text !eol
+runtime-notice-reference/** -text !eol
+cp314-license-reference/** -text !eol

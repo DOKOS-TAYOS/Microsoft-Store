@@ -107,3 +107,5 @@ capabilities and actual Store listing, authorize private candidate(s) separately
   raw freeze, notice/metadata staging, provider review and one explicitly
   approved SDK pack. Eleven synthetic tests passed; not activated or run
   on actual packages.
+
+- [Windows CP314/REDIST reference](windows-redist-reference.json): both exact preflights PASS, 10 official REDIST hashes/owner-relayed valid Authenticode and all three required alias exports. Scoped attributes protect exact lock/notice bytes; [native staging helper](stage_app_local_crt.py) prepares the proposed app-local route independently of freezing and packing. Four synthetic tests PASS; actual Windows candidate/rights review still pending.
