@@ -46,7 +46,7 @@ necessary. The focused synthetic checker tests pass (3).
 | Component | Evidence | Proposed treatment (not active) |
 | --- | --- | --- |
 | Pillow | Wheel contains PIL/ImageMath.py and native _imagingmath; neither was in the two published frozen products. No fixed compatible official wheel was found in the prior advisory review. | Prefer an official fixed compatible release. Review explicit exclusion of PIL.ImageMath and PIL._imagingmath if no application feature needs them. Test representative images/plots; inspect all final CArchive/PYZ and loose binaries for absence. Do not waive the source audit or silently suppress the advisory. |
-| SQLite | No direct app reference. RL pandas exposes SQL APIs and imports sqlite3 within SQL functions; DL has no pandas root. PyInstaller has a sqlite3 hook. | Assess explicit exclusions sqlite3 and _sqlite3 for both desktop products, without assuming they work. Test imports and app functionality with blocked imports in a disposable source process. If validated, configure exclusion at analysis and check that final sqlite3.dll, Python module and extensions are absent; never just delete a required DLL post-freeze. If collected, continue native security review. |
+| SQLite | No direct app reference. RL pandas exposes SQL APIs and imports sqlite3 within SQL functions; DL has no pandas root. PyInstaller has a sqlite3 hook. | Representative Windows source probes passed for both apps; RL used all 19 exact diagnostic wheels. Draft analysis-time exclusions sqlite3 and _sqlite3 are prepared, not active. Verify final sqlite3.dll, Python module and extensions are absent and run installed acceptance; never just delete a required DLL post-freeze. If collected, continue native security review. |
 | XZ/LZMA | Wheel references include NumPy datasource, pandas compressed I/O, Pillow TIFF plugin and packaging license data. | Keep supported functionality, do not remove LZMA simply to clear a version match. Review actual collected native implementation and affected API reachability. |
 | MSVC | NumPy and pandas each ship the exact same 575,056-byte renamed msvcp140 DLL, SHA-256 a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde. NumPy _multiarray_umath and _pocketfft_umath plus pandas window/aggregations import that renamed DLL. PyInstaller NumPy/pandas hooks support collection of wheel private DLL directories. | A VCLibs framework supplying conventional DLL names does not automatically satisfy an import under a hashed filename. Do not rename, delete, patch PE imports or substitute binaries blindly. Determine exact providers and redistribution basis (including wheel-vendored CRT) before using framework or app-local files. Preserve wheel vendored binaries until a supported, validated alternative exists. |
 
@@ -95,15 +95,30 @@ automatic construction on app/script/license PR paths is removed. Historical
    authorization. After that gate, inspect exact final private payload
    and perform the existing installed acceptance checklist.
 
-## Remaining package-free Windows task (updated)
+## Package-free Windows source checks complete at the reviewed scope
 
-[Owner-relayed Windows checks](WINDOWS_SOURCE_CHECKS_20261226.md) close the
-two focused DL adapter DPAPI/frozen-path source tests. Both apps' equivalent
-source-adapter settings checks now passed. DL's representative SQLite-block
-probe passed and supports an analysis-time exclusion proposal; RL Windows
-probe was missing pandas/openpyxl. A Linux source smoke probe with different
-versions passed for RL; repeat only this scoped check with the exact Windows
-desktop candidate lock. See the [reproducible RL probe](probe_rl_without_sqlite.py).
+[Owner-relayed Windows checks](WINDOWS_SOURCE_CHECKS_20261226.md) close
+the two focused DL adapter DPAPI/frozen-path source tests and both
+representative SQLite-block probes. Both apps' equivalent adapter settings
+checks passed. RL's follow-up used all 19 hash-locked Windows CP314.11
+diagnostic wheels; pip check, CSV/XLSX ingestion, fit and PNG passed.
+This does not prove complete dynamic compatibility or frozen inclusion.
+
+The exclusion-only patches in
+`recipe-drafts/{RegressionLab,DifferentialLab}/sqlite-exclusions.patch`
+bind the current exact adapted `scripts/build_store.py` files through
+their accompanying JSON preimage/postimage and patch hashes. They add
+two PyInstaller analysis exclusions and leave RL's existing web exclusions,
+all version guards, and the historical runtime notice logic intact. Both
+patches passed git apply --check, actual application to isolated copies,
+Python syntax parsing and Ruff check/format with the respective source
+project's configuration. No invocation of PyInstaller, an executable or
+MSIX. They must be integrated into the later reviewed CP314 recipe, not
+applied to the old active CP312 recipe.
+
 Current-user VCLibs 140 Desktop x64 14.0.33728.0 is present; do not infer
 exact provider suitability or a manifest minimum from that inventory.
-Do not repeat previous DPAPI, DL or Tcl/Tk checks without material change.
+Do not repeat previous DPAPI, SQLite or Tcl/Tk checks without material
+change. Next: finish CP314 actual recipe and native/rights/security
+choices; retain the final frozen evidence gate and explicit construction
+authorization. No further source-only Luna task is presently needed.

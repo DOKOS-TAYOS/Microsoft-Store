@@ -28,16 +28,16 @@ settings/upgrade and actual frozen-process checks remain for final acceptance.
   **proposed** analysis-time exclusion on the later DL candidate, conditioned
   on final module/native inspection and accepted representative functionality.
   It is not proof of all dynamic paths or actual packaged absence.
-- RL Windows: INDETERMINATE because pandas and openpyxl were unavailable in
-  the interpreter. No dependency installation occurred.
+- RL Windows initial attempt: INDETERMINATE because pandas and openpyxl were unavailable in
+  the interpreter. Superseded by the exact locked follow-up below.
 - RL Linux: independent bounded source probe PASS on the exact pinned
   source archive (65 Python blobs matched) and applied adapter; CPython
   3.12.16 and different scientific dependency versions, not the Windows
   diagnostic target. Both synthetic CSV/XLSX loaders returned matching
   numeric data, fit y = 2x + 3, 22,250-byte PNG, no attempted or loaded
   SQLite module. See [result](rl-sqlite-source-linux-reference.json).
-  This supports the proposed exclusion but does not close Windows
-  compatibility. The reproducible [probe](probe_rl_without_sqlite.py)
+  This was preliminary evidence; the Windows follow-up below supersedes
+  the uncertainty for the representative paths. The reproducible [probe](probe_rl_without_sqlite.py)
   can enforce conventional Windows x64 CP314.11 and every exact
   candidate version with `--require-candidate`.
 
@@ -59,20 +59,26 @@ coverage, intended manifest minimum, or redistribution rights were proven.
 The exact hashed alias cannot be assumed satisfied by it. No change to
 the framework or app-local binaries. Existing rights/provider gate remains.
 
-## Only pending source check to repeat
+## Completed RL follow-up (2026-12-26)
 
-Use a fresh Windows CP314.11 x64 non-free-threaded temporary venv (the
-19 exact RL desktop candidate wheels from `rl-evidence/requirements.lock.txt`).
-Prefer existing verified wheel cache if available; otherwise obtain wheel
-files only using hashes, then install from the local wheel set offline.
-No install into system Python, normal user checkout or Store app. Do not
-substitute versions or bypass dependency integrity. This is diagnostic only;
-no release lock approval. With the exact temporary patched RL source:
+The owner reported PASS on Store commit
+`37f31466e87b7e5d8509fdb765a222a7e90ee924` with the exact RL source
+and previously verified adapter. Comparison with the later checkpoint
+`68afe6b03d7b6a52e01b8abbd0aeb257581a5d9a` confirmed the two adapters,
+RL diagnostic lock and probe blobs are identical.
+All 19 exact wheels were obtained and installed offline using the locked
+hashes in an isolated CP314.11 conventional Windows x64 venv. Reported
+`pip check` PASS; the probe with `--require-candidate` passed. CSV/XLSX
+five rows, fit y = 2x + 3, 25,165-byte PNG; zero SQLite import attempts
+and no loaded SQLite modules. See the [sanitized owner-relayed
+result](rl-sqlite-source-windows-reference.json), not the raw session file.
+This supersedes only the previously indeterminate RL Windows result.
 
-```text
-python probe_rl_without_sqlite.py --source CHECKOUT --require-candidate
-```
-
-Record versions, exit and result. If it fails, do not modify sources or
-silently relax the lock. A final exclusion requires exact frozen module
-and DLL absence and appropriate acceptance after explicitly approved build.
+Both apps now have representative Windows source evidence supporting
+analysis-time SQLite exclusions. No repeat required without changed
+inputs or new evidence. Draft exclusion-only patches in
+`recipe-drafts/{RegressionLab,DifferentialLab}/` are bound to exact
+adapter postimages. They are not active recipes. Final candidate
+CArchive/PYZ and loose/nested files must demonstrate absence of SQLite
+modules and native binaries and pass installed acceptance. Do not remove
+DLLs after freezing or waive security checks. No executable/MSIX built.

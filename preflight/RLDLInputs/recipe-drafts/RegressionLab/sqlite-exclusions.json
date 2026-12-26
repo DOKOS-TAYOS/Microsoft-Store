@@ -1,0 +1,20 @@
+{
+  "status": "draft_only_not_authorized",
+  "source_commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1",
+  "base_adapter_sha256": "ab5a292caccfa44059511d0cb64fcc6594f24eed98e6a22b775d25a5c592f065",
+  "path": "scripts/build_store.py",
+  "preimage_git_blob": "d2bb5308c1916ebfd96b2737d483eb42e70ec172",
+  "postimage_git_blob": "f752713068496bb342ab8e3ce578bfde7ac9c9da",
+  "patch_sha256": "f0e1752d314b155c9280c1be5dd7045d465592d708855d3e54b0152e96f538d2",
+  "analysis_exclusions": [
+    "sqlite3",
+    "_sqlite3"
+  ],
+  "frozen_absence_required": [
+    "sqlite3",
+    "_sqlite3",
+    "sqlite3.dll",
+    "_sqlite3.pyd"
+  ],
+  "other_release_gates_unchanged": true
+}

@@ -11,7 +11,7 @@ These draft root requirements are for **preflight only**. They are not approved 
 2. Resolve a separate wheel-only Windows x64 closure for each app, with exact versions and SHA-256 for each downloaded artifact. Keep PyInstaller, its hooks and other tools separately classified. No sdists or local wheel builds; review incompatible/missing wheels rather than silently changing the runtime or dependencies.
 3. Reuse the generic [wheelhouse recorder](../TransToolsMSIX/record_wheelhouse.py) and [passive wheel inspector](../TransToolsMSIX/inspect_locked_wheels.py) where their input formats fit. Record direct/transitive dependency relationships, wheel tags, provenance, licenses/notices and native member hashes/architecture. Use official upstream data for actual versions and rights; keep any new evidence scoped to these two apps. Do not change the other project.
 4. Only after lock and artifact review, validate an isolated offline environment with pip check and targeted source tests, preserve original projects and installed Store data, and update the app-specific source adapter and actual runtime notice handling. The historical 3.12.10 and Tcl/Tk 8.6.15 paths in the current workflow are not valid CP314 defaults. Review current native/CRT rights and notices separately, including app-local deployment, relevant vendor obligations and actual frozen content. Do not infer legal clearance from the presence of a notice.
-5. The Store build workflow is intentionally not changed here. A later exact recipe and each private candidate require their own approval, payload checks and release-specific compliance. Do not dispatch a package workflow solely to validate these draft lists.
+5. The draft Store workflow now proposes manual, single-app, explicitly authorized construction on main only. The active historical recipe is not migrated. A later exact recipe and each private candidate require their own approval, payload checks and release-specific compliance. Do not dispatch a package workflow solely to validate these draft lists.
 
 See the [current checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md) and [license checklist](../../RELEASE_LICENSE_CHECKLIST.md).
 
@@ -84,5 +84,15 @@ using already-published versions; the old CP312 runtime guard remains.
 
 **Remaining:** assess actual candidate native dependencies and Pillow corrected
 wheel availability; select new versions and exact approved locks, update the
-actual runtime notice integration and test DL DPAPI; review redistribution,
+actual runtime notice integration; review redistribution,
 capabilities and actual Store listing, authorize private candidate(s) separately. See the [roadmap and checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
+
+- [Windows source checks](WINDOWS_SOURCE_CHECKS_20261226.md): both apps'
+  representative SQLite-block probes and focused adapter DPAPI checks passed.
+  The RL follow-up used the 19 exact locked CP314.11 Windows x64 wheels and
+  passed pip check. The new `rl-sqlite-source-windows-reference.json` is a
+  sanitized transcription of the owner-relayed result. The
+  `recipe-drafts/{RegressionLab,DifferentialLab}/sqlite-exclusions.patch`
+  overlays and accompanying JSON metadata are isolated, validated drafts with
+  exact adapter preimage/postimage hashes. Final frozen absence and installed
+  checks remain; the historical active recipe and version guards are unchanged.
