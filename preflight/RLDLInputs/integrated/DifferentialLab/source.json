@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/DOKOS-TAYOS/DifferentialLab.git",
-  "commit": "0e467332520112c97489b0790cb14ed1534713af",
+  "commit": "f75c04a6196cb587ba916f584a365a4b1bea9c96",
   "status": "DRAFT_NOT_AUTHORIZED",
   "source_version": "1.1.0",
   "proposed_store_version": "1.1.0.0",
@@ -66,6 +66,9 @@
     "images/DifferentialLab_icon.png": "43edd9abcf1b822abe1af051beafaebac9f033df591cc18d62ce0df0e3e84f41",
     "images/DifferentialLab_logo.png": "ad74d9f699b827aecdcc925406f6a99a6a7f0733b606777b863a88bfd351c54a"
   },
-  "revision": "Coordinated upstream release draft; Store-only adapter preserves shared upstream changes",
-  "previous_integrated_commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027"
+  "revision": "Integrated canonical source; squash-merged tree identical to reviewed source PR. Store-only patch unchanged.",
+  "previous_integrated_commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
+  "reviewed_source_pr_head": "0e467332520112c97489b0790cb14ed1534713af",
+  "canonical_source_tree": "9b80b75e53237548fcc1fd7cd58edb0344d2daeb",
+  "source_pr_number": 39
 }

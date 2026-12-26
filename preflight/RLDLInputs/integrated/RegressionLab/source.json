@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/DOKOS-TAYOS/RegressionLab.git",
-  "commit": "4d8138ffb8a7519056be0eadc95f6fbf907e35ab",
+  "commit": "781b6f4a5183e9f1d7032b9d3ece26830fef9d71",
   "status": "DRAFT_NOT_AUTHORIZED",
   "source_version": "1.2.0",
   "proposed_store_version": "1.2.0.0",
@@ -82,6 +82,9 @@
     "images/RegressionLab_icon.png": "23fe1efe94051971ec6bbcfeeed70c07525773a3123c938c6e904270ec2f78f3",
     "images/RegressionLab_logo_app.png": "f9ef242d3ead8f965075147c1d868a131057c5ce43e0710923051067a0fbb6e5"
   },
-  "revision": "Coordinated upstream release draft; Store-only adapter preserves shared upstream changes",
-  "previous_integrated_commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1"
+  "revision": "Integrated canonical source; squash-merged tree identical to reviewed source PR. Store-only patch unchanged.",
+  "previous_integrated_commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1",
+  "reviewed_source_pr_head": "4d8138ffb8a7519056be0eadc95f6fbf907e35ab",
+  "canonical_source_tree": "6717b568bdf982221a871ed835c8827bd6eea2c0",
+  "source_pr_number": 50
 }

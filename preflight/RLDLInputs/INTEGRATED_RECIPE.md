@@ -1,29 +1,31 @@
 # Integrated RL/DL Store recipe — package-free checkpoint
 
-**Coordinated version draft — provisional source PR pins.** The owner
-approved RegressionLab 1.2.0 and DifferentialLab 1.1.0, with matching
-four-part Store versions. These are exact source PR heads, not released
-tags or authorization. Refresh the pins after integration if the commits
-change; retain the [maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
-The prior integrated recipes remain in Git history.
+**Integrated canonical source pins — private preparation only.** The owner
+approved integrating RegressionLab 1.2.0 and DifferentialLab 1.1.0,
+with matching four-part Store versions, without constructing packages.
+Both source PRs were squash-merged through their protected paths; the
+resulting commit trees are identical to the already reviewed PR heads.
+The pins below refer to the merged commits on main, not released tags
+or authorization to build or publish. Retain the
+[maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
 
 **Not authorized for construction or distribution.** This is the selected
 technical direction for a future private Windows candidate. It replaces
 manual overlay application and the old CP312 build-and-repack sequence;
-published packages and canonical source main branches remain unchanged.
+published packages remain unchanged. The canonical source changes are now integrated.
 
 | App | Exact canonical source | Proposed Store version |
 | --- | --- | --- |
-| RegressionLab | `4d8138ffb8a7519056be0eadc95f6fbf907e35ab` | 1.2.0.0 |
-| DifferentialLab | `0e467332520112c97489b0790cb14ed1534713af` | 1.1.0.0 |
+| RegressionLab | `781b6f4a5183e9f1d7032b9d3ece26830fef9d71` | 1.2.0.0 |
+| DifferentialLab | `f75c04a6196cb587ba916f584a365a4b1bea9c96` | 1.1.0.0 |
 
 The [integrated RL](integrated/RegressionLab/source.json) and
 [integrated DL](integrated/DifferentialLab/source.json) manifests bind
-each unchanged canonical commit, original/preimage and adapted/postimage
+each merged canonical commit, its reviewed PR head and tree, original/preimage and adapted/postimage
 Git blobs, patch SHA-256, earlier component-patch digests and prospective
 version. Earlier overlays are traceability references, **not additional
 patches to apply**. Project metadata, display version, citation and changelog now come from
-the canonical source release drafts. Shared improvements are not patched
+the integrated canonical source. Shared improvements are not patched
 a second time. Only Store-specific code and metadata are adapted.
 
 ## Package-free preparation
@@ -65,8 +67,8 @@ lock-root coverage and separation, actual XML for app-local and VCLibs
 against the pack manifest contract, invalid framework rejection, and the
 PyInstaller command and authorization refusal with subprocess and output
 creation mocked. Both current staged source checkouts passed. Fresh public GitHub
-materialization from the new provisional pins and a second validator
-pass also succeeded. Targeted Linux/Python 3.12.16 tests passed: RL 47
+materialization from the exact merged canonical pins and a second validator
+pass also succeeded (both apps; four materializer fixture tests PASS). Targeted Linux/Python 3.12.16 tests passed: RL 47
 (manifest, activation, release metadata and logs), DL 21 (manifest,
 activation and release metadata); Store materializer/pack-only fixtures
 17. Ruff lint/format and staged diff checks passed on both adapted trees.
@@ -76,13 +78,12 @@ and is manual source preparation only. It
 requires explicit confirmation and main, and never invokes the old
 CP312 builder, PyInstaller, MakeAppx or public artifact retention.
 The separate lightweight workflow validation can run on a workflow PR.
-No workflow dispatch or merge is authorized here.
+No Store workflow dispatch or Store PR merge is authorized here.
 
 ## Preserve all original distribution channels
 
 The canonical source stays MIT and continues to declare Python >=3.12;
-the repository main branches, tags, and launchers have not been changed
-by Store adaptation. Canonical RegressionLab retains Streamlit as a normal
+the canonical main integration is independent of Store adaptation. Tags and public releases have not been created. Canonical RegressionLab retains Streamlit as a normal
 runtime dependency and its CLI, local shell/batch launchers and hosted
 service documentation. The Store copy alone omits Streamlit from desktop
 runtime dependencies/entry points, retaining it in the dev extra, and
@@ -223,9 +224,7 @@ records the actual default-branch rulesets and exact job results.
 Both visible required `required-pr-ci` checks passed; the dependency
 audit is not configured as a required check in either active ruleset.
 This permits a documented owner decision on the distinct residual
-source risk without altering rules or concealing the audit. Recheck
-current rules and CI; no owner authorization or source integration
-is inferred by this finding.
+source risk without altering rules or concealing the audit. Source integration was subsequently explicitly authorized and completed; recheck current CI and obtain the separate source release risk decision. No tag or distribution authorization is inferred.
 
 ## Coordinated final review and publication gates
 
@@ -237,10 +236,10 @@ reason to investigate, not to retry a build automatically.
 
 | Gate | Prepared evidence | Remaining condition |
 | --- | --- | --- |
-| Canonical source versions | RL `1.2.0`, DL `1.1.0`: pyproject, citation, changelog, source functional CI pass; no conflicting remote version tag found. | Check dates on actual release day, refreshed PR base/protections/current SHA and source audit disposition. Review readme, release notes, public source entry points and web availability. |
+| Canonical source versions | RL `1.2.0`, DL `1.1.0`: pyproject, citation, changelog, source functional CI pass; no conflicting remote version tag found. | Check dates on actual release day, current main SHA/post-integration CI and source audit disposition. Review readme, release notes, public source entry points and web availability. |
 | Source security | Pillow advisory presently unpatched; keep both red audits visible. Previous installed package evidence and targeted lexical source inspection are scoped. | Prefer an official patched wheel when available; the Store-only conditional route above is allowed with exact non-applicability evidence. Resolve the distinct source publication gate without suppressing a real alert. If an applicable required source gate is still failing, do not tag. |
 | Licensing and inputs | MIT originals, exact wheel/notice references, official CP314 and reviewed CRT, OpenBLAS source crosswalk, Store draft terms. | Focused decision on linked material/recipient agreement and actual listing fields; final payload inclusion, exclusions, native compatibility, notice/source availability. No blanket clearance. |
-| Candidate | Exact provisional input recipe validated without construction. | After source PR approval and successful required checks, integrate the source through its normal protected path, pin the exact resulting commit, then separately authorize one private freeze each. Do not tag yet. Approve raw/stage identities and actual rights evidence before a single private pack. |
+| Candidate | Exact merged source pins and unchanged adapter recipe validated without construction. | Require current post-integration CI and separate authorization for one private freeze each. Do not tag yet. Approve raw/stage identities and actual rights evidence before a single private pack. |
 | Installed and personal review | Existing scoped Windows source checks and previous installed-version evidence. | Use actual candidate, safe signed test copy / authorized test channel on Windows, not the current Store listing or source checkout as proof of the new package. Complete WACK and the focused visual/functional review below. |
 | Publication | Source release notes in each changelog; no tags or releases created. | Owner confirms final review. Verify source still matches the candidate provenance, fresh current-SHA CI and required release checks before tags/releases, final license/Store declarations and separate submission approval. Never publish or replace a tag automatically for a later fix. |
 

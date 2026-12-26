@@ -589,3 +589,45 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   other apps. Next: owner decision, focused Partner Center terms
   evidence when available, and separately approved exact integration/
   private candidate. Do not keep auditing unchanged reference inputs.
+
+## 2026-12-26 — canonical source integration and exact Store repin
+
+- Owner explicitly authorized integration of the original repositories and
+  Store preparation updates, **not construction or publication**.
+  Both source PRs were squash-merged through the normal protected path,
+  with the required functional CI passing and no rules bypass or audit
+  suppression. The resulting main trees are exactly identical to the
+  reviewed PR trees:
+  - [RegressionLab #50](https://github.com/DOKOS-TAYOS/RegressionLab/pull/50):
+    reviewed head `4d8138ffb8a7519056be0eadc95f6fbf907e35ab`;
+    main `781b6f4a5183e9f1d7032b9d3ece26830fef9d71`;
+    tree `6717b568bdf982221a871ed835c8827bd6eea2c0`.
+  - [DifferentialLab #39](https://github.com/DOKOS-TAYOS/DifferentialLab/pull/39):
+    reviewed head `0e467332520112c97489b0790cb14ed1534713af`;
+    main `f75c04a6196cb587ba916f584a365a4b1bea9c96`;
+    tree `9b80b75e53237548fcc1fd7cd58edb0344d2daeb`.
+- Post-merge source CI started automatically: [RL run 52009474858](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/52009474858)
+  in progress and [DL run 52009460431](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/52009460431)
+  queued at inspection. Recheck both before proceeding, including the
+  distinct full-source Pillow audit disposition before a release.
+- Store draft PR #193 now references the merged canonical commits,
+  recorded reviewed heads/trees and the unchanged exact Store adapters:
+  RL SHA-256 `43210a56571809d2b808b52ac1fa42132a881749f93402544f35837f511ceaa3`;
+  DL SHA-256 `8d345a1c8ceebb47a12df0afd5cabb4e0e57f9e09c144bd4beeeeed8943f032d`.
+  Fresh full GitHub materialization and both integrated recipe validators
+  PASS on those exact source trees; 4 materializer fixture tests PASS
+  (existing pytest plugin warning). No freezer invoked.
+  Prior Store workflow validation [PASS](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52005705196)
+  on head `e18686e4a4df2b12bcf44e2818971942626bbfc4`.
+- Owner reports Partner Center still failing for both Additional license
+  terms fields. Do not retry unchanged portal checks repeatedly; actual
+  recipient agreement evidence remains pending before submission.
+- No source tag or GitHub release, Store merge, dispatch, PyInstaller,
+  MakeAppx, package or distribution. Keep Store draft status and explicit
+  authorization refusal. Next: verify current CI, seek separate explicit
+  authorization for one private freeze per app (prefer fixed official
+  Pillow if available; otherwise require exact candidate non-applicability
+  before proceeding). Decide actual native/recipient rights on candidate
+  evidence; no blanket clearance. Then one pack per app only after stage
+  review, Windows signed test/WACK/personal review, source risk decision,
+  final release tags and submission approval. No other projects changed.
