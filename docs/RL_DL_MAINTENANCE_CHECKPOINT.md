@@ -677,3 +677,43 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   and package-free preparation only; **request a new explicit RL attempt
   after dry-run PASS**. If DL recovery fails for a material reason, stop
   rather than silently rebuilding. No changes to original source pins.
+
+## 2026-12-26 — RL retry authorized conditionally; independent native delta gate
+
+- Owner authorizes **one additional RL freeze attempt only**, conditioned
+  on the complete dry-run, exact metadata/notice previews, current
+  required CI and security input checks. No additional DL freeze
+  authorized. Both prior attempts remain recorded, and the previous
+  DL partial remains immutable. No pack, sign, publish, native stage
+  execution or application rebuild here.
+- The already-running Luna recovery/dry-run uses the reviewed Store
+  commit `0d69fcf073fbcd5336fff894f781275da0476e0f`, CI
+  [PASS](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52016659361).
+  Retain this exact preparation/freezer input; the new commit changes
+  only subsequent stage/pack review and documentation. No source/lock,
+  adapter, preflight or freezer changes requiring repeat validation.
+  Before authorized RL retry, run the guard with --freeze-once and a new
+  private attempt record, after PASS, explicit owner authorization and
+  refreshed advisory/CI check. No automatic third attempt. Keep the
+  pending DL recovery independent.
+- Fresh canonical Pillow advisory/PyPI check still showed no corrected
+  official release, 13.0.0 affected. Check again immediately before
+  retry; if fixed official wheel is available, stop to repin and review.
+- Used exact hash-locked Windows CP314 NumPy and pandas wheel members to
+  exercise the existing guarded CRT import rewrite entirely in memory.
+  All three preimages matched the reference; each postimage has the same
+  length with 37 changed bytes confined to the original alias name
+  string, no residual alias literals, unchanged import symbols and
+  x64 machine. Recorded exact pre/postimage digests, byte count and
+  offset in crt-consumer-postimage-reference.json. No binary written.
+- The independent app-local pack review checks every expected edited
+  consumer against the derived exact postimage and original preimage;
+  disallows arbitrary other payload changes, constrains provider and
+  reviewed system-copy changes, requires the binary modification
+  notice, and permits only notice/manifest/asset additions under the
+  defined rules. This strengthens the gate beyond displaying a delta
+  for manual review; actual stage still requires separate authorization,
+  fresh exclusion/native/functional/rights evidence and approved hash.
+  45 focused synthetic tests PASS; Ruff PASS; existing pytest plugin
+  warning. Actual Windows native stage, ABI/loader and legal checks
+  remain outstanding. No published binary or source release.

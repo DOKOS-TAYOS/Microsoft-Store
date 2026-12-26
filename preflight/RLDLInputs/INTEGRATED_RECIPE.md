@@ -316,3 +316,23 @@ preflight/CI/security gates and owner authorization (set
 `STORE_CP314_CONSTRUCTION_AUTHORIZED=1` for one operation). It supplies
 the exact runtime preview variables to the child builder and records the
 attempt before invoking it. No automatic retry or pack.
+
+### Independent exact app-local native delta gate
+
+The reviewed postimages of the three exact locked wheel consumers are
+recorded in `crt-consumer-postimage-reference.json`. They were computed
+in memory with the existing guarded PE import-name rewrite, only from
+hash-verified wheel members; no original wheel or DLL was modified.
+The independent pack/stage review now checks those pre/postimages,
+the precise selected provider and reviewed Windows system-copy changes,
+the binary-modification notice, and rejects other unexplained payload
+differences. This gate complements, not replaces, native loader checks,
+signature/provenance, exact final exclusions and licensing/functional
+review. It is not assembly or pack authorization.
+
+Owner authorized one additional RL freeze attempt after the above
+preflight and current CI/security checks. The already-running dry-run
+and DL recovery remain bound to the previously reviewed
+`0d69fcf073fbcd5336fff894f781275da0476e0f` Store recipe; the subsequent
+stage-review-only changes do not alter either freeze command or source.
+Do not start a new DL freeze. No pack or signing authorization.

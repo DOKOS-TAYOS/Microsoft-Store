@@ -450,6 +450,11 @@ def review(
         if final.get(path) != {"bytes": len(content), "sha256": sha(content)}:
             raise ValueError(f"Missing or altered compiler notice: {path}")
     crt = review_final_crt(final, route)
+    delta = {}
+    if route == "app-local":
+        from verify_stage_delta import review_delta
+
+        delta = review_delta(original, final, app)
     if ledger(raw) != original or ledger(stage) != final:
         raise ValueError("Raw or stage changed during review")
     return {
@@ -460,6 +465,7 @@ def review(
         "notice_review": notice_review,
         "openblas_compiler_notice_files": sorted(compiler_notices),
         "official_app_local_crt": crt,
+        "app_local_stage_delta": delta,
         "raw_sha256": expected_raw,
         "stage_sha256": fingerprint(final),
         "raw": original,

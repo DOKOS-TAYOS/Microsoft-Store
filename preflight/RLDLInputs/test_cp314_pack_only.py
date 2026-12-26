@@ -1,9 +1,11 @@
 from unittest.mock import Mock
 from zipfile import ZipFile
 
-import cp314_pack_only as gate
 import pytest
+
+import cp314_pack_only as gate
 import verify_release_notices as notices
+import verify_stage_delta as delta
 
 
 def manifest(app="rl", version="1.1.6.0", route="app-local"):
@@ -150,9 +152,54 @@ def prepared(tmp_path, monkeypatch):
     monkeypatch.setattr(
         notices, "WHEEL_GATE_SHA", gate.file_sha(root / "wheel-notice-gate.json")
     )
+    consumer_records = []
+    for i, wheel_name in enumerate(
+        ("numpy-fixture.whl", "numpy-fixture.whl", "pandas-fixture.whl")
+    ):
+        path = f"_internal/consumer_{i}.pyd"
+        before, after = b"before", b"after!"
+        (raw / path).write_bytes(before)
+        consumer_records.append(
+            {
+                "wheel": wheel_name,
+                "member": f"consumer_{i}.pyd",
+                "bytes": len(before),
+                "preimage_sha256": gate.sha(before),
+                "expected_postimage_sha256": gate.sha(after),
+            }
+        )
+    alias = "msvcp140-" + "0" * 32 + ".dll"
+    alias_path = raw / "_internal" / alias
+    alias_path.write_bytes(b"synthetic alias")
+    (ref / "windows-redist-reference.json").write_bytes(crt_ref.read_bytes())
+    (ref / "crt-alias-requirements.json").write_bytes(
+        gate.json_bytes(
+            {
+                "alias": alias,
+                "providers": [
+                    {
+                        "wheel": "numpy-fixture.whl",
+                        "sha256": gate.sha(alias_path.read_bytes()),
+                    }
+                ],
+            }
+        )
+    )
+    monkeypatch.setattr(delta, "ROOT", ref)
+    monkeypatch.setattr(
+        delta, "reference", lambda: {"records": consumer_records, "alias": alias}
+    )
+    # The import locates the actual system allowlist from the repository.
+    monkeypatch.syspath_prepend(
+        str(gate.Path(__file__).resolve().parents[2] / "scripts")
+    )
     expected = gate.fingerprint(gate.ledger(raw))
     stage = tmp_path / "stage"
     gate.stage_copy(raw, stage, expected)
+    for i in range(3):
+        (stage / "_internal" / f"consumer_{i}.pyd").write_bytes(b"after!")
+    (stage / "_internal" / alias).unlink()
+    (stage / delta.MODIFICATION_NOTICE).write_bytes(b"fixture binary notice")
     for name, content in crt.items():
         (stage / "_internal" / name).write_bytes(content)
     (stage / "AppxManifest.xml").write_bytes(manifest())
@@ -166,7 +213,7 @@ def test_stage_copy_and_review(prepared):
     raw, stage, expected = prepared
     report = gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
     assert report["raw_sha256"] == expected
-    assert len(report["change"]) == 15
+    assert len(report["change"]) == 20
     assert len(report["openblas_compiler_notice_files"]) == 5
     assert set(report["official_app_local_crt"]) == {"msvcp140.dll", "vcruntime140.dll"}
     assert gate.fingerprint(gate.ledger(raw)) == expected
@@ -412,3 +459,17 @@ def test_refuse_final_crt_alias_duplicate_missing_and_substituted(prepared):
     with pytest.raises(ValueError, match="Unexpected app-local CRT"):
         gate.review_final_crt(gate.ledger(stage), "vclibs")
     assert gate.review_final_crt({}, "vclibs") == {}
+
+
+def test_refuse_arbitrary_stage_change(prepared):
+    raw, stage, expected = prepared
+    (stage / "RegressionLab.exe").write_bytes(b"unexpected change")
+    with pytest.raises(ValueError, match="Unexpected app-local stage change"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_unreviewed_consumer_postimage(prepared):
+    raw, stage, expected = prepared
+    (stage / "_internal/consumer_0.pyd").write_bytes(b"bad change")
+    with pytest.raises(ValueError, match="consumer postimage"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
