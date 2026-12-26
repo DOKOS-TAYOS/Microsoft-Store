@@ -154,3 +154,46 @@ Reuse the [Pillow verifier](../preflight/PillowApplicability/README.md) with the
 - Owner-relayed PASS at exact Store draft 22c01dbeb6297c74c1665a0dd778aa0640999c16, CP314.11 conventional x64, 19/14 runtime wheels and nine tools, exact preview SHA-256 fba88a043af25338166ff52cb7802f455627e7e29620542bdf271cc5b18fc0d5 for both. CRLF conversion of locks avoided via exact original committed bytes, no relaxed checks. Scoped .gitattributes protects exact reference data; synthetic core.autocrlf=true checkout preserved all six lock/inventory bytes. No repeat required without changed inputs.
 - [Official REDIST reference](../preflight/RLDLInputs/windows-redist-reference.json): owner reports all ten x64 VC145.CRT files from official VS Community 2026 REDIST, file/product 14.52.37029.0, Authenticode Valid (Microsoft Windows Software Compatibility Publisher), full hashes; three required msvcp140.dll exports PASS. No independent signature validation here or claim of ABI/legal/framework suitability.
 - [App-local CRT staging draft](../preflight/RLDLInputs/stage_app_local_crt.py), conditional on provider/rights selection, reuses existing guarded PE closure and exact modification notice on a new private stage; checks original stage hash, exact 10 provider hashes/version/architecture, reviewed alias consumer preimages, selected copied provider bytes and full per-file diff. Four synthetic tests, Ruff and line-ending checkout PASS. No execution of native adjustment on actual Windows bytes, no build, no active workflow activation, no installation or submission. Only actual collected input, dynamic/PE closure, rights and minimum supported Windows test can clear the selected route. Preserve the OpenBLAS and Pillow distribution gates. Candidate authorization remains separate.
+
+
+### 2026-12-26 — single integrated CP314 recipes and public source separation
+
+- Canonical PRs remain draft [RL #50](https://github.com/DOKOS-TAYOS/RegressionLab/pull/50)
+  `49b751ea304409cb49e8ee1e3a1e8c9c761328a1` and
+  [DL #39](https://github.com/DOKOS-TAYOS/DifferentialLab/pull/39)
+  `13cae397465bbafa1bba4dfed28a1640ae9a3027`, both functional source CI
+  PASS. Both retain Python >=3.12; RL retains canonical Streamlit runtime,
+  CLI and launchers. Store-only adapter removes desktop-runtime web
+  dependency/entry point (not from original) and freeze exclusions remain
+  scoped. Earlier Windows source/GUI/Streamlit checks stand, with known
+  limits on platform coverage, hosted service and installed acceptance.
+  Source audits continue to fail on the outstanding Pillow advisory; no
+  fixed official wheel available at this review. No source branch changes.
+- [Integrated recipe](../preflight/RLDLInputs/INTEGRATED_RECIPE.md):
+  exact source pins, original and adapted blob hashes, consolidated prior
+  overlays, proposed versions 1.1.6.0/1.0.3.0 only in the isolated Store
+  copies. Both sparse clean reapplications match all recorded remote base
+  blobs and adapted hashes, with 32/20 changed paths. Four materializer
+  fixture tests and Ruff PASS. Actual full/Windows materialization still
+  needs validation (direct HTTPS Git fetch blocked by certificate trust;
+  no verification bypass). No dependency installation or program build. Replaces
+  draft old workflow with guarded manual source preparation only; actionlint
+  PASS. No dispatch or merger; historical active apps/scripts/runtime
+  trigger paths untouched.
+- [Native decisions](../preflight/RLDLInputs/NATIVE_RELEASE_DECISIONS.md):
+  prefer unchanged authentic official VS 2026 app-local REDIST for
+  actual win32App/mediumIL; verified official Community 2026 terms
+  document digest and distribution conditions. Actual EULA/Store terms,
+  downstream agreement, servicing and native compatibility remain gates.
+  OpenBLAS exact original wheel DLLs/notice and both public source/wrapper
+  trees retained, added nine compiler/MinGW exact texts with blob and
+  SHA-256 checks; original LP64 publishing provenance/link attribution
+  and applicable obligations remain conditional. No source offer, license
+  acceptance, candidate, SDK packing, signing or publication.
+- Next: confirm approval of selected source/version and scoped native
+  and Store legal path; then one authorized private freeze per app and
+  actual passive/functional/rights validation. No new Windows check is
+  required to repeat the previously passed source, wheel or REDIST
+  reference checks; materialization can be validated once in the next
+  private phase before any freeze. Keep current published products and
+  TNE/TransTools unchanged. Store draft PR #193 is the remote handoff.

@@ -16,9 +16,10 @@ Both Microsoft Store editions were publicly released in Spain on 2026-12-15, fre
 ### Users of the original applications
 
 The original scientific source and usage documentation remain in their respective
-archived repositories: [RegressionLab documentation](https://github.com/DOKOS-TAYOS/RegressionLab#readme)
+repositories: [RegressionLab documentation](https://github.com/DOKOS-TAYOS/RegressionLab#readme)
 and [DifferentialLab documentation](https://github.com/DOKOS-TAYOS/DifferentialLab#readme).
 Source installation and Store installation are different distribution paths.
+RegressionLab also retains its original standalone and Streamlit web entry points.
 
 ### Store users and authorized private testers
 

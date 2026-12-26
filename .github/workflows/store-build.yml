@@ -1,263 +1,54 @@
-# Validate with actionlint before merging changes.
-name: Store candidate
+# Candidate construction remains private, separately authorized.
+# This manual workflow validates source materialization only; no binaries.
+name: Store source preparation
 
 on:
   workflow_dispatch:
     inputs:
       app:
-        description: Single application for the explicitly authorized candidate
+        description: Single app for package-free source materialization
         required: true
         type: choice
         options:
           - RegressionLab
           - DifferentialLab
       authorize_candidate:
-        description: Authorize one candidate construction for this app on main
+        description: Confirm source preparation only (does not authorize construction)
         required: true
         type: boolean
         default: false
-      approved_license_fingerprint:
-        description: Reviewed license fingerprint (one app on main; empty for evidence only)
-        required: false
-        type: string
-        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: store-${{ github.ref }}-${{ inputs.app }}
+  group: store-source-${{ github.ref }}-${{ inputs.app }}
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.authorize_candidate == true && (inputs.app == 'RegressionLab' || inputs.app == 'DifferentialLab') }}
-    name: Store candidate (${{ matrix.app }})
-    runs-on: windows-2025
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        app: ${{ fromJSON(inputs.app == 'RegressionLab' && '["RegressionLab"]' || '["DifferentialLab"]') }}
-    defaults:
-      run:
-        shell: pwsh
+  source:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.authorize_candidate == true && (inputs.app == 'RegressionLab' || inputs.app == 'DifferentialLab') }}
+    name: Store source preparation (${{ inputs.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: "3.12"
-          architecture: x64
-
-      - name: Validate candidate delivery request
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved_license_fingerprint != '' }}
+          python-version: '3.12'
+      - name: Apply exact integrated desktop adapter (source only)
         env:
-          APPROVED_LICENSE_FINGERPRINT: ${{ inputs.approved_license_fingerprint }}
           REQUESTED_APP: ${{ inputs.app }}
+        shell: bash
         run: |
-          if ($env:GITHUB_REF -ne 'refs/heads/main' -or $env:REQUESTED_APP -eq 'both') {
-            throw 'Delivery requires a single application on main.'
-          }
-          if ($env:APPROVED_LICENSE_FINGERPRINT -notmatch '^[0-9a-f]{64}$') {
-            throw 'Supply the fingerprint of the reviewed license evidence.'
-          }
-
-      - name: Materialize exact source
-        run: python scripts/prepare_source.py "${{ matrix.app }}"
-
-      - name: Validate source
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $env:TEMP = $env:RUNNER_TEMP
-          $env:TMP = $env:RUNNER_TEMP
-          python -m venv .venv
-          $py = '.\.venv\Scripts\python.exe'
-          & $py -m pip install -e ".[dev]" pillow
-          & $py -m pip check
-          & $py -m ruff check .
-          & $py -m ruff format . --check
-          if ('${{ matrix.app }}' -eq 'DifferentialLab') {
-            & $py -m pytest --cov --cov-fail-under=70
-            & $py -m pyright
-          } else {
-            & $py -m pytest
-          }
-
-      - name: Validate central runtime and numerical oracles
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $py = Join-Path $env:GITHUB_WORKSPACE '.work/${{ matrix.app }}/.venv/Scripts/python.exe'
-          & $py -m pytest -q scripts/tests/test_runtime_and_workflow.py
-
-      - name: Build unsigned candidate in clean environment
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $env:TEMP = $env:RUNNER_TEMP
-          $env:TMP = $env:RUNNER_TEMP
-          $buildEnv = Join-Path $env:RUNNER_TEMP 'store-build-venv'
-          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
-          $baseline = Join-Path $env:RUNNER_TEMP "store-${{ matrix.app }}-build-baseline.json"
-          python -m venv $buildEnv
-          $py = Join-Path $buildEnv 'Scripts\python.exe'
-          & $py $evidenceScript capture-baseline --output $baseline
-          & $py -m pip install .
-          & $py $evidenceScript snapshot-dependencies --app "${{ matrix.app }}" --output dist/store/release-evidence --baseline $baseline --project-root $PWD
-          & $py -m pip install "pyinstaller==6.22.3" pillow
-          & $py $evidenceScript verify-dependencies --app "${{ matrix.app }}" --baseline $baseline --snapshot dist/store/release-evidence/dependencies.json
-          & $py -m pip check
-          if ('${{ matrix.app }}' -eq 'DifferentialLab') {
-            & $py scripts/package_smoke.py
-          }
-          $env:STORE_TCLTK_LICENSE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-tcltk-8.6.15.2'
-          $env:STORE_CPYTHON_NOTICE_DIR = Join-Path $env:GITHUB_WORKSPACE 'licenses/runtime/cpython-3.12.10'
-          & $py scripts/build_store.py
-          & $py scripts/build_store.py --listing-assets-only
-
-      - name: Inspect native runtime compatibility with Microsoft VCLibs
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
-          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
-          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
-          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\inspect_vclibs.py') `
-            --package $package[0].FullName `
-            --output dist/store/release-evidence/vclibs-assessment.json
-
-      - name: Normalize Win32 package with official app-local CRT
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
-          if ($package.Count -ne 1) { throw 'Expected exactly one candidate MSIX' }
-          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
-          $evidence = (Resolve-Path dist/store/release-evidence).Path
-          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-          $vs = & $vswhere -latest -products '*' -property installationPath
-          if (-not $vs) { throw 'Visual Studio installation not found' }
-          $crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC') -Directory |
-            Where-Object { $_.Name -match '^\d+(\.\d+){2,3}$' } |
-            Sort-Object { [version]$_.Name } -Descending |
-            ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'x64') -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue } |
-            Select-Object -First 1
-          if (-not $crt) { throw 'Official x64 CRT REDIST directory not found' }
-          $signatures = @(Get-ChildItem -LiteralPath $crt.FullName -Filter *.dll -File | ForEach-Object {
-            $sig = Get-AuthenticodeSignature -LiteralPath $_.FullName
-            [ordered]@{ name = $_.Name; status = [string]$sig.Status; signer = $sig.SignerCertificate.Subject; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
-          })
-          $signatures | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $evidence 'redist-signatures.json') -Encoding utf8
-          if (-not $signatures.Count -or @($signatures | Where-Object { $_.status -ne 'Valid' -or $_.signer -notmatch '^CN=Microsoft (Corporation|Windows|Windows Software Compatibility Publisher)(,|$)' -or $_.signer -notmatch '(?:^|, )O=Microsoft Corporation(?:,|$)' }).Count) { throw 'REDIST signature verification failed' }
-          $makeappx = (Get-Command makeappx.exe -ErrorAction SilentlyContinue).Source
-          if (-not $makeappx) {
-            $makeappx = Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin') -Filter makeappx.exe -Recurse |
-              Where-Object { $_.FullName -match '\\x64\\makeappx\.exe$' -and $_.Directory.Parent.Name -match '^\d+(\.\d+){3}$' } |
-              Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1 -ExpandProperty FullName
-          }
-          if (-not $makeappx) { throw 'MakeAppx not found' }
-          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\probe_win32_runtime.py') `
-            --package $package[0].FullName --app '${{ matrix.app }}' --redist $crt.FullName `
-            --makeappx $makeappx --output (Join-Path $evidence 'win32-runtime-probe.json')
-
-      - name: Record candidate digest
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
-          if ($package.Count -ne 1) { throw 'Expected exactly one MSIX' }
-          Get-FileHash -Algorithm SHA256 $package[0].FullName
-          Write-Host 'Candidate generated; functional, installation, privacy and license checks remain.'
-
-      - name: Test signed MSIX copy on disposable runner
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
-          if ($package.Count -ne 1) { throw 'Expected exactly one unsigned candidate MSIX' }
-          $evidence = (Resolve-Path dist/store/release-evidence).Path
-          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
-          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
-          & (Join-Path $env:GITHUB_WORKSPACE 'scripts\test_msix_install.ps1') `
-            -App '${{ matrix.app }}' `
-            -PackagePath $package[0].FullName `
-            -EvidenceDirectory $evidence `
-            -Python $py `
-            -EvidenceScript $evidenceScript
-
-      - name: Inspect frozen release candidate
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
-          $evidenceScript = Join-Path $env:GITHUB_WORKSPACE 'scripts\release_evidence.py'
-          & $py $evidenceScript report `
-            --app "${{ matrix.app }}" `
-            --output dist/store/release-evidence `
-            --project-root $PWD `
-            --msix-test dist/store/release-evidence/msix-test.json
-
-      - name: Enforce MSIX installation outcome
-        working-directory: .work/${{ matrix.app }}
-        run: |
-          $report = Get-Content dist/store/release-evidence/msix-test.json -Raw | ConvertFrom-Json
-          if ($report.status -eq 'failed') { throw "MSIX installation test failed: $($report.reason)" }
-
-      - name: Verify reviewed license inputs before delivery
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approved_license_fingerprint != '' }}
-        working-directory: .work/${{ matrix.app }}
-        env:
-          APPROVED_LICENSE_FINGERPRINT: ${{ inputs.approved_license_fingerprint }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $review = Get-Content dist/store/release-evidence/license-review.json -Raw | ConvertFrom-Json
-          $report = Get-Content dist/store/release-evidence/release-evidence.json -Raw | ConvertFrom-Json
-          if ($review.fingerprint -ne $env:APPROVED_LICENSE_FINGERPRINT) {
-            throw 'License or native dependency inputs changed; review the new evidence before delivery.'
-          }
-          if ($report.msix_test.status -ne 'passed' -or $report.msix_test.responsive_window.responsive -ne $true -or $report.msix_test.wack.status -ne 'report-generated') {
-            throw 'Candidate delivery requires successful installation, a responsive main window and a WACK report.'
-          }
-          $py = Join-Path $env:RUNNER_TEMP 'store-build-venv\Scripts\python.exe'
-          & $py (Join-Path $env:GITHUB_WORKSPACE 'scripts\runtime_review.py') --wack 'dist/store/release-evidence/${{ matrix.app }}-wack-report.xml'
-          if ($LASTEXITCODE -ne 0) { throw 'Mandatory WACK gate failed' }
-          $package = @(Get-ChildItem dist/store -Recurse -Filter *.msix)
-          if ($package.Count -ne 1 -or (Get-FileHash -Algorithm SHA256 $package[0].FullName).Hash -ne $report.package.sha256) {
-            throw 'The unsigned candidate differs from the release evidence.'
-          }
-
-      - name: Retain release evidence
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.app }}-release-evidence-${{ github.run_id }}
-          path: |
-            .work/${{ matrix.app }}/dist/store/release-evidence/*.json
-            .work/${{ matrix.app }}/dist/store/release-evidence/*.png
-            .work/${{ matrix.app }}/dist/store/release-evidence/*.xml
-            .work/${{ matrix.app }}/dist/store/release-evidence/license-texts.zip
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Retain approved unsigned Store candidate
-        if: ${{ success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approved_license_fingerprint != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.app }}-unsigned-candidate-${{ github.run_id }}
-          path: |
-            .work/${{ matrix.app }}/dist/store/**/*.msix
-            .work/${{ matrix.app }}/dist/store/release-evidence/release-evidence.json
-            .work/${{ matrix.app }}/dist/store-listing/*.png
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
+          set -euo pipefail
+          case "$REQUESTED_APP" in
+            RegressionLab) app=rl ;;
+            DifferentialLab) app=dl ;;
+            *) exit 1 ;;
+          esac
+          python preflight/RLDLInputs/materialize_integrated_source.py \
+            --app "$app" --destination "$RUNNER_TEMP/store-source-$app"
+          echo 'Source preparation only; no freeze, MSIX, installation or upload.'

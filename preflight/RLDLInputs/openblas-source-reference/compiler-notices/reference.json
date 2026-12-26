@@ -1,0 +1,92 @@
+[
+  {
+    "repo": "gcc-mirror/gcc",
+    "ref": "f00b5710a30f22efc3171c393e56aeb335c3cd39",
+    "path": "COPYING.RUNTIME",
+    "sha": "e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9",
+    "local_path": "gcc-mirror/COPYING.RUNTIME",
+    "bytes": 3324,
+    "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "gcc-mirror/gcc",
+    "ref": "f00b5710a30f22efc3171c393e56aeb335c3cd39",
+    "path": "COPYING3",
+    "sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+    "local_path": "gcc-mirror/COPYING3",
+    "bytes": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "gcc-mirror/gcc",
+    "ref": "f00b5710a30f22efc3171c393e56aeb335c3cd39",
+    "path": "COPYING.LIB",
+    "sha": "2d2d780e6014b850ca3b8437452e24eba5f96508",
+    "local_path": "gcc-mirror/COPYING.LIB",
+    "bytes": 26527,
+    "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "COPYING",
+    "sha": "28fa9514c036c2ae6a545fc9fe75c37baecf596d",
+    "local_path": "mingw-w64/COPYING",
+    "bytes": 2326,
+    "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "mingw-w64-libraries/winpthreads/COPYING",
+    "sha": "3507701238b798b1ddbf4d5ffe16f285f4458963",
+    "local_path": "mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+    "bytes": 2883,
+    "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+    "sha": "ca6a077e24b81d4f0ae9b952b6fbcaf370a78d6a",
+    "local_path": "mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+    "bytes": 10936,
+    "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+    "sha": "decbf46bde9d87a0c2250fe33ece1b7e0724ee6e",
+    "local_path": "mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+    "bytes": 5905,
+    "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "DISCLAIMER",
+    "sha": "51261a8ec4b5c5b6b074317fab1d7f506eb30425",
+    "local_path": "mingw-w64/DISCLAIMER",
+    "bytes": 2245,
+    "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "DISCLAIMER.PD",
+    "sha": "91fb0d6dc9d1f65394cbec575a857e635868ed74",
+    "local_path": "mingw-w64/DISCLAIMER.PD",
+    "bytes": 454,
+    "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+    "scope": "candidate source license reference only; original linked applicability unverified"
+  }
+]

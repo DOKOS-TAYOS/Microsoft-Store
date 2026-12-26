@@ -109,3 +109,17 @@ capabilities and actual Store listing, authorize private candidate(s) separately
   on actual packages.
 
 - [Windows CP314/REDIST reference](windows-redist-reference.json): both exact preflights PASS, 10 official REDIST hashes/owner-relayed valid Authenticode and all three required alias exports. Scoped attributes protect exact lock/notice bytes; [native staging helper](stage_app_local_crt.py) prepares the proposed app-local route independently of freezing and packing. Four synthetic tests PASS; actual Windows candidate/rights review still pending.
+
+
+## Current integrated recipe
+
+See [INTEGRATED_RECIPE.md](INTEGRATED_RECIPE.md) for the single exact
+adapter per app, candidate-only versions, source distribution separation,
+manual package-free GitHub source preparation and private one-freeze /
+one-pack route. Earlier overlay and diagnostic records remain for
+provenance. App-local official CRT and unchanged original OpenBLAS
+wheel DLLs are the selected technical direction, still conditional on
+review and actual candidate evidence. New compiler notice references and
+actual Community 2026 terms review are in
+[NATIVE_RELEASE_DECISIONS.md](NATIVE_RELEASE_DECISIONS.md).
+No candidate construction authorized.

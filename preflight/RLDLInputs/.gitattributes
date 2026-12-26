@@ -8,3 +8,4 @@ cp314-native-reference/** -text !eol
 openblas-source-reference/** -text !eol
 runtime-notice-reference/** -text !eol
 cp314-license-reference/** -text !eol
+integrated/** -text !eol

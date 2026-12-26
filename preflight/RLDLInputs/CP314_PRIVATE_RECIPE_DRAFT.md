@@ -3,6 +3,18 @@
 For the two applications only. Neither this runbook nor a PASS from any
 preflight authorizes construction, installation, signing or publication.
 
+## Current integration
+
+Use the [single integrated materializer](INTEGRATED_RECIPE.md) instead of
+the earlier sequential overlays. The proposed Store-only versions are
+1.1.6.0 and 1.0.3.0; source pins and all patch pre/postimages are recorded.
+App-local Microsoft CRT is the preferred technical route, pending
+rights/actual compatibility. The old draft workflow is replaced by a
+manual package-free source-preparation workflow; private construction
+uses the phased commands below only after authorization. Earlier
+preparation history below is retained for traceability, not an
+instruction to apply the old overlays or invoke the historical pipeline.
+
 ## Preparation completed here
 
 - Reviewed conventional Windows x64 CPython 3.14.11: exact aggregate
@@ -38,7 +50,7 @@ preflight authorizes construction, installation, signing or publication.
   Exact wheel alias report and provider/rights [decision record](NATIVE_RELEASE_DECISIONS.md)
   define the CRT staging gates.
 
-## Remaining integration before any private candidate
+## Earlier integration checklist (superseded where noted above)
 
 1. Confirm exact selected source heads and release versions; current
    source 1.1.4 (RL) and 1.0.1 (DL) cannot pass old Store version guards.
@@ -125,8 +137,8 @@ counts and PREVIEW_ONLY.json hashes; do not upload private local files.
 
 ## Later authorized private candidate command order
 
-Documentation only; do not execute now. Bind exact approved source and three
-overlay postimages, locks, notice reference, version and CRT selection first.
+Documentation only; do not execute now. Bind exact approved integrated
+source pre/postimages, locks, notice reference, version and CRT selection first.
 All paths are private, separate disposable locations, never WindowsApps.
 
 1. With explicit construction authorization only, invoke the adapted
@@ -173,8 +185,8 @@ Both third overlays applied to exact isolated preimages; checks of resulting
 blobs, syntax, app-specific Ruff and refusal of unauthorized freeze passed.
 Nine synthetic pack/stage and two source archive verifier tests passed;
 the SDK call was mocked. No actual Windows SDK layout verified, no real
-MSIX, PyInstaller or workflow construction. Old workflow stays unactivated
-pending the provider decision, final selection and approval.
+MSIX, PyInstaller or workflow construction. The historical workflow remains unactivated. The proposed source-only
+workflow and integrated materializer replace that draft execution route.
 
 ### Owner-relayed Windows preflight result
 

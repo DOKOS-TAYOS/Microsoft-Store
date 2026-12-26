@@ -232,3 +232,81 @@ sets. Actual normal/delay/dynamic import compatibility, system DLL
 resolution on minimum supported Windows and applicable REDIST terms
 remain mandatory before distribution. The framework route remains
 unselected, not proven impossible.
+
+
+## 2026-12-26 — selected technical routes and remaining explicit gates
+
+**Pillow:** current [upstream advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+and [release index](https://pypi.org/project/pillow/) were checked again.
+13.0.0 remains the latest listed release and the advisory has no patched
+version. Prefer the fixed official wheel as soon as available. Until
+then the integrated Store-only exclusion is a conditional route; source
+audits remain active and currently fail on Pillow. Never label the whole
+version secure or remove ordinary Pillow/plotting features. Final frozen
+absence and representative image/plot behavior must be demonstrated.
+
+**Microsoft:** the preferred technical route is unmodified official
+app-local REDIST in the explicit `win32App` / `mediumIL` model, using the
+exact ten-file official Windows reference and guarded consumer alias
+normalization. Do not select VCLibs merely because an installed framework
+exists. Microsoft's [activation manifest schema](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-application)
+distinguishes win32App from packagedClassicApp; the
+[Desktop Bridge guidance](https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c-runtime-packages-desktop-bridge)
+is scoped to Desktop Bridge. This supports evaluating the app-local
+route, not a categorical Store exemption.
+
+Retrieved and read the actual official
+[Community 2026 license document](https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual_Studio_2026-License-Community_ENU-2-1.docx)
+from the [license terms page](https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/).
+The document identifies Community 2026, last updated October 1, 2025;
+retrieved 2026-12-26, 69,066 bytes, SHA-256
+`02ac07637f4a513a807cd3721c7620433fc483bc049d25784b0c10c54b05e1fb`.
+The individual license covers developing/testing one's own applications.
+Its distributable-code section permits listed object code, including
+third-party distribution with the app, conditional on substantive
+application functionality, downstream agreement to appropriate protective
+terms, and publisher indemnity (subject to its stated exception).
+It prohibits prerelease distribution, Microsoft endorsement implications,
+and specified relicensing of Microsoft distributable source. Component
+specific terms may also control. The numerical apps provide substantive
+independent functionality. Publisher has confirmed individual licensing.
+Preserve official Microsoft binary signatures and original files; modify
+only narrowly reviewed third-party alias consumer bytes. No change of
+MIT source license follows from the Microsoft-specific terms. Before
+distribution, review the actual installed component agreements, applicable
+Microsoft Store/EEA terms and method of obtaining the required downstream
+agreement. The existing scoped additional terms draft must be adapted
+to the exact selected files and verified legal obligations; it is not
+customer terms yet. Servicing and native ABI/loader compatibility remain
+actual staged and installed checks.
+
+**OpenBLAS:** preserve the two original official wheel DLLs, exact
+reconstructed upstream combined Windows notice, original source/wrapper
+tree hashes and original wheel evidence. No new native compilation is
+necessary just to repeat earlier evidence recovery. Added nine exact
+[compiler notice references](openblas-source-reference/compiler-notices/reference.json)
+from the pinned GCC 10.3.0 and MinGW-w64 source references: GCC exception,
+GPL and library GPL texts, MinGW root and component terms, disclaimers
+and winpthreads notices. Each raw Git blob and SHA-256 was checked.
+These are conditional source references, not proof every text applies;
+they must not be blindly copied into the candidate or represented as a
+complete corresponding-source offer. The exact upstream OpenBLAS/LAPACK
+BSD text and combined Windows notice already have verified staging code.
+
+Two distinct decisions still prevent unconditional distribution clearance:
+(1) applicability of compiler exceptions and any other linked-source or
+relink obligations, particularly MinGW/gfortran/libquadmath where
+applicable; (2) whether the LP64 origin and actual compiler/link member
+evidence suffice. The original source/wrapper archives are available by
+exact URL/hash and verified Git tree; original LP64 build-job provenance
+and precise original link membership are missing. ILP64 publication
+attestation is not a map. A qualified review can use the existing evidence;
+if actual additional materials are required, obtain exact versioned source,
+patches, build instructions and recipient access before distributing.
+Should a supplier clarification be needed, ask the wheel publisher for
+the original LP64 publishing job, compiler/runtime archive identities,
+link map or equivalent attribution, and corresponding-material/exception
+references for the identified wheel SHA-256; separately ask for ILP64
+linked runtime attribution. No inquiry sent, no rebuilt OpenBLAS selected.
+Do not infer that a missing link map by itself is a license violation or
+that the MIT/free objective is incompatible with the upstream wheels.
