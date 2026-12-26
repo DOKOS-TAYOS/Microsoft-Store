@@ -67,3 +67,43 @@ def test_failed_preflight_creates_no_stages(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="bad input"):
         stage.execute(item)
     assert not item.initial.exists() and not item.final.exists()
+
+
+def test_stage_only_metadata_subprocess_and_final_review(tmp_path, monkeypatch):
+    item = args(tmp_path)
+    item.stage = True
+    item.initial, item.final = tmp_path / "initial", tmp_path / "final"
+    monkeypatch.setenv("STORE_CP314_NATIVE_STAGE_AUTHORIZED", "1")
+    monkeypatch.setattr(
+        stage, "preflight", Mock(return_value=({"version": "1.1.0.0"}, {}, {}))
+    )
+    item.initial.parent.mkdir(exist_ok=True)
+    copy = Mock(side_effect=lambda *unused: item.initial.mkdir())
+    monkeypatch.setattr(stage.gate, "stage_copy", copy)
+    monkeypatch.setattr(stage, "add_notices", Mock())
+
+    def metadata(*a, **kw):
+        (item.initial / "AppxManifest.xml").write_bytes(b"synthetic")
+
+    run = Mock(side_effect=metadata)
+    monkeypatch.setattr(stage.subprocess, "run", run)
+    monkeypatch.setattr(stage.gate, "ledger", Mock(return_value={}))
+    monkeypatch.setattr(stage, "review_notices", Mock())
+    monkeypatch.setattr(stage.gate, "validate_manifest", Mock())
+    native = Mock(return_value={"normalized_stage_sha256": "c" * 64})
+    monkeypatch.setattr(stage.native, "stage", native)
+    monkeypatch.setattr(stage.gate, "review", Mock(return_value={"stage": {}}))
+    exclusions = Mock(return_value={"assessment": "NOT_FOUND"})
+    monkeypatch.setattr(stage.gate, "require_exclusions", exclusions)
+    result = stage.execute(item)
+    copy.assert_called_once()
+    native.assert_called_once()
+    run.assert_called_once()
+    assert run.call_args.args[0][-2:] == [
+        "--stage-metadata",
+        str(item.initial.resolve()),
+    ]
+    assert run.call_args.kwargs["env"]["STORE_CP314_PACK_AUTHORIZED"] == "0"
+    assert run.call_args.kwargs["stdout"] is stage.sys.stderr
+    exclusions.assert_called_once()
+    assert result["stage_review"]["final_exclusions"]["assessment"] == "NOT_FOUND"

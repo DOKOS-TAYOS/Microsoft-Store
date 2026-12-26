@@ -391,3 +391,28 @@ before creating its output or invoking MakeAppx. The archive comparison
 then binds the same reviewed payload bytes to the one private unsigned
 MSIX. No build/pack/sign/publish authorization inferred from either
 preflight or staging. Do not start another RL freeze or repeat DL.
+
+### RegressionLab raw baseline and limited staging authorization
+
+RL final authorized freeze succeeded on Windows (owner-relayed evidence);
+no further freeze. Use exact raw fingerprint
+`b05654a972109191bbf368fa9e450b711ec3b42ce8a4397fd78ce084c61a1598`
+(1263 files) and entry EXE SHA-256
+`b87f1f971c6799bb39a45540d7354eb707bd49f07c47b9194034998123ba7f7b`.
+The original RL source and Store freezer pins are unchanged. CSV fit,
+PNG export and exit passed; XLSX interaction remains indeterminate.
+The locked SciPy wheel has no standalone `_cdflib` extension although
+the pinned PyInstaller hook requests it. No speculative freeze retry;
+confirm relevant non-exact fit confidence intervals and Hermite behavior
+when reviewing the staged copy. See maintenance checkpoint for details.
+
+Owner has now explicitly authorized one private stage invocation per app
+**only after its read-only preflight passes**; not a pack authorization.
+Use the reviewed RL/DL baselines and unchanged inputs above, independent
+new initial/final dirs per app; preserve the raw and all private logs.
+Redirect stdout and stderr separately (wrapper emits JSON on stdout,
+builder diagnostics on stderr). If any stage fails, preserve evidence and
+stop that app, no retry. Repeat exact stage and raw fingerprints after
+inspection; do not launch the accepted stage itself if a separate smoke
+copy can be used. Actual rights, functional/native/loader evidence and
+specific stage SHA review precede any separate MSIX pack authorization.

@@ -770,7 +770,7 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   native-stage authorization; it is **not authorized or executed yet**.
 - The private pack gate now repeats the actual Pillow/SQLite exclusion
   scan on the exact reviewed final stage before creating output or
-  calling the SDK. No match/indeterminate scan can proceed to pack.
+  calling the SDK. Any match or indeterminate scan blocks pack.
   A subsequent archive-byte comparison binds final staged payload to the
   unsigned MSIX. 49 focused synthetic tests PASS; Ruff PASS; existing
   pytest plugin deprecation warning. Windows staging/packing not tested.
@@ -781,3 +781,60 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   if suitable. No publication, tags or releases. No change to canonical
   sources, locks or freeze recipes. Partner Center additional license
   terms remain pending due to service errors.
+
+## 2026-12-26 — both frozen private candidates available; stage-only authorization
+
+- Owner relayed Windows Luna's report of the second and **last** RL
+  freeze, exact Store freeze recipe `0d69fcf073fbcd5336fff894f781275da0476e0f`,
+  source `781b6f4a5183e9f1d7032b9d3ece26830fef9d71`. The unique retry
+  returned 0; authorization variable removed. Three prerequisite CI
+  runs success; advisory/PyPI check before freeze found no official
+  corrected release. No MSIX, signing, CRT modification or distribution.
+  RL 2/2 freeze attempts consumed; DL 1/1 and recovered without retry.
+- RL 1.2.0.0 raw candidate: **1,263 files**, fingerprint
+  `b05654a972109191bbf368fa9e450b711ec3b42ce8a4397fd78ce084c61a1598`;
+  entry EXE SHA-256
+  `b87f1f971c6799bb39a45540d7354eb707bd49f07c47b9194034998123ba7f7b`.
+  Same after smoke. Exclusions NOT_FOUND for affected Pillow modules and
+  SQLite; no Streamlit/pip in reviewed frozen indexes. Exclusion report
+  fingerprint `65de23b8915a5358f6d233d66674b01e9b38ac8fba6bcb2f70c7931c6e63219a`.
+  188 notice-related files reported; runtime index present. CSV synthetic
+  fit slope 2, intercept 3, R²=1 and RMSE=0 and PNG export PASS.
+  Normal exit PASS; XLSX result INDETERMINATE because dialog was outside
+  usable screen. Native/rights review still pending. The underlying
+  private reports and raw remain on the owner's PC.
+- Investigated the RL warning about missing hidden import
+  `scipy.special._cdflib` without executing or rebuilding anything:
+  inspected byte-identical locked wheels locally. SciPy 1.18.1 wheel
+  SHA-256 `78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba`
+  contains only `scipy/special/tests/test_cdflib.py` with that name,
+  not a separate `_cdflib` module or extension. PyInstaller 6.22.3 wheel
+  SHA-256 `500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b`
+  has `PyInstaller/hooks/hook-scipy.special._ufuncs.py` (SHA-256
+  `bf519867a839340f60d067d957bca6073fb12060ffde85aff4ca1a3c6c521250`)
+  requesting the module for SciPy >= 1.13.0. This supports a stale hook
+  warning, not a missing module from the exact selected wheel. Do not
+  add a speculative hidden import or rerun freeze. Test a non-exact
+  regression with finite confidence intervals (source calls
+  `scipy.stats.t.ppf`), XLSX ingestion and a Hermite fit
+  (`scipy.special.eval_hermite`) in a private staged copy to confirm
+  relevant behavior; report any failure or visual limit.
+- Stage/pack preparation checkpoint `10c2cfa8ecec99b8545a5d8aef69e6f4525cf767`,
+  workflow validation [PASS](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52018631810).
+  Minor stage wrapper improvement keeps builder diagnostics on stderr
+  so its final JSON can be captured directly on stdout; synthetic
+  orchestration test verifies metadata-only child and final exclusion
+  review. 50 focused synthetic tests and Ruff PASS (existing pytest
+  plugin deprecation warning); no real stage performed by Chat.
+- Owner explicitly authorized **one private staging operation per app,
+  conditional on its read-only preflight passing**, with raw files intact.
+  Use the exact recovered DL and RL fingerprints above. No automatic
+  retry, freezer, pack, signing, installation, upload or publication.
+  Preserve initial/final copies and evidence. This authorization is
+  exhausted by the one stage invocation for each app; if failure, stop
+  that route and report. Post-stage smoke tests on a separate private
+  copy are permitted to assess candidate behavior; do not mutate the
+  reviewed stage. Need exact stage hash, native loader/signature checks,
+  notices and applicable rights, numeric/visual tests and closure of
+  uncertainty before packing or distributing. Partner Center actual
+  additional license terms remain pending; do not repeat failing UI.

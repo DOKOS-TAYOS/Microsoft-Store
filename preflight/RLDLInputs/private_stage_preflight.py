@@ -138,6 +138,8 @@ def execute(args):
             STORE_CP314_PACK_AUTHORIZED="0",
         ),
         check=True,
+        # Keep the stage result stdout machine-readable JSON.
+        stdout=sys.stderr,
     )
     initial_files = gate.ledger(initial)
     review_notices(before, initial_files, initial, args.app, version)
