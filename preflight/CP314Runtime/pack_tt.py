@@ -26,6 +26,8 @@ U10=U+"/10"
 R=F+"/restrictedcapabilities"
 LOGO="images/TransTools_logo.png"
 LOGO_SHA="af2e4f1bb7958da47e05099be63bf5be7282946212d5ca45ce594adaf5f13bd1"
+# Owner-selected Windows 11 24H2 technical floor, not a tested-support claim.
+MIN_WINDOWS="10.0.26100.0"
 
 
 def manifest(identity):
@@ -41,7 +43,7 @@ def manifest(identity):
     resources=ET.SubElement(root,f("Resources"))
     for lang in ("en-us","es-es"):ET.SubElement(resources,f("Resource"),{"Language":lang})
     deps=ET.SubElement(root,f("Dependencies"))
-    ET.SubElement(deps,f("TargetDeviceFamily"),{"Name":"Windows.Desktop","MinVersion":"10.0.19041.0","MaxVersionTested":"10.0.19041.0"})
+    ET.SubElement(deps,f("TargetDeviceFamily"),{"Name":"Windows.Desktop","MinVersion":MIN_WINDOWS,"MaxVersionTested":MIN_WINDOWS})
     apps=ET.SubElement(root,f("Applications"))
     app=ET.SubElement(apps,f("Application"),{"Id":"App","Executable":"TransTools.exe",
                      "{"+U10+"}RuntimeBehavior":"win32App","{"+U10+"}TrustLevel":"mediumIL"})

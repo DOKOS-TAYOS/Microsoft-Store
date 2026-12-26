@@ -17,6 +17,8 @@ class TestTTRecipe(unittest.TestCase):
             "publisher_display_name":"Test","version":"1.0.0.0"}
         root=ET.fromstring(manifest(id));ns={"f":F,"r":R}
         self.assertEqual(root.find("f:Identity",ns).get("ProcessorArchitecture"),"x64")
+        target=root.find("f:Dependencies/f:TargetDeviceFamily",ns)
+        self.assertEqual(target.attrib,{"Name":"Windows.Desktop","MinVersion":"10.0.26100.0","MaxVersionTested":"10.0.26100.0"})
         self.assertEqual(root.find("f:Capabilities/f:DeviceCapability",ns).get("Name"),"microphone")
         self.assertEqual(root.find("f:Capabilities/r:Capability",ns).get("Name"),"runFullTrust")
         self.assertEqual({x.get("Language") for x in root.findall("f:Resources/f:Resource",ns)},{"en-us","es-es"})
