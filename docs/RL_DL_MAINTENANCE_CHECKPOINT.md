@@ -70,6 +70,13 @@ Scope: only the two currently published editions, their original repositories an
 - Both NumPy and pandas wheels carry the same renamed CRT DLL; two NumPy extensions and one pandas extension import its exact hashed filename. A conventional VCLibs framework is not a drop-in replacement for this alias. Preserve the exact bytes and rights/provider gate instead of blindly removing or rewriting DLLs. Three focused inspector tests and Ruff PASS.
 - Remaining Windows source task: DL exact adapter DPAPI/frozen-path tests. Read-only installed VCLibs reference and scoped SQLite import-block tests can inform the future recipe; no construction required. The historical active recipes, final versions, security gates and published products remain unchanged.
 
+### 2026-12-26 — exact wheel notice preview and native license crosswalk
+
+- [License review](../preflight/RLDLInputs/WHEEL_LICENSE_REVIEW.md): verified exact license inputs; 69 RL desktop and 44 DL desktop notice entries (all 57/33 declared License-File entries matched), plus 68 separate tool entries. Hash-guarded stage tool ran successfully on exact wheels without installing them; 9 synthetic tests and Ruff PASS. This is a notice preview, not final coverage or approval.
+- Both apps' exact NumPy ILP64 and SciPy LP64 OpenBLAS DLL hashes match previously investigated shared Store evidence. ILP64 original publishing artifact is linked to its wrapper/source; LP64 original build provenance and both linked runtime/source duties remain incomplete. Preserve distinct source/notice and exception review rather than assuming GPL incompatibility or exemption.
+- Confirmed wheel-vendored MSVC alias PE metadata 14.40.33810.0, separate from historical app-local version; certificate presence is not trust validation. Exact bytes do not establish licensing or VCLibs compatibility. No change to providers.
+- Checked source MIT/NOTICE/THIRD_PARTY_LICENSES blob identities. Prepared two documentation-only patches for the later reviewed source heads; no change to either head while Windows tests run. RL desktop asset variants require attribution confirmation; DL's three brand assets are explicitly attributed. No change to active recipe, current inventory, other apps, builds or submissions.
+
 ## Roadmap — remaining steps to completion
 
 | Gate | State / next action |

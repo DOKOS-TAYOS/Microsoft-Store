@@ -54,6 +54,16 @@ The CRT count also includes build-only PE inputs; it is not the final product
 inventory. The same alias bytes in both wheels do not imply that there is
 one copy in a final product or that its legal redistribution is established.
 
+## License and native material staging
+
+See the [exact wheel license review](WHEEL_LICENSE_REVIEW.md). The desktop
+wheel notice preview is complete for the reviewed candidate filenames and
+metadata declarations, separate from the tool notice preview and the CP314
+runtime reference. Full-hash OpenBLAS crosswalk and the wheel-vendored MSVC
+alias version identify the remaining provenance/source/rights gates. The
+source documentation patches are held until the Windows checks complete.
+Do not treat any preview as approval or a final notice inventory.
+
 ## Changes staged for a later explicitly authorized recipe
 
 1. Bind exact final source commit/version, reviewed adapter and conventional
