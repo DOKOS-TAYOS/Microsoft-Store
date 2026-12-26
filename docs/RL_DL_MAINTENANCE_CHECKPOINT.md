@@ -238,3 +238,84 @@ Reuse the [Pillow verifier](../preflight/PillowApplicability/README.md) with the
   source attribution. Actual staged/installed evidence and publication
   authorization remain. No other projects, main branches, packages,
   Store settings or signing/publication changed.
+
+### 2026-12-26 — upstream-first release preparation checkpoint
+
+The owner requested that broadly useful improvements belong in the original
+repositories, not only Store adapters, and intends a new GitHub tag/release
+for both apps after validation. Retain the MIT source and free Store model,
+full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
+
+- Current remote drafts: [RegressionLab #50](https://github.com/DOKOS-TAYOS/RegressionLab/pull/50)
+  `f976dd68cf2fad8b72f2546474785382452e9252`; [DifferentialLab #39](https://github.com/DOKOS-TAYOS/DifferentialLab/pull/39)
+  `455102a4373c7b788ebd4c14eab2f828c5faa585`. Both repositories are now
+  unarchived. They remain open, not merged or released. Both original
+  repositories now carry the previously reviewed Store adapter minimum
+  setuptools >=84.1.0, wheel >=0.46.2 and pytest >=9.0.3; RL also Black
+  >=26.10.1 in the dev extra and requirements-dev. PyPI metadata for those
+  releases supports >=3.12. Canonical project runtime dependencies,
+  entry points and Python minimum remain byte-equivalent at the metadata
+  value level. Source-oriented third-party license documents now distinguish
+  MIT source, dependency list, actual redistributed payload and native
+  notices, and their listed requirement ranges match the project metadata.
+- RL additionally promotes the generic optional in-memory plot generation
+  for 2D fit, 3D fit and residual plots, transient image rendering and
+  explicit figure export from the Store adapter. Defaults and existing
+  source auto-saving behavior remain unchanged; no web dependency or
+  feature removed. A repeat-logging repro showed the old file handler was
+  still open; the shared fix now closes replaced file handlers. Image file
+  loading uses a context manager. Local Python 3.12.16: 34 plot/logger tests
+  PASS (including PNG/JPG/PDF export and in-memory rendering), direct
+  Agg probes passed for 4 plot types, legacy saving and logging close.
+  Ruff lint/format PASS on both full source copies; source syntax and
+  manifest checks PASS. No GUI rerun or dependency-resolution/build
+  test for the new tool floors locally; the exact last commits have fresh
+  [RL functional CI](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/51960013433),
+  [RL security CI](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/51960013474),
+  [DL functional CI](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/51960029141),
+  [DL security CI](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/51960029126)
+  pending at this checkpoint.
+- Keep the generic plotting/export code, resource cleanup and dependency
+  minima upstream when refreshing the Store adapters; reuse it rather
+  than patching it twice. Keep Store identity, activation/restart,
+  per-user frozen data routing and DPAPI migration scoped to the
+  Windows package, along with frozen log/persistence policy, packaging
+  exclusions, REDIST and exact wheel/runtime material. Do not remove
+  original automatic exports, editable source settings, development logs,
+  Streamlit, or existing launchers. Generic source privacy improvements
+  should be compatible/opt-in if they change persistence defaults;
+  consider them separately only when a concrete benefit is demonstrated.
+- [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+  refreshed: affected <=13.0.0, patched versions still None. Official
+  [PyPI distribution](https://pypi.org/project/Pillow/) checked. Existing
+  installed-product non-applicability evidence is not a source waiver.
+  No audit dismissal or dependency floor to a nonexistent fixed release.
+- Partner Center: owner-relayed inspector identified both existing
+  Store entries; session expired before actual Additional license terms
+  or accepted App Developer Agreement were visible. No settings or
+  agreements changed. Reauthentication and read-only inspection needed.
+  Native OpenBLAS/CRT recipient terms and source-material obligations
+  remain conditional as described in the existing license review; no
+  definitive rights clearance from the presence of licenses.
+- Release plan: consider **RegressionLab 1.2.0** and **DifferentialLab
+  1.1.0** for the material new functionality (proposal, not authorized
+  version decisions). Remote tag listings through trusted TLS show
+  latest stable source tags v1.1.4 and v1.0.1 respectively; suggested
+  new tags absent in this check. Use one canonical source version and
+  corresponding four-part Store version, greater than the existing
+  public Store 1.1.5.0/1.0.2.0. Confirm chosen versions, changelog,
+  metadata, citation and all release-facing locations; review
+  fresh functional/security CI and protections before integration and
+  exact tag/release. No tag or release until the source release gate
+  is satisfied. Do not trigger Store builds from these source checks.
+- **The existing integrated recipe is now a historical validated
+  preview, not pinned to these latest upstream drafts.** Keep exact
+  earlier hashes and source evidence intact. Rebase/consolidate and
+  rederive the integrated Store adapters, exact notices, source pins
+  and affected recipe checks once the canonical source versions and
+  security-compatible inputs are settled. This avoids repeated repins,
+  private freezes and MSIX construction. Only then obtain separate
+  candidate freeze/packing authorization and verify actual payload,
+  licenses/native closure, security, installed Windows workflows,
+  WACK and Partner Center submission gates. No MSIX or Store setting
+  was changed, and no other app or repository was modified.
