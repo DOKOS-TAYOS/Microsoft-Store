@@ -17,16 +17,18 @@ from derive_tne import require, inventory_digest, file_sha
 from pack_tne import reviewed_inventory
 from pack_tt import manifest, assets, LOGO
 from assemble_tt_retained import common_args, from_args
-from stage_tt_retained_native import link
+from stage_tt_retained_native import link, read_pinned
+from review_tt_retained_imports import validate_import_report
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     common_args(parser)
-    for name in ("payload","inventory","identity","makeappx","work","evidence"):
+    for name in ("payload","inventory","identity","makeappx","work","evidence","imports-review"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--inventory-sha256",required=True)
     parser.add_argument("--makeappx-sha256",required=True)
+    parser.add_argument("--imports-review-sha256",required=True)
     parser.add_argument("--confirm-reviewed-retained-assembly-and-private-pack",action="store_true")
     args=parser.parse_args()
     require(args.confirm_reviewed_retained_assembly_and_private_pack and
@@ -38,6 +40,8 @@ def main():
     from pack_private import add_package_files, inspect_unsigned_msix, write_evidence
     projected=from_args(args)
     native,expected=projected[0],projected[-1]
+    validate_import_report(read_pinned(args.imports_review,args.imports_review_sha256),
+                           read_pinned(args.native_plan,args.native_plan_sha256),args.native_plan_sha256,native)
     selected=reviewed_inventory(args.inventory,args.inventory_sha256,{
         "expected_native_only_inventory_sha256":inventory_digest(native),
         "expected_native_only_count":len(native)})
