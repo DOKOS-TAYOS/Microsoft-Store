@@ -84,11 +84,15 @@ Do not treat any preview as approval or a final notice inventory.
    authorization. After that gate, inspect exact final private payload
    and perform the existing installed acceptance checklist.
 
-## Remaining package-free Windows task
+## Remaining package-free Windows task (updated)
 
-Run the exact DL adapter DPAPI and frozen-path source tests (not a frozen
-build); RL's analogous checks already passed. Optionally inventory currently
-installed VCLibs Desktop framework identities in read-only mode; these do
-not establish which provider must be selected for distribution. A scoped
-source import-block test for SQLite can inform exclusion but cannot replace
-actual frozen inspection. Do not repeat the successful Tcl/Tk inspection.
+[Owner-relayed Windows checks](WINDOWS_SOURCE_CHECKS_20261226.md) close the
+two focused DL adapter DPAPI/frozen-path source tests. Both apps' equivalent
+source-adapter settings checks now passed. DL's representative SQLite-block
+probe passed and supports an analysis-time exclusion proposal; RL Windows
+probe was missing pandas/openpyxl. A Linux source smoke probe with different
+versions passed for RL; repeat only this scoped check with the exact Windows
+desktop candidate lock. See the [reproducible RL probe](probe_rl_without_sqlite.py).
+Current-user VCLibs 140 Desktop x64 14.0.33728.0 is present; do not infer
+exact provider suitability or a manifest minimum from that inventory.
+Do not repeat previous DPAPI, DL or Tcl/Tk checks without material change.
