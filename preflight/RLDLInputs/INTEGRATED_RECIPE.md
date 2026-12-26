@@ -336,3 +336,19 @@ and DL recovery remain bound to the previously reviewed
 `0d69fcf073fbcd5336fff894f781275da0476e0f` Store recipe; the subsequent
 stage-review-only changes do not alter either freeze command or source.
 Do not start a new DL freeze. No pack or signing authorization.
+
+### Recovered DifferentialLab baseline — owner-relayed Windows evidence
+
+The notice-only recovery passed: 1045 original files unchanged, 139
+new license files, exclusion scan NOT_FOUND. Preserve the partial
+separately. Its recovered raw-equivalent fingerprint for any later
+authorized stage is
+`0bb118062681787f5b5506912370019eef9f5c019a10133b04b9bc1fb6645e44`.
+The entry EXE SHA-256 remains
+`ed3941f3b3544a199d72445ebd291f206b5ec7b8bca044588d7360a588ee335a`.
+Recheck both exact fingerprints before any stage operation; use the
+newest reviewed native/pack gate and the same adapted source pins.
+The first isolated GUI smoke was only partial; actual numeric/plot
+validation, native stage and licensing remain. No further DL freeze.
+The RL-only dry-run passed and one conditional retry is in progress
+according to the owner; do not initiate an additional attempt.

@@ -717,3 +717,43 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   45 focused synthetic tests PASS; Ruff PASS; existing pytest plugin
   warning. Actual Windows native stage, ABI/loader and legal checks
   remain outstanding. No published binary or source release.
+
+## 2026-12-26 — DL recovered without freeze; RL preflight verified
+
+- Owner relayed Windows Luna outcome at exact Store recipe
+  `0d69fcf073fbcd5336fff894f781275da0476e0f` and unchanged canonical source
+  pins. Recovery and RL preflight PASS. No additional freeze, MSIX, signing
+  or native stage. First-attempt original hashes remain historical evidence.
+- Canonical wheel notice preview reproduced 19 RL / 14 DL / 9 tool wheels
+  and LF SHA-256 `a30290af8b615f77028272308bd56e0fa07d86cdd7308631e3c72babc970f5f3`.
+  RL installed exact adapted local project non-editably, metadata
+  regressionlab 1.2.0, pip check PASS, actual private_candidate_preflight
+  dry-run notice fingerprint
+  `8d81af5bf796251cc7456dddd17b439c089b7d9a27c4530e84182807bbf0f346`.
+  Owner already authorized one additional RL-only freeze if controls pass;
+  owner reports starting that separate task now. Do not start another
+  task or infer its result. No DL retry.
+- DL recovery copied original 1045 files unchanged and added exactly 139
+  files under licenses/. Original partial fingerprint
+  `8a70ae52dc90f31a39e1caf66239cb7cf4e65f45c2e1975239fb78c028aa0e3b`
+  retained. New **raw-equivalent recovered baseline** fingerprint
+  `0bb118062681787f5b5506912370019eef9f5c019a10133b04b9bc1fb6645e44`;
+  executable SHA-256 unchanged
+  `ed3941f3b3544a199d72445ebd291f206b5ec7b8bca044588d7360a588ee335a`.
+  Exclusion verifier PASS/NOT_FOUND for named affected Pillow and SQLite
+  material in exact recovered copy, including all three reviewed Matplotlib
+  NPZs (no loading arrays). This supports scoped non-applicability
+  assessment, not yet a statement about final stage/MSIX or full source.
+- Private isolated DL GUI startup and Riccati/menu/Exit PASS in limited
+  scope; no update check and separate settings. Result pixels cropped
+  and black, numerical values and graph INDETERMINATE. Recovered fingerprint
+  unchanged after test. Native provider/rights, representative numerical
+  and visual checks and final inspection are still required.
+- Later stage (separate authorization): use the recovered DL fingerprint
+  as raw baseline, not the original partial; retain both independently.
+  The new independent CRT stage delta gate belongs to Store
+  `7adcb1b38e1551066579f6c1eeeb5324bf9b823d`,
+  workflow validation [PASS](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52017120840).
+  Source and recipe inputs unchanged. After the new RL result, review
+  both exact candidates together, then request the next authorized
+  staging operation. Do not rebuild either to collect missing evidence.
