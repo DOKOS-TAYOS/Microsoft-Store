@@ -119,10 +119,13 @@ the single integrated source materialization above for the three overlays:
    install adapted local project metadata and freeze **once**. Raw tree
    remains immutable; inspect modules, PE closure, notices, behavior.
 4. Create separate stage; verify both unchanged original OpenBLAS DLLs
-   and preserve exact upstream notices. Generate version/manifest/assets.
+   and preserve exact upstream notices, including the four corroborated
+   MinGW/winpthreads reference texts added by copy-stage. Generate
+   version/manifest/assets.
    Use authorized app-local CRT stage helper for the exact official
    REDIST reference; review alias modifications and final provider
-   compatibility. Never modify Microsoft DLLs.
+   compatibility. Never modify Microsoft DLLs. Pack review independently
+   verifies the final official app-local CRT file hashes and roster.
 5. Reconcile all final dependency/notice/rights/exclusion and stage checks;
    the pack review now verifies the exact project, runtime and wheel notice
    references and preservation of raw notice bytes, allowing exact missing

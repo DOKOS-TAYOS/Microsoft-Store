@@ -159,6 +159,9 @@ All paths are private, separate disposable locations, never WindowsApps.
    and record the full raw SHA-256. Run independent frozen exclusion, PE
    closure and representative functional checks at the exact raw bytes.
 3. Run `cp314_pack_only.py copy-stage --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA`.
+   The stage preserves the two exact OpenBLAS licenses and stages the
+   four verified MinGW/winpthreads notice references; no binary files
+   are modified by this command.
    The copy has no hardlinks and checks both exact OpenBLAS DLLs and
    stages verified upstream notices under distinct ABI attributions.
    A changed, missing or additional OpenBLAS DLL stops staging.
@@ -180,7 +183,9 @@ All paths are private, separate disposable locations, never WindowsApps.
    and subsequent review/pack steps refer to NEW_NATIVE_STAGE instead
    of NEW_STAGE. Actual future Windows execution is still required.
 5. Run `cp314_pack_only.py review-stage --raw RAW --stage NEW_STAGE --raw-sha256 RAW_SHA --app APP --version SELECTED_VERSION --route ROUTE`
-   (APP rl/dl; ROUTE app-local/vclibs). Review every added, removed or
+   (APP rl/dl; ROUTE app-local/vclibs). This also rejects missing or
+   altered toolchain notices and unreviewed, missing, duplicate or aliased
+   CRT files before the independent pack approval. Review every added, removed or
    altered file, full PE imports/exports, redistribution rights, manifest,
    notices and exclusion results on the exact stage; record stage SHA-256.
 6. Only with separate approval for packaging set

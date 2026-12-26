@@ -31,6 +31,21 @@ UAP10 = "{http://schemas.microsoft.com/appx/manifest/uap/windows10/10}"
 RESCAP = F[:-1] + "/restrictedcapabilities}"
 NOTICE_SHA = "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
 REFERENCE = Path(__file__).with_name("openblas-source-reference")
+CRT_REFERENCE = Path(__file__).with_name("windows-redist-reference.json")
+# The dated Rtools40 UCRT recipes install these four MinGW/winpthreads
+# texts. Keep the existing composite OpenBLAS/GCC notice unchanged.
+COMPILER_NOTICES = {
+    "mingw-w64/COPYING": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+    "mingw-w64/mingw-w64-libraries/winpthreads/COPYING": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+    "mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+    "mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
+}
+COMPILER_DESTINATION = "licenses/native/OpenBLAS/toolchain"
+CRT_NAME = re.compile(
+    r"(?:msvcp140|vcruntime140|concrt140|vcomp140|vccorlib140)"
+    r"[a-z0-9_-]*\.dll",
+    re.IGNORECASE,
+)
 METADATA = {"AppxBlockMap.xml", "[Content_Types].xml"}
 VCLIBS = "Microsoft.VCLibs.140.00.UWPDesktop"
 MS_PUBLISHER = (
@@ -153,6 +168,48 @@ def openblas_notice_rows(files: dict) -> dict:
     return rows
 
 
+def compiler_notice_bytes() -> dict[str, bytes]:
+    """Return exact supplemental texts from the corroborating Rtools source pin."""
+    notices = {}
+    for path, digest in COMPILER_NOTICES.items():
+        source = REFERENCE / "compiler-notices" / path
+        plain(source)
+        data = source.read_bytes()
+        require_hash(sha(data), digest, f"Compiler notice {path}")
+        notices[f"{COMPILER_DESTINATION}/{path}"] = data
+    return notices
+
+
+def review_final_crt(files: dict, route: str) -> dict[str, str]:
+    """Reject substituted, duplicated or residual alias CRT files at pack time.
+
+    This checks selected provider identity only, not PE loader closure,
+    Authenticode, ABI, entitlement, or installed behavior.
+    """
+    actual = {
+        path: row["sha256"]
+        for path, row in files.items()
+        if CRT_NAME.fullmatch(Path(path).name)
+    }
+    if route == "vclibs":
+        if actual:
+            raise ValueError("Unexpected app-local CRT in VCLibs stage")
+        return {}
+    if route != "app-local":
+        raise ValueError("Unknown provider route")
+    expected = json.loads(CRT_REFERENCE.read_bytes())["provider"]["files"]
+    result = {}
+    for path, digest in actual.items():
+        name = Path(path).name.casefold()
+        if path != f"_internal/{name}" or name not in expected:
+            raise ValueError(f"Unreviewed CRT path or alias: {path}")
+        require_hash(digest, expected[name], f"Official CRT {name}")
+        result[name] = digest
+    if not {"msvcp140.dll", "vcruntime140.dll"} <= result.keys():
+        raise ValueError("Missing selected official app-local CRT")
+    return result
+
+
 def stage_copy(raw: Path, stage: Path, expected_raw: str) -> dict:
     """Copy the raw freeze and exact wheel notices; no native binary edits."""
     separate(raw, stage)
@@ -167,6 +224,7 @@ def stage_copy(raw: Path, stage: Path, expected_raw: str) -> dict:
     rows = openblas_notice_rows(before)
     data = (REFERENCE / "openblas-win-amd64-LICENSE.txt").read_bytes()
     require_hash(sha(data), NOTICE_SHA, "OpenBLAS notice")
+    compiler_notices = compiler_notice_bytes()
     shutil.copytree(raw, stage)
     if ledger(stage) != before or ledger(raw) != before:
         raise ValueError("Raw freeze changed or copy differs")
@@ -175,6 +233,11 @@ def stage_copy(raw: Path, stage: Path, expected_raw: str) -> dict:
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as file:
             file.write(data)
+    for path, content in compiler_notices.items():
+        dest = stage / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as file:
+            file.write(content)
     # This is an attribution map, not a source offer or rights approval.
     with (stage / "licenses/native/OpenBLAS/ATTRIBUTION.json").open("xb") as file:
         file.write(json_bytes(rows))
@@ -281,6 +344,11 @@ def review(
         json_bytes(rows)
     ):
         raise ValueError("Missing or altered OpenBLAS attribution")
+    compiler_notices = compiler_notice_bytes()
+    for path, content in compiler_notices.items():
+        if final.get(path) != {"bytes": len(content), "sha256": sha(content)}:
+            raise ValueError(f"Missing or altered compiler notice: {path}")
+    crt = review_final_crt(final, route)
     if ledger(raw) != original or ledger(stage) != final:
         raise ValueError("Raw or stage changed during review")
     return {
@@ -289,6 +357,8 @@ def review(
         "version": version,
         "provider_route": route,
         "notice_review": notice_review,
+        "openblas_compiler_notice_files": sorted(compiler_notices),
+        "official_app_local_crt": crt,
         "raw_sha256": expected_raw,
         "stage_sha256": fingerprint(final),
         "raw": original,

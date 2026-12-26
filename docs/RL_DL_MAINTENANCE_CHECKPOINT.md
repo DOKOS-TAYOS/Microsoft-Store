@@ -408,3 +408,47 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   13.0.0. The native material/rights review and later actual freeze,
   stage, installed acceptance and publication gates remain separate.
   No construction, dispatch, tag, release, upload or merge.
+
+## 2026-12-26 — native gates tightened without rebuilding
+
+- OpenBLAS: exact ILP64 and LP64 DLLs from the verified published
+  reference/consumer wheels again match byte-for-byte. The
+  [new public toolchain evidence](../preflight/RLDLInputs/openblas-source-reference/toolchain-evidence-20261226.json)
+  corroborates GCC/libgfortran 10.3.0 and MinGW/winpthreads. The matching
+  original-era Rtools40 UCRT PKGBUILDs use the existing MinGW source
+  pin and install four distinct notices; the staged recipe now adds
+  and verifies those exact texts while preserving the original
+  OpenBLAS/GCC composite licenses and DLLs. No external GNU library
+  DLL imports or quadmath text markers were observed; stripped static
+  membership remains unproven. Retain the official wheels, and resolve
+  any remaining precise source/relink obligations rather than assume
+  a missing map mandates a replacement. No publication/material offer.
+- Microsoft CRT: selected technical app-local provider unchanged;
+  the new pack review independently rejects missing, aliased,
+  duplicated or substituted CRT files using the exact reviewed
+  REDIST hashes, and rejects app-local copies for the VCLibs route.
+  The actual Windows loader/ABI, signatures and component-specific
+  recipient terms remain checks of the future candidate, not present
+  clearance. Record vendor servicing updates and only refresh the
+  provider evidence when its version/bytes change.
+- Pillow: official advisory still has no patched release. Targeted
+  searches of both exact current source heads and the other 18
+  desktop wheels gave no ImageMath-related token hits. Not general
+  source non-applicability or web coverage. Existing Store-only
+  exclusions, future frozen verification and official wheel watch
+  unchanged. Do not disable audits. Functional CI now passed for
+  both exact source heads ([RL](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/51961278956),
+  [DL](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/51961305845));
+  source dependency audit alerts remain.
+- Focused 26 tests PASS on Python 3.12.16 with an existing pytest
+  plugin deprecation warning, real MinGW reference hash checks
+  PASS and both exact integrated-source validators PASS.
+  See [native release decisions](../preflight/RLDLInputs/NATIVE_RELEASE_DECISIONS.md)
+  for details. No installer/build, no remote tag/release, no dispatch,
+  no app source or other application update. Next: qualified focused
+  licensing/material and listing delta for actual candidate; official
+  Pillow fixed-wheel availability, final source integration decision;
+  only after separate authorization, one private freeze per app and
+  actual evidence-driven review before single pack. Reuse earlier
+  Windows tests; no new local execution is needed solely for this
+  package-free checkpoint.

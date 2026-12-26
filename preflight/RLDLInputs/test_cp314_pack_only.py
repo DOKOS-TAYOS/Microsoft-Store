@@ -49,6 +49,24 @@ def prepared(tmp_path, monkeypatch):
     (ref / "source-and-notice-evidence.json").write_bytes(gate.json_bytes(reference))
     monkeypatch.setattr(gate, "REFERENCE", ref)
     monkeypatch.setattr(gate, "NOTICE_SHA", gate.sha(notice))
+    supplemental = {
+        path: f"synthetic {path}".encode() for path in gate.COMPILER_NOTICES
+    }
+    for path, content in supplemental.items():
+        target = ref / "compiler-notices" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    monkeypatch.setattr(
+        gate, "COMPILER_NOTICES", {p: gate.sha(c) for p, c in supplemental.items()}
+    )
+    crt = {"msvcp140.dll": b"synthetic msvcp", "vcruntime140.dll": b"synthetic runtime"}
+    crt_ref = ref / "crt.json"
+    crt_ref.write_bytes(
+        gate.json_bytes(
+            {"provider": {"files": {p: gate.sha(c) for p, c in crt.items()}}}
+        )
+    )
+    monkeypatch.setattr(gate, "CRT_REFERENCE", crt_ref)
     (raw / "RegressionLab.exe").write_bytes(b"synthetic fixture only")
     # Synthetic project and wheel notice references exercise the real gate.
     root = tmp_path / "notice-reference"
@@ -113,6 +131,8 @@ def prepared(tmp_path, monkeypatch):
     expected = gate.fingerprint(gate.ledger(raw))
     stage = tmp_path / "stage"
     gate.stage_copy(raw, stage, expected)
+    for name, content in crt.items():
+        (stage / "_internal" / name).write_bytes(content)
     (stage / "AppxManifest.xml").write_bytes(manifest())
     (stage / "Assets").mkdir()
     for name in ("StoreLogo", "Square150x150Logo", "Square44x44Logo"):
@@ -124,7 +144,9 @@ def test_stage_copy_and_review(prepared):
     raw, stage, expected = prepared
     report = gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
     assert report["raw_sha256"] == expected
-    assert len(report["change"]) == 7
+    assert len(report["change"]) == 13
+    assert len(report["openblas_compiler_notice_files"]) == 4
+    assert set(report["official_app_local_crt"]) == {"msvcp140.dll", "vcruntime140.dll"}
     assert gate.fingerprint(gate.ledger(raw)) == expected
     assert (stage / "licenses/native/OpenBLAS/ilp64/LICENSE.txt").is_file()
     assert not (raw / "licenses/native/OpenBLAS").exists()
@@ -272,3 +294,52 @@ def test_refuse_modified_notice_reference(prepared, monkeypatch):
     p.write_bytes(p.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="reference hash"):
         gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_compiler_notice_loss_or_substitution(prepared):
+    raw, stage, expected = prepared
+    relative = next(iter(gate.COMPILER_NOTICES))
+    path = stage / gate.COMPILER_DESTINATION / relative
+    before = path.read_bytes()
+    path.unlink()
+    with pytest.raises(ValueError, match="compiler notice"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    path.write_bytes(before + b"changed")
+    with pytest.raises(ValueError, match="compiler notice"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_changed_compiler_reference_before_staging(prepared, tmp_path):
+    raw, _, expected = prepared
+    relative = next(iter(gate.COMPILER_NOTICES))
+    (gate.REFERENCE / "compiler-notices" / relative).write_bytes(b"changed")
+    target = tmp_path / "new-stage"
+    with pytest.raises(ValueError, match="Compiler notice"):
+        gate.stage_copy(raw, target, expected)
+    assert not target.exists()
+
+
+def test_refuse_final_crt_alias_duplicate_missing_and_substituted(prepared):
+    raw, stage, expected = prepared
+    local = stage / "_internal" / "msvcp140.dll"
+    before = local.read_bytes()
+    alias = local.with_name("msvcp140-" + "0" * 32 + ".dll")
+    alias.write_bytes(before)
+    with pytest.raises(ValueError, match="CRT path or alias"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    alias.unlink()
+    duplicate = stage / "msvcp140.dll"
+    duplicate.write_bytes(before)
+    with pytest.raises(ValueError, match="CRT path or alias"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    duplicate.unlink()
+    local.unlink()
+    with pytest.raises(ValueError, match="Missing selected official"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    local.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Official CRT"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    local.write_bytes(before)
+    with pytest.raises(ValueError, match="Unexpected app-local CRT"):
+        gate.review_final_crt(gate.ledger(stage), "vclibs")
+    assert gate.review_final_crt({}, "vclibs") == {}

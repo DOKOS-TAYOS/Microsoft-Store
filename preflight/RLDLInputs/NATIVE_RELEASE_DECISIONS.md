@@ -337,3 +337,98 @@ inspection. 69/44 runtime wheel notice candidates and two PyInstaller
 input notices passed. Thirteen synthetic pack gate tests passed. No
 actual package exists; legal source-material and downstream terms gates
 remain distinct from notice integrity.
+
+## 2026-12-26 — exact wheel toolchain evidence and final-stage guards
+
+**OpenBLAS:** rechecked both published reference wheels and their exact
+NumPy/SciPy consumer wheels against the locked SHA-256 values. The DLL
+bytes are identical within each ABI. The new
+[passive PE/toolchain report](openblas-source-reference/toolchain-evidence-20261226.json)
+records 14 normal Windows DLL imports per ABI (Kernel32 and UCRT API
+sets only), no delay imports, zero COFF symbols, and 10,064 ILP64 / 9,547
+LP64 export entries as counted by the locked pefile reader.
+Both DLLs contain source-path fragments for GCC 10.3.0 libgfortran and
+MinGW-w64 winpthreads (rwlock.c). Neither DLL has a detected ASCII or
+UTF-16LE quadmath marker. These are positive attribution clues and
+negative import/string observations, not proof of no statically linked
+quadmath or a substitute for the original link map.
+
+The two exact wrapper recipes select Chocolatey Rtools 4.0.0.20220206
+and UCRT64 for x64. Both reject libquadmath.a member use in their linker
+map at build time. The
+[Rtools40 toolchain documentation](https://github.com/r-windows/docs)
+and newly checked [dated UCRT recipe commit](https://github.com/r-windows/rtools-ucrt/tree/c5344cc8c7e310ee4eee513b2381af2e75d65cb9)
+corroborate the compiler and MinGW source identities: GCC 10.3.0
+(package release 9804) and MinGW-w64/winpthreads 9.0.0.6214.acc9b9d9
+(source commit acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679; CRT package
+release 1, winpthreads package release 9800). The dated recipes are
+the latest default-branch revision before 2022-02-07, not an
+independently attested binary installer assembly. Their package recipes,
+source hashes and patch trees are identified in the JSON record.
+They match the existing compiler notice references, so no speculative
+alternative compiler version or new numerical build is needed.
+
+The two Rtools MinGW PKGBUILDs install four distinct license texts.
+The copy-stage gate now includes those exact upstream MinGW/winpthreads
+texts in licenses/native/OpenBLAS/toolchain/, in addition to the two
+unchanged composite OpenBLAS/GCC license copies. The stage review
+rejects missing or modified supplemental notices. The four source
+references, byte hashes and existing raw notices remain immutable.
+This is conservative attribution of the corroborated toolchain; it
+does not assert that every component of MinGW or GCC is included.
+The existing source archives, wrapper patches, dated Rtools PKGBUILDs
+and original GCC archive checksum provide the bounded inputs for any
+additional material review. Do not promise complete corresponding
+source until precise additional obligations and material coverage are
+established. Under the [GCC runtime exception](https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/manual/license.html)
+an eligible combination can remain under independent module terms;
+the [Fortran link documentation](https://gcc.gnu.org/onlinedocs/gfortran/Link-Options.html)
+separately identifies LGPL requirements for static libquadmath. Thus
+retain the official DLLs and staged notices as the selected technical
+route, with final material/rights review still required, not a blanket
+OpenBLAS license issue or an automatic reason to rebuild. Request
+supplier clarification only if a material linked-component/exception
+question remains unresolved after that review.
+
+**Microsoft CRT:** keep the existing verified official app-local
+reference as the proposed route; do not copy installed VCLibs files.
+The prior official-file report and reviewed alias-consumer roster are
+unchanged. The final pack review now independently checks all CRT file
+names/locations and hashes against the selected REDIST reference,
+requires msvcp140 and vcruntime140, rejects unreviewed alias/duplicate
+or substituted files, and refuses app-local CRT files on a VCLibs
+stage. This prevents a final stage fingerprint from approving an
+unreviewed runtime provider. It does not replace the exact Windows
+native stage helper, all PE import/export and loader checks,
+Authenticode validation, modification notice, actual recipient terms,
+or minimum-OS/ABI tests. App-local servicing remains publisher
+responsibility: use Microsoft's
+[latest-supported redistributable guidance](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/)
+and [deployment guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
+at each relevant vendor/security update. A new sanctioned provider
+requires fresh hashes/exports and an applicability decision, not a
+blind package rebuild. The actual Windows reference and licensing
+route need not be rechecked until those inputs or terms change.
+
+**Pillow:** current [canonical advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+still has no published patched version; keep the source audits active
+and the existing official-wheel release watch. Exact current source PR
+heads were rechecked with a targeted search of src for ImageMath,
+_imagingmath, lambda_eval and unsafe_eval: no matching source references
+in RL or DL. In RL the direct Pillow imports are Image/ImageTk and
+generated-plot/logo image rendering. A targeted scan of the 18 other
+locked RL desktop wheels' Python source/stub members found no such
+tokens; DL's desktop closure is a subset. This is scoped lexical
+evidence, not a proof of all dynamic or standalone Streamlit paths.
+It supports keeping the existing package-only exclusion strategy
+pending final frozen module and representative behavior checks; it
+does not justify claiming a fixed public dependency or dismissing
+the audit. Both current source functional CI runs passed, audit
+failures remain. No official patched wheel or new lock selected.
+
+**Verification:** 26 focused synthetic tests (pack/CRT, OpenBLAS
+source checks and frozen exclusion fixtures) passed on Python 3.12.16;
+one existing pytest plugin deprecation warning. The four real
+reference notice bytes matched; both exact integrated source recipe
+validators passed. Ruff and diff checks on changed code passed. No
+Windows candidate was frozen, modified, installed, packed or published.
