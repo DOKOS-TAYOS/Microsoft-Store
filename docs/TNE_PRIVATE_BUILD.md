@@ -180,6 +180,39 @@ and require valid SVG, PNG and PDF content (not just app startup/HTTP
 status). Then assess the new actual native/notice delta. No source changes,
 new freeze, launch, rights clearance, pack or publication performed.
 
+### Retained CP314 recipe — analysis-only webview hook cleanup (2026-12-26)
+
+The single reviewed renderer-corrected raw passed isolated MPS SVG/PNG/PDF
+smoke. Its broad webview submodule collection also collected the installed
+PyInstaller analysis-hook namespace and tooling not needed in the application.
+For this exact reviewed CP314 conventional x64 / PyInstaller 6.22.3 recipe,
+use the retained reviewed renderer-corrected spec and change only these two
+logical items (not a fresh CLI-generated spec):
+
+- Filter the existing `collect_submodules("webview")` call so that the
+  collected names exclude `webview.__pyinstaller` and descendants:
+  `filter=lambda name: name != "webview.__pyinstaller" and not name.startswith("webview.__pyinstaller.")`.
+- Include `webview.__pyinstaller` in the existing `Analysis.excludes`.
+  Preserve the actually installed hook discovery during build, the seven
+  renderer imports, data/binaries/metadata, other exclusions, Pillow
+  exclusions for the conditional affected wheel, ordinary PyInstaller
+  runtime hooks, setuptools and wheel. Do not remove the hook from the
+  build venv. Do not perform post-freeze surgery on PYZ.
+
+The step15 operator ran this single corrective freeze and retained both
+raws. Independent review of the new ZIP verified the 24/24 positive names,
+both Pillow affected names and five analysis-only namespaces absent across
+actual loose/CArchive/PYZ/base_library.zip surfaces. 1,405 files; 80 fewer
+PYZ names, seven removed vendored importlib_metadata metadata files, only
+the EXE and base_library.zip changed, no added files. All non-entry PE bytes
+match the previously reviewed raw. Exact raw and evidence are recorded in
+the [current checkpoint](RELEASE_STATUS.md). Do not build again simply to
+apply these already-proven recipe changes. The new EXE still needs a
+focused functional smoke with authorization; rights/notice/servicing,
+source dependency audit and packaging/installed acceptance remain open.
+This recipe is exclusively for the Microsoft Store freeze; do not copy
+it into the normal upstream package or extras.
+
 ## 2026-12-23 — exact replacement MSIX text review PASS; conditional upload-only authorization (r182)
 
 **Technical evidence review PASS for the actual new 1.1.1.0 x64 unsigned MSIX**, 26,807,078 bytes / SHA-256 `016a4f86086d6a3d1001ae777b06c6fb9d2b4f61f80759fb048fd6f257a5ba74`. Received the two exact retained JSONs: pack result 867 bytes SHA-256 `8bb1b30cdf790961855928d802aa6a2879066058670a3b9ab24582cbad0afd37`, postflight 892 bytes SHA-256 `5d6da99c9c4737a21dc4c85b7afc7b55ba73d95c107d01cdb109a19780a89132`. [Independent text review](evidence/tne-r182-pack-review.json) reconciles every field to the selected r180 inventory, actual reserved identity, independently generated exact 1,506-byte manifest SHA-256 `55374af6c87c40d2535a35413c1e0ab35cc37782c2c31936d9ad682410cb9bf2`, and actual packer evidence schema. 583 frozen + six logos + manifest = 590 payload files/59,835,981 bytes; +133,123 payload bytes vs freeze (logo bytes 131,617 by difference). Reported actual archive 592 members, the two SDK metadata names, 590/590 independent MakeAppx unpack agreement, zero mismatch, clean CRC, no signature member. Both independent reports agree on exact candidate SHA-256/size/identity/inventory. No physical MSIX bytes received by reviewer; local pack/CRC/ZIP/signature/unpack observations are publisher-reported and successfully reconciled, not an independent binary examination. WACK/install/signing/19041 compatibility untested; no upload or certification/publication yet.
