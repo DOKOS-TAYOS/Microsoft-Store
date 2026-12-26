@@ -36,6 +36,24 @@ class RecordWheelhouseTests(unittest.TestCase):
         self.assertEqual(len(item["notice_member_candidates"]), 1)
         self.assertEqual(len(data["requirements_sha256"]), 64)
 
+    def test_compound_resource_notice_names(self) -> None:
+        self.wheel()
+        members = [
+            "example/fonts/family-copying-gpl.txt",
+            "example/fonts/family-copying.txt",
+            "example/fonts/family-license.txt",
+        ]
+        with ZipFile(self.wheels / "Example_Pkg-1.0-py3-none-any.whl", "a") as archive:
+            for member in members:
+                archive.writestr(member, "synthetic notice")
+            archive.writestr("example/fonts/family-prelicense.txt", "not a candidate")
+            archive.writestr("example/fonts/family-license-resources/", "")
+        _, data = record(self.wheels, self.requirements)
+        self.assertEqual(
+            data["wheels"][0]["notice_member_candidates"],
+            sorted(["Example_Pkg-1.0.dist-info/licenses/LICENSE", *members]),
+        )
+
     def test_refuse_duplicate_distribution(self):
         self.wheel()
         self.wheel(filename="different-1.0-py3-none-any.whl", name="example-pkg")

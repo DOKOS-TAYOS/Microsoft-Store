@@ -49,8 +49,12 @@ def wheel_record(path: Path) -> dict:
             raise ValueError(f"Unsafe/ambiguous name or version in {path.name}")
         normalized = re.sub(r"[-_.]+", "-", name[0]).lower()
         # Review these candidates manually. The names alone are not licenses.
-        notices = [n for n in names if not n.endswith("/") and re.search(
-            r"(^|/)(licen[cs]es?|copying|notice|copyright|authors?)([._/-]|$)", n, re.I)]
+        notices = [n for n in names if not n.endswith("/") and (
+            re.search(r"(^|/)(licen[cs]es?|copying|notice|copyright|authors?)([._/-]|$)", n, re.I)
+            # Some resources prefix the notice name with a component name,
+            # e.g. font-family-copying.txt or font-family-license.txt.
+            or re.search(r"[._-](licen[cs]es?|copying|notice|copyright)([._-]|$)",
+                         PurePosixPath(n).name, re.I))]
         native = [n for n in names if not n.endswith("/") and (
             PurePosixPath(n).suffix.lower() in NATIVE_SUFFIXES or ".so." in n.lower())]
         return {

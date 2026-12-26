@@ -19,6 +19,80 @@ AFFECTED = re.compile(r"(?:^|[/.\\])(?:imagemath|_imagingmath)(?:$|[/.\\])", re.
 ARCHIVES = (".zip", ".whl", ".egg", ".pkg", ".pyz", ".msix", ".7z")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
+# Optional positive-presence contract for the reviewed CP314 x64 recipes.
+# Keep it independent of the narrow ImageMath assessment: absence of vulnerable
+# names is not evidence that the required application code was collected.
+TNE_MODULES = (
+    "matplotlib", "matplotlib.pyplot", "matplotlib.patches", "matplotlib.path",
+    "matplotlib.backends.backend_agg", "matplotlib.backends.backend_svg",
+    "matplotlib.backends.backend_pdf", "PIL.Image", "PIL.PngImagePlugin",
+    "contourpy", "cycler", "fontTools", "kiwisolver", "dateutil", "pyparsing",
+)
+TNE_FILES = (
+    "_internal/matplotlib/backends/_backend_agg.cp314-win_amd64.pyd",
+    "_internal/matplotlib/ft2font.cp314-win_amd64.pyd",
+    "_internal/matplotlib/_image.cp314-win_amd64.pyd",
+    "_internal/matplotlib/_path.cp314-win_amd64.pyd",
+    "_internal/PIL/_imaging.cp314-win_amd64.pyd",
+    "_internal/contourpy/_contourpy.cp314-win_amd64.pyd",
+    "_internal/kiwisolver/_cext.cp314-win_amd64.pyd",
+    "_internal/matplotlib/mpl-data/matplotlibrc",
+    "_internal/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+)
+TT_MODULES = (
+    "store_portaudio", "sounddevice", "soundfile", "librosa", "reportlab",
+    "matplotlib.backends.backend_tkagg", "matplotlib.backends.backend_agg", "PIL.Image",
+)
+TT_SCRIPTS = ("store_main", "store_portaudio_hook")
+TT_FILES = (
+    "images/TransTools_logo.png",
+    "_internal/data/contacts.json",
+    "_internal/locales/en.json",
+    "_internal/locales/es.json",
+    "_internal/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+    "_internal/_soundfile_data/libsndfile_x64.dll",
+)
+
+
+# These are the analysis-only namespaces observed through TNE's collected
+# webview.__pyinstaller.hook-webview. The ordinary bootloader/runtime hooks
+# and setuptools/wheel are deliberately outside this narrowly reviewed profile.
+TNE_BUILD_TOOLING = (
+    "webview.__pyinstaller", "PyInstaller", "altgraph", "pefile", "win32ctypes",
+)
+
+
+def tne_build_tooling_presence(groups: dict[str, list[str]]) -> dict[str, Any]:
+    """Report named build-tool code; never infer import reachability or licensing."""
+
+    def matches(name: str, prefix: str, group: str) -> bool:
+        normalized = name.replace("\\", "/").casefold()
+        if group == "loose":
+            normalized = normalized.removeprefix("_internal/")
+        if any(part.endswith((".dist-info", ".egg-info")) for part in normalized.split("/")):
+            return False
+        normalized = normalized.replace("/", ".")
+        prefix = prefix.casefold()
+        return normalized == prefix or normalized.startswith(prefix + ".")
+
+    found = {
+        prefix: {
+            group: sorted(name for name in names if matches(name, prefix, group))
+            for group, names in groups.items()
+        }
+        for prefix in TNE_BUILD_TOOLING
+    }
+    return {
+        "profile": "reviewed-tne-webview-build-hook-exclusion",
+        "assessment": "build_tooling_names_found"
+        if any(names for groups_ in found.values() for names in groups_.values())
+        else "not_found",
+        "matches": found,
+        "scope": "Named analysis-tool namespaces only; ordinary PyInstaller runtime "
+                 "scripts, license metadata, setuptools and wheel are not excluded by this "
+                 "profile. Not import reachability, functionality or legal clearance.",
+    }
+
 
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
@@ -77,8 +151,53 @@ def archive_names(executable: Path) -> tuple[list[str], list[str]]:
     return outer, inner
 
 
-def verify(root: Path, app: str, expected_entry: str) -> dict[str, Any]:
+def app_component_presence(app: str, groups: dict[str, list[str]]) -> dict[str, Any]:
+    """Names only: accept PYZ code or actual loose module paths, not metadata."""
+    if app not in ENTRIES:
+        raise ValueError("Unknown application component profile")
+    loose, outer, inner = (set(groups[name]) for name in ("loose", "carchive", "pyz"))
+    modules, files, scripts = (
+        (TNE_MODULES, TNE_FILES, ()) if app == "tne"
+        else (TT_MODULES, TT_FILES, TT_SCRIPTS)
+    )
+    found: dict[str, list[str]] = {}
+    for module in modules:
+        path = "_internal/" + module.replace(".", "/")
+        # PyInstaller can collect some modules as loose source instead of PYZ.
+        candidates = (
+            path + ".py", path + ".pyc",
+            path + "/__init__.py", path + "/__init__.pyc",
+        )
+        found["module:" + module] = sorted(
+            (["pyz:" + module] if module in inner else [])
+            + ["loose:" + name for name in candidates if name in loose]
+        )
+    for script in scripts:
+        found["carchive:" + script] = ["carchive:" + script] if script in outer else []
+    for path in files:
+        found["file:" + path] = ["loose:" + path] if path in loose else []
+    missing = sorted(key for key, names in found.items() if not names)
+    return {
+        "assessment": "required_names_missing" if missing else "required_names_present",
+        "profile": "reviewed-cp314-x64-" + app,
+        "matches": found,
+        "missing": missing,
+        "scope": "Named code/resources only; not full import closure, resource identity, "
+                 "native loading or functional acceptance",
+    }
+
+
+def verify(
+    root: Path,
+    app: str,
+    expected_entry: str,
+    *,
+    require_app_components: bool = False,
+    require_tne_no_build_tooling: bool = False,
+) -> dict[str, Any]:
     """Bind the narrow check to the complete file roster and exact entry digest."""
+    if require_tne_no_build_tooling and app != "tne":
+        raise ValueError("Build-tooling exclusion profile applies only to TNE")
     if not SHA256.fullmatch(expected_entry):
         raise ValueError("Expected entry SHA-256 must be lowercase hex")
     files = tree_files(root)
@@ -125,7 +244,7 @@ def verify(root: Path, app: str, expected_entry: str) -> dict[str, Any]:
         digest(root / row["path"]) != row["sha256"] for row in roster
     ):
         raise ValueError("Payload changed during inspection")
-    return {
+    report = {
         "schema": "pillow-imagemath-payload-check-v1",
         "advisory": "CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9",
         "app": app,
@@ -144,6 +263,11 @@ def verify(root: Path, app: str, expected_entry: str) -> dict[str, Any]:
         else "not_found",
         "scope": "Named modules in a reviewed ordinary onedir payload; not general security clearance",
     }
+    if require_app_components:
+        report["app_components"] = app_component_presence(app, groups)
+    if require_tne_no_build_tooling:
+        report["tne_build_tooling"] = tne_build_tooling_presence(groups)
+    return report
 
 
 def main() -> int:
@@ -151,9 +275,22 @@ def main() -> int:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--app", choices=ENTRIES, required=True)
     parser.add_argument("--entry-sha256", required=True)
+    parser.add_argument(
+        "--require-app-components", action="store_true",
+        help="Also require named code/resources for the reviewed CP314 x64 application recipe",
+    )
+    parser.add_argument(
+        "--require-tne-no-build-tooling", action="store_true",
+        help="Require absence of the five reviewed TNE analysis-tool namespaces; "
+             "only for a separately approved candidate path",
+    )
     args = parser.parse_args()
     try:
-        report = verify(args.root, args.app, args.entry_sha256)
+        report = verify(
+            args.root, args.app, args.entry_sha256,
+            require_app_components=args.require_app_components,
+            require_tne_no_build_tooling=args.require_tne_no_build_tooling,
+        )
     except Exception as error:
         # Never echo private paths or untrusted parser diagnostics.
         print(
@@ -161,7 +298,17 @@ def main() -> int:
         )
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
-    return int(report["assessment"] != "not_found")
+    return int(
+        report["assessment"] != "not_found"
+        or (
+            args.require_app_components
+            and report["app_components"]["assessment"] != "required_names_present"
+        )
+        or (
+            args.require_tne_no_build_tooling
+            and report["tne_build_tooling"]["assessment"] != "not_found"
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -28,8 +28,13 @@ materials in the same private build, and require separate ILP64 ABI,
 integer-width and numerical results. Do not treat the r168 LP64 result as
 ILP64 evidence or run the historical destructive upstream script verbatim.
 
-Before any actual build also resolve the r195 source security-audit finding
-and review the exact pinned component versions against current advisories.
+Before any actual build review the exact pinned component versions against
+current advisories. The owner-selected conditional Pillow route in the
+[current checkpoint](RELEASE_STATUS.md) supersedes waiting for the fixed
+release solely for private candidate preparation; protected source CI is
+still blocked on its actual finding. A separately reviewed private freeze
+still requires explicit approval; an affected wheel must not be treated as
+fixed or the candidate cleared without exact payload applicability evidence.
 A dependency that changes cannot inherit old hashes, notices or acceptance.
 
 Required explicit decisions before constructing a private production recipe:
@@ -154,19 +159,30 @@ current 3.12.10 recipe**.
   wheel METADATA, byte acquisition, security audit or complete usable lock.
   Soundfile's alternative generic wheel and cryptography's extra cp39-abi3
   wheel are not selected; preserve the previously reviewed Windows/abi3
-  hashes as candidates. No new dependency version change proposed except
-  the required fixed Pillow and any actual resolver/security discrepancy.
-  Do not install Pillow 13.0.0 or materialize this ledger as an active lock.
-- Before a private retained freeze, update the exact compatible fixed
-  Pillow source/runtime requirements and audit the actual final TT draft
-  source pin. Resolve and verify complete runtime and freezer/tool
-  closures (markers, dependencies, exact official wheel identities,
-  offline hash-locked install, pip check), then bind changed native/media,
-  security/material scope and actual source pins. Reuse unchanged exact
-  wheel/input references and previous review only where actual bytes
-  match; no repeated audit of their historical bytes merely for breadth.
-  The ledger also supplies relevant matching-version TNE metadata but
-  is not its complete lock or permission to mix app workspaces.
+  hashes as candidates. This is historical metadata, not an active lock.
+- The [2026-12-26 private acquisition candidate](evidence/tt-cp314-acquisition-candidate-2026-12-26.json)
+  binds the current review-only source commit
+  `9924732e674939a7b876cc4085f561f1812a1a71`, tree
+  `54ed11b10e3582c90decc37440f6df81aa78b90c`. XlsxWriter must be 3.3.7
+  (not the older ledger's 3.3.6), setuptools 84.2.1, and the exact affected
+  Pillow 13.0.0 wheel is included for conditional preparation only. Of
+  49 distinct files (43 runtime and 7 tools, packaging shared), reuse
+  19 exact TNE copies after rehashing; acquire only 30 new wheels.
+  Preserve separate TT wheelhouse and proposed locks, inspect real
+  METADATA, native members and notices and audit the changed identities.
+  No TT runtime installation is authorized by this acquisition step.
+- After independent lock review, install only the runtime offline in a
+  separate exact CP314 venv and reconcile its report, exact roster and
+  pip check. The later approved freeze environment must contain the
+  reviewed runtime plus reviewed tool closure with identical overlaps.
+  Build the Store entry from the exact selected source tree
+  (`src/store_main.py` deliberately is not in the standalone wheel);
+  do not replace that source-entry recipe with a standalone wheel.
+  Prefer a fixed Pillow wheel if available and review only the changed
+  inputs. Otherwise preserve the source finding and require the exact
+  conditional payload exclusion and functionality gates. Do not integrate
+  the failing protected source PRs, reuse TNE's environment, or repeat
+  previously verified native tool acquisition.
 - CPython's [official x64 installer SBOM](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json)
   and [external-input refs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat)
   are candidates for the selected interpreter's origin review. Unlike TNE,
@@ -186,6 +202,141 @@ current 3.12.10 recipe**.
   default-No/close, protected backup/export, WAV/device controls and
   Matplotlib drawing in targeted compatibility/acceptance stages. Do not
   repeat the entire r175 old installer attribution or assume Tk compatibility.
+
+### CP314 one-raw preparation (2026-12-26; requires separate owner authorization)
+
+The private runtime-only installation has already been reconciled independently
+from the supplied report/roster: 43 exact runtime wheels plus bootstrap pip,
+6 tools-only distributions absent, pip check PASS. Do not reinstall it.
+Retain the original reviewed source commit/tree above (not a moving branch).
+The Store source entry is `src/store_main.py`, which uses explicit protected
+per-process consent and has no legacy-launcher fallback. The standalone
+wheel is not the Store input.
+
+The following review closes the portable recipe delta, **not authority to
+freeze, launch, select/distribute a payload, compile native inputs or package**.
+As of 2026-12-26 [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+still lists no patched version; the current PyPI release is 13.0.0. If a
+corrected official wheel is available at execution, stop for the changed
+wheel/lock review instead of silently substituting it. Otherwise the proposed
+one private raw baseline excludes both named Pillow modules; actual payload
+inspection and functionality are still required.
+
+**2026-12-26 stop and correction:** The authorized attempt stopped before
+source preflight or PyInstaller: pip had only the first two find-links and
+could not locate the retained `cffi==2.1.1` wheel. The stop archive SHA-256
+`489bb411bd7b66874e94b2a3a3df0c6d27ddfa0accb95ed41fd0ae90215d9821`
+and all eight manifested members were independently verified; the 49
+reported file rows and three lock bytes match the unchanged roster. No
+install report or raw exists and no runtime was modified. Do not retry under
+the stopped authorization. Preserve that attempt; after renewed owner approval,
+use the same 49 retained wheels and a fresh separate freeze venv/output,
+with all three find-links and distinct reports as corrected below. No new
+acquisition, dependency resolution, source repin or second runtime install.
+
+After a separate explicit authorization only:
+
+1. Select the reviewed conventional CPython 3.14.11 x64 GIL installation.
+   In a fresh independent work/evidence root, create a **distinct freeze venv**
+   (not the existing runtime venv). Reuse retained exact wheelhouses and
+   the private locks/roster with SHA-256 runtime
+   `fae7db64663057a6aae87a404b73e3620e1a8cc27247bd63e6ff61e58de6f063`,
+   tools `0fbb4e012330e6778a7603f460824494fc7bbbd8a93d0bd410d737b4eef1ede7`,
+   roster `23b78a60fd58bf0d978922e3a62a62c9d47f005537969e129ea29310f0949914`.
+   Confirm interpreter identity, GIL, exact selected retained wheel bytes
+   and hashes. Install both locks in one offline wheel-only hash-required
+   transaction, with `--no-index --only-binary=:all: --require-hashes`,
+   **all three** exact roster-listed local directories as `--find-links`:
+   `runtime-wheelhouse`, `tools-wheelhouse`, and `reused-from-tne` under the
+   retained TT input root. Match the directory set against the 49 roster
+   paths before pip (29 + 1 + 19 wheels); the commands must not search a
+   parent directory recursively or assume reused wheels were copied.
+   Supply both `-r` inputs and a genuine pip `--report`. The overlap
+   packaging is identical, 43 + 7 = 49 unique. Use distinct report paths:
+   `freeze-pip-install-report.json` for pip and `freeze-environment.json`
+   for the environment checker (which writes its output).
+   Reconcile report wheel filenames/hashes with the exact roster, no extra
+   packages or external paths. Run pip check and the existing
+   `inspect_freeze.py environment <runtime-lock> <tools-lock> <freeze-environment.json>`
+   in the freeze venv. Retain reports and never reuse a changed input on trust.
+   With `$inputRoot` the exact retained TT input directory, `$py` the new
+   freeze-venv interpreter, `$runtimeLock`/`$toolsLock` the precise locks,
+   and `$evidence` an independent new evidence directory, the install is:
+
+   ```powershell
+   & $py -I -m pip --isolated install --no-index --only-binary=:all: --require-hashes `
+     --find-links (Join-Path $inputRoot 'runtime-wheelhouse') `
+     --find-links (Join-Path $inputRoot 'tools-wheelhouse') `
+     --find-links (Join-Path $inputRoot 'reused-from-tne') `
+     --report (Join-Path $evidence 'freeze-pip-install-report.json') `
+     -r $runtimeLock -r $toolsLock
+   ```
+
+2. Use a fresh checkout of `9924732e674939a7b876cc4085f561f1812a1a71`
+   (tree `54ed11b10e3582c90decc37440f6df81aa78b90c`), with
+   `core.autocrlf=false`; the new read-only `verify-cp314-source`
+   command below checks exact raw Git blobs even if status hides a difference.
+   No historical `prepare-resources` invocation or editing tracked bytes.
+   Verified resource Git blobs: contacts `50d8dd8936285acd1f940934adf6f46ecdf29c10`,
+   en `3ea25326fa8e615d011adfcfc7ec26628eea1e68`, es
+   `30027fbb53e3b0fd1727d5f59c77df14b451d76d`, logo
+   `62e570d9fda25bbe0c31aaa06b561d4a39c4fda2`. Both locales differ
+   from the historical probe; contacts and logo are unchanged.
+   Verify the direct runtime contract (12 requirements).
+3. From an exact reviewed hub checkout, with `$py` the absolute freeze-venv
+   interpreter, `$source` absolute fresh TT source root, and `$work` an
+   already created empty dedicated absolute output directory outside both
+   checkouts and venvs, run the following **only after all preceding gates
+   and explicit one-raw approval**. No probe, native compilation, pruning
+   or application launch. Preserve the logs, spec and TOCs. If a gate or
+   the one freezer invocation fails, preserve evidence and stop.
+   
+   ```powershell
+   $ErrorActionPreference = 'Stop'
+   $PSNativeCommandUseErrorActionPreference = $true
+   if ((Get-ChildItem -LiteralPath $work -Force | Measure-Object).Count -ne 0) {
+     throw 'Expected an empty private raw work directory.'
+   }
+   & $py -I preflight/TransToolsFrozen/inspect_freeze.py verify-cp314-source $source
+   & $py -I preflight/TransToolsMSIX/validate_runtime_inputs.py $source
+   $src = (Resolve-Path (Join-Path $source 'src')).Path
+   $storeRuntime = (Resolve-Path preflight/TransToolsFrozen).Path
+   $site = (Resolve-Path (Join-Path (Split-Path (Split-Path $py -Parent) -Parent) 'Lib/site-packages')).Path
+   $common = @('--noconfirm','--clean','--onedir','--noupx','--windowed',
+     '--paths',$src,'--paths',$storeRuntime,
+     '--runtime-hook',(Join-Path $storeRuntime 'store_portaudio_hook.py'),
+     '--add-data',"${src}/data/contacts.json:data",'--add-data',"${src}/locales:locales",
+     '--hidden-import','sounddevice','--hidden-import','store_portaudio',
+     '--hidden-import','matplotlib.backends.backend_tkagg',
+     '--hidden-import','matplotlib.backends.backend_agg',
+     '--collect-all','librosa','--collect-data','reportlab',
+     '--add-binary',"${site}/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll:_sounddevice_data/portaudio-binaries",
+     '--add-binary',"${site}/_soundfile_data/libsndfile_x64.dll:_soundfile_data",
+     '--exclude-module','PIL.ImageMath','--exclude-module','PIL._imagingmath')
+   & $py -I -m PyInstaller @common --distpath (Join-Path $work 'dist') `
+     --workpath (Join-Path $work 'build') --specpath $work --name TransTools `
+     (Join-Path $src 'store_main.py') *> (Join-Path $work 'pyinstaller.log')
+   $raw = Join-Path $work 'dist/TransTools'
+   $images = Join-Path $raw 'images'
+   New-Item -ItemType Directory -Path $images | Out-Null
+   Copy-Item -LiteralPath (Join-Path $source 'images/TransTools_logo.png') -Destination $images
+   $exeSha = (Get-FileHash (Join-Path $raw 'TransTools.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+   & $py -I preflight/PillowApplicability/verify_payload.py --app tt --root $raw `
+     --entry-sha256 $exeSha > (Join-Path $work 'raw-pillow-applicability.json')
+   ```
+
+4. Retain the complete unmodified raw tree and its SHA-256/size/relative-path
+   roster (use the existing read-only `tree_files` helper), all PE machine/
+   CLR flags and normal/delay imports, signatures and warnings; capture
+   the gate exit status and exact entry digest. Do not interpret a failed
+   or incomplete Pillow check as clearance. The old inventory command
+   demands a pruned x64 tree; do not run it or `stage_crt.main` on raw.
+   Check actual archive entries for the Store PortAudio selector/hook.
+   Review the actual native closure, licenses/notice candidates (including
+   ReportLab's component-prefixed font notices), source/relink/servicing
+   route and resource bytes before proposing any derived-tree change.
+   Preserve raw even on a failed check; do not repeat or automatically
+   normalize, compile, sign, install or create MSIX.
 
 ### Actual native recipe adaptation after the selected wheel bytes
 
@@ -234,9 +385,9 @@ narrow numerical/PCM tolerances. The old stage cannot accept a new closure:
   actual data, not a bypass of the historical controls. Stage and verify
   the independently reviewed actual output only after authorized build.
 
-No recipe code, lock, input installation or build is selected/authorized
-by this metadata preparation. The next observable result is the complete
-fixed-dependency source/lock/material and actual compatibility review,
+No production recipe code, approved install lock or build is selected by
+this acquisition preparation. The next observable result is the complete
+actual input/lock reconciliation, native/material and compatibility review,
 then a separately authorized private freeze; separately approve exact
 stage/pack, installation and publication.
 

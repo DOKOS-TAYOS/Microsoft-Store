@@ -1,0 +1,346 @@
+{
+  "scope": "Read-only observations of already verified private raw archives; no derivation, provider selection, authorization, security/redistribution clearance, or dynamic-load proof. Do not execute historical stage gates unchanged. Scope symbol list to the observed normal alias import descriptors and the single actual TBB descriptor. System copy removal requires separate current-host symbol resolution; root and nested REDIST identities require review against exact selected official provider versions and exports. Preserve managed AnyCPU and platform-specific payload unless separate architecture/provider review establishes applicability. Keep source/venv/EXE functional evidence distinct.",
+  "system_whitelist_sha256": "551356a34a6b2d5c34abbecc6203617406fb7e3fca637d685745d2cd21b031ff",
+  "apps": {
+    "TNE": {
+      "exact_exe_sha256": "c5326411fe8445849aaaea604dbd68418035924686aca9ce057d99bf0e4781ed",
+      "raw_members": 1405,
+      "system_names": 44,
+      "system_copy_bytes_total": 2428320,
+      "crt_providers": [
+        {
+          "path": "_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+          "bytes": 575056
+        },
+        {
+          "path": "_internal/VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+          "bytes": 50112
+        },
+        {
+          "path": "_internal/VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+          "bytes": 178616
+        }
+      ],
+      "aliases": [
+        "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+      ],
+      "alias_consumers": [
+        {
+          "path": "_internal/numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+          "before_sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 3581166,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xbad_function_call@std@@YAXXZ",
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        },
+        {
+          "path": "_internal/numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+          "before_sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 270596,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        }
+      ],
+      "historical_record": {
+        "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+        "aliases": [
+          "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+        ],
+        "historical_row": [
+          "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256=pMIim9wqKmMKzcCVtNhgCOXD47x3cxdDVPPaT1vrnN4",
+          "575056"
+        ],
+        "sha256": "39341b9970483666ba23407262b5cb35833582ada05c437326bd339e89973e27"
+      },
+      "other_loose_alias_hits": 0,
+      "install_origin_paths": [],
+      "root_license_count": 0,
+      "icon_sha256": "d95c4504acccdb87ac21c3d677fc0f44d6d2a5e5f816c26ba844214d0db7badc",
+      "system_copy_roster_sha256": "2a517a414fbf1785ba4405f6cd902b00ff6ed5c73ccd7c2e663a225b5146d61f"
+    },
+    "TransTools": {
+      "exact_exe_sha256": "ebcaca6cf27c4f58073506215dd2d6d099ec71c41eb6b252c76d44156905c813",
+      "raw_members": 1630,
+      "system_names": 44,
+      "system_copy_bytes_total": 2428320,
+      "crt_providers": [
+        {
+          "path": "_internal/VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+          "bytes": 50112
+        },
+        {
+          "path": "_internal/VCOMP140.DLL",
+          "sha256": "f96f3a14d88d8846f31f3ab38a490304ce7d6e4f70fae4304c63e59c7aea2d30",
+          "bytes": 213072
+        },
+        {
+          "path": "_internal/MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+          "bytes": 643512
+        },
+        {
+          "path": "_internal/VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+          "bytes": 178616
+        },
+        {
+          "path": "_internal/llvmlite.libs/msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+          "sha256": "8f141b4454fa78db34bc1f28c571b4da0e00cd2c43f7ad0e282f313036826aae",
+          "bytes": 557648
+        },
+        {
+          "path": "_internal/sklearn/.libs/vcomp140.dll",
+          "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+          "bytes": 213864
+        },
+        {
+          "path": "_internal/sklearn/.libs/msvcp140.dll",
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+          "bytes": 652136
+        },
+        {
+          "path": "_internal/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+          "bytes": 575056
+        },
+        {
+          "path": "_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+          "bytes": 575056
+        }
+      ],
+      "aliases": [
+        "msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+        "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+      ],
+      "alias_consumers": [
+        {
+          "path": "_internal/soxr/soxr_ext.pyd",
+          "before_sha256": "f3aece0ea1e8ac799c33d98db46026a5be24f8795d5037d009f3ae9f0998314b",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 398168,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z",
+            "?__ExceptionPtrAssign@@YAXPEAXPEBX@Z",
+            "?__ExceptionPtrCopy@@YAXPEAXPEBX@Z",
+            "?__ExceptionPtrCreate@@YAXPEAX@Z",
+            "?__ExceptionPtrCurrentException@@YAXPEAX@Z",
+            "?__ExceptionPtrDestroy@@YAXPEAX@Z",
+            "?__ExceptionPtrRethrow@@YAXPEBX@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        },
+        {
+          "path": "_internal/numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+          "before_sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 270596,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        },
+        {
+          "path": "_internal/llvmlite/binding/llvmlite.dll",
+          "before_sha256": "13f84ac413fb99ded5603ac153f15f0052f80dd0aca0bc9f7b8449f098df033d",
+          "old_import": "msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 117548996,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ",
+            "??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z",
+            "??0?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z",
+            "??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z",
+            "??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ",
+            "??0_Locinfo@std@@QEAA@PEBD@Z",
+            "??0_Lockit@std@@QEAA@H@Z",
+            "??0facet@locale@std@@IEAA@_K@Z",
+            "??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+            "??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+            "??1?$basic_istream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+            "??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+            "??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ",
+            "??1_Locinfo@std@@QEAA@XZ",
+            "??1_Lockit@std@@QEAA@XZ",
+            "??1facet@locale@std@@MEAA@XZ",
+            "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z",
+            "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@I@Z",
+            "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@N@Z",
+            "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_J@Z",
+            "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_K@Z",
+            "?_Decref@facet@locale@std@@UEAAPEAV_Facet_base@3@XZ",
+            "?_Getcat@?$ctype@D@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
+            "?_Getcoll@_Locinfo@std@@QEBA?AU_Collvec@@XZ",
+            "?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ",
+            "?_Id_cnt@id@locale@std@@0HA",
+            "?_Incref@facet@locale@std@@UEAAXXZ",
+            "?_Init@locale@std@@CAPEAV_Locimp@12@_N@Z",
+            "?_Ipfx@?$basic_istream@DU?$char_traits@D@std@@@std@@QEAA_N_N@Z",
+            "?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ",
+            "?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ",
+            "?_Raise_handler@std@@3P6AXAEBVexception@stdext@@@ZEA",
+            "?_Random_device@std@@YAIXZ",
+            "?_Syserror_map@std@@YAPEBDH@Z",
+            "?_Throw_Cpp_error@std@@YAXH@Z",
+            "?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ",
+            "?_Winerror_map@std@@YAHH@Z",
+            "?_Xbad_alloc@std@@YAXXZ",
+            "?_Xbad_function_call@std@@YAXXZ",
+            "?_Xinvalid_argument@std@@YAXPEBD@Z",
+            "?_Xlength_error@std@@YAXPEBD@Z",
+            "?_Xout_of_range@std@@YAXPEBD@Z",
+            "?_Xregex_error@std@@YAXW4error_type@regex_constants@1@@Z",
+            "?__ExceptionPtrAssign@@YAXPEAXPEBX@Z",
+            "?__ExceptionPtrCopy@@YAXPEAXPEBX@Z",
+            "?__ExceptionPtrCopyException@@YAXPEAXPEBX1@Z",
+            "?__ExceptionPtrCreate@@YAXPEAX@Z",
+            "?__ExceptionPtrDestroy@@YAXPEAX@Z",
+            "?__ExceptionPtrRethrow@@YAXPEBX@Z",
+            "?__ExceptionPtrToBool@@YA_NPEBX@Z",
+            "?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ",
+            "?good@ios_base@std@@QEBA_NXZ",
+            "?id@?$collate@D@std@@2V0locale@2@A",
+            "?id@?$ctype@D@std@@2V0locale@2@A",
+            "?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z",
+            "?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+            "?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z",
+            "?setprecision@std@@YA?AU?$_Smanip@_J@1@_J@Z",
+            "?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z",
+            "?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z",
+            "?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+            "?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ",
+            "?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHXZ",
+            "?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z",
+            "?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z",
+            "?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ",
+            "?tellp@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA?AV?$fpos@U_Mbstatet@@@2@XZ",
+            "?tolower@?$ctype@D@std@@QEBADD@Z",
+            "?tolower@?$ctype@D@std@@QEBAPEBDPEADPEBD@Z",
+            "?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ",
+            "?uncaught_exception@std@@YA_NXZ",
+            "?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z",
+            "?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z",
+            "_Cnd_broadcast",
+            "_Cnd_do_broadcast_at_thread_exit",
+            "_Cnd_register_at_thread_exit",
+            "_Cnd_signal",
+            "_Cnd_unregister_at_thread_exit",
+            "_Cnd_wait",
+            "_Mtx_lock",
+            "_Mtx_unlock",
+            "_Query_perf_counter",
+            "_Query_perf_frequency",
+            "_Strcoll",
+            "_Strxfrm",
+            "_Thrd_detach",
+            "_Thrd_id",
+            "_Thrd_join",
+            "_Xtime_get_ticks"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        },
+        {
+          "path": "_internal/pandas/_libs/window/aggregations.cp314-win_amd64.pyd",
+          "before_sha256": "1a0a42c1ca31813619deafcd1fcbcd36582207872800d988c23a8f1e3ce0ded5",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 228574,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z",
+            "?_Xout_of_range@std@@YAXPEBD@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        },
+        {
+          "path": "_internal/numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+          "before_sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+          "old_import": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "target_import": "msvcp140.dll",
+          "import_name_offset": 3581166,
+          "time_date_stamp": 0,
+          "import_symbols": [
+            "?_Xbad_function_call@std@@YAXXZ",
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ],
+          "security_directory_size": 0,
+          "bound_import_directory_size": 0
+        }
+      ],
+      "historical_record": {
+        "path": "_internal/numpy-2.5.5.dist-info/RECORD",
+        "aliases": [
+          "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+        ],
+        "historical_row": [
+          "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256=pMIim9wqKmMKzcCVtNhgCOXD47x3cxdDVPPaT1vrnN4",
+          "575056"
+        ],
+        "sha256": "ec8661e6e8be5c36bb8d85cdebbebd80e53f701f15035f8f8c262aa02c9457e9"
+      },
+      "other_loose_alias_hits": 0,
+      "install_origin_paths": [],
+      "root_license_count": 0,
+      "optional_tbb": {
+        "path": "_internal/numba/np/ufunc/tbbpool.cp314-win_amd64.pyd",
+        "sha256": "a78971b3d38a01b03a09c28165303c11abbf0145b6c9e5b6d67dcc9f5fcc329b",
+        "import_name_offset": 40196,
+        "time_date_stamp": 0,
+        "import_symbols": [
+          "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_K@Z",
+          "?allocate@r1@detail@tbb@@YAPEAXAEAPEAVsmall_object_pool@d1@23@_KAEBUexecution_data@523@@Z",
+          "?cancel_group_execution@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z",
+          "?deallocate@r1@detail@tbb@@YAXAEAVsmall_object_pool@d1@23@PEAX_KAEBUexecution_data@523@@Z",
+          "?destroy@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?execute@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@AEAVdelegate_base@523@@Z",
+          "?execute_and_wait@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@AEAVwait_context@523@1@Z",
+          "?execution_slot@r1@detail@tbb@@YAGPEBUexecution_data@d1@23@@Z",
+          "?finalize@r1@detail@tbb@@YA_NAEAVtask_scheduler_handle@d1@23@_J@Z",
+          "?get@r1@detail@tbb@@YAXAEAVtask_scheduler_handle@d1@23@@Z",
+          "?initialize@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z",
+          "?initialize@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?is_group_execution_cancelled@r1@detail@tbb@@YA_NAEAVtask_group_context@d1@23@@Z",
+          "?max_concurrency@r1@detail@tbb@@YAHPEBVtask_arena_base@d1@23@@Z",
+          "?notify_waiters@r1@detail@tbb@@YAX_K@Z",
+          "?observe@r1@detail@tbb@@YAXAEAVtask_scheduler_observer@d1@23@_N@Z",
+          "?reset@r1@detail@tbb@@YAXAEAVtask_group_context@d1@23@@Z",
+          "?spawn@r1@detail@tbb@@YAXAEAVtask@d1@23@AEAVtask_group_context@523@@Z",
+          "?terminate@r1@detail@tbb@@YAXAEAVtask_arena_base@d1@23@@Z",
+          "?throw_exception@r1@detail@tbb@@YAXW4exception_id@d0@23@@Z",
+          "?wait@r1@detail@tbb@@YAXAEAVwait_context@d1@23@AEAVtask_group_context@523@@Z"
+        ],
+        "security_directory_size": 0,
+        "bound_import_directory_size": 0
+      },
+      "system_copy_roster_sha256": "2a517a414fbf1785ba4405f6cd902b00ff6ed5c73ccd7c2e663a225b5146d61f"
+    }
+  },
+  "system_copy_rosters_equal_by_path_hash_bytes": true
+}
