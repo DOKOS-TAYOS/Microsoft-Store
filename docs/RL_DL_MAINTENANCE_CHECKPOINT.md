@@ -530,3 +530,31 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   resolve remaining material/recipient-terms gate, then obtain
   separate private freeze authorization. No repetitive review of
   unchanged inputs and no new Luna task solely for this checkpoint.
+
+## 2026-12-26 — conditional Pillow route and recipient delivery closeout
+
+- Owner clarified: absence of the affected implementation in the exact
+  new Store candidate may justify proceeding before the fixed official
+  Pillow release. This supersedes waiting solely for Pillow, not the
+  need for build authorization, package-specific evidence/approval,
+  fresh security review or normal source PR protections. Both full
+  source dependency audit findings remain visible. No audit suppression.
+- Confirmed the selected official CRT reference is in the REDIST
+  directory category permitted by the current official list, conditional
+  on the actual license and absence of excluded/debug material. The
+  refreshed EN/ES review covers authorized downstream distributors
+  and end-user agreement explicitly. Actual localized Partner Center
+  terms/assent are not verified; no upload or agreement acceptance.
+- The staged OpenBLAS source-reference document now links the
+  corroborating GCC 10.3.0 source/signature, MinGW and Rtools compiler
+  recipes/patches as well as exact OpenBLAS and wrapper source identities.
+  Exact rwlock.c attribution is indexed against its source blob.
+  Reference links do not establish original linked-object identity,
+  an offer of complete corresponding source, or legal clearance.
+- See the [closeout checklist](../preflight/RLDLInputs/STORE_LICENSE_REVIEW_20261226.md#practical-closeout-checklist-before-candidate-and-before-submission)
+  and [conditional release path](../preflight/RLDLInputs/INTEGRATED_RECIPE.md#conditional-release-without-waiting-for-pillow).
+  No package, source release, tag, dispatch or other app change.
+- 30 focused synthetic pack/Pillow delta/frozen-exclusion tests PASS,
+  using the existing exact locked pefile wheel via PYTHONPATH (no
+  install). Ruff PASS; existing pytest plugin deprecation warning.
+  The tests exercise fixtures, not a future actual Windows payload.

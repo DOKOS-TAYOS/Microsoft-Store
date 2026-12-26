@@ -176,6 +176,10 @@ def test_stage_copy_and_review(prepared):
     assert "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/" + "1" * 40 in text
     assert "3" * 64 in text and "6" * 64 in text
     assert "not a representation of complete corresponding" in text
+    assert "gcc-10.3.0.tar.xz SHA-256: " in text
+    assert "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679" in text
+    assert "c5344cc8c7e310ee4eee513b2381af2e75d65cb9" in text
+    assert "not an attested" in text
     assert report["notice_review"]["project_files"] == 3
     assert report["notice_review"]["wheel_notice_files"]["tools"] == 1
 

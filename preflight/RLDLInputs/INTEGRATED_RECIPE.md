@@ -149,10 +149,12 @@ As of 2026-12-26, the upstream fix is merged
 [Release planning](https://github.com/python-pillow/Pillow/issues/10276)
 targets 2027-01-02 for 13.1.0; this is not a published or verified fixed
 wheel. The [canonical advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
-still identifies 13.0.0 as affected and contains no fixed event. Wait
-for an official fixed wheel instead of approving a stale source audit
-or constructing an immediately obsolete candidate. Keep the existing
-Store-only ImageMath exclusion and final frozen verification.
+still identifies 13.0.0 as affected and contains no fixed event.
+Prefer the fixed wheel if it is available when the other gates are
+ready. The owner permits proceeding without it **only if** the exact
+new Store candidate is shown not to contain the affected implementation.
+Keep the existing Store-only ImageMath exclusion and final frozen
+verification. See the conditional path below; do not waive source audits.
 
 Once the official stable Windows CP314 x64 wheel is published, obtain
 only that wheel without installing it. Reuse the previously verified
@@ -181,6 +183,41 @@ CI/audits and affected package-free gates. Preserve prior evidence
 and unchanged wheel/toolchain/runtime references. No automatic freeze,
 tag or release.
 
+## Conditional release without waiting for Pillow
+
+The owner selected a candidate-specific applicability decision, not a
+general version-level security exemption. The installed prior Store
+versions lacked both vulnerable modules; the new adapter explicitly
+excludes them, and the reviewed source/wheel lexical searches found
+no relevant references. None proves the contents of a future freeze.
+
+If the other pre-build gates are ready before the official fix, seek
+private freeze authorization for the unchanged reviewed 13.0.0 input.
+After the one authorized freeze, run the existing
+[exact frozen exclusion verifier](verify_frozen_exclusions.py) against
+the actual raw onedir and record the full report and hashes. Reconcile
+the evidence with the final stage and actual MSIX, including archive
+and native rosters. Verify normal Windows startup, plotting, PNG and
+other representative supported image/export paths. Required result:
+both affected implementations absent, no unexplained additional
+archives/native material, no reachable affected path, and complete
+evidence for the exact release bytes. If found or indeterminate,
+stop; no automatic deletion, rebuild or release.
+
+For each exact Store version document the advisory ID, selected input
+version/hash, payload and report hashes, review of actual applicability,
+decision owner, date, and servicing trigger. Record non-applicability
+only for the verified distribution. Do not mark the installed full
+Python package, source environment, Streamlit or unrelated versions as
+unaffected. Keep source dependency audit alerts visible; separately
+resolve the canonical source PR's required checks and release risk
+decision using the repository's normal protections (no bypass or
+automatic dismissal). If a source release remains blocked, do not tag
+or use the Store appraisal as a source audit waiver. When the official
+fix is available, review and adopt it in the next appropriate
+maintenance release; do not reconstruct an already verified product
+merely to repeat the present assessment.
+
 ## Coordinated final review and publication gates
 
 These gates concern only the two approved source releases and matching Store
@@ -192,7 +229,7 @@ reason to investigate, not to retry a build automatically.
 | Gate | Prepared evidence | Remaining condition |
 | --- | --- | --- |
 | Canonical source versions | RL `1.2.0`, DL `1.1.0`: pyproject, citation, changelog, source functional CI pass; no conflicting remote version tag found. | Check dates on actual release day, refreshed PR base/protections/current SHA and source audit disposition. Review readme, release notes, public source entry points and web availability. |
-| Source security | Pillow advisory presently unpatched; keep both red audits visible. Previous installed package evidence and targeted lexical source inspection are scoped. | Prefer an official patched wheel when available. Resolve source publication gate without suppressing a real alert or claiming an unaffected full source environment. If the applicable gate is still failing, do not tag. |
+| Source security | Pillow advisory presently unpatched; keep both red audits visible. Previous installed package evidence and targeted lexical source inspection are scoped. | Prefer an official patched wheel when available; the Store-only conditional route above is allowed with exact non-applicability evidence. Resolve the distinct source publication gate without suppressing a real alert. If an applicable required source gate is still failing, do not tag. |
 | Licensing and inputs | MIT originals, exact wheel/notice references, official CP314 and reviewed CRT, OpenBLAS source crosswalk, Store draft terms. | Focused decision on linked material/recipient agreement and actual listing fields; final payload inclusion, exclusions, native compatibility, notice/source availability. No blanket clearance. |
 | Candidate | Exact provisional input recipe validated without construction. | After source PR approval and successful required checks, integrate the source through its normal protected path, pin the exact resulting commit, then separately authorize one private freeze each. Do not tag yet. Approve raw/stage identities and actual rights evidence before a single private pack. |
 | Installed and personal review | Existing scoped Windows source checks and previous installed-version evidence. | Use actual candidate, safe signed test copy / authorized test channel on Windows, not the current Store listing or source checkout as proof of the new package. Complete WACK and the focused visual/functional review below. |

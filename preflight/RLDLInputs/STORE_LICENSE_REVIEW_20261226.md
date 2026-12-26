@@ -70,6 +70,13 @@ unlawful purpose. Do not distribute that Microsoft material as a standalone
 offering, circumvent its technical limitations or attempt to derive its
 source code unless separately authorized or permitted by applicable law
 or governing third-party license terms.
+Any separately authorized distributor of the application including the
+Microsoft material must require its distributors and external end users
+to agree to protections at least equivalent to these. This clause does
+not independently confer a right to redistribute that Microsoft material.
+By downloading, installing or using the Store distribution, the recipient
+agrees to these terms to the extent lawful; the actual delivery and assent
+mechanism must be verified before publication.
 These component-specific conditions do not limit the MIT rights or any
 other open-source license rights. No provision limits non-waivable
 statutory rights, including applicable consumer or interoperability
@@ -96,6 +103,14 @@ utilizarlo con fines ilícitos. No puede redistribuir ese material de
 Microsoft por separado, eludir sus limitaciones técnicas ni intentar
 obtener su código fuente, salvo autorización independiente o permiso de
 la ley aplicable o de las licencias de terceros que lo rijan.
+Cualquier distribuidor autorizado por separado para distribuir la
+aplicación con el material de Microsoft debe exigir a sus distribuidores
+y usuarios finales externos que acepten protecciones al menos equivalentes
+a estas. Esta cláusula no concede por sí misma el derecho a redistribuir
+dicho material de Microsoft. Al descargar, instalar o utilizar la
+distribución de Store, el destinatario acepta estas condiciones en la
+medida permitida por la ley; el mecanismo efectivo de comunicación y
+aceptación debe comprobarse antes de publicar.
 Estas condiciones específicas no limitan los derechos de la licencia MIT
 ni de otras licencias abiertas. No se restringen los derechos legales
 irrenunciables, incluidos los de consumo e interoperabilidad que procedan.
@@ -249,3 +264,28 @@ Microsoft terms and acceptance by download/install/use; these are not
 proof of what the current localized listing fields contain. Verify
 actual delivery and recipient terms when Partner Center is available.
 No private account evidence is included here.
+
+## Practical closeout checklist (before candidate and before submission)
+
+A refreshed reading of the official REDIST list confirms that eligible
+unmodified files under Visual Studio's VC/redist directory may be
+distributed with the program, subject to the applicable license terms;
+debug_nonredist directories are excluded. The reported conventional
+x64 VC145.CRT reference is in that permitted directory category. The
+owner's individual-license confirmation and authentic-file report
+support that selected route. This is not a finding of a separate Store
+framework exemption, nor an independent signature or ABI validation.
+
+| Condition | Reference / preparation | Required remaining evidence |
+| --- | --- | --- |
+| Publisher's own source/artwork | MIT and owner's rights confirmation; unchanged source and desktop/web channels. | Match actual staged project license, NOTICE, and selected assets. |
+| Microsoft permitted REDIST | Official list, Community terms, ten-file retained reference; actual app-local provider to select by native closure. | Match only required official files and validate signatures/compatibility; preserve notices and record any third-party consumer edits. No Microsoft binary modification. |
+| Downstream protection | EN/ES scoped draft now explicitly addresses authorized distributors, their downstream acceptance, and recipient acceptance; keep MIT/OSS and mandatory rights intact. | Compare actual localized listing against these requirements; check effective delivery/assent under applicable terms; obtain owner approval. Do not assume the listing field alone proves assent. |
+| OpenBLAS/Fortran/winpthreads | Exact wheel DLL identities, notices, wrapper and source references, compiler notices; source text corroborates GCC exception and permissive winpthreads attribution. | Match the actual DLLs; evaluate eligible combined target, distinct non-exception material, and any source/relink duty. The original LP64 build map/attestation is not available; this is bounded uncertainty, not demonstrated infringement. If material uncertainty prevents an affirmative rights decision, obtain upstream/qualified review of the particular unresolved point before distribution. |
+| Required source access | Exact source/wrapper link and hash index, compiler/Rtools source references, no unsupported source offer. | Only if applicable license duty requires more: prepare immutable versioned accessible complete corresponding material, no added charge as required, retain old-release access. Do not label generic reference links complete corresponding source. |
+| Native/other notices | Exact reviewed runtime/wheel/project references and guarded stage/pack verification. | Check actual inclusion, version, notices, modifications and exceptions against final frozen/staged payload; no rebuilding for notice-only stage corrections. |
+
+No remaining pre-build work justifies speculative binary replacement.
+Partner Center access is still required for actual terms verification,
+and actual candidate bytes are necessary to complete the payload-specific
+checks. The above is a technical/compliance checklist, not legal clearance.

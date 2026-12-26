@@ -88,5 +88,15 @@
     "bytes": 454,
     "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
     "scope": "candidate source license reference only; original linked applicability unverified"
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "path": "mingw-w64-libraries/winpthreads/src/rwlock.c",
+    "sha": "933d438859fc0eddb4cbbaf705ff32f0967a2444",
+    "local_path": "mingw-w64/mingw-w64-libraries/winpthreads/src/rwlock.c.LICENSE.txt",
+    "bytes": 1121,
+    "sha256": "88efe6215c31d388c1a18eb849f34746206d675281d96fbe8441b2d9537d48a2",
+    "scope": "exact first 21 source lines (license header); sha identifies full upstream source blob, sha256 identifies excerpt; original linked applicability unverified"
   }
 ]
