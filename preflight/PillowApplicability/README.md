@@ -52,6 +52,35 @@ Follow the existing Store release gates and central security ledger; do not
 retire the version-level finding or change protected checks based on this
 tool. Revisit maintenance when a compatible official fixed release is available.
 
+## Optional positive application-component check (reviewed CP314 x64 recipes)
+
+For the newly prepared private CP314 TNE and TT candidates, add
+`--require-app-components` to the same command. This reuses the actual
+candidate's four name lists and unchanged inventory; it does not execute
+the application or parse another executable. The default ImageMath
+report and exit meanings are unchanged. The additional `app_components`
+report independently identifies required names and missing names:
+
+- TNE: Matplotlib's lazy pyplot/patches/path and Agg/SVG/PDF modules,
+  Pillow Image and PNG plugin, selected plotting dependencies, CP314 x64
+  extensions and Matplotlib configuration/default font. Distribution
+  metadata is not Python module code. The original CP314 raw independently
+  had none of these 24 names even though ImageMath was absent.
+- TT: protected Store main/runtime hook CArchive names, required code
+  for audio/plotting/reporting, the selected PortAudio and libsndfile
+  paths, contacts, bilingual locales and logo. This does not select or
+  prune auxiliary audio DLLs.
+
+With the option, exit 1 also means at least one required application
+name is missing, even if the ImageMath `assessment` is `not_found`.
+Inspect both assessments. Required names present is only positive
+presence evidence, not import closure, resource byte identity, actual
+native loading, export correctness, security clearance or permission to
+distribute. Use this profile only for these reviewed CP314 recipes; do not
+apply it to old CP312 evidence. Test actual image exports and app-specific
+features after separate authorization. No additional reader/install/freeze
+is necessary just to reuse the already retained original archive names.
+
 ## Portable regression tests
 
 ```bash
