@@ -218,6 +218,15 @@ fix is available, review and adopt it in the next appropriate
 maintenance release; do not reconstruct an already verified product
 merely to repeat the present assessment.
 
+The [source and redistribution closeout](SOURCE_AUDIT_AND_REDISTRIBUTION_CLOSEOUT.md)
+records the actual default-branch rulesets and exact job results.
+Both visible required `required-pr-ci` checks passed; the dependency
+audit is not configured as a required check in either active ruleset.
+This permits a documented owner decision on the distinct residual
+source risk without altering rules or concealing the audit. Recheck
+current rules and CI; no owner authorization or source integration
+is inferred by this finding.
+
 ## Coordinated final review and publication gates
 
 These gates concern only the two approved source releases and matching Store

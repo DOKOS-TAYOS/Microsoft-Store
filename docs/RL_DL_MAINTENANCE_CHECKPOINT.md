@@ -558,3 +558,34 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   using the existing exact locked pefile wheel via PYTHONPATH (no
   install). Ruff PASS; existing pytest plugin deprecation warning.
   The tests exercise fixtures, not a future actual Windows payload.
+
+## 2026-12-26 — actual source rules and native route closeout
+
+- Exact draft heads, main bases and functional required checks retained.
+  Direct GitHub logs confirm sole finding Pillow 13.0.0 CVE-2026-137940
+  in all three audited environments; no official fixed version.
+  Both active default-branch rulesets require only `required-pr-ci`,
+  which PASSed; the separate audit is red but not a listed required
+  check. No bypass or rules change; privileged classic protection
+  query denied, branch metadata reports no classic required checks.
+- Updated the explicit proposed owner decision for full-source
+  residual risk if no fixed release exists when ready. Source custom
+  extensibility and full installed dependency mean the Store-only
+  absence assessment cannot be transferred to it. Keep alerts active.
+- Reread the two exact OpenBLAS wrapper workflows and scripts;
+  corroborated GCC configuration and libquadmath map checking.
+  Preserve exact wheel DLLs, notices and references; original LP64
+  linked-object provenance still bounded, no new affirmative evidence
+  of other non-exception material. Final qualified rights assessment
+  on actual selected payload, not a reconstruction, remains required.
+- Current Microsoft packaging docs distinguish the specific
+  `win32App`/mediumIL model from Desktop Bridge/Centennial, reinforcing
+  the conditional app-local official REDIST selection. Not a vendor
+  guarantee or legal waiver; actual loader/ABI/terms remain gates.
+- See [source audit and redistribution closeout](../preflight/RLDLInputs/SOURCE_AUDIT_AND_REDISTRIBUTION_CLOSEOUT.md).
+  Store prior head `d6f6cd78dc2521b348006f6fa1ca202b778d04ba`
+  workflow validation [PASS](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/52005214855).
+  No source modifications, build, merge, tag, publication or change to
+  other apps. Next: owner decision, focused Partner Center terms
+  evidence when available, and separately approved exact integration/
+  private candidate. Do not keep auditing unchanged reference inputs.
