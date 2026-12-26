@@ -1,0 +1,162 @@
+{
+  "scope": "candidate reference staging only; never final payload, entitlement or distribution approval",
+  "python_reference": "3.14.11 conventional Windows x64",
+  "confirmed_reference_candidates": [
+    {
+      "component": "Tcl",
+      "reference_path": "tcl-9.0.5.0/library/license.terms",
+      "destination": "Tcl/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255,
+      "reference_version": "9.0.5.0"
+    },
+    {
+      "component": "Tk",
+      "reference_path": "tk-9.0.5.0/library/license.terms",
+      "destination": "Tk/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267,
+      "reference_version": "9.0.5.0"
+    },
+    {
+      "component": "OpenSSL",
+      "reference_path": "openssl-3.5.10/LICENSE.txt",
+      "destination": "OpenSSL/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "bytes": 10175,
+      "reference_version": "3.5.10"
+    },
+    {
+      "component": "Expat",
+      "reference_path": "expat-2.11.0/COPYING",
+      "destination": "Expat/LICENSE.txt",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "bytes": 1144,
+      "reference_version": "2.11.0"
+    },
+    {
+      "component": "zlib-ng",
+      "reference_path": "zlib-ng-2.2.5/LICENSE.md",
+      "destination": "zlib-ng/LICENSE.md",
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "bytes": 867,
+      "reference_version": "2.2.5"
+    }
+  ],
+  "tcl_tk_source_crlf_comparison": [
+    {
+      "component": "tcl",
+      "type": "core_script",
+      "upstream_url": "https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/library/init.tcl",
+      "upstream_bytes": 23574,
+      "upstream_sha256": "5d310bc8533e6e2735bd5dfe8485cbe3da48f350b903be274852faa14ed5d84d",
+      "expected_windows_crlf_bytes": 24346,
+      "expected_windows_crlf_sha256": "d88d74cb72a4ba19cde515bb1e561476f88f068a33fb0733f75283530ee87419",
+      "owner_report_match": true
+    },
+    {
+      "component": "tcl",
+      "type": "core_notice",
+      "upstream_url": "https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/library/license.terms",
+      "upstream_bytes": 2255,
+      "upstream_sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "expected_windows_crlf_bytes": 2295,
+      "expected_windows_crlf_sha256": "41613eabfc08921a7da9c4bfd7f3ce5d5406f55214b253d89f392ed86eebeb8f",
+      "owner_report_match": true
+    },
+    {
+      "component": "tk",
+      "type": "core_script",
+      "upstream_url": "https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/library/tk.tcl",
+      "upstream_bytes": 26717,
+      "upstream_sha256": "456ecb244c2329d5ca5d83fd7790509cfa1229762ce49746b4181e39df2e25d8",
+      "expected_windows_crlf_bytes": 27570,
+      "expected_windows_crlf_sha256": "ff6ba1df4197c0be1978ade48ee219cf9ab171ca15a94a6ac723080d500e762d",
+      "owner_report_match": true
+    },
+    {
+      "component": "tk",
+      "type": "core_notice",
+      "upstream_url": "https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/library/license.terms",
+      "upstream_bytes": 2267,
+      "upstream_sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "expected_windows_crlf_bytes": 2307,
+      "expected_windows_crlf_sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+      "owner_report_match": true
+    }
+  ],
+  "additional_review": [
+    {
+      "component": "CPython",
+      "reference": "actual LICENSE.txt from selected Python base runtime",
+      "note": "hash and copy actual bytes, not a Linux or generic upstream license substitution"
+    },
+    {
+      "component": "libffi",
+      "reference_paths": [
+        "libffi-3.4.4/LICENSE"
+      ],
+      "note": "if bundled, verify DLL and actual version; separate build-tool notice"
+    },
+    {
+      "component": "LibTomMath",
+      "reference_paths": [
+        "tcl-9.0.5.0/libtommath/LICENSE"
+      ],
+      "note": "observed installed libtommath.dll; check exact version/provenance and loader use"
+    },
+    {
+      "component": "bzip2",
+      "reference_paths": [
+        "bzip2-1.0.8/LICENSE"
+      ],
+      "note": "if frozen _bz2 contains this version"
+    },
+    {
+      "component": "HACL*",
+      "reference_paths": [
+        "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/LICENSE",
+        "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/dist/LICENSE.txt"
+      ],
+      "note": "check hashes/implementation built into CPython; not automatic inclusion of development material"
+    },
+    {
+      "component": "mpdecimal",
+      "reference_paths": [
+        "mpdecimal-4.0.0/COPYRIGHT.txt",
+        "mpdecimal-2.5.1/LICENSE.txt"
+      ],
+      "note": "two versions in SBOM; establish actual _decimal implementation before choosing"
+    },
+    {
+      "component": "SQLite",
+      "note": "core public domain upstream statement https://www.sqlite.org/copyright.html; actual SQLite DLL or Tcl package/extension inclusion unknown; no blanket extension clearance"
+    },
+    {
+      "component": "XZ/liblzma",
+      "reference_paths": [
+        "xz-5.2.5/COPYING",
+        "xz-5.2.5/COPYING.GPLv2",
+        "xz-5.2.5/COPYING.GPLv3",
+        "xz-5.2.5/COPYING.LGPLv2.1"
+      ],
+      "note": "verify statically linked library and applicability; review actual applicable licenses, do not imply all XZ tools shipped"
+    },
+    {
+      "component": "zstd",
+      "reference_paths": [
+        "zstd-1.6.0/LICENSE",
+        "zstd-1.6.0/COPYING"
+      ],
+      "note": "choose actual license and verify frozen _zstd/native presence"
+    },
+    {
+      "component": "Tcl extensions / bundled support",
+      "note": "inspect actual frozen Tcl data and embedded archive, not all extension directories from upstream source; other 52-manifest entries retained as candidate references"
+    },
+    {
+      "component": "MSVC CRT",
+      "note": "VCLibs framework preferable only after exact imports/aliases and provider checks; match entitlement and REDIST terms for each unavoidable app-local file"
+    }
+  ]
+}

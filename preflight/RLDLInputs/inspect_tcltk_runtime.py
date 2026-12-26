@@ -39,10 +39,16 @@ def relative(root: Path, path: Path) -> str:
 
 
 def marker_versions(data: bytes, comp: str) -> list[str]:
-    return re.findall(
-        rf"(?im)^\s*package[ \t]+require[ \t]+-exact[ \t]+{comp}[ \t]+([0-9.]+)[ \t]*$",
-        data.decode("utf-8-sig"),
+    # Match each physical line; CRLF and LF differ in bytes but not marker syntax.
+    pattern = re.compile(
+        rf"[ \t]*package[ \t]+require[ \t]+-exact[ \t]+{comp}[ \t]+([0-9.]+)[ \t]*",
+        re.IGNORECASE,
     )
+    return [
+        match.group(1)
+        for line in data.decode("utf-8-sig").splitlines()
+        if (match := pattern.fullmatch(line))
+    ]
 
 
 def record(
@@ -164,9 +170,14 @@ def inspect(root: Path) -> dict:
         markers = [
             x for x in evidence if x["component"] == comp and x["kind"] == "marker"
         ]
-        if len(markers) != 1 or markers[0]["versions"] != [EXPECTED]:
+        # CPython Windows can ship the same library in a DLL ZIP and a
+        # companion ZIP. Keep both records; reject actual content divergence.
+        marker_hashes = {item["sha256"] for item in markers}
+        if len(marker_hashes) != 1 or any(
+            item["versions"] != [EXPECTED] for item in markers
+        ):
             issues.append(
-                f"{comp}: expected one unambiguous exact {EXPECTED} core script"
+                f"{comp}: expected one distinct, exact {EXPECTED} core script"
             )
     return {"containers": containers, "evidence": evidence, "issues": issues}
 

@@ -15,14 +15,16 @@ class TclTkInspectionTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "DLLs").mkdir()
 
-    def archive(self, component, name, *, version="9.0.5", unsafe=False):
+    def archive(
+        self, component, name, *, version="9.0.5", unsafe=False, newline="\n", suffix=""
+    ):
         path = self.root / "DLLs" / name
         path.write_bytes(b"MZ" + b"\0" * 2048)  # synthetic PE prefix
         script = "init.tcl" if component == "tcl" else "tk.tcl"
         with zipfile.ZipFile(path, "a", compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr(
                 f"{component}_library/{script}",
-                f"package require -exact {component} {version}\n",
+                f"package require -exact {component} {version}{newline}{suffix}",
             )
             z.writestr(f"{component}_library/license.terms", "fixture only")
             if unsafe:
@@ -54,9 +56,23 @@ class TclTkInspectionTests(unittest.TestCase):
         self.archive("tk", "tcl9tk90.dll")
         self.assertEqual(len(inspect(self.root)["issues"]), 1)
 
-    def test_ambiguous_marker_rejected(self):
+    def test_identical_embedded_and_companion_crlf(self):
+        for comp, dll in (("tcl", "tcl90.dll"), ("tk", "tcl9tk90.dll")):
+            self.archive(comp, dll, newline="\r\n")
+            self.archive(comp, f"lib{comp}9.0.5.zip", newline="\r\n")
+        result = inspect(self.root)
+        self.assertEqual(result["issues"], [])
+        self.assertEqual(len(result["evidence"]), 8)
+
+    def test_divergent_marker_rejected_even_same_version(self):
         self.archive("tcl", "tcl90.dll")
-        self.archive("tcl", "libtcl9.0.5.zip")
+        self.archive("tcl", "libtcl9.0.5.zip", suffix="# different bytes\n")
+        self.archive("tk", "tcl9tk90.dll")
+        self.assertEqual(len(inspect(self.root)["issues"]), 1)
+
+    def test_conflicting_versions_rejected(self):
+        self.archive("tcl", "tcl90.dll")
+        self.archive("tcl", "libtcl9.0.5.zip", version="9.0.4")
         self.archive("tk", "tcl9tk90.dll")
         self.assertEqual(len(inspect(self.root)["issues"]), 1)
 

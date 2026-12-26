@@ -42,7 +42,7 @@ using already-published versions; the old CP312 runtime guard remains.
   member metadata omits notice text; re-acquire the matching official wheel when
   actually required. Never infer final inclusion from wheel membership.
 - `osv-wheel-version-matches.json`, `nvd-native-reference-matches.json`: historical
-  version matches, not applicability assessments. SQLite/XZ still need triage.
+  version matches, not applicability assessments. See the current native review below.
 - `cpython-3.14.11-amd64.exe.spdx.json`, `native-source-provenance.json` and
   `runtime-notice-reference/manifest.json`: official installer reference and
   exact verified source archive/member hashes. No private installer or actual
@@ -62,15 +62,27 @@ using already-published versions; the old CP312 runtime guard remains.
   markers reviewed; [CPython 3.14.11 _tkinter](https://github.com/python/cpython/blob/v3.14.11/Modules/_tkinter.c)
   mounts the Tk DLL's embedded ZIP, and
   [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/PyInstaller/utils/hooks/tcl_tk.py)
-  detects zipfs (and must retain the DLLs). Run with the **same existing**
+  detects zipfs (and must retain the DLLs). For a future changed runtime only, run with the **same existing**
   interpreter: `python inspect_tcltk_runtime.py NEW.json --prior-reference OLD.json`
   (omit the optional argument only if old JSON unavailable, then compare the
-  DLL hashes with the previous report). Return only sanitized results. Local
-  7 inspector + 5 notice restoration tests, Ruff and syntax PASS; actual Windows
-  archive check pending. No new Tk GUI or broad runtime reinspection required.
+  DLL hashes with the previous report). Return only sanitized results. Targeted Windows report confirmed both embedded and companion script ZIPs and
+  identical script/notice hashes. The earlier checker rejected CRLF and duplicate
+  identical markers; both are corrected. Exact upstream Tcl/Tk script and notice
+  bytes converted to CRLF match the four reported SHA-256 values. Local 9 inspector
+  tests plus 5 restoration tests PASS. No new Windows check is needed.
 
-**Remaining:** verify embedded script versions/notice evidence; assess candidate
-native dependencies and Pillow fixed-wheel availability, select version and
-exact approved locks, update draft runtime notice integration and test DL DPAPI,
-review redistribution/capabilities/actual Store listing, authorize private
-candidate(s) separately. See the [roadmap and checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
+- [Native reference review](NATIVE_REFERENCE_REVIEW.md) separates 25 initial NVD
+  matches and documents normalized API-version checks (14 SQLite, 0 Tcl/Tk).
+  Retain conditional review until exact product; no source/production audit waiver.
+- [Runtime notice plan](runtime-notice-plan.json) and
+  `stage_runtime_notice_preview.py`: validate and stage five verbatim matching
+  reference notices from a restored reference directory. Run
+  `python stage_runtime_notice_preview.py RESTORED_REFS NEW_PREVIEW` only for
+  reference staging, not packaging. Output is marked NOT_APPROVED_FOR_BUILD.
+  The actual five references staged locally; 5 new tests, 19 total tests PASS.
+  Additional CPython/native/CRT obligations remain explicit in the plan.
+
+**Remaining:** assess actual candidate native dependencies and Pillow corrected
+wheel availability; select new versions and exact approved locks, update the
+actual runtime notice integration and test DL DPAPI; review redistribution,
+capabilities and actual Store listing, authorize private candidate(s) separately. See the [roadmap and checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
