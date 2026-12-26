@@ -120,7 +120,8 @@ the single integrated source materialization above for the three overlays:
    remains immutable; inspect modules, PE closure, notices, behavior.
 4. Create separate stage; verify both unchanged original OpenBLAS DLLs
    and preserve exact upstream notices, including the four corroborated
-   MinGW/winpthreads reference texts added by copy-stage. Generate
+   MinGW/winpthreads reference texts added by copy-stage, and the
+   exact source/wrapper attribution and readable source references. Generate
    version/manifest/assets.
    Use authorized app-local CRT stage helper for the exact official
    REDIST reference; review alias modifications and final provider
@@ -138,3 +139,56 @@ the single integrated source materialization above for the three overlays:
 No package was created to prepare this recipe. If the selected inputs
 change (e.g. a fixed Pillow wheel), rederive the relevant manifests and
 retest only affected gates. Keep earlier historical evidence intact.
+
+
+## Coordinated final review and publication gates
+
+These gates concern only the two approved source releases and matching Store
+versions. The owner wants personal review with the final candidate before
+closing and submitting; a source check is not substituted for that review.
+Reuse prior PASS evidence for unchanged inputs. A failure at a gate is a
+reason to investigate, not to retry a build automatically.
+
+| Gate | Prepared evidence | Remaining condition |
+| --- | --- | --- |
+| Canonical source versions | RL `1.2.0`, DL `1.1.0`: pyproject, citation, changelog, source functional CI pass; no conflicting remote version tag found. | Check dates on actual release day, refreshed PR base/protections/current SHA and source audit disposition. Review readme, release notes, public source entry points and web availability. |
+| Source security | Pillow advisory presently unpatched; keep both red audits visible. Previous installed package evidence and targeted lexical source inspection are scoped. | Prefer an official patched wheel when available. Resolve source publication gate without suppressing a real alert or claiming an unaffected full source environment. If the applicable gate is still failing, do not tag. |
+| Licensing and inputs | MIT originals, exact wheel/notice references, official CP314 and reviewed CRT, OpenBLAS source crosswalk, Store draft terms. | Focused decision on linked material/recipient agreement and actual listing fields; final payload inclusion, exclusions, native compatibility, notice/source availability. No blanket clearance. |
+| Candidate | Exact provisional input recipe validated without construction. | After source PR approval and successful required checks, integrate the source through its normal protected path, pin the exact resulting commit, then separately authorize one private freeze each. Do not tag yet. Approve raw/stage identities and actual rights evidence before a single private pack. |
+| Installed and personal review | Existing scoped Windows source checks and previous installed-version evidence. | Use actual candidate, safe signed test copy / authorized test channel on Windows, not the current Store listing or source checkout as proof of the new package. Complete WACK and the focused visual/functional review below. |
+| Publication | Source release notes in each changelog; no tags or releases created. | Owner confirms final review. Verify source still matches the candidate provenance, fresh current-SHA CI and required release checks before tags/releases, final license/Store declarations and separate submission approval. Never publish or replace a tag automatically for a later fix. |
+
+**Final owner-assisted review (when actual private candidate exists).**
+Provide one copyable Codex inspection prompt at that point, binding the
+actual source commit(s), package identity/hash and approved Windows test
+route. Open one item at a time; the owner decides if the outcome is
+acceptable. No new build or publication authorization is implied.
+
+- Open both original GitHub release-facing README pages, changelog/release
+  summary, license/third-party notices and documented install/run paths;
+  confirm source versions, scientific documentation, original desktop
+  workflow, and RL local/hosted Streamlit distinction. Show the Store
+  catalogue, proposed store versions, privacy/support and listing terms
+  in the available languages; do not claim a draft is live.
+- Launch actual RL candidate and inspect normal fit with synthetic
+  CSV/XLSX, slope/intercept, prediction, plot/export, settings/restart
+  and normal exit. In a separate canonical source/localhost session
+  inspect the Streamlit upload-replacement/refit/download behavior;
+  hosted service is not assumed updated by this.
+- Launch actual DL candidate: Riccati, Lorenz and Laplace 2D (surface,
+  polar); show normal and narrower window controls, series, proportions,
+  MathText and labels. Demonstrate N-body 3D including nonplanar setup,
+  four phase-space panels and separated five diagnostics; exercise real
+  frozen Cancel/X, immediate worker cleanup, retry and close. Reuse 125
+  default-case source results unless a related input changes. See the
+  existing [installed acceptance oracles](../../docs/FUNCTIONAL_ACCEPTANCE.md).
+- Identify whether each visible check is source, local web, private
+  frozen, or installed MSIX. Record PASS/FAIL/NOT TESTED, user feedback
+  and any necessary changes. No Store submission, public release, security
+  policy change or rebuild merely to demonstrate a screen. Reassess
+  whether a correction needs only documents/stage or a new freeze;
+  request explicit authorization for the latter.
+
+The owner approval and exact release-gating checks remain prerequisites;
+this checklist is not that approval. No further broad source, wheel or
+runtime audit is necessary without a changed input or a material gap.

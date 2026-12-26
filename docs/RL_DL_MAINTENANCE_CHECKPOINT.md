@@ -452,3 +452,46 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   actual evidence-driven review before single pack. Reuse earlier
   Windows tests; no new local execution is needed solely for this
   package-free checkpoint.
+
+
+## 2026-12-26 — coordinated release and final-review gate preparation
+
+- Fresh current PR heads unchanged: [RL #50](https://github.com/DOKOS-TAYOS/RegressionLab/pull/50)
+  `4d8138ffb8a7519056be0eadc95f6fbf907e35ab`,
+  [DL #39](https://github.com/DOKOS-TAYOS/DifferentialLab/pull/39)
+  `0e467332520112c97489b0790cb14ed1534713af`. Both are unarchived,
+  draft and mergeable against main; functional CI PASS and dependency
+  audits still FAIL on Pillow. `pyproject.toml`, CITATION.cff and
+  changelog agree with the approved 1.2.0 and 1.1.0 releases; source
+  MIT/Python >=3.12 and RL Streamlit entry point retained. Exact remote
+  tag lookup for v1.2.0/v1.1.0 returned no existing tags with successful
+  transport. Source workflow definitions do not have release/tag MSIX
+  construction triggers. No integration, tag, release or source edit.
+- Updated `STORE_LICENSE_REVIEW_20261226.md`: CP314's exact Windows
+  license also identifies Microsoft code embedded in Python binaries.
+  The scoped EN/ES working terms now account for it as well as separate
+  CRT DLLs. No conclusion that choosing VCLibs would settle all terms.
+  Actual downstream agreement and per-language listing remain gates;
+  public listing URLs not retrievable in public reader. No private
+  account details stored. Winpthreads permissive terms reviewed explicitly;
+  GCC exception remains conditional for eligible target code, distinct
+  from any separately linked-source/relink obligations.
+- Added source/wrapper identities and readable `SOURCE_REFERENCES.md`
+  to the staged OpenBLAS attribution. Rechecked four source archives
+  and both exact DLLs against reviewed hashes; the generated source
+  reference document SHA-256 is
+  `d6b6f066b3ff1325364694d6aacb124f29f2c3f2399090ba5f19507116f8188b`.
+  19 pack fixture tests PASS, including refusal of missing/changed
+  source references, mutable source link and mismatched wrapper gitlink.
+  Both exact integrated-source validators and Ruff lint/format PASS.
+  No assembly or new code build; no assertion of complete corresponding
+  source, upstream linked membership or legal clearance.
+- Recorded [coordinated release and final owner review gates](../preflight/RLDLInputs/INTEGRATED_RECIPE.md#coordinated-final-review-and-publication-gates).
+  Give the owner a copyable, exact-candidate Codex review prompt just
+  before final closure/submission, not now; let the owner personally
+  inspect source and actual future Store product, with source/web/frozen
+  roles clearly labeled. No new Luna task at this point. Current
+  source advisory/rights/listing decision and separate private freeze
+  authorization remain; do not repeatedly review unchanged reference
+  inputs. No build, pack, publication, workflow dispatch or unrelated app
+  change. This PR continues to be the remote handoff.

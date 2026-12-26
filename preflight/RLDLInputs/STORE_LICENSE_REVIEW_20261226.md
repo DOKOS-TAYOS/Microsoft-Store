@@ -60,13 +60,16 @@ source access and related rights are provided as required by those
 licenses. The application's Microsoft Store installation and usage
 rights remain at least those applicable under Microsoft's Usage Rules.
 
-Certain identified, unmodified Microsoft Visual C++ redistributable
-components are included solely as part of this application. Microsoft
-retains its rights in those components. The recipient may use them with
-the application and must preserve their notices. Do not distribute them
-as a standalone offering, circumvent their technical limitations or
-attempt to derive their source code unless separately authorized or
-permitted by applicable law or governing third-party license terms.
+Microsoft Distributable Code includes the identified unmodified Visual
+C++ redistributable components and the Microsoft code embedded in the
+Windows Python binary build, as identified by its license notice.
+Microsoft retains its rights in that material. The recipient may use it
+with the application on supported Microsoft platforms, must preserve
+its notices, and must not imply Microsoft endorsement or use it for an
+unlawful purpose. Do not distribute that Microsoft material as a standalone
+offering, circumvent its technical limitations or attempt to derive its
+source code unless separately authorized or permitted by applicable law
+or governing third-party license terms.
 These component-specific conditions do not limit the MIT rights or any
 other open-source license rights. No provision limits non-waivable
 statutory rights, including applicable consumer or interoperability
@@ -83,13 +86,16 @@ código y los demás derechos que procedan conforme a esas licencias.
 Se conservan como mínimo los derechos de instalación y uso aplicables
 según las reglas de uso de Microsoft Store.
 
-Se incluyen determinados componentes redistribuibles identificados de
-Microsoft Visual C++ sin modificar, como parte de esta aplicación.
-Microsoft conserva sus derechos sobre ellos. El destinatario puede
-utilizarlos con la aplicación y debe conservar sus avisos. No puede
-redistribuirlos por separado, eludir sus limitaciones técnicas ni intentar
+El código redistribuible de Microsoft incluye los componentes identificados
+sin modificar de Visual C++ y el código de Microsoft incorporado en la
+compilación binaria de Python para Windows, según su aviso de licencia.
+Microsoft conserva sus derechos sobre ese material. El destinatario puede
+utilizarlo con la aplicación en plataformas Microsoft compatibles, debe
+conservar sus avisos y no debe insinuar el respaldo de Microsoft ni
+utilizarlo con fines ilícitos. No puede redistribuir ese material de
+Microsoft por separado, eludir sus limitaciones técnicas ni intentar
 obtener su código fuente, salvo autorización independiente o permiso de
-la ley aplicable o de las licencias de terceros que los rijan.
+la ley aplicable o de las licencias de terceros que lo rijan.
 Estas condiciones específicas no limitan los derechos de la licencia MIT
 ni de otras licencias abiertas. No se restringen los derechos legales
 irrenunciables, incluidos los de consumo e interoperabilidad que procedan.
@@ -174,3 +180,57 @@ Streamlit. Check the actual future frozen inventory before revising any
 RL-specific Certifi source reference for the new version and preserve
 source access for the existing distribution. No source or package
 change is made here.
+
+
+## Final scoped delta and delivery preparation
+
+The exact, independently reconstructed CPython 3.14.11 Windows
+[LICENSE.txt](cp314-license-reference/LICENSE.txt), section "Additional
+Conditions for this Windows binary build", expressly extends the
+Microsoft downstream protection question to linked code in Python EXE,
+DLL and PYD files. Changing the separate CRT provider to VCLibs would
+therefore **not** by itself resolve the agreement question. The EN/ES
+working text above now scopes this material as well as the app-local
+REDIST DLLs. Verify applicable protections and how external end users
+and any distributors agree to them; the draft text is neither executed
+terms nor evidence of assent. Do not copy publisher-only indemnification
+to consumers or restrict independently licensed open-source code.
+Use [the MSIX listing field guidance](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information)
+and [ADA 8.11 section 4(i)](https://learn.microsoft.com/en-us/legal/windows/agreements/app-developer-agreement#page=12)
+to decide whether a stable linked terms page or localized text is the
+appropriate delivery route. Actual existing per-language listing fields
+remain to be checked; public storefront URLs could not be retrieved by
+the available public reader. This does not imply the fields are empty.
+No Store changes proposed for the currently distributed versions solely
+because of inaccessible listing evidence.
+
+For **OpenBLAS** the exact winpthreads `COPYING` contains a permissive
+MIT-style grant and attribution/disclaimer conditions for incorporated
+Lockless code. The four exact MinGW/winpthreads notices already cover
+these references. The composite upstream wheel license includes GCC
+runtime exception material; the exception expressly permits eligible
+Target Code combinations with independent modules under their own
+terms. It is not a blanket exemption for other linked components.
+The two wrapper recipes reject static libquadmath link members; the
+original map remains unavailable, so that is evidence of build policy,
+not proof of physical absence. Do not require a separate compiler source
+offer merely for the existence of a GCC runtime exception or treat the
+lack of a map as a demonstrated violation. If a distinct source/relink
+obligation is found, collect and make the required material available at
+no charge before distribution, or stop for an approved alternative.
+
+The future copy-stage now automatically places an exact machine-readable
+wheel/DLL/source archive crosswalk and a readable `SOURCE_REFERENCES.md`
+under `licenses/native/OpenBLAS/`. Both ABI source and build-wrapper
+archive URLs are immutable commit references; the separate OpenBLAS
+archive complements each wrapper gitlink. The four previously recovered
+archives were re-hashed against the verified reference and matched;
+the exact DLL identities also passed. The pack review rejects a missing,
+altered or mutable source-reference record. These references improve
+recipient access and attribution, but do not claim to satisfy any
+additional corresponding-source/relink duties. A full reference archive
+or new native build is not needed merely to produce this crosswalk.
+
+See the [coordinated final review gates](INTEGRATED_RECIPE.md#coordinated-final-review-and-publication-gates)
+for the exact remaining approval order. No final assent, legal clearance,
+source offer, application build, or publication was performed.

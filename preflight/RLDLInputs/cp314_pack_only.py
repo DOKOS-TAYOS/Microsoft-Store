@@ -134,6 +134,21 @@ def separate(*paths: Path) -> None:
         raise ValueError("Raw, staging and output must be separate locations")
 
 
+def source_reference(entry: dict, key: str, repository: str) -> dict[str, str]:
+    """Use only the exact, already verified upstream archive identity."""
+    record = entry[key]
+    commit, tree = record["commit"], record["git_tree"]
+    digest = record["archive_sha256"]
+    url = entry[f"{key}_archive_url"]
+    if (
+        not all(re.fullmatch(r"[a-f0-9]{40}", value) for value in (commit, tree))
+        or not re.fullmatch(r"[a-f0-9]{64}", digest)
+        or url != f"https://codeload.github.com/{repository}/tar.gz/{commit}"
+    ):
+        raise ValueError(f"Invalid OpenBLAS {key} source reference")
+    return {"commit": commit, "git_tree": tree, "archive_sha256": digest, "url": url}
+
+
 def openblas_notice_rows(files: dict) -> dict:
     data = json.loads((REFERENCE / "source-and-notice-evidence.json").read_bytes())
     rows = {}
@@ -148,6 +163,17 @@ def openblas_notice_rows(files: dict) -> dict:
             "sha256": dll["dll_sha256"],
         }:
             raise ValueError(f"Unexpected {abi} DLL bytes")
+        source = source_reference(entry, "source", "OpenMathLib/OpenBLAS")
+        wrapper = source_reference(entry, "wrapper", "MacPython/openblas-libs")
+        if entry["wrapper"]["gitlinks"] != [
+            {
+                "path": "OpenBLAS",
+                "mode": "160000",
+                "type": "commit",
+                "sha": source["commit"],
+            }
+        ]:
+            raise ValueError("OpenBLAS wrapper/source gitlink differs")
         rows[abi] = {
             "dll": matches[0],
             "dll_sha256": dll["dll_sha256"],
@@ -155,6 +181,8 @@ def openblas_notice_rows(files: dict) -> dict:
             "notice_sha256": NOTICE_SHA,
             "reference_wheel": dll["filename"],
             "reference_wheel_sha256": dll["sha256"],
+            "source": source,
+            "wrapper": wrapper,
         }
     if set(rows) != {"ilp64", "lp64"}:
         raise ValueError("Unexpected OpenBLAS reference roster")
@@ -166,6 +194,53 @@ def openblas_notice_rows(files: dict) -> dict:
     if actual != {row["dll"] for row in rows.values()}:
         raise ValueError("Additional/unreviewed OpenBLAS DLLs")
     return rows
+
+
+def source_references_bytes(rows: dict) -> bytes:
+    """Human-readable companion to the exact wheel and source attribution map."""
+    lines = [
+        "# OpenBLAS source references",
+        "",
+        "The NumPy and SciPy numerical libraries contain OpenBLAS/LAPACK DLLs.",
+        "See the accompanying license texts and ATTRIBUTION.json for their exact",
+        "binary and source identities. The following upstream archives identify",
+        "the reviewed source and build-wrapper revisions; their hashes are SHA-256.",
+        "These links alone are not a representation of complete corresponding",
+        "source or of any stripped, statically linked toolchain object.",
+    ]
+    for abi, row in sorted(rows.items()):
+        lines.extend(
+            [
+                "",
+                f"## {abi.upper()}",
+                "",
+                f"Reference wheel: `{row['reference_wheel']}`.",
+            ]
+        )
+        for key, label in (
+            ("source", "OpenBLAS/LAPACK source"),
+            ("wrapper", "Build wrapper"),
+        ):
+            record = row[key]
+            lines.extend(
+                [
+                    "",
+                    f"- [{label}]({record['url']})",
+                    f"  - Commit: `{record['commit']}`",
+                    f"  - Archive SHA-256: `{record['archive_sha256']}`",
+                ]
+            )
+    lines.extend(
+        [
+            "",
+            "The build wrapper archives reference the separate OpenBLAS source",
+            "archives. For toolchain attribution see the accompanying toolchain",
+            "notices. The exact applicable third-party license terms govern use and",
+            "redistribution; these references do not alter any license rights.",
+            "",
+        ]
+    )
+    return "\n".join(lines).encode("utf-8")
 
 
 def compiler_notice_bytes() -> dict[str, bytes]:
@@ -238,9 +313,13 @@ def stage_copy(raw: Path, stage: Path, expected_raw: str) -> dict:
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as file:
             file.write(content)
-    # This is an attribution map, not a source offer or rights approval.
-    with (stage / "licenses/native/OpenBLAS/ATTRIBUTION.json").open("xb") as file:
-        file.write(json_bytes(rows))
+    # These are attribution references, not a source offer or rights approval.
+    for name, content in (
+        ("ATTRIBUTION.json", json_bytes(rows)),
+        ("SOURCE_REFERENCES.md", source_references_bytes(rows)),
+    ):
+        with (stage / "licenses/native/OpenBLAS" / name).open("xb") as file:
+            file.write(content)
     return {
         "raw_sha256": expected_raw,
         "initial_stage_sha256": fingerprint(ledger(stage)),
@@ -344,6 +423,12 @@ def review(
         json_bytes(rows)
     ):
         raise ValueError("Missing or altered OpenBLAS attribution")
+    source_text = source_references_bytes(rows)
+    if final.get("licenses/native/OpenBLAS/SOURCE_REFERENCES.md") != {
+        "bytes": len(source_text),
+        "sha256": sha(source_text),
+    }:
+        raise ValueError("Missing or altered OpenBLAS source references")
     compiler_notices = compiler_notice_bytes()
     for path, content in compiler_notices.items():
         if final.get(path) != {"bytes": len(content), "sha256": sha(content)}:

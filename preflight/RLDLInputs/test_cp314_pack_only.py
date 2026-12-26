@@ -38,6 +38,28 @@ def prepared(tmp_path, monkeypatch):
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(payload)
         reference[abi] = {
+            "source": {
+                "commit": "1" * 40,
+                "git_tree": "2" * 40,
+                "archive_sha256": "3" * 64,
+            },
+            "wrapper": {
+                "commit": "4" * 40,
+                "git_tree": "5" * 40,
+                "archive_sha256": "6" * 64,
+                "gitlinks": [
+                    {
+                        "path": "OpenBLAS",
+                        "mode": "160000",
+                        "type": "commit",
+                        "sha": "1" * 40,
+                    }
+                ],
+            },
+            "source_archive_url": "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/"
+            + "1" * 40,
+            "wrapper_archive_url": "https://codeload.github.com/MacPython/openblas-libs/tar.gz/"
+            + "4" * 40,
             "consumer_wheel": {"dll_member": path.name},
             "reference_wheel": {
                 "filename": abi + ".whl",
@@ -144,12 +166,16 @@ def test_stage_copy_and_review(prepared):
     raw, stage, expected = prepared
     report = gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
     assert report["raw_sha256"] == expected
-    assert len(report["change"]) == 13
+    assert len(report["change"]) == 14
     assert len(report["openblas_compiler_notice_files"]) == 4
     assert set(report["official_app_local_crt"]) == {"msvcp140.dll", "vcruntime140.dll"}
     assert gate.fingerprint(gate.ledger(raw)) == expected
     assert (stage / "licenses/native/OpenBLAS/ilp64/LICENSE.txt").is_file()
     assert not (raw / "licenses/native/OpenBLAS").exists()
+    text = (stage / "licenses/native/OpenBLAS/SOURCE_REFERENCES.md").read_text()
+    assert "https://codeload.github.com/OpenMathLib/OpenBLAS/tar.gz/" + "1" * 40 in text
+    assert "3" * 64 in text and "6" * 64 in text
+    assert "not a representation of complete corresponding" in text
     assert report["notice_review"]["project_files"] == 3
     assert report["notice_review"]["wheel_notice_files"]["tools"] == 1
 
@@ -170,6 +196,43 @@ def test_refuse_notice_or_dll_changes(prepared):
     (stage / "_internal/openblas-ilp64.dll").write_bytes(b"changed")
     with pytest.raises(ValueError, match="DLL bytes"):
         gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_missing_or_changed_openblas_source_references(prepared):
+    raw, stage, expected = prepared
+    reference = stage / "licenses/native/OpenBLAS/SOURCE_REFERENCES.md"
+    reference.write_text("changed")
+    with pytest.raises(ValueError, match="source references"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    reference.unlink()
+    with pytest.raises(ValueError, match="source references"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_nonimmutable_source_reference(prepared):
+    raw, _, _ = prepared
+    path = gate.REFERENCE / "source-and-notice-evidence.json"
+    import json
+
+    data = json.loads(path.read_bytes())
+    data["lp64"]["source_archive_url"] = (
+        "https://github.com/OpenMathLib/OpenBLAS/archive/main.tar.gz"
+    )
+    path.write_bytes(gate.json_bytes(data))
+    with pytest.raises(ValueError, match="source reference"):
+        gate.openblas_notice_rows(gate.ledger(raw))
+
+
+def test_refuse_mismatched_openblas_wrapper_gitlink(prepared):
+    import json
+
+    raw, _, _ = prepared
+    path = gate.REFERENCE / "source-and-notice-evidence.json"
+    data = json.loads(path.read_bytes())
+    data["lp64"]["wrapper"]["gitlinks"][0]["sha"] = "0" * 40
+    path.write_bytes(gate.json_bytes(data))
+    with pytest.raises(ValueError, match="gitlink"):
+        gate.openblas_notice_rows(gate.ledger(raw))
 
 
 def test_stage_refuses_nested_destination(prepared):
