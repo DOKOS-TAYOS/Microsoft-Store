@@ -3,6 +3,7 @@ from zipfile import ZipFile
 
 import cp314_pack_only as gate
 import pytest
+import verify_release_notices as notices
 
 
 def manifest(app="rl", version="1.1.6.0", route="app-local"):
@@ -49,6 +50,66 @@ def prepared(tmp_path, monkeypatch):
     monkeypatch.setattr(gate, "REFERENCE", ref)
     monkeypatch.setattr(gate, "NOTICE_SHA", gate.sha(notice))
     (raw / "RegressionLab.exe").write_bytes(b"synthetic fixture only")
+    # Synthetic project and wheel notice references exercise the real gate.
+    root = tmp_path / "notice-reference"
+    spec = root / "integrated/RegressionLab/source.json"
+    spec.parent.mkdir(parents=True)
+    (raw / "licenses/runtime").mkdir(parents=True)
+    (raw / "licenses/dependencies/PyInstaller").mkdir(parents=True)
+    project = {}
+    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"):
+        content = name.encode()
+        project[name] = gate.sha(content)
+        (raw / "licenses" / name).write_bytes(content)
+    spec.write_bytes(
+        gate.json_bytes(
+            {
+                "proposed_store_version": "1.1.6.0",
+                "project_notice_sha256": project,
+            }
+        )
+    )
+    runtime = b"synthetic runtime notice"
+    (raw / "licenses/runtime/LICENSE").write_bytes(runtime)
+    index = gate.json_bytes(
+        {
+            "status": "NOT_APPROVED_FOR_BUILD",
+            "files": [
+                {"path": "LICENSE", "sha256": gate.sha(runtime), "bytes": len(runtime)}
+            ],
+        }
+    )
+    (raw / "licenses/runtime/REFERENCE_INDEX.json").write_bytes(index)
+    wheel = b"synthetic wheel notice"
+    (raw / "licenses/dependencies/PyInstaller/COPYING.txt").write_bytes(wheel)
+    (root / "wheel-notice-gate.json").write_bytes(
+        gate.json_bytes(
+            {
+                "status": "REFERENCE_NOT_CLEARANCE",
+                "wheel_notice_preview_sha256": notices.WHEEL_PREVIEW_SHA,
+                "groups": {
+                    "rl": [],
+                    "tools": [
+                        {
+                            "name": "pyinstaller",
+                            "notices": [
+                                {
+                                    "member": "COPYING.txt",
+                                    "sha256": gate.sha(wheel),
+                                    "bytes": len(wheel),
+                                }
+                            ],
+                        }
+                    ],
+                },
+            }
+        )
+    )
+    monkeypatch.setattr(notices, "ROOT", root)
+    monkeypatch.setattr(notices, "RUNTIME_PREVIEW_SHA", gate.sha(index))
+    monkeypatch.setattr(
+        notices, "WHEEL_GATE_SHA", gate.file_sha(root / "wheel-notice-gate.json")
+    )
     expected = gate.fingerprint(gate.ledger(raw))
     stage = tmp_path / "stage"
     gate.stage_copy(raw, stage, expected)
@@ -66,7 +127,9 @@ def test_stage_copy_and_review(prepared):
     assert len(report["change"]) == 7
     assert gate.fingerprint(gate.ledger(raw)) == expected
     assert (stage / "licenses/native/OpenBLAS/ilp64/LICENSE.txt").is_file()
-    assert not (raw / "licenses").exists()
+    assert not (raw / "licenses/native/OpenBLAS").exists()
+    assert report["notice_review"]["project_files"] == 3
+    assert report["notice_review"]["wheel_notice_files"]["tools"] == 1
 
 
 def test_refuse_mutated_raw(prepared):
@@ -177,3 +240,35 @@ def test_pack_validates_before_single_mocked_sdk_call(prepared, tmp_path, monkey
         gate.pack(*args, actual, sdk, gate.file_sha(sdk))
     run.assert_called_once()
     assert run.call_args.args[0][1] == "pack"
+
+
+def test_refuse_missing_project_notice(prepared):
+    raw, stage, expected = prepared
+    (stage / "licenses/NOTICE").unlink()
+    with pytest.raises(ValueError, match="Raw notice was removed"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_refuse_missing_reviewed_wheel_even_if_absent_from_raw(prepared):
+    raw, stage, _ = prepared
+    for root in (raw, stage):
+        (root / "licenses/dependencies/PyInstaller/COPYING.txt").unlink()
+    expected = gate.fingerprint(gate.ledger(raw))
+    with pytest.raises(ValueError, match="Missing wheel notice"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+
+
+def test_accept_missing_raw_notice_supplied_as_exact_stage_addition(prepared):
+    raw, stage, _ = prepared
+    (raw / "licenses/dependencies/PyInstaller/COPYING.txt").unlink()
+    expected = gate.fingerprint(gate.ledger(raw))
+    report = gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)
+    assert report["notice_review"]["wheel_notice_files"]["tools"] == 1
+
+
+def test_refuse_modified_notice_reference(prepared, monkeypatch):
+    raw, stage, expected = prepared
+    p = notices.ROOT / "wheel-notice-gate.json"
+    p.write_bytes(p.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="reference hash"):
+        gate.review(raw, stage, "rl", "1.1.6.0", "app-local", expected)

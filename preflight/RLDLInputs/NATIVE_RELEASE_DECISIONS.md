@@ -310,3 +310,30 @@ references for the identified wheel SHA-256; separately ask for ILP64
 linked runtime attribution. No inquiry sent, no rebuilt OpenBLAS selected.
 Do not infer that a missing link map by itself is a license violation or
 that the MIT/free objective is incompatible with the upstream wheels.
+
+
+## 2026-12-26 — license and recipe follow-up
+
+See [STORE_LICENSE_REVIEW_20261226.md](STORE_LICENSE_REVIEW_20261226.md):
+the current public Store App Developer Agreement 8.11, FOSS section,
+custom terms/EEA SALT and Usage Rules were reviewed. Prepared scoped
+bilingual draft terms limited to Microsoft components, **not approved
+customer terms**. Publisher is asked only to inspect existing Additional
+license terms and actually accepted agreement version; no new submission,
+acceptance or modification.
+
+Full GitHub materialization now passed on amended recipes: 34/22 paths,
+exact source blobs and three app notices/assets, staged manifest routes,
+mocked freeze/authorization checks, 20 existing focused tests per app.
+[verify_release_notices.py](verify_release_notices.py) is enforced by
+pack review. It rejects loss or alteration of already collected notice
+bytes and checks exact reviewed project/runtime and wheel notice entries.
+The notice-only fixture reconstructed the identical previous Windows
+runtime index from the exact constituent texts (Tcl/Tk LF to CRLF
+matches owner-observed hashes; index CRLF digest
+fba88a043af25338166ff52cb7802f455627e7e29620542bdf271cc5b18fc0d5).
+This is an independently verified text fixture, not a Windows runtime
+inspection. 69/44 runtime wheel notice candidates and two PyInstaller
+input notices passed. Thirteen synthetic pack gate tests passed. No
+actual package exists; legal source-material and downstream terms gates
+remain distinct from notice integrity.

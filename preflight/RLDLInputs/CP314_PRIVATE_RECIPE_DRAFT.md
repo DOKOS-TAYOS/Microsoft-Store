@@ -15,6 +15,17 @@ uses the phased commands below only after authorization. Earlier
 preparation history below is retained for traceability, not an
 instruction to apply the old overlays or invoke the historical pipeline.
 
+## Latest package-free validation
+
+Full exact GitHub source materialization and the revised portable validator
+passed for both apps; no Windows-specific build, package or dependency
+installation. Follow the [integrated recipe](INTEGRATED_RECIPE.md) and
+[license review](STORE_LICENSE_REVIEW_20261226.md) for updated source-only
+validation and mandatory pack notice integrity. The final review checks
+the actual staged notice bytes and allows verified missing notice
+additions without repeating PyInstaller. Do not confuse these fixture
+tests with actual frozen notice or legal clearance.
+
 ## Preparation completed here
 
 - Reviewed conventional Windows x64 CPython 3.14.11: exact aggregate

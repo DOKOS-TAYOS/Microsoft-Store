@@ -9,3 +9,4 @@ openblas-source-reference/** -text !eol
 runtime-notice-reference/** -text !eol
 cp314-license-reference/** -text !eol
 integrated/** -text !eol
+wheel-notice-gate.json -text !eol

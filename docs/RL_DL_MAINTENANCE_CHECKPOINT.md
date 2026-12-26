@@ -197,3 +197,44 @@ Reuse the [Pillow verifier](../preflight/PillowApplicability/README.md) with the
   reference checks; materialization can be validated once in the next
   private phase before any freeze. Keep current published products and
   TNE/TransTools unchanged. Store draft PR #193 is the remote handoff.
+
+
+### 2026-12-26 — full source recipe verification and exact notice gate
+
+- Store #193 preceding exact head `0419572524aeeaf92aed3f59497d153cffc22d2d`:
+  GitHub [Workflow validation](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51956271013)
+  PASS. Source PR heads/main bases unchanged; RL/DL functional CI PASS and
+  separate source security failure on Pillow (advisory still unpatched).
+  Source PRs contain 25 RL / 44 DL changed paths, including supported
+  runtimes, dependency/security CI, RL web result privacy and DL
+  solver/default/GUI/cancel improvements. They remain drafts, not main.
+- Full canonical GitHub fetch/materialization PASS for both apps
+  using environment trust CA, no disabled TLS. Updated Store-only
+  notices, exact artwork/notice identities and extracted pure stage
+  XML writer. Both revised full source checkouts again PASS with 34/22
+  patched paths; existing manifest/activation tests 20/20 per app,
+  portable recipe validation PASS for actual manifest routes, lock roots,
+  mock freeze command and authorization refusal. No real freezer or MSIX.
+  Draft manual source-preparation workflow now runs both exact source
+  materialization and portable validator; actionlint and 11 route tests PASS.
+- Exact source notice hashes, 14 CP314 runtime reference notices, 69 RL /
+  44 DL wheel text candidates plus two PyInstaller/hook input notices
+  are checked by [pack notice gate](../preflight/RLDLInputs/verify_release_notices.py).
+  13 synthetic pack tests PASS. An exact notice-only fixture passed both
+  app gates from verified text bytes; reconstructed CRLF runtime index
+  SHA-256 matches operator reference. No Windows runtime inferred from
+  fixture. Raw notices must remain intact; known exact missing notice
+  additions can be supplied on the stage without re-freezing.
+- [Store license review](../preflight/RLDLInputs/STORE_LICENSE_REVIEW_20261226.md):
+  official App Developer Agreement 8.11 effective 2026-04-17 and
+  Additional license terms/Usage Rules reviewed; bilingual Microsoft-only
+  scoped draft proposed but not operative. Owner asked to report existing
+  Additional license terms and accepted ADA version, no changes or acceptance.
+  LP64 original wrapper Actions query returned no runs; exact ILP64 log
+  retry unavailable. No claim of required original link map or of
+  unconditional compliance; scope actual applicable OpenBLAS compiler
+  exceptions/source/material duties with qualified review. Preserve both
+  original upstream DLLs and verified notices. Do not rebuild just for
+  source attribution. Actual staged/installed evidence and publication
+  authorization remain. No other projects, main branches, packages,
+  Store settings or signing/publication changed.

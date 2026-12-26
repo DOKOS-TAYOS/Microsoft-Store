@@ -123,3 +123,14 @@ review and actual candidate evidence. New compiler notice references and
 actual Community 2026 terms review are in
 [NATIVE_RELEASE_DECISIONS.md](NATIVE_RELEASE_DECISIONS.md).
 No candidate construction authorized.
+
+
+- [Full recipe and Store license follow-up](STORE_LICENSE_REVIEW_20261226.md):
+  exact full GitHub source materialization and independent manifest +
+  mocked freezer authorization checks PASS, 20 focused existing tests
+  per app. [Notice gate](verify_release_notices.py) verifies actual
+  staged project/native reference and reviewed wheel notice bytes,
+  including the two PyInstaller input notices; 13 synthetic pack gate
+  tests PASS and exact notice-only reference fixture PASS. No freezer,
+  package construction or publication. The actual partner/recipient terms
+  and applicable OpenBLAS obligations still require review.

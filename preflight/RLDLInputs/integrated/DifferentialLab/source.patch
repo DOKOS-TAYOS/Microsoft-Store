@@ -12,6 +12,86 @@ index 96ca849045f02360455952a9fb8a3a3e21145dcd..d7c8bee10e01a9204bf7382358c9d027
  - Default scalar 2D PDE grids now start at 100 × 100; retain manual refinement.
  - Correct Arneodo, Bouali, Four-Wing, Genesio–Tesi, Qi, Nosé–Hoover and Sel'kov
    model definitions and restore the Goodwin production parameter. Use documented
+diff --git a/NOTICE b/NOTICE
+index 87d5f3233cd62ba345d6d2e2f971c5e8615f114f..1e1fa51ed2084425efc3a8af1cfd517c866367ec 100644
+--- a/NOTICE
++++ b/NOTICE
+@@ -30,6 +30,12 @@ Meta Ads editor metadata and an internal document title leftover from a
+ related author project (RegressionLab); that tooling metadata does not grant
+ or imply third-party ownership of the artwork.
+ 
++Microsoft Store distribution
++----------------------------
++The publisher has confirmed the right to redistribute the listed
++application artwork, including the icon and logo variants used to
++prepare the Store listing and manifest images.
++
+ Disclaimer
+ ----------
+ This NOTICE is for attribution and convenience only. It does not modify the
+diff --git a/THIRD_PARTY_LICENSES.md b/THIRD_PARTY_LICENSES.md
+index 8a7921e278c106fddaabaf9b6ae70a02c16bc575..4c10ce65c48a7eac993acceeeafc53a0cf4d46f8 100644
+--- a/THIRD_PARTY_LICENSES.md
++++ b/THIRD_PARTY_LICENSES.md
+@@ -9,6 +9,38 @@ or installer).
+ > Note: This list is based on the dependencies declared in `pyproject.toml`. If you add or
+ > remove dependencies, update this file.
+ 
++
++### Microsoft Store desktop distribution
++
++This original source-oriented inventory is not a frozen-package SBOM.
++The Store edition has its own exact dependency and native-runtime
++inventory; the MIT license covers the publisher's own source and
++documentation, not all third-party components bundled with the binary.
++A redistributed binary must retain the applicable complete upstream
++license texts and attributions. The included dependency notice folders
++also record build-environment materials; presence of a notice alone does
++not establish that a component is shipped as executable code.
++
++- CPython and its bundled native components (including Tcl/Tk) retain
++  their distinct upstream terms. See the separate runtime notice directory
++  and reference index; standard-library imports are not a waiver of
++  native-component licensing.
++- Pillow and Matplotlib include their own artwork/font, image codec and
++  native-library notices. Preserve the composite notices supplied by
++  the exact wheels.
++- NumPy and SciPy may bundle distinct OpenBLAS/LAPACK and compiler runtime
++  components. Preserve the upstream composite Windows notice and separate
++  ABI attributions, including the applicable GCC library exception terms.
++- PyInstaller's embedded bootloader and runtime code retain their own
++  license/exception terms. The build tool inventory is not the final
++  runtime inventory.
++- Microsoft Visual C++ redistributable DLLs remain Microsoft's components
++  under applicable redistribution and end-user terms; they are not MIT
++  software. Any binary modification notice identifies the specifically
++  adapted third-party consumer files, not a modification of Microsoft DLLs.
++- Pillow is part of the reviewed desktop wheel closure via Matplotlib
++  and is also used for artwork preparation.
++
+ ---
+ 
+ ### 1. Runtime Dependencies
+@@ -27,7 +59,8 @@ These libraries are used at application runtime.
+ 
+ ### 2. Standard Library Components
+ 
+-The following standard-library modules are used and require no separate licensing:
++The following standard-library modules are used; CPython and bundled native
++components retain their applicable license and notice requirements:
+ 
+ | Module        | Purpose                     |
+ |---------------|-----------------------------|
+@@ -43,7 +76,8 @@ The following standard-library modules are used and require no separate licensin
+ 
+ ### 3. Development and Tooling Dependencies (Optional)
+ 
+-These libraries are used only for development and are not distributed with the application.
++These libraries are used for development. Actual frozen inclusion and applicable
++license terms depend on the distribution inventory.
+ 
+ | Library        | Version Range   | License Type |
+ |----------------|-----------------|--------------|
 diff --git a/packaging/store_identity.json b/packaging/store_identity.json
 new file mode 100644
 index 0000000000000000000000000000000000000000..a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7
@@ -57,10 +137,10 @@ index da69070deb8281446304318d12eeb8edffc598d5..a6714db9339ef6fbdd430e67c08d66d2
      "pyright>=1.1,<2.0",
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..a457a20c705b421cad992bad4c7fad25b02f1554
+index 0000000000000000000000000000000000000000..e6593374327c018a6beb3b2765bba79aa0d08e47
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,518 @@
+@@ -0,0 +1,524 @@
 +"""Freeze the Windows x64 application; prepare metadata separately from packaging.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -469,6 +549,47 @@ index 0000000000000000000000000000000000000000..a457a20c705b421cad992bad4c7fad25
 +        return hashlib.file_digest(stream, "sha256").hexdigest()
 +
 +
++def write_stage_manifest(
++    manifest: Path, identity: dict, version: str, vclibs_min_version: str | None = None
++) -> None:
++    """Write the selected activation model; only XML, no package construction."""
++    if vclibs_min_version is not None and (
++        not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", vclibs_min_version)
++        or any(int(v) > 65535 for v in vclibs_min_version.split("."))
++        or tuple(map(int, vclibs_min_version.split("."))) < (14, 0, 0, 0)
++    ):
++        raise ValueError("Require reviewed four-part Desktop VCLibs minimum version.")
++    write_manifest(manifest, identity, version)
++    root = ET.parse(manifest).getroot()
++    uap10 = UAP + "/10"
++    ET.register_namespace("uap10", uap10)
++    application = root.find(f"{{{FOUNDATION}}}Applications/{{{FOUNDATION}}}Application")
++    if (
++        application is None
++        or application.attrib.pop("EntryPoint", None) != "Windows.FullTrustApplication"
++    ):
++        raise ValueError("Unexpected original activation metadata")
++    application.set(f"{{{uap10}}}RuntimeBehavior", "win32App")
++    application.set(f"{{{uap10}}}TrustLevel", "mediumIL")
++    root.set("IgnorableNamespaces", root.get("IgnorableNamespaces", "") + " uap10")
++    if vclibs_min_version is not None:
++        value = vclibs_min_version
++        dependencies = root.find(f"{{{FOUNDATION}}}Dependencies")
++        if dependencies is None:
++            raise ValueError("Missing manifest Dependencies")
++        ET.SubElement(
++            dependencies,
++            f"{{{FOUNDATION}}}PackageDependency",
++            Name="Microsoft.VCLibs.140.00.UWPDesktop",
++            Publisher=(
++                "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
++            ),
++            MinVersion=value,
++        )
++    ET.indent(root)
++    ET.ElementTree(root).write(manifest, encoding="utf-8", xml_declaration=True)
++
++
 +def main() -> None:
 +    """Build into a new output directory; never overwrite existing releases."""
 +    parser = argparse.ArgumentParser(description=__doc__)
@@ -528,42 +649,7 @@ index 0000000000000000000000000000000000000000..a457a20c705b421cad992bad4c7fad25
 +            parser.error("Refusing to overwrite stage manifest or assets.")
 +        make_assets(stage / "Assets")
 +        manifest = stage / "AppxManifest.xml"
-+        write_manifest(manifest, identity, version)
-+        root = ET.parse(manifest).getroot()
-+        uap10 = UAP + "/10"
-+        ET.register_namespace("uap10", uap10)
-+        application = root.find(f"{{{FOUNDATION}}}Applications/{{{FOUNDATION}}}Application")
-+        if (
-+            application is None
-+            or application.attrib.pop("EntryPoint", None) != "Windows.FullTrustApplication"
-+        ):
-+            raise ValueError("Unexpected original activation metadata")
-+        application.set(f"{{{uap10}}}RuntimeBehavior", "win32App")
-+        application.set(f"{{{uap10}}}TrustLevel", "mediumIL")
-+        root.set("IgnorableNamespaces", root.get("IgnorableNamespaces", "") + " uap10")
-+        if args.vclibs_min_version:
-+            value = args.vclibs_min_version
-+            if (
-+                not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", value)
-+                or any(int(v) > 65535 for v in value.split("."))
-+                or tuple(map(int, value.split("."))) < (14, 0, 0, 0)
-+            ):
-+                parser.error("Require reviewed four-part Desktop VCLibs minimum version.")
-+            dependencies = root.find(f"{{{FOUNDATION}}}Dependencies")
-+            if dependencies is None:
-+                raise ValueError("Missing manifest Dependencies")
-+            ET.SubElement(
-+                dependencies,
-+                f"{{{FOUNDATION}}}PackageDependency",
-+                Name="Microsoft.VCLibs.140.00.UWPDesktop",
-+                Publisher=(
-+                    "CN=Microsoft Corporation, O=Microsoft Corporation, "
-+                    "L=Redmond, S=Washington, C=US"
-+                ),
-+                MinVersion=value,
-+            )
-+        ET.indent(root)
-+        ET.ElementTree(root).write(manifest, encoding="utf-8", xml_declaration=True)
++        write_stage_manifest(manifest, identity, version, args.vclibs_min_version)
 +        print(f"Stage metadata (review required): {stage}")
 +        return
 +    output = ROOT / "dist" / "store"

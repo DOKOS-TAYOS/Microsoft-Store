@@ -22,6 +22,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZipFile
 
+from verify_release_notices import review_notices
+
 APP = {"rl": ("RegressionLab", (1, 1, 5, 0)), "dl": ("DifferentialLab", (1, 0, 2, 0))}
 PUBLISHER = "CN=C9F72B23-F122-4038-8C0F-6C4448ADE087"
 F = "{http://schemas.microsoft.com/appx/manifest/foundation/windows10}"
@@ -270,6 +272,7 @@ def review(
     ):
         raise ValueError("Stage prerequisites missing or generated metadata present")
     validate_manifest((stage / "AppxManifest.xml").read_bytes(), app, version, route)
+    notice_review = review_notices(original, final, stage, app, version)
     rows = openblas_notice_rows(final)
     for row in rows.values():
         if final.get(row["notice"], {}).get("sha256") != NOTICE_SHA:
@@ -285,6 +288,7 @@ def review(
         "app": app,
         "version": version,
         "provider_route": route,
+        "notice_review": notice_review,
         "raw_sha256": expected_raw,
         "stage_sha256": fingerprint(final),
         "raw": original,

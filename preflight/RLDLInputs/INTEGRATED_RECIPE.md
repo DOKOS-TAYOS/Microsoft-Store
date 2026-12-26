@@ -34,15 +34,31 @@ verify preimages, patch bytes and all resulting blobs, changed paths and
 working file hashes. The result is a detached checkout with the adapter
 staged; no commit/tag, dependency installation or program execution.
 If a step fails, retain evidence and investigate; do not reuse partially
-prepared directories or relax checks. Four synthetic materializer tests
-and independent sparse exact-blob reconstructions (32 RL, 20 DL touched
-paths) passed locally; full remote and Windows execution of this new
-materializer is not yet demonstrated. A direct HTTPS Git fetch in this
-container failed certificate-chain verification; TLS verification was not
-weakened. The exact upstream file identities were independently obtained
-via the authorized GitHub connector.
+prepared directories or relax checks. Four synthetic materializer tests and the prior sparse
+exact-blob reconstructions passed. **Full public GitHub source fetch and
+materialization now passed twice per app**: the prior adapter and the
+revised 34 RL / 22 DL-path adapter. Used the execution environment's
+configured trusted CA (GIT_SSL_CAINFO pointing to SSL_CERT_FILE), no
+disabled verification. The new revisions clarify Store-only notice scope,
+bind exact trademark/artwork inputs and isolate the stage XML writer.
+Both exact full revised source checkouts passed 20 existing manifest and
+activation tests each. No Windows execution of the new materializer yet.
 
-The proposed central workflow is manual source preparation only. It
+Run the portable [integrated recipe validator](validate_integrated_recipe.py)
+on the exact materialized checkout before installing anything:
+
+```powershell
+python preflight/RLDLInputs/validate_integrated_recipe.py --app rl --source NEW_RL_SOURCE
+python preflight/RLDLInputs/validate_integrated_recipe.py --app dl --source NEW_DL_SOURCE
+```
+
+It verifies source/postimage, project notice and artwork hashes, exact
+lock-root coverage and separation, actual XML for app-local and VCLibs
+against the pack manifest contract, invalid framework rejection, and the
+PyInstaller command and authorization refusal with subprocess and output
+creation mocked. Both full checkouts passed; no actual freezer invocation.
+The proposed central workflow performs this validation after materialization
+and is manual source preparation only. It
 requires explicit confirmation and main, and never invokes the old
 CP312 builder, PyInstaller, MakeAppx or public artifact retention.
 The separate lightweight workflow validation can run on a workflow PR.
@@ -93,6 +109,9 @@ the single integrated source materialization above for the three overlays:
    REDIST reference; review alias modifications and final provider
    compatibility. Never modify Microsoft DLLs.
 5. Reconcile all final dependency/notice/rights/exclusion and stage checks;
+   the pack review now verifies the exact project, runtime and wheel notice
+   references and preservation of raw notice bytes, allowing exact missing
+   notice supplements without a new freeze. See the [Store license review](STORE_LICENSE_REVIEW_20261226.md).
    approve exact fingerprint. Separate authorization for one private
    SDK pack; audit actual unsigned MSIX. No automatic retry.
 6. Run installed acceptance, WACK and required listing/terms/privacy

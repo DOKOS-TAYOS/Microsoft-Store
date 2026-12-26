@@ -51,4 +51,6 @@ jobs:
           esac
           python preflight/RLDLInputs/materialize_integrated_source.py \
             --app "$app" --destination "$RUNNER_TEMP/store-source-$app"
+          python preflight/RLDLInputs/validate_integrated_recipe.py \
+            --app "$app" --source "$RUNNER_TEMP/store-source-$app"
           echo 'Source preparation only; no freeze, MSIX, installation or upload.'
