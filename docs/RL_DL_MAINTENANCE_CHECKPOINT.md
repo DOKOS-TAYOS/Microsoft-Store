@@ -631,3 +631,49 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   evidence; no blanket clearance. Then one pack per app only after stage
   review, Windows signed test/WACK/personal review, source risk decision,
   final release tags and submission approval. No other projects changed.
+
+## 2026-12-26 — first private freeze attempts consumed; notice-only recovery
+
+- Owner-authorized private attempts at the exact integrated recipe
+  `349c3863c3a9645b023c814464ad8abcf877118e` were performed by Luna.
+  Source/recipe validation, locked CP314.11 runtime and wheels, pip check
+  and all three CI runs passed. **Both attempts failed (one each); no
+  further freeze authorized.** No MSIX, signature, install or publication.
+  RL failed before producing an EXE: local project metadata missing.
+  DL PyInstaller produced an onedir but post-freeze copy_notices failed
+  because the runtime preview environment variables were unset.
+- Luna preserved private original DL partial: EXE SHA-256
+  `ed3941f3b3544a199d72445ebd291f206b5ec7b8bca044588d7360a588ee335a`,
+  inventory fingerprint
+  `8a70ae52dc90f31a39e1caf66239cb7cf4e65f45c2e1975239fb78c028aa0e3b`,
+  1045 files, 194 x64 PE DLL/PYD. No functional tests; CArchive/PYZ did
+  not show affected Pillow or SQLite modules, but the general gate stopped
+  at Matplotlib goog.npz. No final non-applicability decision.
+  Both OpenBLAS hashes matched; official reference REDIST independently
+  reported valid, not staged. Do not modify the partial.
+- Wheel notice preview discrepancy **explained byte-for-byte**: the prior
+  reviewed LF index SHA-256 `a30290af8b615f77028272308bd56e0fa07d86cdd7308631e3c72babc970f5f3`
+  converts to the exact reported Windows CRLF hash
+  `bdf629bda3b3a0539faac1b5f53cded35a5052c9e1411bfdd052d9fc5672c7c3`.
+  Generator now writes explicit UTF-8 bytes with LF; regenerated from
+  existing exact locked wheelhouse: original SHA and all 19/14/9 wheel
+  notice counts reproduced. No notice or wheel bytes changed.
+- Exclusion reader admits only the three exact Matplotlib sample NPZs
+  at their full paths, hash and member roster from the locked CP314
+  wheel (SHA-256 ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6).
+  CRC/name-only inspection, no array loading/pickle; unknown or changed
+  archives fail closed.
+- New private_candidate_preflight.py dry-runs the actual builder notice
+  function with verified preview variables, validates installed exact
+  distribution roster and non-editable local project metadata before
+  freeze, and verifies/supplements exact notice paths. Its guarded future
+  launcher requires explicit authorization and exclusive attempt record;
+  no invocation here. Recovery mode verifies the exact DL partial and
+  copies to a new location, adding only notices, checking original bytes
+  and re-running the passive exclusion gate on the copy. No new freeze
+  if that succeeds. Native stage, rights and functional review remain.
+- 20 focused fixture tests PASS, Ruff PASS (existing plugin warning);
+  no real Windows recovery or freeze. The next local task is recovery
+  and package-free preparation only; **request a new explicit RL attempt
+  after dry-run PASS**. If DL recovery fails for a material reason, stop
+  rather than silently rebuilding. No changes to original source pins.

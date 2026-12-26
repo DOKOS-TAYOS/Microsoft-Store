@@ -5,6 +5,7 @@ from __future__ import annotations
 from zipfile import ZipFile
 
 import pytest
+
 import verify_frozen_exclusions as scanner
 
 
@@ -56,5 +57,32 @@ def test_unknown_archive_fails_closed(tmp_path, monkeypatch):
     extra = tmp_path / "extra.zip"
     with ZipFile(extra, "w") as archive:
         archive.writestr("safe", b"fixture")
+    with pytest.raises(ValueError, match="Unreviewed additional archive"):
+        scanner.verify(tmp_path, "rl", sha)
+
+
+def test_exact_matplotlib_data_only(tmp_path, monkeypatch):
+    sha = fixture(tmp_path, monkeypatch)
+    relative = "_internal/matplotlib/mpl-data/sample_data/goog.npz"
+    sample = tmp_path / relative
+    sample.parent.mkdir(parents=True)
+    with ZipFile(sample, "w") as archive:
+        archive.writestr("price_data.npy", b"fixture")
+    monkeypatch.setattr(
+        scanner,
+        "MATPLOTLIB_DATA",
+        {relative: (scanner.digest(sample), ("price_data.npy",))},
+    )
+    result = scanner.verify(tmp_path, "rl", sha)
+    assert result["assessment"] == "NOT_FOUND"
+    with ZipFile(sample, "a") as archive:
+        archive.writestr("PIL/ImageMath.py", b"fixture")
+    with pytest.raises(ValueError, match="Changed Matplotlib sample data"):
+        scanner.verify(tmp_path, "rl", sha)
+
+
+def test_unknown_npz_fails_closed(tmp_path, monkeypatch):
+    sha = fixture(tmp_path, monkeypatch)
+    (tmp_path / "unknown.npz").write_bytes(b"not an archive")
     with pytest.raises(ValueError, match="Unreviewed additional archive"):
         scanner.verify(tmp_path, "rl", sha)

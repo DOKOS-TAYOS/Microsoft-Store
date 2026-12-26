@@ -189,8 +189,8 @@ def stage(reference: Path, wheel_root: Path, output: Path) -> dict:
                         stream.write(raw)
                 rows.append(report)
             result["groups"][group] = rows
-        (target / "PREVIEW_ONLY.json").write_text(
-            json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        (target / "PREVIEW_ONLY.json").write_bytes(
+            (json.dumps(result, indent=2, sort_keys=True) + "\n").encode("utf-8")
         )
         if output.exists():
             raise FileExistsError("output appeared while staging")

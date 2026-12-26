@@ -16,6 +16,7 @@ from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
 import pefile
+
 from cp314_recipe_preflight import CORE
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "PillowApplicability"))
@@ -23,7 +24,7 @@ from verify_payload import archive_names, digest, names_digest, tree_files
 
 APP = {"rl": "RegressionLab.exe", "dl": "DifferentialLab.exe"}
 BASE_LIBRARY = "_internal/base_library.zip"
-ARCHIVES = (".zip", ".whl", ".egg", ".pkg", ".pyz", ".msix", ".7z")
+ARCHIVES = (".zip", ".whl", ".egg", ".pkg", ".pyz", ".msix", ".7z", ".npz")
 PILLOW = re.compile(
     r"(?:^|[/.\\])(?:imagemath|_imagingmath)(?:$|[/.\\])", re.IGNORECASE
 )
@@ -39,6 +40,32 @@ ALLOWED_TCL.update(
         "libtk9.0.5.zip": "d7c6613fce92bca146cad815771ebc92e320635cc30aad56254b2d5e53d10792",
     }
 )
+
+# Exact numeric sample-data archives from the reviewed Matplotlib 3.11.2
+# CP314 Windows x64 wheel (ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6).
+# Do not allow arbitrary NPZs or deserialize arrays/pickle; only read names/CRC.
+MATPLOTLIB_DATA = {
+    "_internal/matplotlib/mpl-data/sample_data/goog.npz": (
+        "400917cf30e6b664f7b0da93d7c745860d3aa9008da8b7f160d2dd12e6a318b1",
+        ("price_data.npy",),
+    ),
+    "_internal/matplotlib/mpl-data/sample_data/jacksboro_fault_dem.npz": (
+        "d493f50a33e82a4420494c54d1fca1539d177bdc27ab190bc5fe6e92f62fb637",
+        (
+            "elevation.npy",
+            "dx.npy",
+            "xmax.npy",
+            "dy.npy",
+            "xmin.npy",
+            "ymin.npy",
+            "ymax.npy",
+        ),
+    ),
+    "_internal/matplotlib/mpl-data/sample_data/topobathy.npz": (
+        "0244e03291702df45024dcb5cacbc4f3d4cb30d72dfa7fd371c4ac61c42b4fbf",
+        ("topo.npy", "longitude.npy", "latitude.npy"),
+    ),
+}
 
 
 def zip_names(path: Path) -> list[str]:
@@ -95,9 +122,20 @@ def verify(root: Path, app: str, expected_entry: str) -> dict:
         if relative == BASE_LIBRARY:
             continue
         if is_zipfile(path) or relative.lower().endswith(ARCHIVES):
-            if ALLOWED_TCL.get(path.name.lower()) != roster[relative]:
+            sample = MATPLOTLIB_DATA.get(relative)
+            if sample is not None:
+                if sample[0] != roster[relative]:
+                    raise ValueError(f"Changed Matplotlib sample data: {relative}")
+                names = zip_names(path)
+                if tuple(names) != sample[1]:
+                    raise ValueError(
+                        f"Unexpected Matplotlib sample members: {relative}"
+                    )
+            elif ALLOWED_TCL.get(path.name.lower()) == roster[relative]:
+                names = zip_names(path)
+            else:
                 raise ValueError(f"Unreviewed additional archive: {relative}")
-            groups[f"archive:{relative}"] = zip_names(path)
+            groups[f"archive:{relative}"] = names
         imports = sqlite_imports(path)
         if imports:
             groups[f"imports:{relative}"] = imports

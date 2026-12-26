@@ -277,3 +277,42 @@ acceptable. No new build or publication authorization is implied.
 The owner approval and exact release-gating checks remain prerequisites;
 this checklist is not that approval. No further broad source, wheel or
 runtime audit is necessary without a changed input or a material gap.
+
+## First-attempt recovery and enforced dry-run (2026-12-26)
+
+The first authorized attempt for each app is consumed. RL has no EXE;
+DL has a preserved PyInstaller onedir with incomplete notices. Do not
+retry either freeze automatically. See the latest maintenance checkpoint.
+
+From the same isolated candidate venv, first install the exact adapted
+local project **non-editably**, if absent, using the existing locked
+build backend, `python -m pip install --no-build-isolation --no-deps --no-index .`
+from the verified materialized checkout (not the production source).
+Check metadata and pip check. Generate a new canonical wheel-notice
+preview with stage_wheel_notice_preview.py from the verified wheelhouse;
+LF index bytes must match the existing reference. Runtime preview must
+match the confirmed reference. No need to fetch unchanged wheels again.
+
+```powershell
+python preflight/RLDLInputs/private_candidate_preflight.py --app rl --source RL_SOURCE --runtime-preview RL_RUNTIME_PREVIEW --wheel-preview WHEEL_PREVIEW
+```
+
+The same command for dl is package-free. It verifies source, environment
+and actual builder notice-copy operation in a temporary directory, including
+the complete exact notice reference. Use the existing DL venv/source
+and exact partial IDs, without changing the original:
+
+```powershell
+python preflight/RLDLInputs/private_candidate_preflight.py --app dl --source DL_SOURCE --runtime-preview DL_RUNTIME_PREVIEW --wheel-preview WHEEL_PREVIEW --raw ORIGINAL_DL_PARTIAL --raw-sha256 8a70ae52dc90f31a39e1caf66239cb7cf4e65f45c2e1975239fb78c028aa0e3b --entry-sha256 ed3941f3b3544a199d72445ebd291f206b5ec7b8bca044588d7360a588ee335a --recover-to NEW_DL_COPY
+```
+
+Recovery does not execute the app or freeze; it preserves all original
+files and checks notice additions and both exclusion scans. Retain the
+new fingerprint and original as evidence; do not treat recovery as final
+candidate approval. If any gate fails, retain evidence and stop.
+For a future separately authorized RL retry, prefer this same guard with
+`--freeze-once --attempt-record NEW_PRIVATE_RECORD` only after all
+preflight/CI/security gates and owner authorization (set
+`STORE_CP314_CONSTRUCTION_AUTHORIZED=1` for one operation). It supplies
+the exact runtime preview variables to the child builder and records the
+attempt before invoking it. No automatic retry or pack.
