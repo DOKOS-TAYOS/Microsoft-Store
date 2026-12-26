@@ -8,11 +8,13 @@ is NOT an MSIX or a distributable freeze: notices/rights and pack review remain.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import importlib.metadata as md
 import json
 import re
 import sys
+import sysconfig
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -126,9 +128,52 @@ def predict(archive, plan):
     return raw, result
 
 
+def runtime_source_file(dist, item, prefix, site_roots, package):
+    """Resolve pip RECORD paths without following a reference outside the venv.
+
+    RECORD permits leading parent components for installed scripts/data. Do not
+    skip those sources: require containment, a recorded hash/length, and scan
+    their verified bytes. Ordinary package files keep the prior scan scope.
+    """
+    relative = PurePosixPath(item.as_posix())
+    diagnostic = f"{package}/{item.as_posix()}"
+    require(not relative.is_absolute() and bool(relative.parts),
+            f"Unexpected runtime source path: {diagnostic}")
+    parts = list(relative.parts)
+    leading = 0
+    while leading < len(parts) and parts[leading] == "..":
+        leading += 1
+    require(leading < len(parts), f"Unexpected runtime source path: {diagnostic}")
+    # Windows path rules apply to the non-parent tail, including drive syntax,
+    # reserved components, and any embedded parent traversal.
+    safe_path("/".join(parts[leading:]))
+    root = Path(dist.locate_file("")).resolve()
+    require(root in site_roots and root.is_relative_to(prefix),
+            f"Unexpected runtime distribution location: {package}")
+    candidate = Path(dist.locate_file(item)).resolve()
+    require(candidate == root.joinpath(*parts).resolve()
+            and candidate.is_relative_to(prefix),
+            f"Runtime source outside selected venv: {diagnostic}")
+    if not leading:
+        require(candidate.is_relative_to(root),
+                f"Runtime package source outside site-packages: {diagnostic}")
+        return relative, candidate, None
+    require(candidate.is_file(), f"Missing installed RECORD source: {diagnostic}")
+    data = candidate.read_bytes()
+    record_hash = item.hash
+    encoded = base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode("ascii")
+    require(record_hash is not None and record_hash.mode == "sha256"
+            and record_hash.value == encoded and item.size == len(data),
+            f"Installed external RECORD source differs: {diagnostic}")
+    return relative, candidate, data
+
+
 def loader_source_gate(names):
     """Literal references in selected retained runtime Python sources, not dynamic closure."""
     found = []
+    external = []
+    prefix = Path(sys.prefix).resolve()
+    site_roots = {Path(sysconfig.get_path(kind)).resolve() for kind in ("purelib", "platlib")}
     for package, version in RUNTIME.items():
         dist = md.distribution(package)
         require(dist.version == version, f"Unexpected installed runtime: {package}")
@@ -137,17 +182,19 @@ def loader_source_gate(names):
             if (relative.suffix not in {".py", ".pyi"}
                     and "load-order" not in relative.name.lower()):
                 continue
-            require(not relative.is_absolute() and ".." not in relative.parts,
-                    "Unexpected runtime source path")
-            path = Path(dist.locate_file(item))
+            relative, path, verified = runtime_source_file(dist, item, prefix, site_roots, package)
+            if verified is not None:
+                external.append({"distribution":package, "path":relative.as_posix(),
+                                 "bytes":len(verified), "sha256":sha(verified)})
             if not path.is_file():
                 continue
-            data = path.read_bytes().lower()
+            data = (verified if verified is not None else path.read_bytes()).lower()
             hits = sorted(n for n in names if n.encode() in data or n.encode("utf-16le") in data)
             if hits:
                 found.append({"distribution":package, "path":relative.as_posix(), "names":hits})
     require(not found, f"Runtime source references removed DLLs: {found}")
-    return {"runtime_distributions":len(RUNTIME),"literal_removal_references":found}
+    return {"runtime_distributions":len(RUNTIME),"literal_removal_references":found,
+            "verified_outside_site_packages":external}
 
 
 def stage(hub, archive, plan, raw, expected, report_path, selection_path, output):

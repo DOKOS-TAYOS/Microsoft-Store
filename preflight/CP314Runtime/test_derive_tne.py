@@ -1,10 +1,13 @@
 """Portable recipe tests; no binary build, execution, or packaging."""
+import base64
+import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
 import tempfile
 import unittest
 
-from derive_tne import edit_bytes, inventory_digest, row, safe_path, sha
+from derive_tne import edit_bytes, inventory_digest, row, safe_path, sha, runtime_source_file
 from pack_tne import reviewed_inventory
 
 
@@ -27,6 +30,39 @@ class TestCP314Preflight(unittest.TestCase):
             with self.subTest(name=name),self.assertRaises(ValueError):
                 safe_path(name)
         self.assertEqual(safe_path("_internal/one.dll"),"_internal/one.dll")
+
+    def test_pip_record_paths(self):
+        class Item:
+            def __init__(self, name, data):
+                self.name = name
+                self.hash = SimpleNamespace(mode="sha256", value=base64.urlsafe_b64encode(
+                    hashlib.sha256(data).digest()).rstrip(b"=").decode("ascii"))
+                self.size = len(data)
+            def as_posix(self):
+                return self.name
+            def __fspath__(self):
+                return self.name
+
+        with tempfile.TemporaryDirectory() as temp:
+            prefix=Path(temp).resolve()/"venv"
+            site=prefix/"Lib"/"site-packages"
+            scripts=prefix/"Scripts"
+            site.mkdir(parents=True)
+            scripts.mkdir()
+            b=b"print('synthetic')"
+            (scripts/"example.py").write_bytes(b)
+            (site/"module.py").write_bytes(b)
+            dist=SimpleNamespace(locate_file=lambda item:site.joinpath(*PurePosixPath(item).parts))
+            rel, actual, verified=runtime_source_file(dist,Item("../../Scripts/example.py",b),
+                                                        prefix,{site},"test")
+            self.assertEqual(actual,scripts/"example.py")
+            self.assertEqual(verified,b)
+            self.assertIsNone(runtime_source_file(dist,Item("module.py",b),prefix,{site},"test")[2])
+            for bad in ("../../../outside.py","pkg/../../escape.py","C:/outside.py","../../Scripts/no.py"):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    runtime_source_file(dist,Item(bad,b),prefix,{site},"test")
+            with self.assertRaises(ValueError):
+                runtime_source_file(dist,Item("../../Scripts/example.py",b"changed"),prefix,{site},"test")
 
     def test_exact_native_inventory(self):
         native={"TensorNetworkEditor.exe":row("TensorNetworkEditor.exe",b"entry")}
