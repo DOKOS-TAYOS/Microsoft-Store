@@ -1,5 +1,13 @@
 # Integrated RL/DL Store recipe — package-free checkpoint
 
+**Superseded source pins — historical validated preview.** The original
+source PRs now contain additional shared improvements. Read the
+[latest maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md#2026-12-26--upstream-first-release-preparation-checkpoint)
+for the current heads and proposed coordinated release plan. The exact
+recipe and hashes below are retained for reproducibility. Do not use
+them as the next release inputs; refresh the adapters and affected gates
+once the canonical source versions and security-compatible inputs settle.
+
 **Not authorized for construction or distribution.** This is the selected
 technical direction for a future private Windows candidate. It replaces
 manual overlay application and the old CP312 build-and-repack sequence;
