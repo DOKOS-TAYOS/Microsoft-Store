@@ -96,3 +96,5 @@ capabilities and actual Store listing, authorize private candidate(s) separately
   overlays and accompanying JSON metadata are isolated, validated drafts with
   exact adapter preimage/postimage hashes. Final frozen absence and installed
   checks remain; the historical active recipe and version guards are unchanged.
+
+- [CP314 private recipe draft](CP314_PRIVATE_RECIPE_DRAFT.md) and [native decisions](NATIVE_RELEASE_DECISIONS.md): checked CP314 runtime/notice preparation, exact wheel/lock preflight, 11 verified public source notice files, sequential CP314 builder overlays, conditional Pillow exclusions, narrowed CRT alias symbols and native redistribution gates. Source/license variants confirmed by owner; actual provider and source/material scope still open. No construction authorized.

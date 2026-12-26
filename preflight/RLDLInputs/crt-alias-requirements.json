@@ -1,0 +1,94 @@
+{
+  "scope": "exact wheel input only, not actual frozen PE closure, ABI or rights",
+  "alias": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+  "providers": [
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "member": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "export_count": 1515
+    },
+    {
+      "wheel": "pandas-3.1.2-cp314-cp314-win_amd64.whl",
+      "member": "pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "export_count": 1515
+    }
+  ],
+  "literal_members": [
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "member": "numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "classification": "pe-consumer",
+      "sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+      "imports": [
+        {
+          "delay": false,
+          "symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ]
+        }
+      ],
+      "signed_directory": false,
+      "bound_import_directory": false,
+      "literal_ascii_count": 1,
+      "literal_utf16_count": 0
+    },
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "member": "numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "classification": "pe-consumer",
+      "sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+      "imports": [
+        {
+          "delay": false,
+          "symbols": [
+            "?_Xbad_function_call@std@@YAXXZ",
+            "?_Xlength_error@std@@YAXPEBD@Z"
+          ]
+        }
+      ],
+      "signed_directory": false,
+      "bound_import_directory": false,
+      "literal_ascii_count": 1,
+      "literal_utf16_count": 0
+    },
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "member": "numpy-2.5.5.dist-info/RECORD",
+      "classification": "wheel-record",
+      "sha256": "16e3adb4fb1f784e23e784ad64c21ad5471ef08fb50a75cf1090663d04ba50f6"
+    },
+    {
+      "wheel": "pandas-3.1.2-cp314-cp314-win_amd64.whl",
+      "member": "pandas/_libs/window/aggregations.cp314-win_amd64.pyd",
+      "classification": "pe-consumer",
+      "sha256": "1a0a42c1ca31813619deafcd1fcbcd36582207872800d988c23a8f1e3ce0ded5",
+      "imports": [
+        {
+          "delay": false,
+          "symbols": [
+            "?_Xlength_error@std@@YAXPEBD@Z",
+            "?_Xout_of_range@std@@YAXPEBD@Z"
+          ]
+        }
+      ],
+      "signed_directory": false,
+      "bound_import_directory": false,
+      "literal_ascii_count": 1,
+      "literal_utf16_count": 0
+    },
+    {
+      "wheel": "pandas-3.1.2-cp314-cp314-win_amd64.whl",
+      "member": "pandas-3.1.2.dist-info/RECORD",
+      "classification": "wheel-record",
+      "sha256": "f953a82c13796ca4826788a5794190001ef47a7b95c8adb296a3823b0543596d"
+    }
+  ],
+  "distinct_import_symbols": [
+    "?_Xbad_function_call@std@@YAXXZ",
+    "?_Xlength_error@std@@YAXPEBD@Z",
+    "?_Xout_of_range@std@@YAXPEBD@Z"
+  ],
+  "original_provider_exports_cover_symbols": true
+}

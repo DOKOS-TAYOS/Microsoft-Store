@@ -1,0 +1,165 @@
+# RL/DL native release decisions — 2026-12-26
+
+This is package-free preparation, not a decision to construct or distribute.
+The two previously published packages remain unchanged. Preserve MIT for the
+publisher's own code, no charge for Store distribution, and the respective
+third-party licenses. No blanket legal clearance is claimed.
+
+## 1. Pillow: conditional exclusion, not an audit waiver
+
+On 2026-12-26 the [canonical advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+still identified releases through 13.0.0 as affected and no patched release.
+[PyPI](https://pypi.org/project/pillow/) still lists 13.0.0, including the
+reviewed conventional CP314 Windows x64 wheel. A source fix is referenced
+by the advisory, not a published fixed wheel. Prefer official fixed wheel
+when available; rederive wheel locks, notice and compatibility evidence if
+selected. Do not construct a local Pillow fork or suppress the advisory.
+
+The already-inspected installed Store releases omitted both affected
+modules. The new draft CP314 overlay explicitly excludes PIL.ImageMath and
+PIL._imagingmath during analysis (plus SQLite and RL's web exclusions).
+The exact wheel remains affected in the diagnostic build/source environment.
+The pinned PyInstaller Pillow hook collects image plugins; ordinary Pillow
+and Matplotlib functionality must remain tested. Later use the
+[RL/DL frozen verifier](verify_frozen_exclusions.py) against the exact
+candidate onedir, not a substitute tree. It checks named loose and
+CArchive/PYZ/base-library entries, recognized exact CP314 Tcl/Tk ZIP
+containers (including appended ZIPs in DLLs), and normal/delay SQLite PE
+imports. Unknown archive structures or changed inputs stop the gate.
+If the affected modules are found, stop; do not delete files after freeze.
+Absence plus representative installed behavior can support a **package-
+specific** non-applicability decision, not a source-environment exemption,
+and not a waiver of other advisories.
+
+## 2. OpenBLAS: prefer upstream exact wheels and scoped license review
+
+Reuse [wheel review](WHEEL_LICENSE_REVIEW.md) and original native provenance
+instead of another diagnostic compilation. The two apps share both exact
+OpenBLAS binaries. The full digest and source identities in this table
+must be matched again to final actual collection.
+
+| Input | Upstream material identity | Limit |
+| --- | --- | --- |
+| NumPy ILP64 DLL SHA-256 `4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a` | `scipy_openblas64-0.3.34.237.2`, publishing wheel SHA-256 `a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d`; [publishing configuration](https://github.com/MacPython/openblas-libs/tree/596ed7c42625e6a85b03cd1112b019d2e4c4b350); [exact source](https://github.com/OpenMathLib/OpenBLAS/tree/1ad90fb122f1e5d06646c40d807c7d48f38f7d9b), tree `e7f527d234c6d020962007ecf039ea72203a569f` | Exact published artifact/attestation matched; original map and compiler output missing. |
+| SciPy LP64 DLL SHA-256 `197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5` | `scipy_openblas32-0.3.31.22.0`, wheel SHA-256 `c45f36fbfd6a20245c4a0dc18ef95ed4557e28089736c6aa51b40f8bb9a3405f`; [source reference](https://github.com/OpenMathLib/OpenBLAS/tree/5ffbf38b41a1fe494d038efcb09cf22f4d527c22), tree `e516cf1a43009760c60dbf0cb6254c83bb6afa1c` | Source tree verified; exact originating job/toolchain/linked objects not established. Separate diagnostic build is not proof of original provenance. |
+
+Both source trees' LICENSE blob `22745000fc9132da66655b83e0a1659155db4f51`
+was checked directly at the immutable GitHub commits. The wheel notices
+retain full OpenBLAS/LAPACK and GCC runtime wording. The [GCC Runtime
+Library Exception](https://spdx.org/licenses/GCC-exception-3.1.html)
+is a conditional permission for combined target code from an eligible
+compilation process, for covered runtime files and independent modules;
+it is not a blanket requirement to relicense every consuming MIT app,
+nor permission for unrelated standalone or differently licensed runtime
+materials. The known standard GCC/OpenBLAS pipeline is a reasonable
+technical route to evaluate, not conclusive legal proof for every linked
+object. Do not treat scipy/numpy metadata as a legal waiver or the
+diagnostic LP64 map as the original.
+
+Recommended path: retain unchanged upstream wheel/DLL bytes and the
+exact wheel and applicable component notices. Record the scoped exception
+assessment (including any non-exception-covered GCC/libquadmath/MinGW/
+winpthreads or generated materials actually linked), whether a source or
+other material obligation applies, and the actual reviewed way of meeting
+it. If an obligation applies, make the actual corresponding source,
+patch/build material and necessary instructions available for the exact
+delivered material, not a moving URL or a generic GPL text. Existing
+[shared source recovery](../../docs/TT_NATIVE_SOURCE_REFERENCE_CLOSURE.md)
+and [delivery design](../../docs/TT_SOURCE_MATERIAL_DELIVERY.md) may be
+reused only for identical input bytes and verified applicable scope.
+Proposed recipient channel: separate versioned materials-only release
+for each actual RL/DL package (no additional charge where required),
+immutable SHA-256 manifest and accessible retention/instructions. No
+public source offer, release tag or uploaded material is created now.
+If material provenance/rights remain insufficient, seek upstream or
+qualified review before distribution, or separately approve a supported
+controlled alternative; don't silently replace numerical libraries or
+rebuild just to replicate already-known tests. The unresolved original
+LP64 runtime provenance remains a distribution gate, not evidence that
+the MIT objective is impossible.
+
+## 3. Microsoft runtime: eligible owner route and exact alias requirements
+
+The owner confirmed on 2026-12-26 that both apps use the individual
+Visual Studio Community 2026 licensing route and that the icon/logo
+variants are authored by the owner or have redistribution rights.
+This is publisher confirmation, not evidence of every asset's underlying
+provenance, independent EULA interpretation, or final provider clearance.
+
+Microsoft's [REDIST guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files)
+and [2026 distributable list](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution)
+condition app-local distribution on a validly licensed edition,
+eligible unmodified files and its [actual terms](https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/).
+The publisher must review those applicable terms and servicing and
+downstream protection requirements. The [Desktop Bridge framework
+guidance](https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/cpp/libraries/c-runtime-packages-desktop-bridge)
+favors the Microsoft Store-serviced framework for applications in
+scope. Confirm applicability to the actual win32App mediumIL model;
+the installed VCLibs identity/version alone cannot prove compatibility.
+
+New [exact wheel input report](crt-alias-requirements.json) checks all
+19 RL desktop wheels (DL is a subset), including the alias ASCII/UTF-16
+literal search. Two identical 14.40.33810.0 DLL copies export all
+three distinct requested symbols; only three unsigned/unbound x64
+consumer inputs reference the alias using ordinary imports:
+NumPy _multiarray_umath and _pocketfft_umath (both apps), and RL pandas
+window/aggregations. The two additional occurrences are historical
+wheel RECORD rows, not executable loader references. No delay alias
+imports or literal alias strings in other runtime wheel members were
+found. These are wheel input facts, not final frozen import closure.
+
+Technical preference:
+1. Use a single compatible Microsoft-maintained provider, VCLibs if
+   applicable and actual exact import/loader requirements can be met.
+   Do not copy the installed framework's DLLs or assume their names
+   satisfy hashed wheel imports.
+2. If the permitted win32App route requires app-local deployment, choose
+   only eligible, authentic, unmodified conventional x64 REDIST files
+   from the publisher's licensed Visual Studio installation or another
+   documented permitted official route. Record exact versions, hashes,
+   signatures, full export/import closure and servicing policy.
+3. If an alias must be removed, reuse the existing
+   [guarded normalization](../../scripts/probe_win32_runtime.py) principles
+   **on a separate later authorized staging copy**, not on the original
+   wheel, signed package or WindowsApps. Confirm actual consumers,
+   original bytes, all symbol and dynamic/embedded references, no bound/
+   signed/delay edits, and no ABI conflicts. Only the exact third-party
+   consumer import strings may be edited if reviewed and necessary;
+   never edit a Microsoft DLL, simply rename the alias or remove needed
+   DLLs blindly. Retain before/after hashes and the exact binary
+   modification notice. Use one final pack after staging is reviewed,
+   not an initial MSIX plus repeated repacks. The existing generic
+   normalizer still needs a scoped pre-pack adaptation/validation.
+
+A compatible provider, exact current REDIST references or VCLibs
+binding, manifest and actual runtime/installed numerical tests remain
+open. For the alias, only three symbols need the additional specific
+check; compare all other CRT imports/exports too. A signature and
+symbol match alone do not prove ABI, legal entitlement or minimum-OS
+behavior. No binaries changed this step.
+
+## 4. Scoped Store terms / asset notices
+
+Record explicit rights confirmation for all selected logo/icon variants
+in the release evidence and extend RL NOTICE attribution to identify
+actual selected files without inventing their creator. Use the already
+prepared third-party documentation drafts when selecting source heads.
+Microsoft Store's [Additional license terms field](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information)
+can hold a reviewed URL or additional terms. Before distribution,
+review actual Standard Application License Terms, applicable Store/EEA
+contract and consumer rules and the selected component-specific terms.
+
+Suggested content for later review (not operative customer terms):
+- Free Store distribution and MIT for the publisher's identified own code;
+  third-party components retain respective licenses and notices, including
+  any required source access/recombination/modification rights.
+- Only identified Microsoft redistributables are subject to applicable
+  Microsoft-specific protective restrictions, as required and permitted
+  by actual terms and law; these restrictions do not extend to MIT or
+  other open-source components.
+- Provide actual versioned material/support link and applicable recipient
+  access duration if required, preserve mandatory consumer rights and
+  accurately state maintenance/security policy.
+
+Do not publish this draft, represent conditional terms as legal advice
+or infer that free price/Store certification establishes compliance.
