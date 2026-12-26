@@ -1,0 +1,509 @@
+{
+  "altgraph-0.17.5-py2.py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+    "text_reference_members": {},
+    "wheel": "altgraph-0.17.5-py2.py3-none-any.whl"
+  },
+  "colorama-0.4.6-py2.py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "text_reference_members": {},
+    "wheel": "colorama-0.4.6-py2.py3-none-any.whl"
+  },
+  "contourpy-1.4.0-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 1,
+      "api-ms-win-crt-heap-l1-1-0.dll": 1,
+      "api-ms-win-crt-locale-l1-1-0.dll": 1,
+      "api-ms-win-crt-math-l1-1-0.dll": 1,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 1,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 1,
+      "api-ms-win-crt-string-l1-1-0.dll": 1,
+      "vcruntime140.dll": 1,
+      "vcruntime140_1.dll": 1
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 1,
+    "sha256": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+    "text_reference_members": {},
+    "wheel": "contourpy-1.4.0-cp314-cp314-win_amd64.whl"
+  },
+  "cycler-0.12.1-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "text_reference_members": {},
+    "wheel": "cycler-0.12.1-py3-none-any.whl"
+  },
+  "defusedxml-0.7.1-py2.py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+    "text_reference_members": {},
+    "wheel": "defusedxml-0.7.1-py2.py3-none-any.whl"
+  },
+  "et_xmlfile-2.0.0-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "text_reference_members": {},
+    "wheel": "et_xmlfile-2.0.0-py3-none-any.whl"
+  },
+  "fonttools-4.69.1-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-heap-l1-1-0.dll": 1,
+      "api-ms-win-crt-math-l1-1-0.dll": 6,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 7,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 1,
+      "api-ms-win-crt-string-l1-1-0.dll": 1,
+      "vcruntime140.dll": 7
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 7,
+    "sha256": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+    "text_reference_members": {},
+    "wheel": "fonttools-4.69.1-cp314-cp314-win_amd64.whl"
+  },
+  "kiwisolver-1.5.1-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-heap-l1-1-0.dll": 1,
+      "api-ms-win-crt-locale-l1-1-0.dll": 1,
+      "api-ms-win-crt-math-l1-1-0.dll": 1,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 1,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 1,
+      "api-ms-win-crt-string-l1-1-0.dll": 1,
+      "vcruntime140.dll": 1,
+      "vcruntime140_1.dll": 1
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 1,
+    "sha256": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+    "text_reference_members": {},
+    "wheel": "kiwisolver-1.5.1-cp314-cp314-win_amd64.whl"
+  },
+  "matplotlib-3.11.2-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-convert-l1-1-0.dll": 2,
+      "api-ms-win-crt-environment-l1-1-0.dll": 1,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 1,
+      "api-ms-win-crt-heap-l1-1-0.dll": 8,
+      "api-ms-win-crt-locale-l1-1-0.dll": 2,
+      "api-ms-win-crt-math-l1-1-0.dll": 8,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 8,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 3,
+      "api-ms-win-crt-string-l1-1-0.dll": 8,
+      "api-ms-win-crt-time-l1-1-0.dll": 1,
+      "api-ms-win-crt-utility-l1-1-0.dll": 2,
+      "vcruntime140.dll": 8,
+      "vcruntime140_1.dll": 8
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 8,
+    "sha256": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+    "text_reference_members": {},
+    "wheel": "matplotlib-3.11.2-cp314-cp314-win_amd64.whl"
+  },
+  "numpy-2.5.5-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-conio-l1-1-0.dll": 1,
+      "api-ms-win-crt-convert-l1-1-0.dll": 3,
+      "api-ms-win-crt-environment-l1-1-0.dll": 5,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 2,
+      "api-ms-win-crt-heap-l1-1-0.dll": 5,
+      "api-ms-win-crt-locale-l1-1-0.dll": 3,
+      "api-ms-win-crt-math-l1-1-0.dll": 11,
+      "api-ms-win-crt-private-l1-1-0.dll": 1,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 21,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 6,
+      "api-ms-win-crt-string-l1-1-0.dll": 8,
+      "api-ms-win-crt-time-l1-1-0.dll": 3,
+      "api-ms-win-crt-utility-l1-1-0.dll": 4,
+      "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": 2,
+      "vcruntime140.dll": 20,
+      "vcruntime140_1.dll": 3
+    },
+    "crt_imports": {
+      "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+        "numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+        "numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd"
+      ]
+    },
+    "crt_providers": [
+      "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+    ],
+    "pe_count": 21,
+    "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+    "text_reference_members": {
+      "numpy/lib/_datasource.py": [
+        "lzma"
+      ],
+      "numpy/lib/tests/test_io.py": [
+        "lzma"
+      ]
+    },
+    "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl"
+  },
+  "openpyxl-3.1.5-py2.py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "text_reference_members": {},
+    "wheel": "openpyxl-3.1.5-py2.py3-none-any.whl"
+  },
+  "packaging-26.4-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "text_reference_members": {
+      "packaging/licenses/_spdx.py": [
+        "lzma"
+      ]
+    },
+    "wheel": "packaging-26.4-py3-none-any.whl"
+  },
+  "pandas-3.1.2-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-convert-l1-1-0.dll": 5,
+      "api-ms-win-crt-environment-l1-1-0.dll": 1,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 1,
+      "api-ms-win-crt-heap-l1-1-0.dll": 13,
+      "api-ms-win-crt-locale-l1-1-0.dll": 2,
+      "api-ms-win-crt-math-l1-1-0.dll": 8,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 46,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 32,
+      "api-ms-win-crt-string-l1-1-0.dll": 7,
+      "api-ms-win-crt-time-l1-1-0.dll": 2,
+      "api-ms-win-crt-utility-l1-1-0.dll": 2,
+      "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": 1,
+      "vcruntime140.dll": 46,
+      "vcruntime140_1.dll": 3
+    },
+    "crt_imports": {
+      "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+        "pandas/_libs/window/aggregations.cp314-win_amd64.pyd"
+      ]
+    },
+    "crt_providers": [
+      "pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+    ],
+    "pe_count": 46,
+    "sha256": "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6",
+    "text_reference_members": {
+      "pandas/__init__.py": [
+        "read_sql",
+        "read_sql_query",
+        "read_sql_table"
+      ],
+      "pandas/_testing/_io.py": [
+        "lzma"
+      ],
+      "pandas/conftest.py": [
+        "sqlite3"
+      ],
+      "pandas/core/frame.py": [
+        "lzma",
+        "to_sql"
+      ],
+      "pandas/core/generic.py": [
+        "lzma",
+        "read_sql",
+        "sqlite3",
+        "to_sql"
+      ],
+      "pandas/errors/__init__.py": [
+        "read_sql",
+        "sqlite3"
+      ],
+      "pandas/io/api.py": [
+        "read_sql",
+        "read_sql_query",
+        "read_sql_table"
+      ],
+      "pandas/io/common.py": [
+        "lzma"
+      ],
+      "pandas/io/formats/xml.py": [
+        "lzma"
+      ],
+      "pandas/io/json/_json.py": [
+        "lzma"
+      ],
+      "pandas/io/parsers/readers.py": [
+        "lzma"
+      ],
+      "pandas/io/pickle.py": [
+        "lzma",
+        "read_sql",
+        "to_sql"
+      ],
+      "pandas/io/sas/sasreader.py": [
+        "lzma"
+      ],
+      "pandas/io/sql.py": [
+        "read_sql",
+        "read_sql_query",
+        "read_sql_table",
+        "sqlite3",
+        "to_sql"
+      ],
+      "pandas/io/stata.py": [
+        "lzma"
+      ],
+      "pandas/io/xml.py": [
+        "lzma"
+      ],
+      "pandas/tests/api/test_api.py": [
+        "read_sql",
+        "read_sql_query",
+        "read_sql_table"
+      ],
+      "pandas/tests/io/test_compression.py": [
+        "lzma"
+      ],
+      "pandas/tests/io/test_pickle.py": [
+        "lzma"
+      ],
+      "pandas/tests/io/test_sql.py": [
+        "read_sql",
+        "read_sql_query",
+        "read_sql_table",
+        "sqlite3",
+        "to_sql"
+      ],
+      "pandas/tests/io/test_stata.py": [
+        "lzma"
+      ],
+      "pandas/tests/io/xml/test_xml.py": [
+        "lzma"
+      ]
+    },
+    "wheel": "pandas-3.1.2-cp314-cp314-win_amd64.whl"
+  },
+  "pefile-2024.8.26-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+    "text_reference_members": {},
+    "wheel": "pefile-2024.8.26-py3-none-any.whl"
+  },
+  "pillow-13.0.0-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-convert-l1-1-0.dll": 4,
+      "api-ms-win-crt-environment-l1-1-0.dll": 2,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 1,
+      "api-ms-win-crt-heap-l1-1-0.dll": 6,
+      "api-ms-win-crt-math-l1-1-0.dll": 6,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 8,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 5,
+      "api-ms-win-crt-string-l1-1-0.dll": 5,
+      "api-ms-win-crt-time-l1-1-0.dll": 3,
+      "api-ms-win-crt-utility-l1-1-0.dll": 4,
+      "vcruntime140.dll": 8
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 8,
+    "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+    "text_reference_members": {
+      "PIL/ImageMath.py": [
+        "ImageMath",
+        "_imagingmath",
+        "lambda_eval"
+      ],
+      "PIL/TiffImagePlugin.py": [
+        "lzma"
+      ]
+    },
+    "wheel": "pillow-13.0.0-cp314-cp314-win_amd64.whl"
+  },
+  "pip-26.3.1-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 6,
+    "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+    "text_reference_members": {
+      "pip/_internal/commands/install.py": [
+        "_lzma"
+      ],
+      "pip/_internal/utils/filetypes.py": [
+        "lzma"
+      ],
+      "pip/_internal/utils/unpacking.py": [
+        "lzma"
+      ],
+      "pip/_vendor/packaging/licenses/_spdx.py": [
+        "lzma"
+      ],
+      "pip/_vendor/pygments/lexers/_mapping.py": [
+        "sqlite3"
+      ]
+    },
+    "wheel": "pip-26.3.1-py3-none-any.whl"
+  },
+  "pyinstaller-6.22.3-py3-none-win_amd64.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 4,
+    "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+    "text_reference_members": {
+      "PyInstaller/building/utils.py": [
+        "lzma"
+      ],
+      "PyInstaller/hooks/hook-sqlite3.py": [
+        "sqlite3"
+      ]
+    },
+    "wheel": "pyinstaller-6.22.3-py3-none-win_amd64.whl"
+  },
+  "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+    "text_reference_members": {},
+    "wheel": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl"
+  },
+  "pyparsing-3.3.4-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+    "text_reference_members": {},
+    "wheel": "pyparsing-3.3.4-py3-none-any.whl"
+  },
+  "python_dateutil-4.0.0-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "text_reference_members": {},
+    "wheel": "python_dateutil-4.0.0-py3-none-any.whl"
+  },
+  "python_dotenv-1.2.5-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300",
+    "text_reference_members": {},
+    "wheel": "python_dotenv-1.2.5-py3-none-any.whl"
+  },
+  "pywin32_ctypes-0.2.3-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+    "text_reference_members": {},
+    "wheel": "pywin32_ctypes-0.2.3-py3-none-any.whl"
+  },
+  "pyyaml-6.0.5-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-heap-l1-1-0.dll": 1,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 1,
+      "api-ms-win-crt-string-l1-1-0.dll": 1,
+      "vcruntime140.dll": 1
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 1,
+    "sha256": "141dbb7ddd9207ca020721adc8e4ab8ace1e05303a9c92d0d22f1a40201d30e1",
+    "text_reference_members": {},
+    "wheel": "pyyaml-6.0.5-cp314-cp314-win_amd64.whl"
+  },
+  "scipy-1.18.1-cp314-cp314-win_amd64.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-conio-l1-1-0.dll": 1,
+      "api-ms-win-crt-convert-l1-1-0.dll": 83,
+      "api-ms-win-crt-environment-l1-1-0.dll": 30,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 13,
+      "api-ms-win-crt-heap-l1-1-0.dll": 107,
+      "api-ms-win-crt-locale-l1-1-0.dll": 62,
+      "api-ms-win-crt-math-l1-1-0.dll": 61,
+      "api-ms-win-crt-private-l1-1-0.dll": 107,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 107,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 107,
+      "api-ms-win-crt-string-l1-1-0.dll": 107,
+      "api-ms-win-crt-time-l1-1-0.dll": 17,
+      "api-ms-win-crt-utility-l1-1-0.dll": 29
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 107,
+    "sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+    "text_reference_members": {},
+    "wheel": "scipy-1.18.1-cp314-cp314-win_amd64.whl"
+  },
+  "setuptools-84.2.1-py3-none-any.whl": {
+    "crt_import_counts": {
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 8,
+      "api-ms-win-crt-heap-l1-1-0.dll": 8,
+      "api-ms-win-crt-locale-l1-1-0.dll": 8,
+      "api-ms-win-crt-math-l1-1-0.dll": 8,
+      "api-ms-win-crt-process-l1-1-0.dll": 8,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 8,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 8,
+      "api-ms-win-crt-string-l1-1-0.dll": 8,
+      "vcruntime140.dll": 8
+    },
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 8,
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "text_reference_members": {
+      "setuptools/_vendor/backports/tarfile/__init__.py": [
+        "lzma"
+      ],
+      "setuptools/_vendor/packaging/licenses/_spdx.py": [
+        "lzma"
+      ]
+    },
+    "wheel": "setuptools-84.2.1-py3-none-any.whl"
+  },
+  "tzdata-2026.6-py2.py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "text_reference_members": {},
+    "wheel": "tzdata-2026.6-py2.py3-none-any.whl"
+  },
+  "wheel-0.48.0-py3-none-any.whl": {
+    "crt_import_counts": {},
+    "crt_imports": {},
+    "crt_providers": [],
+    "pe_count": 0,
+    "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+    "text_reference_members": {},
+    "wheel": "wheel-0.48.0-py3-none-any.whl"
+  }
+}
