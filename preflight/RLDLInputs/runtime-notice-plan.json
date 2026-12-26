@@ -89,7 +89,7 @@
     {
       "component": "CPython",
       "reference": "actual LICENSE.txt from selected Python base runtime",
-      "note": "hash and copy actual bytes, not a Linux or generic upstream license substitution"
+      "note": "Exact installed-reference aggregate recovered and hash matched; verify selected build-host bytes and include actual LICENSE.txt. Review PC/crtlicense.txt conditions separately."
     },
     {
       "component": "libffi",
@@ -103,7 +103,7 @@
       "reference_paths": [
         "tcl-9.0.5.0/libtommath/LICENSE"
       ],
-      "note": "observed installed libtommath.dll; check exact version/provenance and loader use"
+      "note": "Tcl 9.0.5.0 source libtommath CMakeLists declares 1.3.0; verify actual DLL version/provider and loader use."
     },
     {
       "component": "bzip2",
@@ -126,7 +126,7 @@
         "mpdecimal-4.0.0/COPYRIGHT.txt",
         "mpdecimal-2.5.1/LICENSE.txt"
       ],
-      "note": "two versions in SBOM; establish actual _decimal implementation before choosing"
+      "note": "CP314 Windows source default and _decimal project select 4.0.0; confirm actual extension/provider before choosing. SBOM 2.5.1 is not proof of collection."
     },
     {
       "component": "SQLite",
@@ -140,7 +140,7 @@
         "xz-5.2.5/COPYING.GPLv3",
         "xz-5.2.5/COPYING.LGPLv2.1"
       ],
-      "note": "verify statically linked library and applicability; review actual applicable licenses, do not imply all XZ tools shipped"
+      "note": "Exact Windows project compile roster is 73 files from liblzma/common, not XZ tools; XZ COPYING identifies liblzma as public domain. Verify final linked implementation/toolchain and actual scope, no blanket clearance."
     },
     {
       "component": "zstd",
@@ -158,5 +158,13 @@
       "component": "MSVC CRT",
       "note": "VCLibs framework preferable only after exact imports/aliases and provider checks; match entitlement and REDIST terms for each unavoidable app-local file"
     }
-  ]
+  ],
+  "installed_cpython_license_reference": {
+    "path": "cp314-license-reference/LICENSE.txt",
+    "bytes": 35407,
+    "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+    "source_assembly": "cp314-license-reference/assembly.json",
+    "owner_reference_match": true,
+    "note": "Verify selected build-host LICENSE.txt against reference; not final payload/rights approval"
+  }
 }

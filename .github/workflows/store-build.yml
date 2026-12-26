@@ -2,23 +2,20 @@
 name: Store candidate
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'apps/**'
-      - 'scripts/**'
-      - 'licenses/runtime/**'
   workflow_dispatch:
     inputs:
       app:
-        description: Application to validate
+        description: Single application for the explicitly authorized candidate
         required: true
         type: choice
-        default: both
         options:
-          - both
           - RegressionLab
           - DifferentialLab
+      authorize_candidate:
+        description: Authorize one candidate construction for this app on main
+        required: true
+        type: boolean
+        default: false
       approved_license_fingerprint:
         description: Reviewed license fingerprint (one app on main; empty for evidence only)
         required: false
@@ -29,11 +26,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: store-${{ github.event_name }}-${{ github.ref }}-${{ inputs.app || 'both' }}
-  cancel-in-progress: true
+  group: store-${{ github.ref }}-${{ inputs.app }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.authorize_candidate == true && (inputs.app == 'RegressionLab' || inputs.app == 'DifferentialLab') }}
     name: Store candidate (${{ matrix.app }})
     runs-on: windows-2025
     timeout-minutes: 45
@@ -41,7 +39,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: ${{ fromJSON(inputs.app == 'RegressionLab' && '["RegressionLab"]' || inputs.app == 'DifferentialLab' && '["DifferentialLab"]' || '["RegressionLab","DifferentialLab"]') }}
+        app: ${{ fromJSON(inputs.app == 'RegressionLab' && '["RegressionLab"]' || '["DifferentialLab"]') }}
     defaults:
       run:
         shell: pwsh

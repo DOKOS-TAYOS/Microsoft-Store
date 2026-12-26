@@ -1,0 +1,440 @@
+[
+  {
+    "path": "src/common/tuklib_cpucores.c",
+    "sha256": "71e8ede828cd93ef7f49b03bb33b52acd3206732e5d2af9274a4914ff501f90e",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/common/tuklib_physmem.c",
+    "sha256": "2da27bdaf9703705d749dc4a2b79f58b49ceccb1b7e34f388a1afb69cd722d4a",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/check.c",
+    "sha256": "bea09bd4b782dcf36b674fb5e2583e4fb11023ff3fec4d2824e5a912e5c96ce6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/crc32_fast.c",
+    "sha256": "d3b5b982d327a91a0afe25aba7762c23309cc08a26d21093536b406c1b7f2f06",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/crc32_table.c",
+    "sha256": "2fb2e88b6e7a2959fc403bad7995468799611f6b294c220338473feed9d226ab",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/crc64_fast.c",
+    "sha256": "fa6090b7079256d61d99bfcbc8e6515b375c824ed485704694225fcbf0ac99d6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/crc64_table.c",
+    "sha256": "f43dfa10d6cd99b7e9a186e3fa9d3d7cd78ff2965c81b0e86ea51021638e4d08",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/check/sha256.c",
+    "sha256": "c143c38c74222bd1f0ea0e5abd67dbd49c47b1828d59b82bf43786dc56393ec9",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/alone_decoder.c",
+    "sha256": "e5e6e3b4f0c05bccfa25c184e4ed4bf3892bff5bf7a2712bf45c7d03730a05cf",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/alone_encoder.c",
+    "sha256": "f4ffc048f65333e9419d0fdd1820d50dcdb8b75f1cde34bc494fd41c3495342e",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/auto_decoder.c",
+    "sha256": "ac1f3d719058b4a469ed6d49dda717b26c7ad7d15d74475f8d2cd16d15d8c4ab",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_buffer_decoder.c",
+    "sha256": "13b954917929088d5205ebef3bf14d0823ef6233deda0ff26f8c0d8e7371f637",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_buffer_encoder.c",
+    "sha256": "4d4a0fe031353e53baab66056cbfb9d7c5bd323a0546e4a368252e14195d9b2e",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_decoder.c",
+    "sha256": "e82ef1b890c9ab629f7d4387fda44b0261a9db875405f362c266cf502bb90ba3",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_encoder.c",
+    "sha256": "b05ca89a7923d9cc61aee04027e47700302cf81c3b9d983e4c6075efec959510",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_header_decoder.c",
+    "sha256": "d2117fbed46de9ac1dbf579f7c80bd1121c810634f9911cfd1b0d4d8c33b01fa",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_header_encoder.c",
+    "sha256": "5db3b290d428d0f4540a0e1f8c6462f32d23fb1f6a920cf791e1e5de698fd6e7",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/block_util.c",
+    "sha256": "5dbd19c805b24db3d8ed17b778ae9ff4c1d30a69730c1f742a67f8e5d43db9de",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/common.c",
+    "sha256": "d56f91b658dac88a731ae78bfe825519ddf7d20dbd8fa02e3b97c5353307aa1f",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/easy_buffer_encoder.c",
+    "sha256": "3d66fc8b3788e815a2167460f312fe45725d1bba6a3c23e5977a1727eaa33964",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/easy_decoder_memusage.c",
+    "sha256": "f2daa4675f914f503f28df798ba5c2c5fbbc0a94b08cc305e9c6645569cb8c7d",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/easy_encoder.c",
+    "sha256": "331416f038afe091a920e629db9f3f3b594fae05705354e0ba1e8ae5fc4a6ca6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/easy_encoder_memusage.c",
+    "sha256": "ac313566ecc7062a84014457be28bf046b29be2bf9a036c8b6fb49c57b3182d1",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/easy_preset.c",
+    "sha256": "65ea57b839e0ec864fb26f38ba66a8a0d2070dec63a821b1a1665273ed0b2738",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_buffer_decoder.c",
+    "sha256": "5fe3edd0cc5641463840775aba4ced9027da9e91ae50edd8eadf14a3bc1fb94e",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_buffer_encoder.c",
+    "sha256": "eddc23cd0e0fcb0e4cd5b66c2878d580adf9bc1b6dfa1818e77c4488b9853203",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_common.c",
+    "sha256": "39e17b0e805300649115a22123ac6cf40b21132726c9591b5deac5d6c1a3a2e4",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_decoder.c",
+    "sha256": "23e163711327e49d82f0e3677ea3579233a050acc1dd835b06c8da496e2c3709",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_encoder.c",
+    "sha256": "384b83831d1f1fa75fef39281dd7a1f5325a7c4c23f06d24f149e8b4dd75f3e0",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_flags_decoder.c",
+    "sha256": "fe9cd544195e038010a31ba5f5b3f9f5e1d412f1ee315d231f87948df6df2124",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/filter_flags_encoder.c",
+    "sha256": "4004439569af02d39327582bd06240baf2a2b76b43a5cda32eb502e602313cee",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/hardware_cputhreads.c",
+    "sha256": "f017cc4bec6f5e922e58c58d240b5432a0375874c221e09d95a3af0be30c224f",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/hardware_physmem.c",
+    "sha256": "5c5f03da99f54119271f11fd352f9abc6915ae0e84d9c677a09960184691ae2e",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/index.c",
+    "sha256": "c6e05bad497341838304ac552bc59c34a7c5c946499d7ab737a93d7930bd30a4",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/index_decoder.c",
+    "sha256": "927b50f2e8fbd06bd30fa4badca235791706dedb02903a5f6d7d727e3bacb6c2",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/index_encoder.c",
+    "sha256": "07bb53b6d65e0fa43b683def95623f2330000461f32552dfc55fdb7cf0bcf070",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/index_hash.c",
+    "sha256": "154f56d958ed4d2a1ed335103b141ae0adedbbdffad11751a2d000fdf95a51d8",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/outqueue.c",
+    "sha256": "78b30911bd1b7cfde10f3c59e8827850539f5411cfbdeaf3f830c0a34863ed73",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_buffer_decoder.c",
+    "sha256": "ac2e5511d2833f9a00c3199e2eab458d560800c34ebc6ec9cc78a2cf7da5df4a",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_buffer_encoder.c",
+    "sha256": "1908b3c0078e9624cdfe72df4935c638a01064a4992d8c18ee96b1cf86edc75b",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_decoder.c",
+    "sha256": "44be602e82f26ebc9e4be1cd35b3b302f9403be39f403d01283d14bcab95ac7b",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_encoder.c",
+    "sha256": "724f757f11b55c7a5a8e53973340b7af02a8f7adf0753e80759b90c36b15ad14",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_encoder_mt.c",
+    "sha256": "8263b11155fb40ddf488115f441c3b088344e4ac600a8504c70e2d415b083317",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_flags_common.c",
+    "sha256": "c23cc834a730ca0141f6569ed8717c2285a0b6c4dc63930f4d8ae2cdcbd853db",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_flags_decoder.c",
+    "sha256": "b68b73934483ace759d0742b54393d81f09580850627969d15116ec055b00780",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/stream_flags_encoder.c",
+    "sha256": "a24795cbbeb30cd9559bac7422d1f6852ed952cf652d44c902fcc2e2dd4682c6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/vli_decoder.c",
+    "sha256": "544fcdcc765d6ba5366b5cc6b0d1874a21c9de41fbf75aa10e9de75f07fade23",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/vli_encoder.c",
+    "sha256": "a29a42274cb4e997b20e7ff4ad17d8f464cfc402ff7ea23a020279059e86e971",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/common/vli_size.c",
+    "sha256": "84970cb87f840b317f1218fba9068d30013f8dd2f42e4bfac163d894229e9259",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/delta/delta_common.c",
+    "sha256": "d1de035aa8485f85c8b288eec876b743357fd5fbed0c14267443307ae9e6337f",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/delta/delta_decoder.c",
+    "sha256": "63e17891320b3593233502d4b3874e0645b3941e3541ba46f4b9d5bbe7649c13",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/delta/delta_encoder.c",
+    "sha256": "eace1e85192db49ebe7ec89d633a99a65e416920f863e401e62697401335544d",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/fastpos_table.c",
+    "sha256": "d2fba7f634dd93ba6d1a12e26a8292e96a9c71090c94364e47b43e4d8ee642ab",
+    "public_domain_marker": false,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma2_decoder.c",
+    "sha256": "050f697c891dbc20e1a8b46e29d1b2d8cd5c52e9f39e927e474cfd85c574ce64",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma2_encoder.c",
+    "sha256": "65c815a5f2ae106a04fadbd301d8bd1dedc52aef6815fac84a97933866640c4a",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma_decoder.c",
+    "sha256": "74fe03a17315028200101a559d33fb3ae1bc93c15bf7bbb96cab3c0b7af27cf6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma_encoder.c",
+    "sha256": "631260dccf7eefcfeca035f1c7d3132c08da708773456d7fbc273ab1b01b92de",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma_encoder_optimum_fast.c",
+    "sha256": "985b0b9ba50af0605cfe4028e177315dc156a64653dc0318344552ddcb9e3087",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma_encoder_optimum_normal.c",
+    "sha256": "931f4bb069addbf91d6f70ef932bc72e73bd3f81159dfbe0783f382b5de4f9f2",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lzma/lzma_encoder_presets.c",
+    "sha256": "d3ad6260bafdc8d12319f6548231a332f6509f61ce35222e83bd8ed33065242f",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lz/lz_decoder.c",
+    "sha256": "9dcc1265c825d5c35597057bce0f7458afd59680bd96bb8ed63f225d605ad95d",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lz/lz_encoder.c",
+    "sha256": "7eff05d3d25136db679cb72b3c90fe2e3090cd6d791e6c24d6bb57782a71d3e0",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/lz/lz_encoder_mf.c",
+    "sha256": "7d5d4eb0197b3ac31cd875f8bbe14b1a3f5c5ff97757ee28f455d494665578b7",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/rangecoder/price_table.c",
+    "sha256": "916cf099a79c5c68505c090fbf8a2e76a61c2cea83c6f158271eae0e657fe9ca",
+    "public_domain_marker": false,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/arm.c",
+    "sha256": "a7b84c941457447430232b8eb9c01585087586a43abc35e3ab073d2ab322e104",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/armthumb.c",
+    "sha256": "888400874c918fd8b2da09fb852c872cf23d158addf02a823b7cdbee6ee7a83c",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/ia64.c",
+    "sha256": "101678169e4127a327f50fe0ea155373b17a66a24e41d78ebc0d8a8e47e8f195",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/powerpc.c",
+    "sha256": "ee987a4014b7bf9c1651c88072eb47b488cf0852e86eeffc7620893396ff6ab6",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/simple_coder.c",
+    "sha256": "c85b18db85a5eec394478b7b7fe34dc5c613ff450e54d79b69c2abfcb31c9379",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/simple_decoder.c",
+    "sha256": "cd081315a4506b691fbc89f6988cdc128b7521f2103944b3bc462c1c994df15c",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/simple_encoder.c",
+    "sha256": "20927a94da74d6070978e34c319d38f4385e640e290513aa745b1971fe9281af",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/sparc.c",
+    "sha256": "8bd89686c31c4700541f236239612e4bc91bb1346c2efd7074e032e98da6845d",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  },
+  {
+    "path": "src/liblzma/simple/x86.c",
+    "sha256": "626b1f1ed6c87aff949adfc3961832080a991f35a2818b81602e08993a49aa72",
+    "public_domain_marker": true,
+    "copyleft_marker": false
+  }
+]

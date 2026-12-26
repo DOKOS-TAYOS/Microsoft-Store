@@ -84,6 +84,13 @@ Scope: only the two currently published editions, their original repositories an
 - Windows current-user VCLibs inventory: 140.00.UWPDesktop 14.0.33728.0 x64/x86, framework OK. Does not determine the PE provider, hashed alias compatibility, entitlement or minimum manifest version. AllUsers denied. No need to repeat inventory.
 - Remaining source-only Windows task: only RL scoped SQLite check in temporary CP314.11 x64 venv with verified exact diagnostic desktop wheel set. No source or active recipe changed, no build/submission. Keep DL exclusion as a proposal and both final payload checks as release gates.
 
+### 2026-12-26 — exact CP314 Windows notice and manual construction safeguard
+
+- [Native notice closure](../preflight/RLDLInputs/CP314_NATIVE_NOTICE_CLOSURE.md): verified 12 CPython v3.14.11 source blobs and the eight source notice inputs; reproduced the 35,407-byte Windows LICENSE.txt aggregate with SHA-256 `935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68`, exact owner-reported reference match. Stored exact reference, assembly plan/guarded reproduction and source hashes. Actual selected build-host and final payload still require verification.
+- CPython Windows project selects mpdecimal 4.0.0; verified all 73 XZ static compile source paths, 71 public-domain markers and two generated tables, no GPL/LGPL marker in reviewed headers. Tcl source reports LibTomMath 1.3.0. These narrow the matching notice candidates, not final inclusion/entitlement. Do not repeat the exact OpenBLAS/CRT investigation: source/source-delivery and rights/provider decisions remain.
+- Draft Store PR changes only RL/DL candidate workflow routing: manual dispatch, exactly one app, main, explicit boolean construction authorization default false. Historic Python 3.12 recipe and version guards intact. Other managed routes unchanged; lightweight CI policy tests and actionlint pass. Scheduled surveillance remains independent. No construction or delivery authorized.
+- Scope boundary: before private candidate, close final source selection, input/security/rights choices, reviewed recipe and build authorization. After authorized candidate, close exact collected-file notices/security, installed UI/settings/functionality and listing/terms/market gates. Avoid repeatedly auditing components whose final collection is unknown or redoing successful source Windows checks. Pending RL SQLite check remains separate.
+
 ## Roadmap — remaining steps to completion
 
 | Gate | State / next action |

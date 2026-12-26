@@ -64,6 +64,17 @@ alias version identify the remaining provenance/source/rights gates. The
 source documentation patches are held until the Windows checks complete.
 Do not treat any preview as approval or a final notice inventory.
 
+## Current CP314 native notice reference and workflow guard
+
+The [native notice closure](CP314_NATIVE_NOTICE_CLOSURE.md) records the
+exact 35,407-byte Windows LICENSE.txt aggregate matching the owner's
+installed runtime hash, the Windows-specific mpdecimal/XZ source selection,
+and conditional LibTomMath reference. Reuse these exact files rather than
+repeat the source/reference audit. The draft RL/DL candidate workflow now
+requires a single app and explicitly authorized manual dispatch on main;
+automatic construction on app/script/license PR paths is removed. Historical
+3.12 build recipe remains unactivated for CP314. No candidate authorized.
+
 ## Changes staged for a later explicitly authorized recipe
 
 1. Bind exact final source commit/version, reviewed adapter and conventional
