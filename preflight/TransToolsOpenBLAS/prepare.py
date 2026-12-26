@@ -4,12 +4,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import stat
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
 SOURCE_COMMIT = '5ffbf38b41a1fe494d038efcb09cf22f4d527c22'
 SOURCE_TREE = 'e516cf1a43009760c60dbf0cb6254c83bb6afa1c'
+SOURCE_FILE_COUNT = 12550
 RECIPE_COMMIT = '606fd9de93e44edfc20366c9be1a6a2667abdc01'
 RECIPE_TREE = '88357b2e68ecdb80e294029af01196c745fe950d'
 PATCH_BLOB = '1e4d4aeb2772badd8244399303e583fcfec30941'
@@ -138,13 +141,60 @@ def materialize_tree(source, expected, work, tree):
     return sha(manifest)
 
 
-def prepare_source(source, recipe, work, evidence):
+def verify_retained_tree(expected, work, tree):
+    """Resume only a complete, unpatched raw-blob tree; never rewrite its files."""
+    ordered = sorted(expected.values())
+    manifest = b''.join(f'{digest}\t{path}\n'.encode('utf-8') for path,digest in ordered)
+    requests = b''.join(digest.encode('ascii')+b'\n' for _,digest in ordered)
+    require((work/'source-blob-requests.txt').read_bytes() == requests,
+            'Retained request list differs from pinned Git tree')
+
+    def check_regular(info, path, directory=False):
+        require(not getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                f'Unexpected reparse point: {path}')
+        require((stat.S_ISDIR if directory else stat.S_ISREG)(info.st_mode),
+                f'Unexpected filesystem member: {path}')
+
+    check_regular(tree.lstat(), tree, directory=True)
+    remaining = dict(expected)
+    expected_dirs = {str(parent) for path, _ in ordered
+                     for parent in PurePosixPath(path).parents if str(parent) != '.'}
+    pending = [(tree, '')]
+    count = 0
+    print(f'Verifying {len(remaining)} retained raw Git blobs (no extraction)', flush=True)
+    while pending:
+        directory, prefix = pending.pop()
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                path = prefix + entry.name
+                info = entry.stat(follow_symlinks=False)
+                if stat.S_ISDIR(info.st_mode):
+                    check_regular(info, path, directory=True)
+                    require(path in expected_dirs, f'Unexpected directory: {path}')
+                    pending.append((Path(entry.path), path+'/'))
+                    continue
+                check_regular(info, path)
+                wanted = remaining.pop(path.lower(), None)
+                require(wanted is not None and wanted[0] == path, f'Unexpected file: {path}')
+                require(blob(Path(entry.path).read_bytes()) == wanted[1],
+                        f'Retained raw Git blob differs: {path}')
+                count += 1
+                if count % 500 == 0:
+                    print(f'Verified {count}/{len(expected)} retained blobs', flush=True)
+    require(not remaining, f'Missing retained files: {len(remaining)}')
+    print(f'Verified all {count} retained blobs', flush=True)
+    return sha(manifest)
+
+
+def prepare_source(source, recipe, work, evidence, *, resume=False):
     require_checkout(source, SOURCE_COMMIT, SOURCE_TREE)
     recipe_report = recipe_blobs(recipe)
     expected = tree_manifest(source)
-    require(len(expected)==12550, 'Unexpected exact Git tree file count')
+    require(len(expected)==SOURCE_FILE_COUNT, 'Unexpected exact Git tree file count')
     tree=work/'source'
-    manifest_sha=materialize_tree(source,expected,work,tree)
+    require(not (evidence/'source-inputs.json').exists(), 'Source preparation report already exists')
+    manifest_sha=(verify_retained_tree(expected,work,tree) if resume else
+                  materialize_tree(source,expected,work,tree))
     makefile = tree/'exports/Makefile'
     before = makefile.read_bytes()
     after = patch_makefile(before)
@@ -154,6 +204,7 @@ def prepare_source(source, recipe, work, evidence):
         'recipe_commit': RECIPE_COMMIT, 'recipe_tree': RECIPE_TREE,
         'source_files_verified': len(expected), 'raw_git_blob_materialization':True,
         'source_member_manifest_sha256':manifest_sha,
+        'resumed_retained_materialization': resume,
         'recipe_blobs': recipe_report, 'modified_only': 'exports/Makefile',
         'original_make_sha256': sha(before), 'patched_make_sha256': sha(after),
         'patch_application': 'Two exact guarded line edits; equals locally reviewed upstream patch application (offset 3, fuzz 1).',
@@ -221,17 +272,19 @@ def toolchain_report(archive, root, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    p = sub.add_parser('source')
-    for name in ('source','recipe','work','evidence'):
-        p.add_argument(name, type=Path)
+    for command in ('source', 'resume-source'):
+        p = sub.add_parser(command)
+        for name in ('source','recipe','work','evidence'):
+            p.add_argument(name, type=Path)
     p = sub.add_parser('archive')
     p.add_argument('archive', type=Path)
     p = sub.add_parser('toolchain')
     for name in ('archive','root','evidence'):
         p.add_argument(name,type=Path)
     a = parser.parse_args()
-    if a.command == 'source':
-        prepare_source(a.source.resolve(), a.recipe.resolve(), a.work.resolve(), a.evidence.resolve())
+    if a.command in ('source', 'resume-source'):
+        prepare_source(a.source.resolve(), a.recipe.resolve(), a.work.resolve(), a.evidence.resolve(),
+                       resume=a.command == 'resume-source')
     elif a.command == 'archive':
         verify_rtools_archive(a.archive.resolve())
     else:
@@ -240,3 +293,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
