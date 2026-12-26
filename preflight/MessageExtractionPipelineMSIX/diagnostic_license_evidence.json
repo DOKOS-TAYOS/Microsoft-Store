@@ -1,0 +1,1609 @@
+{
+  "schema": "mep-diagnostic-license-evidence-v1",
+  "scope": "independent report byte checks and technical attribution crosswalk for the prior diagnostic only, not rights approval",
+  "attachments_sha256": {
+    "diagnostic-audit.json": "8441d11cbb33d2d7a2d24b929ee9e903f747646b82ebe53d0e9dee2b9beb2953",
+    "wheel-notice-native.json": "cf5e2fc7692987af2072438ede2730e542917d97e2da115a485800f60eb33810",
+    "pyinstaller-archive-inventory.json": "46bea9bef2445c3d0b6efb3db14085afbcef0fb4134026ce7a78cb7486cfd4e2"
+  },
+  "source_commit": "6d3a7bbec274a7387b9f2326e51d3e0ddfb9680b",
+  "source_tree": "6663e2fa687aa582a1ee244cb3395571d7934e01",
+  "frozen_executable_sha256": "34fc3d2c5b9f5dc97c6c1a8a81cddbc2cbd3c0965fb6d22b3e0b791e48f2afca",
+  "wheel_lock_sha256": "8281de057062f71dbab0e32445114068966a5156c947f53e9758c088fc6f4b4c",
+  "prior_reference": {
+    "repo": "DOKOS-TAYOS/Microsoft-Store",
+    "ref": "775932e138d4e9a2ddbbc1b22fd7a25ecac0dc55",
+    "path": "docs/evidence/tt-r152-frozen-inventory.json",
+    "git_blob": "3d1b999c5ee6f0dd461cf716805be7777a0c1678",
+    "match": "size and sha256, not legal clearance"
+  },
+  "counts": {
+    "archive_sections": 2,
+    "carchive_members": 13,
+    "pyz_members": 1129,
+    "wheel_rows": 32,
+    "archive_roots_present": 27,
+    "notice_candidates": 58,
+    "notice_bytes_independently_rehashed": 58,
+    "native_group_counts": {
+      "pyinstaller_application_bootloader": 1,
+      "microsoft_cpp_runtime_rights_and_deployment_review": 3,
+      "cpython_runtime_exact_prior_inventory_match": 28,
+      "system_ucrt_apiset_candidate_omit_after_import_checks": 43,
+      "native_wheel_exact_match": 10
+    },
+    "native_prior_exact_matches": 31,
+    "native_wheel_exact_matches": 11,
+    "native_distinct_either_match": 41
+  },
+  "wheels": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "wheel_sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "license_evidence": "MIT",
+      "archive_root": "altgraph",
+      "archive_modules": 0,
+      "role": "no_matching_archive_root_not_exclusion_proof",
+      "notice_candidates": [
+        {
+          "member": "altgraph-0.17.5.dist-info/LICENSE",
+          "bytes": 1002,
+          "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "wheel_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "license_evidence": "MIT",
+      "archive_root": "annotated_doc",
+      "archive_modules": 2,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+          "bytes": 1086,
+          "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "wheel_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "license_evidence": "MIT",
+      "archive_root": "annotated_types",
+      "archive_modules": 1,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1083,
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "wheel_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "license_evidence": "MIT",
+      "archive_root": "anyio",
+      "archive_modules": 43,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "anyio-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 1081,
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "license_evidence": "MPL-2.0",
+      "archive_root": "certifi",
+      "archive_modules": 2,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "wheel_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "click",
+      "archive_modules": 16,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "bytes": 1475,
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": [
+            "_internal/click-8.5.1.dist-info/licenses/LICENSE.txt"
+          ]
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "wheel_sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "license_evidence": "PSFL",
+      "archive_root": "defusedxml",
+      "archive_modules": 10,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "defusedxml-0.7.1.dist-info/LICENSE",
+          "bytes": 2409,
+          "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "wheel_sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "license_evidence": "MIT",
+      "archive_root": "et_xmlfile",
+      "archive_modules": 3,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "bytes": 82,
+          "sha256": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "bytes": 14688,
+          "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "fastapi",
+      "version": "0.163.2",
+      "wheel_sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+      "license_evidence": "MIT",
+      "archive_root": "fastapi",
+      "archive_modules": 42,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "fastapi-0.163.2.dist-info/licenses/LICENSE",
+          "bytes": 1086,
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "wheel_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "license_evidence": "MIT",
+      "archive_root": "h11",
+      "archive_modules": 11,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "bytes": 1124,
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "wheel_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "httpcore",
+      "archive_modules": 31,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "bytes": 1518,
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "wheel_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "httpx",
+      "archive_modules": 23,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "httpx-0.29.0.dist-info/licenses/LICENSE.md",
+          "bytes": 1508,
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "wheel_sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "idna",
+      "archive_modules": 6,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "idna-3.21.dist-info/licenses/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "wheel_sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "license_evidence": "BSD-3-Clause wording in retained exact license text (metadata omitted SPDX)",
+      "archive_root": "jinja2",
+      "archive_modules": 23,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+          "bytes": 1475,
+          "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "wheel_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "markupsafe",
+      "archive_modules": 2,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+          "bytes": 1503,
+          "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": [
+            "_internal/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+          ]
+        }
+      ],
+      "native_member_count": 1
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "license_evidence": "MIT",
+      "archive_root": "openpyxl",
+      "archive_modules": 176,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "openpyxl/comments/author.py",
+          "bytes": 388,
+          "sha256": "3d907f7e342a8849bc05d1c36e56dfcc1d20ce416f1025aae62d6348778965ca",
+          "review": "source candidate, not standalone notice; examine headers and actual inclusion",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "wheel_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+      "license_evidence": "Apache-2.0",
+      "archive_root": "opentelemetry",
+      "archive_modules": 31,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": [
+            "_internal/opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+          ]
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "license_evidence": "Apache-2.0 OR BSD-2-Clause",
+      "archive_root": "packaging",
+      "archive_modules": 16,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "packaging/licenses/__init__.py",
+          "bytes": 8414,
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "review": "source candidate, not standalone notice; examine headers and actual inclusion",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "packaging/licenses/_spdx.py",
+          "bytes": 51121,
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "review": "source candidate, not standalone notice; examine headers and actual inclusion",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "wheel_sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "license_evidence": "MIT",
+      "archive_root": "pefile",
+      "archive_modules": 0,
+      "role": "no_matching_archive_root_not_exclusion_proof",
+      "notice_candidates": [
+        {
+          "member": "pefile-2024.8.26.dist-info/LICENSE",
+          "bytes": 1083,
+          "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "wheel_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "license_evidence": "MIT",
+      "archive_root": "pydantic",
+      "archive_modules": 106,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "bytes": 1129,
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": [
+            "_internal/pydantic-2.14.4.dist-info/licenses/LICENSE"
+          ]
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "wheel_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+      "license_evidence": "MIT",
+      "archive_root": "pydantic_core",
+      "archive_modules": 2,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "bytes": 1101,
+          "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 1
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "wheel_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "license_evidence": "GPL with bundle exception and selected Apache-2.0 files; inspect exact terms",
+      "archive_root": "pyinstaller",
+      "archive_modules": 0,
+      "role": "bootstrap_present",
+      "notice_candidates": [
+        {
+          "member": "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt",
+          "bytes": 32604,
+          "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 4
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "wheel_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "license_evidence": "mixed licensing as described in retained exact license text; runtime-hook attribution pending",
+      "archive_root": "pyinstaller_hooks_contrib",
+      "archive_modules": 0,
+      "role": "no_matching_archive_root_not_exclusion_proof",
+      "notice_candidates": [
+        {
+          "member": "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE",
+          "bytes": 27666,
+          "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "wheel_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "dotenv",
+      "archive_modules": 5,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+          "bytes": 1556,
+          "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "wheel_sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "pywin32_ctypes",
+      "archive_modules": 0,
+      "role": "no_matching_archive_root_not_exclusion_proof",
+      "notice_candidates": [
+        {
+          "member": "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt",
+          "bytes": 1644,
+          "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "rapidfuzz",
+      "version": "3.14.7",
+      "wheel_sha256": "9c01f61711fd1edaf5221583e6260b88d982cceb3a47e1c6c82857f8ee6518df",
+      "license_evidence": "MIT",
+      "archive_root": "rapidfuzz",
+      "archive_modules": 35,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "rapidfuzz-3.14.7.dist-info/licenses/LICENSE",
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 9
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "wheel_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "license_evidence": "MIT",
+      "archive_root": "setuptools",
+      "archive_modules": 131,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "setuptools-84.2.1.dist-info/licenses/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "bytes": 7634,
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "bytes": 10278,
+          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "bytes": 1076,
+          "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "bytes": 1076,
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "bytes": 1053,
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging/licenses/__init__.py",
+          "bytes": 7859,
+          "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b",
+          "review": "source candidate, not standalone notice; examine headers and actual inclusion",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/packaging/licenses/_spdx.py",
+          "bytes": 51122,
+          "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314",
+          "review": "source candidate, not standalone notice; examine headers and actual inclusion",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "bytes": 1107,
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "bytes": 1076,
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/config/NOTICE",
+          "bytes": 493,
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "setuptools/config/_validate_pyproject/NOTICE",
+          "bytes": 18737,
+          "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 8
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "wheel_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "starlette",
+      "archive_modules": 23,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "starlette-1.10.0.dist-info/licenses/LICENSE.md",
+          "bytes": 1518,
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "license_evidence": "PSF-2.0",
+      "archive_root": "typing_extensions",
+      "archive_modules": 1,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "wheel_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "license_evidence": "MIT",
+      "archive_root": "typing_inspection",
+      "archive_modules": 3,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "bytes": 1090,
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "license_evidence": "Apache-2.0",
+      "archive_root": "tzdata",
+      "archive_modules": 22,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "tzdata-2026.6.dist-info/licenses/LICENSE",
+          "bytes": 625,
+          "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        },
+        {
+          "member": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": [
+            "_internal/opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+          ]
+        }
+      ],
+      "native_member_count": 0
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "wheel_sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "license_evidence": "BSD-3-Clause",
+      "archive_root": "uvicorn",
+      "archive_modules": 46,
+      "role": "archive_root_present",
+      "notice_candidates": [
+        {
+          "member": "uvicorn-0.55.0.dist-info/licenses/LICENSE.md",
+          "bytes": 1526,
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+          "review": "notice text candidate; retain exact bytes if applicable",
+          "frozen_exact_match_paths": []
+        }
+      ],
+      "native_member_count": 0
+    }
+  ],
+  "native": [
+    {
+      "path": "MessageExtractionPipeline.exe",
+      "sha": "34fc3d2c5b9f5dc97c6c1a8a81cddbc2cbd3c0965fb6d22b3e0b791e48f2afca",
+      "bytes": 8019411,
+      "wheel": [],
+      "tt": [],
+      "review_group": "pyinstaller_application_bootloader"
+    },
+    {
+      "path": "_internal/VCRUNTIME140.dll",
+      "sha": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+      "bytes": 120400,
+      "wheel": [],
+      "tt": [
+        "_internal/VCRUNTIME140.dll"
+      ],
+      "review_group": "microsoft_cpp_runtime_rights_and_deployment_review"
+    },
+    {
+      "path": "_internal/VCRUNTIME140_1.dll",
+      "sha": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+      "bytes": 49776,
+      "wheel": [],
+      "tt": [
+        "_internal/VCRUNTIME140_1.dll"
+      ],
+      "review_group": "microsoft_cpp_runtime_rights_and_deployment_review"
+    },
+    {
+      "path": "_internal/_asyncio.pyd",
+      "sha": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d",
+      "bytes": 74096,
+      "wheel": [],
+      "tt": [
+        "_internal/_asyncio.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_bz2.pyd",
+      "sha": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc",
+      "bytes": 86896,
+      "wheel": [],
+      "tt": [
+        "_internal/_bz2.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_ctypes.pyd",
+      "sha": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81",
+      "bytes": 127480,
+      "wheel": [],
+      "tt": [
+        "_internal/_ctypes.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_decimal.pyd",
+      "sha": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d",
+      "bytes": 262000,
+      "wheel": [],
+      "tt": [
+        "_internal/_decimal.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_elementtree.pyd",
+      "sha": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca",
+      "bytes": 135160,
+      "wheel": [],
+      "tt": [
+        "_internal/_elementtree.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_hashlib.pyd",
+      "sha": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba",
+      "bytes": 68976,
+      "wheel": [],
+      "tt": [
+        "_internal/_hashlib.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_lzma.pyd",
+      "sha": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf",
+      "bytes": 161136,
+      "wheel": [],
+      "tt": [
+        "_internal/_lzma.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_multiprocessing.pyd",
+      "sha": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a",
+      "bytes": 37368,
+      "wheel": [],
+      "tt": [
+        "_internal/_multiprocessing.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_overlapped.pyd",
+      "sha": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c",
+      "bytes": 57336,
+      "wheel": [],
+      "tt": [
+        "_internal/_overlapped.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_queue.pyd",
+      "sha": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035",
+      "bytes": 33784,
+      "wheel": [],
+      "tt": [
+        "_internal/_queue.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_socket.pyd",
+      "sha": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d",
+      "bytes": 85496,
+      "wheel": [],
+      "tt": [
+        "_internal/_socket.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_sqlite3.pyd",
+      "sha": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc",
+      "bytes": 126184,
+      "wheel": [],
+      "tt": [
+        "_internal/_sqlite3.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_ssl.pyd",
+      "sha": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040",
+      "bytes": 179432,
+      "wheel": [],
+      "tt": [
+        "_internal/_ssl.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_tkinter.pyd",
+      "sha": "ed2f7b2c9984032cfb046923b45bb745f6e819730c086e559777665b45e8390e",
+      "bytes": 68600,
+      "wheel": [],
+      "tt": [
+        "_internal/_tkinter.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_uuid.pyd",
+      "sha": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867",
+      "bytes": 27128,
+      "wheel": [],
+      "tt": [
+        "_internal/_uuid.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_wmi.pyd",
+      "sha": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2",
+      "bytes": 40304,
+      "wheel": [],
+      "tt": [
+        "_internal/_wmi.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/_zoneinfo.pyd",
+      "sha": "76f1439cda82ab6976df6ba505c4079444703f6d44d8b0259ce59c0ff4279fb4",
+      "bytes": 49656,
+      "wheel": [],
+      "tt": [
+        "_internal/_zoneinfo.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/api-ms-win-core-console-l1-1-0.dll",
+      "sha": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "sha": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "sha": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "sha": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "sha": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-fibers-l1-1-1.dll",
+      "sha": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l1-1-0.dll",
+      "sha": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a",
+      "bytes": 27008,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l1-2-0.dll",
+      "sha": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-file-l2-1-0.dll",
+      "sha": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "sha": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "sha": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "sha": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "sha": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "sha": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "sha": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "sha": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "sha": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "sha": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "sha": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "sha": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "sha": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "sha": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-string-l1-1-0.dll",
+      "sha": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "sha": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "sha": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372",
+      "bytes": 22888,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "sha": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "sha": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "sha": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-core-util-l1-1-0.dll",
+      "sha": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "sha": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "sha": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429",
+      "bytes": 26992,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "sha": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "sha": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "sha": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4",
+      "bytes": 22872,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "sha": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "sha": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8",
+      "bytes": 31064,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "sha": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac",
+      "bytes": 22896,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "sha": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029",
+      "bytes": 26968,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "sha": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798",
+      "bytes": 26968,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "sha": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793",
+      "bytes": 26968,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "sha": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "sha": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1",
+      "bytes": 22912,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/libcrypto-3.dll",
+      "sha": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+      "bytes": 5231472,
+      "wheel": [],
+      "tt": [
+        "_internal/libcrypto-3.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/libffi-8.dll",
+      "sha": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+      "bytes": 39696,
+      "wheel": [],
+      "tt": [
+        "_internal/libffi-8.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/libssl-3.dll",
+      "sha": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+      "bytes": 794992,
+      "wheel": [],
+      "tt": [
+        "_internal/libssl-3.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/markupsafe/_speedups.cp312-win_amd64.pyd",
+      "sha": "a1bf1fb566f920b5670dca3b31acb0148636cfff8aa8108d938f91550358b231",
+      "bytes": 11776,
+      "wheel": [
+        "markupsafe"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/pydantic_core/_pydantic_core.cp312-win_amd64.pyd",
+      "sha": "4e5d4f530f6b453112b1d27186c94710c275d19cf765c1f212d9285d032ed2a4",
+      "bytes": 5785600,
+      "wheel": [
+        "pydantic-core"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/pyexpat.pyd",
+      "sha": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a",
+      "bytes": 205304,
+      "wheel": [],
+      "tt": [
+        "_internal/pyexpat.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/python312.dll",
+      "sha": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+      "bytes": 6945272,
+      "wheel": [],
+      "tt": [
+        "_internal/python312.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "sha": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "bytes": 575056,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [
+        "_internal/MSVCP140.dll",
+        "_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "_internal/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
+      ],
+      "review_group": "microsoft_cpp_runtime_rights_and_deployment_review"
+    },
+    {
+      "path": "_internal/rapidfuzz/_feature_detector_cpp.cp312-win_amd64.pyd",
+      "sha": "b6609b8069b515be01941067848c3f5e302e606ae2af56c68e30a99c581390ac",
+      "bytes": 34816,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/distance/_initialize_cpp.cp312-win_amd64.pyd",
+      "sha": "08f3e049d943f1bb79f447cd89b0476ed134d70fb9f2e8a947991d726e9579e9",
+      "bytes": 236032,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/distance/metrics_cpp.cp312-win_amd64.pyd",
+      "sha": "0a4dd092ec7bdbe0c3935dbd1cb516aee52e03266b5b896d9b10df4c2f44ed8c",
+      "bytes": 1532928,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/distance/metrics_cpp_avx2.cp312-win_amd64.pyd",
+      "sha": "6fc6d421527d96d90fae836daefe9a8c6c74f1472c1525385dd71052af572287",
+      "bytes": 1537536,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/fuzz_cpp.cp312-win_amd64.pyd",
+      "sha": "e6a9de3b3c9ac8c976a26ad9236282d6c5454c1f646d0c77b4cc18fa3e6424c4",
+      "bytes": 790528,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/fuzz_cpp_avx2.cp312-win_amd64.pyd",
+      "sha": "1cd32e6cc2f356ba71b7686a4025adc19d8be2d58c125ed1338a50aea17d7b29",
+      "bytes": 799744,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/process_cpp_impl.cp312-win_amd64.pyd",
+      "sha": "6a50ab580a6627b3c5508f63d2f11fff03cebca525e6d2c88244b009a96ae1b9",
+      "bytes": 511488,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/rapidfuzz/utils_cpp.cp312-win_amd64.pyd",
+      "sha": "c32a5308dadc2953fbb9ef89b9d771893f0a10b735ad29c235333557833e75ea",
+      "bytes": 162304,
+      "wheel": [
+        "rapidfuzz"
+      ],
+      "tt": [],
+      "review_group": "native_wheel_exact_match"
+    },
+    {
+      "path": "_internal/select.pyd",
+      "sha": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a",
+      "bytes": 33136,
+      "wheel": [],
+      "tt": [
+        "_internal/select.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/sqlite3.dll",
+      "sha": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a",
+      "bytes": 1583608,
+      "wheel": [],
+      "tt": [
+        "_internal/sqlite3.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/tcl86t.dll",
+      "sha": "b894e0c9a7d2b56f9f202de5044221cfc0938cbd9ffaca6b6793bba486e28081",
+      "bytes": 1841896,
+      "wheel": [],
+      "tt": [
+        "_internal/tcl86t.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/tk86t.dll",
+      "sha": "3883976d6270c44cf43b0f4e3b925259a36c42f586680a93dfe6a3fdfb5b4939",
+      "bytes": 1590776,
+      "wheel": [],
+      "tt": [
+        "_internal/tk86t.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/ucrtbase.dll",
+      "sha": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6",
+      "bytes": 1362264,
+      "wheel": [],
+      "tt": [],
+      "review_group": "system_ucrt_apiset_candidate_omit_after_import_checks"
+    },
+    {
+      "path": "_internal/unicodedata.pyd",
+      "sha": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488",
+      "bytes": 1140592,
+      "wheel": [],
+      "tt": [
+        "_internal/unicodedata.pyd"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    },
+    {
+      "path": "_internal/zlib1.dll",
+      "sha": "a3a9487dd7a27be0296731513a5c1d9005bd3acf5861ccbe0aabca3984f51c4f",
+      "bytes": 148336,
+      "wheel": [],
+      "tt": [
+        "_internal/zlib1.dll"
+      ],
+      "review_group": "cpython_runtime_exact_prior_inventory_match"
+    }
+  ]
+}
