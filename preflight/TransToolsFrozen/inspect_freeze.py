@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import stat
@@ -22,6 +23,8 @@ PORTAUDIO_VARIANTS = {
     "libportaudioarm64-asio.dll",
     "libportaudioarm64.dll",
 }
+CP314_SOURCE_COMMIT = "9924732e674939a7b876cc4085f561f1812a1a71"
+CP314_SOURCE_TREE = "54ed11b10e3582c90decc37440f6df81aa78b90c"
 
 
 def sha(path: Path) -> str:
@@ -81,6 +84,57 @@ def prepare_resources(root: Path) -> None:
             print(f"Restored exact Git blob line endings: {rel}")
         if resource_blob(path) != RESOURCE_BLOBS[path.name]:
             raise ValueError(f"Unexpected Git blob: {rel}")
+
+
+def verify_source_tree(root: Path, commit: str, tree: str) -> int:
+    """Verify every tracked raw blob of a fresh checkout without modifying it."""
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(["git", "-C", str(root), *args])
+
+    def ordinary(path: Path, mode: int) -> bool:
+        info = path.lstat()
+        return (stat.S_IFMT(info.st_mode) == mode
+                and not getattr(info, "st_file_attributes", 0) & 0x400)
+
+    if not ordinary(root, stat.S_IFDIR):
+        raise ValueError("Expected an ordinary source directory")
+    if Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\r\n"))).resolve() != root.resolve():
+        raise ValueError("Expected the source repository root")
+    if (git("rev-parse", "HEAD").decode().strip() != commit
+            or git("rev-parse", "HEAD^{tree}").decode().strip() != tree):
+        raise ValueError("Unexpected source commit or tree")
+    if git("status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignored=matching"):
+        raise ValueError("Expected a fresh checkout with no changed or extra files")
+
+    count = 0
+    checked_dirs = {root}
+    for row in git("ls-tree", "--full-tree", "-r", "-z", "HEAD").split(b"\0"):
+        if not row:
+            continue
+        metadata, raw_path = row.split(b"\t", 1)
+        mode, kind, expected = metadata.split()
+        if mode not in {b"100644", b"100755"} or kind != b"blob":
+            raise ValueError("Unexpected linked or non-file source tree entry")
+        rel = Path(os.fsdecode(raw_path))
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ValueError("Unexpected unsafe source path")
+        path = root / rel
+        for parent in reversed(path.parents):
+            if parent == root or root not in parent.parents or parent in checked_dirs:
+                continue
+            if not ordinary(parent, stat.S_IFDIR):
+                raise ValueError(f"Unexpected linked source directory: {rel.as_posix()}")
+            checked_dirs.add(parent)
+        if not ordinary(path, stat.S_IFREG):
+            raise ValueError(f"Unexpected non-file source entry: {rel.as_posix()}")
+        data = path.read_bytes()
+        actual = hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
+        if actual != expected.decode("ascii"):
+            raise ValueError(f"Source bytes differ from Git blob: {rel.as_posix()}")
+        count += 1
+    if not count:
+        raise ValueError("Empty source tree")
+    return count
 
 
 def machine(path: Path) -> str:
@@ -189,6 +243,8 @@ if __name__ == "__main__":
     payload.add_argument("output", type=Path)
     resources = sub.add_parser("prepare-resources")
     resources.add_argument("root", type=Path)
+    cp314_source = sub.add_parser("verify-cp314-source")
+    cp314_source.add_argument("root", type=Path)
     portaudio = sub.add_parser("prune-portaudio")
     portaudio.add_argument("root", type=Path)
     portaudio.add_argument("output", type=Path)
@@ -199,5 +255,8 @@ if __name__ == "__main__":
         inventory(args.root, args.entry, args.output)
     elif args.command == "prepare-resources":
         prepare_resources(args.root)
+    elif args.command == "verify-cp314-source":
+        count = verify_source_tree(args.root.absolute(), CP314_SOURCE_COMMIT, CP314_SOURCE_TREE)
+        print(f"Verified {count} exact tracked source Git blobs (no checkout mutation).")
     else:
         prune_portaudio(args.root, args.output)

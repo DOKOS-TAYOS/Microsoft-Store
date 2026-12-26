@@ -203,6 +203,109 @@ current 3.12.10 recipe**.
   Matplotlib drawing in targeted compatibility/acceptance stages. Do not
   repeat the entire r175 old installer attribution or assume Tk compatibility.
 
+### CP314 one-raw preparation (2026-12-26; requires separate owner authorization)
+
+The private runtime-only installation has already been reconciled independently
+from the supplied report/roster: 43 exact runtime wheels plus bootstrap pip,
+6 tools-only distributions absent, pip check PASS. Do not reinstall it.
+Retain the original reviewed source commit/tree above (not a moving branch).
+The Store source entry is `src/store_main.py`, which uses explicit protected
+per-process consent and has no legacy-launcher fallback. The standalone
+wheel is not the Store input.
+
+The following review closes the portable recipe delta, **not authority to
+freeze, launch, select/distribute a payload, compile native inputs or package**.
+As of 2026-12-26 [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+still lists no patched version; the current PyPI release is 13.0.0. If a
+corrected official wheel is available at execution, stop for the changed
+wheel/lock review instead of silently substituting it. Otherwise the proposed
+one private raw baseline excludes both named Pillow modules; actual payload
+inspection and functionality are still required.
+
+After a separate explicit authorization only:
+
+1. Select the reviewed conventional CPython 3.14.11 x64 GIL installation.
+   In a fresh independent work/evidence root, create a **distinct freeze venv**
+   (not the existing runtime venv). Reuse retained exact wheelhouses and
+   the private locks/roster with SHA-256 runtime
+   `fae7db64663057a6aae87a404b73e3620e1a8cc27247bd63e6ff61e58de6f063`,
+   tools `0fbb4e012330e6778a7603f460824494fc7bbbd8a93d0bd410d737b4eef1ede7`,
+   roster `23b78a60fd58bf0d978922e3a62a62c9d47f005537969e129ea29310f0949914`.
+   Confirm interpreter identity, GIL, exact selected retained wheel bytes
+   and hashes. Install both locks in one offline wheel-only hash-required
+   transaction, with `--no-index --only-binary=:all: --require-hashes`,
+   selected local `--find-links`, both `-r` inputs and a genuine pip
+   `--report`. The overlap packaging is identical, 43 + 7 = 49 unique.
+   Reconcile report wheel filenames/hashes with the exact roster, no extra
+   packages or external paths. Run pip check and the existing
+   `inspect_freeze.py environment <runtime-lock> <tools-lock> <new-report>`
+   in the freeze venv. Retain reports and never reuse a changed input on trust.
+2. Use a fresh checkout of `9924732e674939a7b876cc4085f561f1812a1a71`
+   (tree `54ed11b10e3582c90decc37440f6df81aa78b90c`), with
+   `core.autocrlf=false`; the new read-only `verify-cp314-source`
+   command below checks exact raw Git blobs even if status hides a difference.
+   No historical `prepare-resources` invocation or editing tracked bytes.
+   Verified resource Git blobs: contacts `50d8dd8936285acd1f940934adf6f46ecdf29c10`,
+   en `3ea25326fa8e615d011adfcfc7ec26628eea1e68`, es
+   `30027fbb53e3b0fd1727d5f59c77df14b451d76d`, logo
+   `62e570d9fda25bbe0c31aaa06b561d4a39c4fda2`. Both locales differ
+   from the historical probe; contacts and logo are unchanged.
+   Verify the direct runtime contract (12 requirements).
+3. From an exact reviewed hub checkout, with `$py` the absolute freeze-venv
+   interpreter, `$source` absolute fresh TT source root, and `$work` an
+   already created empty dedicated absolute output directory outside both
+   checkouts and venvs, run the following **only after all preceding gates
+   and explicit one-raw approval**. No probe, native compilation, pruning
+   or application launch. Preserve the logs, spec and TOCs. If a gate or
+   the one freezer invocation fails, preserve evidence and stop.
+   
+   ```powershell
+   $ErrorActionPreference = 'Stop'
+   $PSNativeCommandUseErrorActionPreference = $true
+   if ((Get-ChildItem -LiteralPath $work -Force | Measure-Object).Count -ne 0) {
+     throw 'Expected an empty private raw work directory.'
+   }
+   & $py -I preflight/TransToolsFrozen/inspect_freeze.py verify-cp314-source $source
+   & $py -I preflight/TransToolsMSIX/validate_runtime_inputs.py $source
+   $src = (Resolve-Path (Join-Path $source 'src')).Path
+   $storeRuntime = (Resolve-Path preflight/TransToolsFrozen).Path
+   $site = (Resolve-Path (Join-Path (Split-Path (Split-Path $py -Parent) -Parent) 'Lib/site-packages')).Path
+   $common = @('--noconfirm','--clean','--onedir','--noupx','--windowed',
+     '--paths',$src,'--paths',$storeRuntime,
+     '--runtime-hook',(Join-Path $storeRuntime 'store_portaudio_hook.py'),
+     '--add-data',"${src}/data/contacts.json:data",'--add-data',"${src}/locales:locales",
+     '--hidden-import','sounddevice','--hidden-import','store_portaudio',
+     '--hidden-import','matplotlib.backends.backend_tkagg',
+     '--hidden-import','matplotlib.backends.backend_agg',
+     '--collect-all','librosa','--collect-data','reportlab',
+     '--add-binary',"${site}/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll:_sounddevice_data/portaudio-binaries",
+     '--add-binary',"${site}/_soundfile_data/libsndfile_x64.dll:_soundfile_data",
+     '--exclude-module','PIL.ImageMath','--exclude-module','PIL._imagingmath')
+   & $py -I -m PyInstaller @common --distpath (Join-Path $work 'dist') `
+     --workpath (Join-Path $work 'build') --specpath $work --name TransTools `
+     (Join-Path $src 'store_main.py') *> (Join-Path $work 'pyinstaller.log')
+   $raw = Join-Path $work 'dist/TransTools'
+   $images = Join-Path $raw 'images'
+   New-Item -ItemType Directory -Path $images | Out-Null
+   Copy-Item -LiteralPath (Join-Path $source 'images/TransTools_logo.png') -Destination $images
+   $exeSha = (Get-FileHash (Join-Path $raw 'TransTools.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+   & $py -I preflight/PillowApplicability/verify_payload.py --app tt --root $raw `
+     --entry-sha256 $exeSha > (Join-Path $work 'raw-pillow-applicability.json')
+   ```
+
+4. Retain the complete unmodified raw tree and its SHA-256/size/relative-path
+   roster (use the existing read-only `tree_files` helper), all PE machine/
+   CLR flags and normal/delay imports, signatures and warnings; capture
+   the gate exit status and exact entry digest. Do not interpret a failed
+   or incomplete Pillow check as clearance. The old inventory command
+   demands a pruned x64 tree; do not run it or `stage_crt.main` on raw.
+   Check actual archive entries for the Store PortAudio selector/hook.
+   Review the actual native closure, licenses/notice candidates (including
+   ReportLab's component-prefixed font notices), source/relink/servicing
+   route and resource bytes before proposing any derived-tree change.
+   Preserve raw even on a failed check; do not repeat or automatically
+   normalize, compile, sign, install or create MSIX.
+
 ### Actual native recipe adaptation after the selected wheel bytes
 
 Keep the existing r168/r196/r197 architecture, exact source retention and
