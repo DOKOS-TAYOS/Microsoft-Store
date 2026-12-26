@@ -14,3 +14,63 @@ These draft root requirements are for **preflight only**. They are not approved 
 5. The Store build workflow is intentionally not changed here. A later exact recipe and each private candidate require their own approval, payload checks and release-specific compliance. Do not dispatch a package workflow solely to validate these draft lists.
 
 See the [current checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md) and [license checklist](../../RELEASE_LICENSE_CHECKLIST.md).
+
+## Resumable preflight (2026-12-26)
+
+This directory is the durable, **public, package-free working copy** of the
+reproducible RL/DL preparation. Do not copy its drafts into the active `apps/**`,
+`scripts/**` or `licenses/runtime/**` paths until an actual build is authorized.
+The PR is a checkpoint, not a production recipe. Private Windows reports,
+installer bytes, wheels, machine paths, unpublished products and secret material
+are not committed. The source adapters are derived from public source and
+historical public Store patches. Version guards intentionally prevent a release
+using already-published versions; the old CP312 runtime guard remains.
+
+- `draft-adapters/{RegressionLab,DifferentialLab}/source.json` and `source.patch`:
+  exact committed upstream head and expected adapted blob hashes, not a final
+  candidate. RL `49b751ea304409cb49e8ee1e3a1e8c9c761328a1`, DL
+  `13cae397465bbafa1bba4dfed28a1640ae9a3027`, both functional source CI PASS.
+  Reapply only in a disposable checkout, with `git apply --check` and every
+  expected blob checked. Do not run their build scripts yet.
+- `rl.in`, `dl.in`, `tools.in`, corresponding `*-evidence/requirements.lock.txt`,
+  `wheel-inventory.json`, `inspection-metadata.json`, `target-wheel-verification.json`
+  and `verify_target.py`: exact historical Windows CP314.11 diagnostic inputs,
+  hash metadata and dependency edges. RL 19, DL 14, tooling 9 wheels (27 distinct).
+  The earlier root file bytes remain unchanged for their hash bindings: the DL
+  later pyproject change only removed fixed Pyright venv settings. Not approved
+  to build; both source audits flag Pillow 13.0.0, CVE-2026-137940. The detailed
+  member metadata omits notice text; re-acquire the matching official wheel when
+  actually required. Never infer final inclusion from wheel membership.
+- `osv-wheel-version-matches.json`, `nvd-native-reference-matches.json`: historical
+  version matches, not applicability assessments. SQLite/XZ still need triage.
+- `cpython-3.14.11-amd64.exe.spdx.json`, `native-source-provenance.json` and
+  `runtime-notice-reference/manifest.json`: official installer reference and
+  exact verified source archive/member hashes. No private installer or actual
+  runtime JSON. Run `python restore_runtime_notice_references.py NEW_DIRECTORY`
+  only when the notices are needed; it retrieves matching official source
+  archives and restores only the 52 reviewed notice candidates after checking
+  size, hashes and paths. No extraction of whole archives; not a final notice
+  bundle. The prior 52 local reference bytes matched the manifest.
+- `inspect_cp314_runtime.py`: previous broad reference inspection, retained for
+  reproducibility. The Windows operator observed CP314.11, OpenSSL 3.5.10,
+  Expat 2.11.0, SQLite 3.50.4, zlib-ng 2.2.5, Tcl API 9.0.5 and Tk header 9.0.
+  Missing loose Tcl/Tk scripts caused exit 1. This is not evidence that the runtime is missing.
+- `inspect_tcltk_runtime.py`: **focused follow-up**, supports embedded DLL ZIP,
+  companion ZIP and loose script layouts, without a GUI or extraction. Exact
+  [Tcl](https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/library/init.tcl)
+  and [Tk](https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/library/tk.tcl)
+  markers reviewed; [CPython 3.14.11 _tkinter](https://github.com/python/cpython/blob/v3.14.11/Modules/_tkinter.c)
+  mounts the Tk DLL's embedded ZIP, and
+  [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/PyInstaller/utils/hooks/tcl_tk.py)
+  detects zipfs (and must retain the DLLs). Run with the **same existing**
+  interpreter: `python inspect_tcltk_runtime.py NEW.json --prior-reference OLD.json`
+  (omit the optional argument only if old JSON unavailable, then compare the
+  DLL hashes with the previous report). Return only sanitized results. Local
+  7 inspector + 5 notice restoration tests, Ruff and syntax PASS; actual Windows
+  archive check pending. No new Tk GUI or broad runtime reinspection required.
+
+**Remaining:** verify embedded script versions/notice evidence; assess candidate
+native dependencies and Pillow fixed-wheel availability, select version and
+exact approved locks, update draft runtime notice integration and test DL DPAPI,
+review redistribution/capabilities/actual Store listing, authorize private
+candidate(s) separately. See the [roadmap and checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).

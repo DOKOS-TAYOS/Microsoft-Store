@@ -1,0 +1,473 @@
+{
+  "status": "reference only; no payload determination; SQLite separate notice review pending",
+  "files": [
+    {
+      "component": "bzip2",
+      "version": "1.0.8",
+      "archive_sha256": "ab8d1b0cc087c20d4c32c0e4fcf7d0c733a95da12cedc6d63b3f0a9af07427e2",
+      "archive_member": "cpython-source-deps-bzip2-1.0.8/LICENSE",
+      "reference_path": "bzip2-1.0.8/LICENSE",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "bytes": 1896
+    },
+    {
+      "component": "expat",
+      "version": "2.11.0",
+      "archive_sha256": "b3e3fcbb629e4d357a9cc0af5b146b85959bcf1cefe87e529d2c0a9234be737f",
+      "archive_member": "expat-2.11.0/COPYING",
+      "reference_path": "expat-2.11.0/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "bytes": 1144
+    },
+    {
+      "component": "hacl-star",
+      "version": "8ba599b2f6c9701b3dc961db895b0856a2210f76",
+      "archive_sha256": "61e48893f37cb2280d106cefacf6fb5afe84edf625fec39572d0ee94e1018f26",
+      "archive_member": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/LICENSE",
+      "reference_path": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/LICENSE",
+      "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851",
+      "bytes": 11356
+    },
+    {
+      "component": "hacl-star",
+      "version": "8ba599b2f6c9701b3dc961db895b0856a2210f76",
+      "archive_sha256": "61e48893f37cb2280d106cefacf6fb5afe84edf625fec39572d0ee94e1018f26",
+      "archive_member": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/dist/LICENSE.txt",
+      "reference_path": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/dist/LICENSE.txt",
+      "sha256": "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c",
+      "bytes": 1207
+    },
+    {
+      "component": "hacl-star",
+      "version": "8ba599b2f6c9701b3dc961db895b0856a2210f76",
+      "archive_sha256": "61e48893f37cb2280d106cefacf6fb5afe84edf625fec39572d0ee94e1018f26",
+      "archive_member": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/vale/LICENSE",
+      "reference_path": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/vale/LICENSE",
+      "sha256": "16da3774fb256d8d5434437ddabd063f7a7e23ac82515705a07fdab4bab39222",
+      "bytes": 10243
+    },
+    {
+      "component": "libffi",
+      "version": "3.4.4",
+      "archive_sha256": "9d802681adfea27d84cae0487a785fb9caa925bdad44c401b364c59ab2b8edda",
+      "archive_member": "cpython-source-deps-libffi-3.4.4/LICENSE",
+      "reference_path": "libffi-3.4.4/LICENSE",
+      "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388",
+      "bytes": 1132
+    },
+    {
+      "component": "libffi",
+      "version": "3.4.4",
+      "archive_sha256": "9d802681adfea27d84cae0487a785fb9caa925bdad44c401b364c59ab2b8edda",
+      "archive_member": "cpython-source-deps-libffi-3.4.4/LICENSE-BUILDTOOLS",
+      "reference_path": "libffi-3.4.4/LICENSE-BUILDTOOLS",
+      "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94",
+      "bytes": 18698
+    },
+    {
+      "component": "mpdecimal",
+      "version": "4.0.0",
+      "archive_sha256": "338fac3fb8cdd60f406b6326431338756f58a8af94229ffd9bf1e7c2b1ad71ca",
+      "archive_member": "cpython-source-deps-mpdecimal-4.0.0/COPYRIGHT.txt",
+      "reference_path": "mpdecimal-4.0.0/COPYRIGHT.txt",
+      "sha256": "2713324211652ce4a60e6e21e54f9dc3004299e591b0933a352f1a89c5fb53c2",
+      "bytes": 1285
+    },
+    {
+      "component": "mpdecimal",
+      "version": "4.0.0",
+      "archive_sha256": "338fac3fb8cdd60f406b6326431338756f58a8af94229ffd9bf1e7c2b1ad71ca",
+      "archive_member": "cpython-source-deps-mpdecimal-4.0.0/doc/COPYRIGHT.txt",
+      "reference_path": "mpdecimal-4.0.0/doc/COPYRIGHT.txt",
+      "sha256": "25329ef0e2a8823b88786a39f168304a65a3138f720ab39ffc1e9fbee67b74a9",
+      "bytes": 2943
+    },
+    {
+      "component": "mpdecimal",
+      "version": "2.5.1",
+      "archive_sha256": "9f9cd4c041f99b5c49ffb7b59d9f12d95b683d88585608aa56a6307667b2b21f",
+      "archive_member": "mpdecimal-2.5.1/doc/LICENSE.txt",
+      "reference_path": "mpdecimal-2.5.1/doc/LICENSE.txt",
+      "sha256": "e8ed10a9fd887734377a936f3530e5637263848196a2726f6c085b0c1b5ab945",
+      "bytes": 2251
+    },
+    {
+      "component": "mpdecimal",
+      "version": "2.5.1",
+      "archive_sha256": "9f9cd4c041f99b5c49ffb7b59d9f12d95b683d88585608aa56a6307667b2b21f",
+      "archive_member": "mpdecimal-2.5.1/LICENSE.txt",
+      "reference_path": "mpdecimal-2.5.1/LICENSE.txt",
+      "sha256": "b07528d8b1dbf1e2d2741052996f0876e23342ce2d30d0effa39c5457716c25a",
+      "bytes": 1359
+    },
+    {
+      "component": "openssl",
+      "version": "3.5.10",
+      "archive_sha256": "e73e3bc2b979da1799ec008945d6b054bbba8540a0998d5ca231b495b66edb00",
+      "archive_member": "cpython-source-deps-openssl-3.5.10/LICENSE.txt",
+      "reference_path": "openssl-3.5.10/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "bytes": 10175
+    },
+    {
+      "component": "openssl",
+      "version": "3.5.10",
+      "archive_sha256": "e73e3bc2b979da1799ec008945d6b054bbba8540a0998d5ca231b495b66edb00",
+      "archive_member": "cpython-source-deps-openssl-3.5.10/external/perl/Text-Template-1.56/LICENSE",
+      "reference_path": "openssl-3.5.10/external/perl/Text-Template-1.56/LICENSE",
+      "sha256": "9837f05336ef3cbacb6a96e1672a0426d81ad01191f214b8d48e22ca62338181",
+      "bytes": 18412
+    },
+    {
+      "component": "openssl",
+      "version": "3.5.10",
+      "archive_sha256": "e73e3bc2b979da1799ec008945d6b054bbba8540a0998d5ca231b495b66edb00",
+      "archive_member": "cpython-source-deps-openssl-3.5.10/util/perl/OpenSSL/copyright.pm",
+      "reference_path": "openssl-3.5.10/util/perl/OpenSSL/copyright.pm",
+      "sha256": "04213b69dbebc8ba0dd8a6216af1d9422f9b63619c1cf2f1d8aa107b83bbb608",
+      "bytes": 1145
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/compat/license.terms",
+      "reference_path": "tcl-9.0.5.0/compat/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/compat/zlib/LICENSE",
+      "reference_path": "tcl-9.0.5.0/compat/zlib/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "bytes": 1002
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/compat/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+      "reference_path": "tcl-9.0.5.0/compat/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+      "bytes": 1359
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/compat/zlib/contrib/minizip/LICENSE.Info-Zip",
+      "reference_path": "tcl-9.0.5.0/compat/zlib/contrib/minizip/LICENSE.Info-Zip",
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca",
+      "bytes": 3509
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/doc/license.terms",
+      "reference_path": "tcl-9.0.5.0/doc/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/library/license.terms",
+      "reference_path": "tcl-9.0.5.0/library/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/libtommath/LICENSE",
+      "reference_path": "tcl-9.0.5.0/libtommath/LICENSE",
+      "sha256": "2fa64b163659f41965c9815882a8296d3d03ff546b76153e11445f9bdecf955a",
+      "bytes": 1257
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/license.terms",
+      "reference_path": "tcl-9.0.5.0/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/macosx/license.terms",
+      "reference_path": "tcl-9.0.5.0/macosx/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/itcl4.3.9/doc/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/itcl4.3.9/doc/license.terms",
+      "sha256": "ad02cfa25db921ee30a1ab68d30e2ad8bf2e174c394237eb55ddd6968ded8032",
+      "bytes": 1513
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/itcl4.3.9/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/itcl4.3.9/license.terms",
+      "sha256": "b61edfaeead97546bc62b1f205b046f2e440b83bfc517bc0932b93bc3d505865",
+      "bytes": 2503
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/sqlite3.54.1/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/sqlite3.54.1/license.terms",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9",
+      "bytes": 257
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbc1.1.15/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/tdbc1.1.15/license.terms",
+      "sha256": "fafd6456aa4b7c80c190df86de5bdfab82c8c227a0c348662432c75ceeb2238d",
+      "bytes": 2157
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcmysql1.1.15/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/tdbcmysql1.1.15/license.terms",
+      "sha256": "fafd6456aa4b7c80c190df86de5bdfab82c8c227a0c348662432c75ceeb2238d",
+      "bytes": 2157
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcodbc1.1.15/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/tdbcodbc1.1.15/license.terms",
+      "sha256": "fafd6456aa4b7c80c190df86de5bdfab82c8c227a0c348662432c75ceeb2238d",
+      "bytes": 2157
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcpostgres1.1.15/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/tdbcpostgres1.1.15/license.terms",
+      "sha256": "d3aa1cf53b96e69469d46c62bceeebadaa3ecb9699b73962bb207246f4288a08",
+      "bytes": 2157
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcsqlite3-1.1.15/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/tdbcsqlite3-1.1.15/license.terms",
+      "sha256": "37186e29fd02702179f7c5e9fc630840429319281fcf5a282caaf7fcb0a1c7f4",
+      "bytes": 2166
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/pkgs/thread3.0.7/license.terms",
+      "reference_path": "tcl-9.0.5.0/pkgs/thread3.0.7/license.terms",
+      "sha256": "0a03981c40f7813ce6ddbdfce9882020bcfd696ea044b21ef07619ed9b86abae",
+      "bytes": 2231
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/tests/license.terms",
+      "reference_path": "tcl-9.0.5.0/tests/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/tests/zipfiles/LICENSE-libzip",
+      "reference_path": "tcl-9.0.5.0/tests/zipfiles/LICENSE-libzip",
+      "sha256": "01c022eca6d566e2e8792fd0f091a28653b2a608319922bcd4de91c49d1438e1",
+      "bytes": 1454
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "archive_sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+      "archive_member": "cpython-source-deps-tcl-9.0.5.0/win/license.terms",
+      "reference_path": "tcl-9.0.5.0/win/license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/doc/license.terms",
+      "reference_path": "tk-9.0.5.0/doc/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/library/demos/license.terms",
+      "reference_path": "tk-9.0.5.0/library/demos/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/library/license.terms",
+      "reference_path": "tk-9.0.5.0/library/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/license.terms",
+      "reference_path": "tk-9.0.5.0/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/macosx/license.terms",
+      "reference_path": "tk-9.0.5.0/macosx/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/tests/license.terms",
+      "reference_path": "tk-9.0.5.0/tests/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/unix/license.terms",
+      "reference_path": "tk-9.0.5.0/unix/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/win/license.terms",
+      "reference_path": "tk-9.0.5.0/win/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/xlib/X11/license.terms",
+      "reference_path": "tk-9.0.5.0/xlib/X11/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "tk",
+      "version": "9.0.5.0",
+      "archive_sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+      "archive_member": "cpython-source-deps-tk-9.0.5.0/xlib/license.terms",
+      "reference_path": "tk-9.0.5.0/xlib/license.terms",
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "bytes": 2267
+    },
+    {
+      "component": "xz",
+      "version": "5.2.5",
+      "archive_sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+      "archive_member": "cpython-source-deps-xz-5.2.5/COPYING",
+      "reference_path": "xz-5.2.5/COPYING",
+      "sha256": "bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c",
+      "bytes": 2775
+    },
+    {
+      "component": "xz",
+      "version": "5.2.5",
+      "archive_sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+      "archive_member": "cpython-source-deps-xz-5.2.5/COPYING.GPLv2",
+      "reference_path": "xz-5.2.5/COPYING.GPLv2",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    {
+      "component": "xz",
+      "version": "5.2.5",
+      "archive_sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+      "archive_member": "cpython-source-deps-xz-5.2.5/COPYING.GPLv3",
+      "reference_path": "xz-5.2.5/COPYING.GPLv3",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "component": "xz",
+      "version": "5.2.5",
+      "archive_sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+      "archive_member": "cpython-source-deps-xz-5.2.5/COPYING.LGPLv2.1",
+      "reference_path": "xz-5.2.5/COPYING.LGPLv2.1",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "bytes": 26530
+    },
+    {
+      "component": "zlib-ng",
+      "version": "2.2.5",
+      "archive_sha256": "a9734c94080792af0b50d9c51c2cc8845c2f8ecfa4db87f6462a9b260af67f96",
+      "archive_member": "cpython-source-deps-zlib-ng-2.2.5/LICENSE.md",
+      "reference_path": "zlib-ng-2.2.5/LICENSE.md",
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "bytes": 867
+    },
+    {
+      "component": "zstd",
+      "version": "1.6.0",
+      "archive_sha256": "eb34eed79af88b8dd7c07481d55192520b9545f865416c31c828b96b01d335d3",
+      "archive_member": "cpython-source-deps-zstd-1.6.0/COPYING",
+      "reference_path": "zstd-1.6.0/COPYING",
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "bytes": 18091
+    },
+    {
+      "component": "zstd",
+      "version": "1.6.0",
+      "archive_sha256": "eb34eed79af88b8dd7c07481d55192520b9545f865416c31c828b96b01d335d3",
+      "archive_member": "cpython-source-deps-zstd-1.6.0/LICENSE",
+      "reference_path": "zstd-1.6.0/LICENSE",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "bytes": 1549
+    }
+  ]
+}
