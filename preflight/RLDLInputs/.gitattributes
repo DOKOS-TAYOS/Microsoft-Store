@@ -10,3 +10,4 @@ runtime-notice-reference/** -text !eol
 cp314-license-reference/** -text !eol
 integrated/** -text !eol
 wheel-notice-gate.json -text !eol
+cpython-3.14.11-amd64.exe.spdx.json -text !eol

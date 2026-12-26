@@ -838,3 +838,45 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   notices and applicable rights, numeric/visual tests and closure of
   uncertainty before packing or distributing. Partner Center actual
   additional license terms remain pending; do not repeat failing UI.
+
+## 2026-12-26 — candidate surveillance enrollment and release preparation
+
+- Source PR #50 and #39 confirmed merged and post-integration push CI
+  runs 52009474858 / 52009460431 still PASS. Store #193 remains draft.
+  No new source or freezer modifications; stage-only authorization in
+  the preceding entry remains the only outstanding execution authority.
+- Actual scheduled Store monitor run
+  [51942758214](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51942758214)
+  completed offline tests and OSV 105 unique pairs, 14 registered CPEs;
+  NVD not scheduled. Exit 1 intentionally reflects the known Pillow
+  13.0.0 and historical build-only pip 25.0.1 version matches. No
+  compatible fixed Pillow wheel reported; fresh upstream
+  [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+  still lists no patched release. [PyPI](https://pypi.org/project/pillow/)
+  still shows 13.0.0 distribution files. Notification delivery and first
+  scheduled native lookup not proven. Do not mark the alert as cleared
+  or rerun an equivalent scan only to obtain a green check.
+- Added two private input-reference snapshots to central inventory
+  (RL 1.2.0.0 / DL 1.1.0.0), with exact immutable source lock/SBOM/
+  owner-relayed stage checkpoint refs and SHA-256. RL 19 runtime + 9
+  tools, DL 14 runtime + 9 tools; packaging shared, 27 / 22 unique
+  packages. pip 26.3.1 classified build-only; no Streamlit; SQLite
+  excluded on raw evidence and pending final recheck. 9 CP314 SBOM
+  CPE references per app, not actual installed/final-stage proof,
+  deduplicated globally: 11 snapshots / 6 apps, 109 unique PyPI pairs,
+  14 unique CPEs. Four new version pairs (pip, python-dotenv, PyYAML,
+  wheel) already present with no matches in the dated exact
+  `preflight/RLDLInputs/osv-wheel-version-matches.json` review.
+  Preserve all nine historical/other-project records and watches
+  unchanged. The new snapshots remain in draft PR until integrated;
+  the scheduled main monitor still uses its current inventory.
+  Added exact lock/SBOM-binding regression test; 9 offline tests PASS.
+  Marked the original CP314 SBOM byte-addressed (-text) to prevent
+  line-ending conversion; its exact CRLF bytes/hash remain unchanged.
+- Prepared [release closeout](RL_DL_RELEASE_CLOSEOUT.md) — proposed
+  source tags and exact pins, English GitHub notes, English/Spanish
+  Store update text, evidence gates and responsible party. No release
+  objects/tags, no portal or publication action. The actual
+  Additional license terms remain pending and should only be
+  re-checked when service recovers. No change or new command for
+  Luna until the stage report is received.
