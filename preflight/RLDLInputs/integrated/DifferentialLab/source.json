@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/DOKOS-TAYOS/DifferentialLab.git",
-  "commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
+  "commit": "0e467332520112c97489b0790cb14ed1534713af",
   "status": "DRAFT_NOT_AUTHORIZED",
-  "source_version": "1.0.1",
-  "proposed_store_version": "1.0.3.0",
-  "patch_sha256": "8b34f6fb5a404362100da9b8eacfe2321810f1634c468d11c7d57751b318e52f",
+  "source_version": "1.1.0",
+  "proposed_store_version": "1.1.0.0",
+  "patch_sha256": "8d345a1c8ceebb47a12df0afd5cabb4e0e57f9e09c144bd4beeeeed8943f032d",
   "component_patch_sha256": {
     "base_adapter": "4bf20550bc56f1ae11d05f03a11938037235c79e14291707646412001886ba46",
     "sqlite-exclusions": "321c360276b97beb73cf192a93bee6cefcddea1b3e095cc40e94f9334cdbfde2",
@@ -12,9 +12,9 @@
     "freeze-only-stage-metadata": "bfdfb4644fe3fad8606a4748c80a5983f4f223c1ff88624dce5d25bc68e6ee6a"
   },
   "expected_preimages": {
-    "CHANGELOG.md": "96ca849045f02360455952a9fb8a3a3e21145dcd",
+    "NOTICE": "87d5f3233cd62ba345d6d2e2f971c5e8615f114f",
+    "THIRD_PARTY_LICENSES.md": "c379b64262ab083373707ea8fc92f7837da95674",
     "packaging/store_identity.json": null,
-    "pyproject.toml": "da69070deb8281446304318d12eeb8edffc598d5",
     "scripts/build_store.py": null,
     "src/config/env.py": "2f11086a820e2683f1375203311b1499f762c79e",
     "src/config/paths.py": "424e047dfe4e3dc9a513eb808c90c284bb5315b1",
@@ -31,16 +31,14 @@
     "tests/test_protected_settings.py": null,
     "tests/test_store_activation.py": null,
     "tests/test_store_manifest.py": null,
-    "tests/utils/test_logger.py": "f584428e841b2d5d61129c9e6a6962c0342516f9",
-    "NOTICE": "87d5f3233cd62ba345d6d2e2f971c5e8615f114f",
-    "THIRD_PARTY_LICENSES.md": "8a7921e278c106fddaabaf9b6ae70a02c16bc575"
+    "tests/utils/test_logger.py": "f584428e841b2d5d61129c9e6a6962c0342516f9"
   },
   "expected_blobs": {
-    "CHANGELOG.md": "d7c8bee10e01a9204bf7382358c9d027c32aa47a",
+    "NOTICE": "1e1fa51ed2084425efc3a8af1cfd517c866367ec",
+    "THIRD_PARTY_LICENSES.md": "52c2791b87f2293648e80339b602c6fb560bffee",
     "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
-    "pyproject.toml": "a6714db9339ef6fbdd430e67c08d66d20d03aee1",
     "scripts/build_store.py": "e6593374327c018a6beb3b2765bba79aa0d08e47",
-    "src/config/env.py": "cfe6dbd12d8b1976c7bc13cd9434567bc4019a92",
+    "src/config/env.py": "2195f5ce6bc0b0197d2eefa6aa5ac729600194f2",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/protected_settings.py": "a096dc3436ffe71dbcc69466cc08359466febb48",
     "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
@@ -55,20 +53,19 @@
     "tests/test_protected_settings.py": "2e5900eda12318950849eac269b2a473306957b0",
     "tests/test_store_activation.py": "73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190",
     "tests/test_store_manifest.py": "91259ba002d2900da5f0c243d92e162a15da3259",
-    "tests/utils/test_logger.py": "d68c3bb86c3616cf05ef474772f106b866f210ad",
-    "NOTICE": "1e1fa51ed2084425efc3a8af1cfd517c866367ec",
-    "THIRD_PARTY_LICENSES.md": "4c10ce65c48a7eac993acceeeafc53a0cf4d46f8"
+    "tests/utils/test_logger.py": "d68c3bb86c3616cf05ef474772f106b866f210ad"
   },
-  "previous_integrated_patch_sha256": "75b15153c28f93ba444a4a54e2c7f80642425131c978edb5fb9fba548d5b6849",
+  "previous_integrated_patch_sha256": "8b34f6fb5a404362100da9b8eacfe2321810f1634c468d11c7d57751b318e52f",
   "project_notice_sha256": {
     "license.md": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021",
     "NOTICE": "6dda25e450c9f7c6e5c7c78586ee7d3bc97f7522dea6b014f0038739cbfd257e",
-    "THIRD_PARTY_LICENSES.md": "19fa640d182c9db877ad133d06270e15775f5736da8144ab697c103d1dc4c793"
+    "THIRD_PARTY_LICENSES.md": "a5b42c4c5fa53fdd4ab8ed727f49b792dccb5e3fac283f84ce753c0b9f833107"
   },
   "asset_sha256": {
     "images/DifferentialLab_icon.ico": "bd2bbd3cab44c7e2ea16cd079898748d06c6b0bd84c45a1839c88a583ac8c856",
     "images/DifferentialLab_icon.png": "43edd9abcf1b822abe1af051beafaebac9f033df591cc18d62ce0df0e3e84f41",
     "images/DifferentialLab_logo.png": "ad74d9f699b827aecdcc925406f6a99a6a7f0733b606777b863a88bfd351c54a"
   },
-  "revision": "Store-only notice scopes and independently testable staged manifest writer"
+  "revision": "Coordinated upstream release draft; Store-only adapter preserves shared upstream changes",
+  "previous_integrated_commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027"
 }

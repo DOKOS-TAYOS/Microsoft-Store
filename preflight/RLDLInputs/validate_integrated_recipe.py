@@ -69,6 +69,8 @@ def check_source(app: str, checkout: Path) -> dict:
     project = metadata["project"]
     if (
         project["requires-python"] != canonical["requires-python"]
+        or canonical["version"] != spec["source_version"]
+        or project["version"] != canonical["version"]
         or project["version"] + ".0" != spec["proposed_store_version"]
     ):
         raise ValueError("Unexpected source compatibility or Store version")

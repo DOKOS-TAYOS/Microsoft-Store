@@ -1,17 +1,3 @@
-diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 4a435b450ef8e86f3b8643ca6689e117f9822161..178d4e069b1d652d0528b240878d30d73142a440 100644
---- a/CHANGELOG.md
-+++ b/CHANGELOG.md
-@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+- Planned Store-only candidate 1.1.6.0: CPython 3.14 and reviewed private
-+  desktop packaging inputs. Not yet built or released.
-+
- ## [1.1.4] - 2026-08-24
- 
- ### Fixed
 diff --git a/NOTICE b/NOTICE
 index b66fdd18c48af80caf2e21d23536de1d43e9e595..64177687c58adb8718558b73dc84a4afe4543673 100644
 --- a/NOTICE
@@ -35,7 +21,7 @@ index b66fdd18c48af80caf2e21d23536de1d43e9e595..64177687c58adb8718558b73dc84a4af
  ----------
  This NOTICE is for attribution and convenience only. It does not modify the
 diff --git a/README.md b/README.md
-index e50779120a4b08e398fee1b8f6c9c64b9ad10f7a..1177b577ff6d569551968f9550b41bea0557a2bc 100644
+index 5c87a2e8e439c0786312fddfb13745015d377eda..345c54729a8b10013d698eff02edaa6c80b26e86 100644
 --- a/README.md
 +++ b/README.md
 @@ -64,6 +64,8 @@
@@ -44,16 +30,16 @@ index e50779120a4b08e398fee1b8f6c9c64b9ad10f7a..1177b577ff6d569551968f9550b41bea
  
 +This Store adapter is a desktop-only distribution draft. The canonical upstream checkout remains the source for the standalone Streamlit edition and its setup instructions below. For adapted-source tests, the development extra retains Streamlit; the reviewed desktop runtime wheel closure must not install it or the web console entry point.
 +
- The repository version is **1.1.4**. The Microsoft Store desktop edition is a separate distribution with its own installation and updates. The steps below apply to the Git checkout and do not modify the Store installation.
+ The repository version is **1.2.0**. The Microsoft Store desktop edition is a separate distribution with its own installation and updates. The steps below apply to the Git checkout and do not modify the Store installation.
  
  ### Web version
 diff --git a/THIRD_PARTY_LICENSES.md b/THIRD_PARTY_LICENSES.md
-index 68cb033c17dc0e612c2c925460497397cd1fd05e..511e8ebcc0221d38adbf381fc4b5295a2437ad71 100644
+index 7b4c43753f4a40e1ec787d2d9bf73f1f4e2026bf..6bb8076229f09efc40b9b538c6367981d5207279 100644
 --- a/THIRD_PARTY_LICENSES.md
 +++ b/THIRD_PARTY_LICENSES.md
-@@ -7,6 +7,38 @@ This document lists the third-party libraries used and their licenses, to facili
- > Note: This list is based on the dependencies declared in `pyproject.toml` (and the matching
- > `requirements.txt` / `requirements-dev.txt`). If you add or remove dependencies, update this file.
+@@ -17,6 +17,38 @@ or other redistribution materials. See the [Microsoft Store distribution hub](ht
+ for Store-specific evidence and maintenance. Merely installing dependencies
+ from their upstream packages is different from redistributing their bytes.
  
 +
 +### Microsoft Store desktop distribution
@@ -110,23 +96,10 @@ index 0000000000000000000000000000000000000000..b246aeddaa2b3f619f95d6ce04e0613e
 +  ]
 +}
 diff --git a/pyproject.toml b/pyproject.toml
-index 3268dc9b70301d56970f630f76a11cdc37f8a42c..bbaf1bc879297ecf338ad7e212cf02c225fa31d9 100644
+index 404a2a6bb68d00e2c62b3bf7d111b38e2f5c03e1..8a1de3abee5647b74b582e3d4e7052f5a2ff8500 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -1,10 +1,10 @@
- [build-system]
--requires = ["setuptools>=61.0", "wheel"]
-+requires = ["setuptools>=84.1.0", "wheel>=0.46.2"]
- build-backend = "setuptools.build_meta"
- 
- [project]
- name = "regressionlab"
--version = "1.1.4"
-+version = "1.1.6"
- description = "Scientific curve fitting application with GUI"
- readme = "README.md"
- requires-python = ">=3.12"
-@@ -35,14 +35,15 @@ dependencies = [
+@@ -35,11 +35,12 @@ dependencies = [
      "python-dotenv>=1.2.2,<2.0",
      "colorama>=0.4,<1.0",
      "PyYAML>=6.0,<7.0",
@@ -135,16 +108,11 @@ index 3268dc9b70301d56970f630f76a11cdc37f8a42c..bbaf1bc879297ecf338ad7e212cf02c2
  
  [project.optional-dependencies]
  dev = [
--    "pytest>=7.0,<10.0",
 +    # Full source tests include the standalone web edition.
 +    "streamlit>=1.54.0,<2.0",
-+    "pytest>=9.0.3,<10.0",
+     "pytest>=9.0.3,<10.0",
      "pytest-cov>=4.0,<8.0",
--    "black>=23.0,<27.0",
-+    "black>=26.10.1,<27.0",
-     "ruff>=0.15.22,<0.17",
-     "mypy>=1.0,<3.0",
-     "pre-commit>=3.0,<5.0",
+     "black>=26.10.1,<27.0",
 @@ -57,7 +58,6 @@ docs = [
  
  [project.scripts]
@@ -153,24 +121,6 @@ index 3268dc9b70301d56970f630f76a11cdc37f8a42c..bbaf1bc879297ecf338ad7e212cf02c2
  
  [tool.setuptools.packages.find]
  where = ["src"]
-diff --git a/requirements-dev.txt b/requirements-dev.txt
-index c609cf468ca44b862a949569370f0600e02ea7f8..e3d1a0a36c388fa10b776bfd20642869868ef442 100644
---- a/requirements-dev.txt
-+++ b/requirements-dev.txt
-@@ -5,11 +5,11 @@
- -r requirements.txt
- 
- # Testing
--pytest>=7.0,<10.0
-+pytest>=9.0.3,<10.0
- pytest-cov>=4.0,<8.0
- 
- # Code formatting
--black>=23.0,<27.0
-+black>=26.10.1,<27.0
- 
- # Linting
- ruff>=0.15.22,<0.17
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..5b74096eeb8ea3b2e4217022b7e20382b685fdd6
@@ -742,19 +692,6 @@ index 0000000000000000000000000000000000000000..5b74096eeb8ea3b2e4217022b7e20382
 +
 +if __name__ == "__main__":
 +    main()
-diff --git a/src/config/constants.py b/src/config/constants.py
-index 000d1ab51a9bbabb9bd5f5796f08728b42dcb188..1db490f087a50701fcd593481d846a1259bc0bfc 100644
---- a/src/config/constants.py
-+++ b/src/config/constants.py
-@@ -7,7 +7,7 @@ from typing import Any
- from config.equation_registry import get_equation_registry
- 
- # Application version number
--__version__ = "1.1.4"
-+__version__ = "1.1.6"
- 
- # Application metadata
- __author__ = "Alejandro Mata Ali"
 diff --git a/src/config/env.py b/src/config/env.py
 index f114305f4b2d707aae64616e20bc543dee394877..e412e67b495c47d77ea0a8dccf7f9e21db935e60 100644
 --- a/src/config/env.py
@@ -1272,98 +1209,6 @@ index 0000000000000000000000000000000000000000..64209f170585dedaeb39508444e3d328
 +        _logger.warning("Store activation unavailable: %s", exc)
 +        return False
 +    return pid > 0 and pid != os.getpid()
-diff --git a/src/frontend/image_utils.py b/src/frontend/image_utils.py
-index 196bb5cb351ffc22ff02fca83a121587c1c67867..add1d92162c77fef10c6d3f39e1993d77c628a72 100644
---- a/src/frontend/image_utils.py
-+++ b/src/frontend/image_utils.py
-@@ -1,6 +1,8 @@
- """Shared image loading and scaling for the Tkinter frontend."""
- 
-+from io import BytesIO
- from pathlib import Path
-+from tkinter import Toplevel
- from typing import Any, Optional
- 
- 
-@@ -50,7 +52,7 @@ def preview_path_to_remove_after_display(
- 
- 
- def load_image_scaled(
--    path: str,
-+    path: str | BytesIO,
-     max_width: int,
-     max_height: int,
- ) -> Optional[Any]:
-@@ -62,7 +64,7 @@ def load_image_scaled(
-     for raster formats or skip showing.
- 
-     Args:
--        path: Path to the image file.
-+        path: Image file path or in-memory binary stream.
-         max_width: Maximum width in pixels.
-         max_height: Maximum height in pixels.
- 
-@@ -74,7 +76,8 @@ def load_image_scaled(
-     except ImportError:
-         return None
-     try:
--        img = Image.open(path).convert("RGB")
-+        with Image.open(path) as source:
-+            img = source.convert("RGB")
-     except OSError:
-         return None
-     w, h = img.size
-@@ -83,3 +86,50 @@ def load_image_scaled(
-         new_size = (int(w * ratio), int(h * ratio))
-         img = img.resize(new_size, Image.Resampling.LANCZOS)
-     return ImageTk.PhotoImage(img)
-+
-+
-+def load_figure_scaled(figure: Any, max_width: int, max_height: int) -> Optional[Any]:
-+    """Render a figure to a transient PNG buffer, without creating a file."""
-+    from config import PLOT_CONFIG
-+
-+    try:
-+        with BytesIO() as buffer:
-+            figure.savefig(
-+                buffer, format="png", bbox_inches="tight", dpi=PLOT_CONFIG["dpi"]
-+            )
-+            buffer.seek(0)
-+            return load_image_scaled(buffer, max_width, max_height)
-+    except (OSError, ValueError):
-+        return None
-+
-+
-+def save_figure_dialog(parent: Toplevel, figure: Any) -> None:
-+    """Save only to a destination explicitly selected by the user."""
-+    from tkinter import filedialog, messagebox
-+
-+    from config import FILE_CONFIG, PLOT_CONFIG
-+    from i18n import t
-+
-+    extension = FILE_CONFIG["plot_format"]
-+    formats = {
-+        "png": ("PNG", "*.png"),
-+        "jpg": ("JPEG", "*.jpg"),
-+        "pdf": ("PDF", "*.pdf"),
-+    }
-+    filetypes = [formats[extension]]
-+    filetypes.extend(value for key, value in formats.items() if key != extension)
-+    destination = filedialog.asksaveasfilename(
-+        parent=parent,
-+        title=t("data_analysis.save"),
-+        initialfile=f"plot.{extension}",
-+        defaultextension=f".{extension}",
-+        filetypes=filetypes,
-+    )
-+    if not destination:
-+        return
-+    try:
-+        if Path(destination).suffix.lower() not in (".png", ".jpg", ".jpeg", ".pdf"):
-+            raise ValueError("PNG, JPG, PDF")
-+        figure.savefig(destination, bbox_inches="tight", dpi=PLOT_CONFIG["dpi"])
-+    except (OSError, ValueError) as error:
-+        messagebox.showerror(t("data_analysis.save"), str(error), parent=parent)
 diff --git a/src/frontend/ui_dialogs/data_selection.py b/src/frontend/ui_dialogs/data_selection.py
 index 4b95acd22ff01daac10c54499ed7a6c5fdf49ea1..352150adcb3bd09554397c5c8ce8a517c25b3963 100644
 --- a/src/frontend/ui_dialogs/data_selection.py
@@ -1795,143 +1640,8 @@ index 126fe1d1c2a37bad0e56ec500b2763a3f4960da1..5718686d22003736e324f4572d669d40
                  )
  
              # Display the results in a Tkinter window
-diff --git a/src/plotting/plot_utils.py b/src/plotting/plot_utils.py
-index fb778604ef33305b9133e6f8ea5aad497c1e6914..96666c2088cfb674a49e1200b2d4a4f9027df375 100644
---- a/src/plotting/plot_utils.py
-+++ b/src/plotting/plot_utils.py
-@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
- 
- # Third-party packages
- import matplotlib.pyplot as plt
-+from matplotlib.figure import Figure
- import numpy as np
- import pandas as pd
- 
-@@ -291,7 +292,8 @@ def create_plot(
-     font_config: Optional[Dict[str, Any]] = None,
-     output_path: Optional[Union[str, Path]] = None,
-     fit_info: Optional[Dict[str, Any]] = None,
--) -> str:
-+    in_memory: bool = False,
-+) -> Union[str, Figure]:
-     """
-     Create and save a plot with experimental data and fitted curve.
- 
-@@ -307,11 +309,12 @@ def create_plot(
-         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
-         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
-         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
-+        in_memory: Return a figure without creating any plot files.
-         fit_info: Optional dict with 'fit_func' and 'params' to evaluate the curve at linspace
-             points for a smooth plot. If None, uses x and y_fitted directly.
- 
-     Returns:
--        Path to the saved plot file (as string).
-+        Path to the saved plot file, or a Figure in memory mode.
- 
-     Raises:
-         OSError: If the plot file cannot be written.
-@@ -320,7 +323,9 @@ def create_plot(
-     logger.info(f"Creating plot: {fit_name}")
-     logger.debug(f"Data points: {len(x)}, x_label: {x_name}, y_label: {y_name}")
- 
--    if output_path is not None:
-+    if in_memory:
-+        save_path = ""
-+    elif output_path is not None:
-         output_path = Path(output_path)
-         output_path.parent.mkdir(parents=True, exist_ok=True)
-         save_path = str(output_path)
-@@ -428,6 +433,9 @@ def create_plot(
-             axis_font=fonta,
-         )
- 
-+        if in_memory:
-+            plt.close(fig)
-+            return fig
-         logger.debug("Saving plot to: %s", save_path)
-         return _save_figure(fig, save_path, plot_config, log_saved=True)
- 
-@@ -447,7 +455,8 @@ def create_residual_plot(
-     plot_config: Optional[Dict[str, Any]] = None,
-     font_config: Optional[Dict[str, Any]] = None,
-     output_path: Optional[Union[str, Path]] = None,
--) -> str:
-+    in_memory: bool = False,
-+) -> Union[str, Figure]:
-     """
-     Create a residual plot for multidimensional fitting.
- 
-@@ -460,11 +469,14 @@ def create_residual_plot(
-         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
-         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
-         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
-+        in_memory: Return a figure without creating any plot files.
- 
-     Returns:
--        Path to the saved plot file (as string).
-+        Path to the saved plot file, or a Figure in memory mode.
-     """
--    if output_path is not None:
-+    if in_memory:
-+        save_path = ""
-+    elif output_path is not None:
-         output_path = Path(output_path)
-         output_path.parent.mkdir(parents=True, exist_ok=True)
-         save_path = str(output_path)
-@@ -506,6 +518,9 @@ def create_residual_plot(
-         ax.tick_params(axis="both", which="major", labelsize=font_config["tick_size"])
-         plt.tight_layout()
- 
-+        if in_memory:
-+            plt.close(fig)
-+            return fig
-         return _save_figure(fig, save_path, plot_config, log_saved=True)
- 
-     except Exception as e:
-@@ -531,7 +546,8 @@ def create_3d_plot(
-     output_path: Optional[Union[str, Path]] = None,
-     interactive: bool = False,
-     fit_info: Optional[Dict[str, Any]] = None,
--) -> Union[str, Tuple[str, Any]]:
-+    in_memory: bool = False,
-+) -> Union[str, Tuple[str, Any], Figure]:
-     """
-     Create a 3D plot for fitting with two independent variables.
- 
-@@ -549,6 +565,7 @@ def create_3d_plot(
-         plot_config: Optional plot configuration dict. Defaults to PLOT_CONFIG.
-         font_config: Optional font configuration dict. Defaults to FONT_CONFIG.
-         output_path: Optional full path to save the plot. If None, uses get_output_path(fit_name).
-+        in_memory: Return a figure without creating any plot files.
-         interactive: If True, return (save_path, figure) for embedding in a window (rotatable with mouse).
-         fit_info: Optional dict with 'fit_func' and 'params' to evaluate the surface on a linspace
-             grid for a smooth plot. If None, interpolates z_fitted onto the grid.
-@@ -556,8 +573,11 @@ def create_3d_plot(
-     Returns:
-         If interactive=False: path to the saved plot file (str).
-         If interactive=True: tuple (save_path, figure) for embedding.
-+        In memory mode the path is empty, or only the figure is returned.
-     """
--    if output_path is not None:
-+    if in_memory:
-+        save_path = ""
-+    elif output_path is not None:
-         output_path = Path(output_path)
-         output_path.parent.mkdir(parents=True, exist_ok=True)
-         save_path = str(output_path)
-@@ -686,6 +706,9 @@ def create_3d_plot(
-         ax.legend()
- 
-         plt.tight_layout()
-+        if in_memory:
-+            plt.close(fig)
-+            return ("", fig) if interactive else fig
-         if interactive:
-             logger.info(
-                 "3D plot prepared: %s (interactive, will save on close)", save_path
 diff --git a/src/utils/logger.py b/src/utils/logger.py
-index 3681a15a795fe3b1add0ec2edf773f2a70837298..6a6f44ad1deda07aa76e4b9e775ba7962528af97 100644
+index a2443e42ae5ee4ea8d4f13ddfdc1f21e0ee1b59a..6a6f44ad1deda07aa76e4b9e775ba7962528af97 100644
 --- a/src/utils/logger.py
 +++ b/src/utils/logger.py
 @@ -7,6 +7,7 @@ It supports both file and console logging with customizable log levels.
@@ -1973,12 +1683,10 @@ index 3681a15a795fe3b1add0ec2edf773f2a70837298..6a6f44ad1deda07aa76e4b9e775ba796
  
      # Create formatters
      # Use standard formatter for file (no colors)
-@@ -175,24 +175,31 @@ def setup_logging(
-     root_logger.setLevel(level)
+@@ -180,22 +180,26 @@ def setup_logging(
+         if isinstance(handler, logging.FileHandler):
+             handler.close()
  
-     # Remove existing handlers to avoid duplicates
--    root_logger.handlers.clear()
--
 -    # Add file handler
 -    try:
 -        file_handler = logging.FileHandler(log_file, encoding="utf-8")
@@ -1987,11 +1695,6 @@ index 3681a15a795fe3b1add0ec2edf773f2a70837298..6a6f44ad1deda07aa76e4b9e775ba796
 -        root_logger.addHandler(file_handler)
 -    except Exception as e:
 -        print(t("warning.log_file_warning", log_file=log_file, error=str(e)))
-+    for handler in list(root_logger.handlers):
-+        root_logger.removeHandler(handler)
-+        if isinstance(handler, logging.FileHandler):
-+            handler.close()
-+
 +    if not is_frozen():
 +        try:
 +            log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2236,7 +1939,7 @@ index 0000000000000000000000000000000000000000..7b5160dd2647e5673ba68a818a088ffd
 +    success, _ = update_checker.perform_git_pull()
 +    assert success is False
 diff --git a/tests/test_logger.py b/tests/test_logger.py
-index 5232aac3f96dd44a2cd59bacbddc9374fc8dc767..95d942cab31515a4150d04102b8997c961fbbac9 100644
+index c930e60fa03dfb6ef3edfab5899bb470674f2e7e..2b1ac018109db0f45c67f31f16ace0160f1662df 100644
 --- a/tests/test_logger.py
 +++ b/tests/test_logger.py
 @@ -3,6 +3,7 @@ Tests for logger module.
@@ -2263,98 +1966,9 @@ index 5232aac3f96dd44a2cd59bacbddc9374fc8dc767..95d942cab31515a4150d04102b8997c9
 +    assert not any(isinstance(h, logging.FileHandler) for h in root.handlers)
 +
 +
- class TestGetLogger:
-     """Tests for get_logger function."""
- 
-diff --git a/tests/test_plot_utils.py b/tests/test_plot_utils.py
-index db8de650cc1ecb851470157387fa3b15f3aad80b..1f036945a0c3fd0e260cdb87c55f1c5f63daf350 100644
---- a/tests/test_plot_utils.py
-+++ b/tests/test_plot_utils.py
-@@ -1,10 +1,12 @@
- """Tests for plotting utilities."""
- 
- from pathlib import Path
-+from unittest.mock import Mock
- 
- import matplotlib
- import numpy as np
- import pandas as pd
-+import pytest
- 
- matplotlib.use("Agg")
- 
-@@ -12,7 +14,12 @@ import matplotlib.pyplot as plt
- 
- from config import PLOT_CONFIG
- from loaders import excel_reader, get_variable_names
--from plotting import create_pair_plots, create_plot
-+from plotting import (
-+    create_3d_plot,
-+    create_pair_plots,
-+    create_plot,
-+    create_residual_plot,
-+)
- 
- 
- def test_pair_plots_preserve_dollar_delimited_column_names_as_mathtext() -> None:
-@@ -109,3 +116,57 @@ def test_fit_plot_falls_back_to_plain_title_when_mathtext_is_invalid(
- 
-     assert result == str(output_path)
-     assert output_path.exists()
-+
-+
-+def test_in_memory_plots_do_not_create_output_files(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-+) -> None:
-+    monkeypatch.chdir(tmp_path)
-+    monkeypatch.setattr(
-+        "plotting.plot_utils.get_output_path",
-+        lambda *_: pytest.fail("In-memory plotting resolved an output path"),
-+    )
-+    x = np.array([0.0, 0.0, 1.0, 1.0])
-+    y = np.array([0.0, 1.0, 0.0, 1.0])
-+    z = x + y
-+    figures = [
-+        create_plot(x, z, x * 0, x * 0, z, "fit", "x", "z", in_memory=True),
-+        create_residual_plot(z * 0, x, "residual", in_memory=True),
-+        create_pair_plots(pd.DataFrame({"x": x, "y": y}), ["x", "y"]),
-+    ]
-+    path, figure_3d = create_3d_plot(
-+        x, y, z, z, "surface", "x", "y", "z", interactive=True, in_memory=True
-+    )
-+    assert path == ""
-+    figures.append(figure_3d)
-+    try:
-+        for figure in figures:
-+            figure.canvas.draw()
-+            assert figure.axes
-+        assert not list(tmp_path.iterdir())
-+    finally:
-+        for figure in figures:
-+            plt.close(figure)
-+
-+
-+@pytest.mark.parametrize("extension", ["png", "jpg", "pdf"])
-+def test_explicit_plot_export(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, extension: str
-+) -> None:
-+    from frontend.image_utils import save_figure_dialog
-+
-+    figure, axes = plt.subplots()
-+    axes.plot([0, 1], [1, 2])
-+    destination = tmp_path / f"plot.{extension}"
-+    try:
-+        monkeypatch.setattr("tkinter.filedialog.asksaveasfilename", lambda **_: "")
-+        save_figure_dialog(Mock(), figure)
-+        assert not list(tmp_path.iterdir())
-+        monkeypatch.setattr(
-+            "tkinter.filedialog.asksaveasfilename", lambda **_: str(destination)
-+        )
-+        save_figure_dialog(Mock(), figure)
-+        assert destination.stat().st_size > 0
-+        assert list(tmp_path.iterdir()) == [destination]
-+    finally:
-+        plt.close(figure)
+ def test_reconfiguring_logging_closes_previous_file_handler(tmp_path: Path) -> None:
+     root = logging.getLogger()
+     setup_logging(log_file=str(tmp_path / "first.log"), console=False)
 diff --git a/tests/test_protected_settings.py b/tests/test_protected_settings.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..035a1d8e39f464a2b1ec2f1bd4c7a9f5a2ceab48

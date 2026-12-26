@@ -1,31 +1,30 @@
 # Integrated RL/DL Store recipe — package-free checkpoint
 
-**Superseded source pins — historical validated preview.** The original
-source PRs now contain additional shared improvements. Read the
-[latest maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md#2026-12-26--upstream-first-release-preparation-checkpoint)
-for the current heads and proposed coordinated release plan. The exact
-recipe and hashes below are retained for reproducibility. Do not use
-them as the next release inputs; refresh the adapters and affected gates
-once the canonical source versions and security-compatible inputs settle.
+**Coordinated version draft — provisional source PR pins.** The owner
+approved RegressionLab 1.2.0 and DifferentialLab 1.1.0, with matching
+four-part Store versions. These are exact source PR heads, not released
+tags or authorization. Refresh the pins after integration if the commits
+change; retain the [maintenance checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md).
+The prior integrated recipes remain in Git history.
 
 **Not authorized for construction or distribution.** This is the selected
 technical direction for a future private Windows candidate. It replaces
 manual overlay application and the old CP312 build-and-repack sequence;
-published packages and canonical source repositories remain unchanged.
+published packages and canonical source main branches remain unchanged.
 
-| App | Exact canonical source | Proposed Store-only version |
+| App | Exact canonical source | Proposed Store version |
 | --- | --- | --- |
-| RegressionLab | `49b751ea304409cb49e8ee1e3a1e8c9c761328a1` | 1.1.6.0 |
-| DifferentialLab | `13cae397465bbafa1bba4dfed28a1640ae9a3027` | 1.0.3.0 |
+| RegressionLab | `4d8138ffb8a7519056be0eadc95f6fbf907e35ab` | 1.2.0.0 |
+| DifferentialLab | `0e467332520112c97489b0790cb14ed1534713af` | 1.1.0.0 |
 
 The [integrated RL](integrated/RegressionLab/source.json) and
 [integrated DL](integrated/DifferentialLab/source.json) manifests bind
 each unchanged canonical commit, original/preimage and adapted/postimage
 Git blobs, patch SHA-256, earlier component-patch digests and prospective
 version. Earlier overlays are traceability references, **not additional
-patches to apply**. Project version (and RL display version) and an
-unreleased changelog note change only in the independent Store checkout.
-Canonical citation/source releases remain the upstream references.
+patches to apply**. Project metadata, display version, citation and changelog now come from
+the canonical source release drafts. Shared improvements are not patched
+a second time. Only Store-specific code and metadata are adapted.
 
 ## Package-free preparation
 
@@ -43,9 +42,10 @@ working file hashes. The result is a detached checkout with the adapter
 staged; no commit/tag, dependency installation or program execution.
 If a step fails, retain evidence and investigate; do not reuse partially
 prepared directories or relax checks. Four synthetic materializer tests and the prior sparse
-exact-blob reconstructions passed. **Full public GitHub source fetch and
-materialization now passed twice per app**: the prior adapter and the
-revised 34 RL / 22 DL-path adapter. Used the execution environment's
+exact-blob reconstructions passed. **Earlier full public GitHub source fetch and
+materialization passed twice per app**: the prior adapter and the
+revised 34 RL / 22 DL-path adapter. The current draft reduces these to
+28 RL / 20 DL paths, reusing the shared upstream improvements. Used the execution environment's
 configured trusted CA (GIT_SSL_CAINFO pointing to SSL_CERT_FILE), no
 disabled verification. The new revisions clarify Store-only notice scope,
 bind exact trademark/artwork inputs and isolate the stage XML writer.
@@ -64,7 +64,13 @@ It verifies source/postimage, project notice and artwork hashes, exact
 lock-root coverage and separation, actual XML for app-local and VCLibs
 against the pack manifest contract, invalid framework rejection, and the
 PyInstaller command and authorization refusal with subprocess and output
-creation mocked. Both full checkouts passed; no actual freezer invocation.
+creation mocked. Both current staged source checkouts passed. Fresh public GitHub
+materialization from the new provisional pins and a second validator
+pass also succeeded. Targeted Linux/Python 3.12.16 tests passed: RL 47
+(manifest, activation, release metadata and logs), DL 21 (manifest,
+activation and release metadata); Store materializer/pack-only fixtures
+17. Ruff lint/format and staged diff checks passed on both adapted trees.
+No actual freezer invocation; no final Windows candidate or license claim.
 The proposed central workflow performs this validation after materialization
 and is manual source preparation only. It
 requires explicit confirmation and main, and never invokes the old
@@ -84,7 +90,8 @@ excludes Streamlit, SQLite and the two Pillow ImageMath modules during
 freeze. DifferentialLab's SQLite/Pillow exclusions also apply only to
 Store. No source audit suppression.
 
-Source PRs #50 (RL) and #39 (DL) have passing functional GitHub CI.
+Earlier source PR heads #50 (RL) and #39 (DL) passed functional GitHub CI;
+review fresh CI on the current heads before integration.
 Earlier Windows source tests covered RL desktop CSV/XLSX/fit/export and
 Streamlit same-name file replacement, clearing stale results and loop
 history; DL defaults, GUI, cancellation and corrected numerical models.

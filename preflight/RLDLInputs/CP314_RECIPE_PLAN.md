@@ -4,7 +4,12 @@ Date: 2026-12-26. Scope: RegressionLab and DifferentialLab Store desktop only.
 The historical active recipes keep their Python 3.12 and new-version guards. This
 plan does not edit them or approve a freeze, MSIX, signing, upload or publication.
 
-## Exact inputs and static inspection
+## Historical exact inputs and static inspection
+
+For the latest coordinated version and adapter pins, see
+[Integrated recipe](INTEGRATED_RECIPE.md). The following scan evidence
+is retained against its original input commits and is not a scan of
+the new source release heads.
 
 - RegressionLab source: `49b751ea304409cb49e8ee1e3a1e8c9c761328a1`;
   adapter SHA-256 `ab5a292caccfa44059511d0cb64fcc6594f24eed98e6a22b775d25a5c592f065`.

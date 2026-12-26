@@ -1,17 +1,3 @@
-diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 96ca849045f02360455952a9fb8a3a3e21145dcd..d7c8bee10e01a9204bf7382358c9d027c32aa47a 100644
---- a/CHANGELOG.md
-+++ b/CHANGELOG.md
-@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+- Planned Store-only candidate 1.0.3.0: CPython 3.14 and reviewed private
-+  desktop packaging inputs. Not yet built or released.
-+
- - Default scalar 2D PDE grids now start at 100 × 100; retain manual refinement.
- - Correct Arneodo, Bouali, Four-Wing, Genesio–Tesi, Qi, Nosé–Hoover and Sel'kov
-   model definitions and restore the Goodwin production parameter. Use documented
 diff --git a/NOTICE b/NOTICE
 index 87d5f3233cd62ba345d6d2e2f971c5e8615f114f..1e1fa51ed2084425efc3a8af1cfd517c866367ec 100644
 --- a/NOTICE
@@ -30,12 +16,12 @@ index 87d5f3233cd62ba345d6d2e2f971c5e8615f114f..1e1fa51ed2084425efc3a8af1cfd517c
  ----------
  This NOTICE is for attribution and convenience only. It does not modify the
 diff --git a/THIRD_PARTY_LICENSES.md b/THIRD_PARTY_LICENSES.md
-index 8a7921e278c106fddaabaf9b6ae70a02c16bc575..4c10ce65c48a7eac993acceeeafc53a0cf4d46f8 100644
+index c379b64262ab083373707ea8fc92f7837da95674..52c2791b87f2293648e80339b602c6fb560bffee 100644
 --- a/THIRD_PARTY_LICENSES.md
 +++ b/THIRD_PARTY_LICENSES.md
-@@ -9,6 +9,38 @@ or installer).
- > Note: This list is based on the dependencies declared in `pyproject.toml`. If you add or
- > remove dependencies, update this file.
+@@ -19,6 +19,38 @@ or other redistribution materials. See the [Microsoft Store distribution hub](ht
+ for Store-specific evidence and maintenance. Merely installing dependencies
+ from their upstream packages is different from redistributing their bytes.
  
 +
 +### Microsoft Store desktop distribution
@@ -72,26 +58,6 @@ index 8a7921e278c106fddaabaf9b6ae70a02c16bc575..4c10ce65c48a7eac993acceeeafc53a0
  ---
  
  ### 1. Runtime Dependencies
-@@ -27,7 +59,8 @@ These libraries are used at application runtime.
- 
- ### 2. Standard Library Components
- 
--The following standard-library modules are used and require no separate licensing:
-+The following standard-library modules are used; CPython and bundled native
-+components retain their applicable license and notice requirements:
- 
- | Module        | Purpose                     |
- |---------------|-----------------------------|
-@@ -43,7 +76,8 @@ The following standard-library modules are used and require no separate licensin
- 
- ### 3. Development and Tooling Dependencies (Optional)
- 
--These libraries are used only for development and are not distributed with the application.
-+These libraries are used for development. Actual frozen inclusion and applicable
-+license terms depend on the distribution inventory.
- 
- | Library        | Version Range   | License Type |
- |----------------|-----------------|--------------|
 diff --git a/packaging/store_identity.json b/packaging/store_identity.json
 new file mode 100644
 index 0000000000000000000000000000000000000000..a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7
@@ -109,32 +75,6 @@ index 0000000000000000000000000000000000000000..a31de9c26f5beb0bf4276a2b4798dbf2
 +    "en-us"
 +  ]
 +}
-diff --git a/pyproject.toml b/pyproject.toml
-index da69070deb8281446304318d12eeb8edffc598d5..a6714db9339ef6fbdd430e67c08d66d20d03aee1 100644
---- a/pyproject.toml
-+++ b/pyproject.toml
-@@ -1,10 +1,10 @@
- [build-system]
--requires = ["setuptools>=77.0", "wheel"]
-+requires = ["setuptools>=84.1.0", "wheel>=0.46.2"]
- build-backend = "setuptools.build_meta"
- 
- [project]
- name = "differential-lab"
--version = "1.0.1"
-+version = "1.0.3"
- description = "Scientific numerical workflows for ODEs, boundary-value problems, difference equations, and scalar/vector PDEs, with a GUI."
- readme = "README.md"
- requires-python = ">=3.12"
-@@ -34,7 +34,7 @@ dependencies = [
- 
- [project.optional-dependencies]
- dev = [
--    "pytest>=8.0,<10.0",
-+    "pytest>=9.0.3,<10.0",
-     "pytest-cov>=6.0,<8.0",
-     "ruff>=0.9,<1.0",
-     "pyright>=1.1,<2.0",
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..e6593374327c018a6beb3b2765bba79aa0d08e47
@@ -666,7 +606,7 @@ index 0000000000000000000000000000000000000000..e6593374327c018a6beb3b2765bba79a
 +if __name__ == "__main__":
 +    main()
 diff --git a/src/config/env.py b/src/config/env.py
-index 2f11086a820e2683f1375203311b1499f762c79e..cfe6dbd12d8b1976c7bc13cd9434567bc4019a92 100644
+index 2f11086a820e2683f1375203311b1499f762c79e..2195f5ce6bc0b0197d2eefa6aa5ac729600194f2 100644
 --- a/src/config/env.py
 +++ b/src/config/env.py
 @@ -2,6 +2,7 @@
@@ -677,10 +617,10 @@ index 2f11086a820e2683f1375203311b1499f762c79e..cfe6dbd12d8b1976c7bc13cd9434567b
  from pathlib import Path
  from typing import Any, Type, Union
  
-@@ -15,13 +16,26 @@ from config.constants import (
+@@ -14,14 +15,26 @@ from config.constants import (
+     LOG_LEVELS,
      MARKER_FORMATS,
  )
- 
 +from config.paths import get_env_path
 +from config.protected_settings import (
 +    quote_dotenv_value,
@@ -688,7 +628,7 @@ index 2f11086a820e2683f1375203311b1499f762c79e..cfe6dbd12d8b1976c7bc13cd9434567b
 +    write_protected_text,
 +)
 +from config.runtime_paths import is_frozen
-+
+ 
  _EnvCastType = Type[Union[str, int, float, bool]]
  
  try:
@@ -706,7 +646,7 @@ index 2f11086a820e2683f1375203311b1499f762c79e..cfe6dbd12d8b1976c7bc13cd9434567b
  except ImportError:
      pass
  
-@@ -645,10 +659,17 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
+@@ -645,10 +658,17 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
          if key not in values:
              continue
          value = values[key].strip()

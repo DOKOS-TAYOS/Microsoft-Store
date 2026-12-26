@@ -17,6 +17,11 @@ See the [current checkpoint](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md) and [li
 
 ## Resumable preflight (2026-12-26)
 
+Current coordinated versions: RL 1.2.0 / Store 1.2.0.0; DL 1.1.0 /
+Store 1.1.0.0. Use the [integrated recipe](INTEGRATED_RECIPE.md) for
+exact provisional pins and the single adapter. Earlier input evidence
+below remains historical.
+
 This directory is the durable, **public, package-free working copy** of the
 reproducible RL/DL preparation. Do not copy its drafts into the active `apps/**`,
 `scripts/**` or `licenses/runtime/**` paths until an actual build is authorized.

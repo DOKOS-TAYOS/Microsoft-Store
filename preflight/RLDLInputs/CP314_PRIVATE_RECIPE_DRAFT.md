@@ -6,8 +6,9 @@ preflight authorizes construction, installation, signing or publication.
 ## Current integration
 
 Use the [single integrated materializer](INTEGRATED_RECIPE.md) instead of
-the earlier sequential overlays. The proposed Store-only versions are
-1.1.6.0 and 1.0.3.0; source pins and all patch pre/postimages are recorded.
+the earlier sequential overlays. The approved target versions are
+1.2.0.0 (RL) and 1.1.0.0 (DL), matching source 1.2.0 and 1.1.0.
+Provisional source PR pins and all patch pre/postimages are recorded.
 App-local Microsoft CRT is the preferred technical route, pending
 rights/actual compatibility. The old draft workflow is replaced by a
 manual package-free source-preparation workflow; private construction
@@ -63,11 +64,10 @@ tests with actual frozen notice or legal clearance.
 
 ## Earlier integration checklist (superseded where noted above)
 
-1. Confirm exact selected source heads and release versions; current
-   source 1.1.4 (RL) and 1.0.1 (DL) cannot pass old Store version guards.
-   Proposed next package versions 1.1.6.0 and 1.0.3.0 respectively; not
-   selected or bumped yet. Keep package identities; reconcile source
-   version/display and changelog, source branches, notices and exact pins.
+1. Confirm final integrated source heads and release versions; the
+   approved source/Store pairs are 1.2.0/1.2.0.0 and 1.1.0/1.1.0.0.
+   The current draft pins are provisional, not released tags. Keep reserved
+   identities; verify changelog, source branches, notices and exact pins.
 2. Select final Pillow route: official compatible fixed wheel preferable;
    otherwise the scoped proposed exclusions and final absence review.
    Existing source audit still reports the affected version. Do not disable
@@ -78,8 +78,8 @@ tests with actual frozen notice or legal clearance.
    affirmative redistribution approval. The one-pack staging path is now implemented as a dormant draft. Use
    reviewed PE normalization or VCLibs binding only if selected; concrete
    provider and scoped native staging changes are still open.
-4. Materialize the exact approved adapter plus sequential overlays in
-   an isolated Windows checkout. Lock wheel filenames and hashes;
+4. Materialize the exact approved integrated source and single adapter
+   in an isolated Windows checkout. Do not apply earlier overlays again. Lock wheel filenames and hashes;
    use separate verified runtime and tooling wheel sets (19/14 and 9,
    27 distinct, shared packaging version). The helper performs a
    package-free validation; the owner can verify it on Windows before

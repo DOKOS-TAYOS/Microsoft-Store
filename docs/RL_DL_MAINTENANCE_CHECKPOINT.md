@@ -319,3 +319,61 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   licenses/native closure, security, installed Windows workflows,
   WACK and Partner Center submission gates. No MSIX or Store setting
   was changed, and no other app or repository was modified.
+
+
+## 2026-12-26 — coordinated release versions and refreshed recipe
+
+- Owner approved **RegressionLab 1.2.0 / Store 1.2.0.0** and
+  **DifferentialLab 1.1.0 / Store 1.1.0.0**. Both version changes,
+  release notes, citation and source metadata are backed up in their
+  existing remote draft PRs, not in main or published releases:
+  [RL #50](https://github.com/DOKOS-TAYOS/RegressionLab/pull/50),
+  `4d8138ffb8a7519056be0eadc95f6fbf907e35ab`;
+  [DL #39](https://github.com/DOKOS-TAYOS/DifferentialLab/pull/39),
+  `0e467332520112c97489b0790cb14ed1534713af`.
+  Release date entries assume the preparation date; reconcile with the
+  actual release day before tagging. No tags or GitHub releases created.
+  Targeted upstream tests on Python 3.12.16: RL 40, DL 57, Ruff PASS.
+- Current [integrated recipe](../preflight/RLDLInputs/INTEGRATED_RECIPE.md)
+  now uses those provisional commits and matching versions. It removes
+  already integrated source changes; RL 28 changed adapter paths,
+  DL 20. Both canonical lock-root sets remain unchanged, RL's normal
+  Streamlit/desktop entry points retain their previous scope, and only
+  the Store adapter removes the web runtime entry. Retain the prior
+  exact adapter and input review in Git history. The updated validator
+  checks canonical and adapted versions also agree. Source and artwork
+  hash checks, manifest routes and mocked freeze/authorization refusal
+  PASS in both staged checkouts and fresh independent GitHub materializations.
+  RL 47 / DL 21 adapted tests and 17 Store synthetic materialization/pack
+  tests PASS, with one pre-existing pytest plugin deprecation warning
+  per run. Ruff and staged diff checks passed. This is package-free
+  Linux validation, not a new Windows 3.14 candidate test.
+- Current RL [functional CI](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/51961278956)
+  PASS; DL [functional CI](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/51961305845)
+  queued at checkpoint. Both fresh source dependency
+  audits ([RL](https://github.com/DOKOS-TAYOS/RegressionLab/actions/runs/51961278980),
+  [DL](https://github.com/DOKOS-TAYOS/DifferentialLab/actions/runs/51961305843))
+  failed with one advisory, Pillow 13.0.0 CVE-2026-137940; no dismissal.
+  Keep monitoring the official fixed release and assess source
+  applicability separately. Store-specific exclusion must be verified
+  on the actual frozen candidate. Review current CI and any required
+  branch checks before integration, confirm final commit pins, and
+  refresh affected locked input/notice/security checks when Pillow
+  changes. Do not equate prior installed package evidence with a new
+  candidate.
+- Partner Center: owner reports Luna is completing read-only verification
+  of accepted agreement and per-language listing terms. No new terms
+  evidence has been delivered. Continue to hold the final native
+  material/recipient terms and redistribution decision pending that
+  evidence; do not infer clearance or accept anything on the owner's
+  behalf. OpenBLAS/CRT review and the verified notice-staging approach
+  remain unchanged.
+- Next: final source CI and Pillow disposition, Partner Center terms
+  and native rights decisions, integration of the source PRs and
+  coordinated tags/releases following their final gate; retarget the
+  Store recipe to final released commits. Only with separate permission
+  freeze one private candidate per app, inspect and test the actual
+  payload, stage exact notices/native provider, pack once, and validate
+  installed Windows/WACK and submission. No reconstruction, build
+  dispatch, merge, tags, release, upload, or Store change here. Other
+  app paths untouched. This remote checkpoint replaces repetitive ZIP handoffs.
