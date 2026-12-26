@@ -1,0 +1,80 @@
+{
+  "RegressionLab": {
+    "commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1",
+    "docs": {
+      "THIRD_PARTY_LICENSES.md": {
+        "git_blob": "68cb033c17dc0e612c2c925460497397cd1fd05e",
+        "sha256": "d04f5e96d130743a4db219d8f9350ccd18feb9fbdf97b0361582b4c0be3dbfce"
+      },
+      "NOTICE": {
+        "git_blob": "b66fdd18c48af80caf2e21d23536de1d43e9e595",
+        "sha256": "383236703b9565fb82874b047c4f13a803027d137f60dba812cf6bb600a065cb"
+      },
+      "LICENSE": {
+        "git_blob": "c9978caa138227ab874fa7549ed671f748cad1c7",
+        "sha256": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021"
+      }
+    },
+    "asset_path_roster": [
+      {
+        "path": "images/RegressionLab_icon.ico",
+        "git_blob": "9a5ff96e7e35c47f3cdd22decd0086aeef9d4aed",
+        "bytes": 142011
+      },
+      {
+        "path": "images/RegressionLab_icon.png",
+        "git_blob": "14d4bca825d85f32e6bd1061014c4460a1a1d4de",
+        "bytes": 123952
+      },
+      {
+        "path": "images/RegressionLab_icon_low_res.ico",
+        "git_blob": "1a8b2867f9a6a31a5df16a3c1b40a35560687974",
+        "bytes": 9662
+      },
+      {
+        "path": "images/RegressionLab_logo.png",
+        "git_blob": "d862a477330c0706191b62e320e41d74b1e22767",
+        "bytes": 318072
+      },
+      {
+        "path": "images/RegressionLab_logo_app.png",
+        "git_blob": "c54579bf2533f9b7f715bd04d784a12923065a8f",
+        "bytes": 365645
+      }
+    ]
+  },
+  "DifferentialLab": {
+    "commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
+    "docs": {
+      "THIRD_PARTY_LICENSES.md": {
+        "git_blob": "8a7921e278c106fddaabaf9b6ae70a02c16bc575",
+        "sha256": "bbc9399080b5a8b8daef9f46a14c69bfd05b8cb48e79040146e244abb5d9a9b0"
+      },
+      "NOTICE": {
+        "git_blob": "87d5f3233cd62ba345d6d2e2f971c5e8615f114f",
+        "sha256": "eba6be19863b080b57ce4ea6a0ece5686186e74d5a9b9d97bbab53eba5da1ca0"
+      },
+      "license.md": {
+        "git_blob": "c9978caa138227ab874fa7549ed671f748cad1c7",
+        "sha256": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021"
+      }
+    },
+    "asset_path_roster": [
+      {
+        "path": "images/DifferentialLab_icon.ico",
+        "git_blob": "13f2aec8a616eb424be53e747602f1617cfaea66",
+        "bytes": 111562
+      },
+      {
+        "path": "images/DifferentialLab_icon.png",
+        "git_blob": "44fb4fedfb3093ae73657dc0f6c92e6e32c23efc",
+        "bytes": 103865
+      },
+      {
+        "path": "images/DifferentialLab_logo.png",
+        "git_blob": "4d440150b5df65beb78152e961e205c117e1eca3",
+        "bytes": 201610
+      }
+    ]
+  }
+}

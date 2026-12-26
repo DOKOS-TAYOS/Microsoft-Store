@@ -1,0 +1,10 @@
+--- a/scripts/build_store.py
++++ b/scripts/build_store.py
+@@ -301,6 +301,7 @@
+         command.extend(["--add-data", f"{resource}:{target}"])
+     for package in LOCAL_PACKAGES:
+         command.extend(["--collect-submodules", package])
++    command.extend(["--exclude-module", "sqlite3", "--exclude-module", "_sqlite3"])
+     command.append(str(source / "main_program.py"))
+     env = dict(os.environ, PYTHONPATH=str(source))
+     subprocess.run(command, cwd=ROOT, env=env, check=True)

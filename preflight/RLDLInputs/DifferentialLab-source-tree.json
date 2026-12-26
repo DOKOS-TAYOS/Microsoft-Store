@@ -1,0 +1,530 @@
+[
+  {
+    "path": "src/complex_problems/__init__.py",
+    "sha": "22085d2a8b709e5380e5ab5d8d73b92e97465797"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/__init__.py",
+    "sha": "fdc31233480fb8acc9abdd2eb52d6cdf2e906086"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/model.py",
+    "sha": "be8f9542bf4cb987eeaa2663aacf7602ddd533ad"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/problem.py",
+    "sha": "7dac2444388dd32bb80d8625ad58f33ad28ac2ca"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/result_dialog.py",
+    "sha": "a0767a95fecde799cb180016bae781bf0230c940"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/solver.py",
+    "sha": "416306d54e8ca7bb138d7cd7f0c47f3cfd9ae30d"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_2d/ui.py",
+    "sha": "17244a3f3a20932e08d9ea3aece95438c1117e3b"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/__init__.py",
+    "sha": "91c05fe0563fb6d49495917f5aa3176f91ec640a"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/model.py",
+    "sha": "19823473a0b54ddf06f2a99a0dfa1777c27a14d8"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/problem.py",
+    "sha": "00e34c267bfb1723fbf62f20de9bf3a5b3ac2bb3"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/result_dialog.py",
+    "sha": "cd9c31ac593152534489df6aede7d5891c14a44b"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/solver.py",
+    "sha": "20dbcf506b4eb983c498b92cb5e455bc0a6eddfd"
+  },
+  {
+    "path": "src/complex_problems/aerodynamics_3d/ui.py",
+    "sha": "795c8a10a4e355e9dcc7bbac901dcd9ec86c601a"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/__init__.py",
+    "sha": "87e20aa30e4297803f3cf3eb58940d6957f255d9"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/model.py",
+    "sha": "89e1d5eab55e24342c3f6239737437a204320071"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/problem.py",
+    "sha": "acb999db2a7808d4abecc19cf5f26cde3b25b322"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/result_dialog.py",
+    "sha": "3bf18f84bbcf4e61c30b20d01fed2fc4c7366a9a"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/solver.py",
+    "sha": "e07449702898fbe5bdcbb2fa65385d3dc36bed6e"
+  },
+  {
+    "path": "src/complex_problems/antenna_radiation/ui.py",
+    "sha": "ff5af0b8d801faf1b7f39aaa4f44caa46e6b57ef"
+  },
+  {
+    "path": "src/complex_problems/base.py",
+    "sha": "2e4c8bdaba4dffa87446e61578217d577ec96767"
+  },
+  {
+    "path": "src/complex_problems/common/__init__.py",
+    "sha": "e11465cc421a9c30ce713004276a3c8ff35e2b2f"
+  },
+  {
+    "path": "src/complex_problems/common/background.py",
+    "sha": "1ede7e7150b6a47597876743f7dbfcc77c2aa5b8"
+  },
+  {
+    "path": "src/complex_problems/common/dialog_ui.py",
+    "sha": "68849b0dd16a622298b3588f5ba6dd123e43a043"
+  },
+  {
+    "path": "src/complex_problems/common/expression.py",
+    "sha": "917972a07aa2e438ec3c5f2483e39f325340670f"
+  },
+  {
+    "path": "src/complex_problems/common/problem_doc_ui.py",
+    "sha": "7ac7a5798fc9fd97be241f3b15de0c78ca01d9fb"
+  },
+  {
+    "path": "src/complex_problems/common/result_dialog_ui.py",
+    "sha": "4d52783b6f61974a148079a291680d694f2f9105"
+  },
+  {
+    "path": "src/complex_problems/common/validation.py",
+    "sha": "144e5c735d18964edfbffb61c2f54a0a62922a69"
+  },
+  {
+    "path": "src/complex_problems/complex_problems_dialog.py",
+    "sha": "7d88918d85f2f2a082b0eddb863605ed82df7a39"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/__init__.py",
+    "sha": "7feae19510a74f53fd2cc2edb45430387a19f7c5"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/model.py",
+    "sha": "3d8e2cf7a5bce57beb6e80ab702be9fa537a79c0"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/problem.py",
+    "sha": "d11bb52478156f6da772d390326c077e8c549088"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/result_dialog.py",
+    "sha": "56972bed5dd1ea36f634bd2d79aa36ec21cb130d"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/solver.py",
+    "sha": "68adc141dacba70443b14e1377293e357d426725"
+  },
+  {
+    "path": "src/complex_problems/coupled_oscillators/ui.py",
+    "sha": "baa21c1bf1968a7a66743169049cea20db100a8f"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/__init__.py",
+    "sha": "489ed47accdbf161d732f0337ba28c01d0c3ec79"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/model.py",
+    "sha": "4cc0132682ca3dc329833e107467d482890e1bb5"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/problem.py",
+    "sha": "d985d0e048449aab00b574f7695e9b3ee43298cf"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/result_dialog.py",
+    "sha": "ec6780ecc99f567d14db17d0126defa358267a03"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/solver.py",
+    "sha": "a04ca4e175a12969a4f5c109fcbdfb762374d342"
+  },
+  {
+    "path": "src/complex_problems/fput_experiment/ui.py",
+    "sha": "10e6a4fc4f79e525d8d6f1c148faa6d589036261"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/__init__.py",
+    "sha": "f3ca811a07c908a867017745ee84668e6c0cfe24"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/model.py",
+    "sha": "6bed18717bc49e12834ce09f7f101afcfe506382"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/problem.py",
+    "sha": "042188547a704e98dc1b9d9c2d67daa5152f6b41"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/result_dialog.py",
+    "sha": "5b4b68161250e3dc7a62b56fa7ab416c16ac9ba6"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/solver.py",
+    "sha": "38edd1c7cc68e5db1f1f8699261fee8f3a040a23"
+  },
+  {
+    "path": "src/complex_problems/gravitational_n_body/ui.py",
+    "sha": "a563aa5086afc1568a998f6d301a89d3ca7e0cd8"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/__init__.py",
+    "sha": "5a81d5207f77873b8c4c9762f0a84abfb4ff09fc"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/model.py",
+    "sha": "0ed58201e047dac5edb6f600d366142c44237baf"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/problem.py",
+    "sha": "144c5dfaf3c0dd7024f7e4c097390ba0ef4938d0"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/result_dialog.py",
+    "sha": "a565bd1bb9c56c3ebaeb74c02a92c830013ef7f8"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/solver.py",
+    "sha": "469b9eac05a0dc9bc8d8722dbabce9094f2498b1"
+  },
+  {
+    "path": "src/complex_problems/membrane_2d/ui.py",
+    "sha": "5cedceef1da1acf8628ef78fba783dc0a781fab7"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/__init__.py",
+    "sha": "bdceeb5f52db5ba8d0dbd3ff6e3edce3f336ac69"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/model.py",
+    "sha": "c5679c78a8d81ac84f699858f13645eee47c308f"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/problem.py",
+    "sha": "16c7f808efb0d3d81cad2a8fe4c2f76ff687048a"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/result_dialog.py",
+    "sha": "30341504d9e36a6b7f53f105cc8a72583a636bc8"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/soliton_tracking.py",
+    "sha": "90fc07089e33f9dc17719522c10d4948c1537d1a"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/solver.py",
+    "sha": "0487546b4bf4077d956086153ce8ea161ffd5b47"
+  },
+  {
+    "path": "src/complex_problems/nonlinear_waves/ui.py",
+    "sha": "b7fa4bc1a3b689d43472bb226bdd7d108f509e56"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/__init__.py",
+    "sha": "68e75230d66e5bcc705ec79d0d5f0b9715196dee"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/model.py",
+    "sha": "f0ed5fa2703b8102fe6bb944453a4d9dcd05ffdd"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/problem.py",
+    "sha": "003e1c5356d9c73edc755a6ca168d44c73597f79"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/result_dialog.py",
+    "sha": "f84e62d43d29eb6eb3ee7c7fda76d27d1f3f1145"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/solver.py",
+    "sha": "1f39ed4e70a231104d54a1e252428f8aff39d51b"
+  },
+  {
+    "path": "src/complex_problems/pipe_flow/ui.py",
+    "sha": "35734a15e6146dc14a1797edb53b3644ead98fcc"
+  },
+  {
+    "path": "src/complex_problems/problem_docs.py",
+    "sha": "2873fce1c0a14e7eb5f2c0c215aab543b7f9b50f"
+  },
+  {
+    "path": "src/complex_problems/problem_registry.py",
+    "sha": "8f6ecca4cbda96410354768caf4821a0eaab2a22"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/__init__.py",
+    "sha": "b2f74fcd30ff97ba9e2d34e0d51089a362f2a4bc"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/model.py",
+    "sha": "f9a82a826738e28a46bf637af99e24cb64a13aa3"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/problem.py",
+    "sha": "a71460476bed97e8f65e0ad45055bcbf89b186ed"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/result_dialog.py",
+    "sha": "c3f0c895938396d3e23389f835ffe666f97c4ff2"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/solver.py",
+    "sha": "da04ab570d59ea87782a136fc5b03f0855711ba9"
+  },
+  {
+    "path": "src/complex_problems/schrodinger_td/ui.py",
+    "sha": "15bd5e7673f857273fc121ff0f1e6a7f19a737cf"
+  },
+  {
+    "path": "src/config/__init__.py",
+    "sha": "8427bcd5bface36ae54a1280ad4775ea6c43daf1"
+  },
+  {
+    "path": "src/config/constants.py",
+    "sha": "64e8f61cc65df94aeaf7ccc0b87010b473828466"
+  },
+  {
+    "path": "src/config/difference_equations.py",
+    "sha": "f9c57fedb098837dc61183888929f43943a71c1e"
+  },
+  {
+    "path": "src/config/env.py",
+    "sha": "2f11086a820e2683f1375203311b1499f762c79e"
+  },
+  {
+    "path": "src/config/equations.py",
+    "sha": "364d8044e00a86cc2bd26c98731234c30b1f6a23"
+  },
+  {
+    "path": "src/config/paths.py",
+    "sha": "424e047dfe4e3dc9a513eb808c90c284bb5315b1"
+  },
+  {
+    "path": "src/frontend/__init__.py",
+    "sha": "04548a0906b7187e0d2e5eb8feb173a3f603bc69"
+  },
+  {
+    "path": "src/frontend/performance_guard.py",
+    "sha": "7db86d356359d18b338aeba5c9fb7942a7b6cbf3"
+  },
+  {
+    "path": "src/frontend/plot_embed.py",
+    "sha": "b80f856d75a6f4959c7a30a05a4f26b29d1e09f1"
+  },
+  {
+    "path": "src/frontend/theme.py",
+    "sha": "d2a87c0d43fc3fd2a9fbe73ae6f7c714b71d729d"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/__init__.py",
+    "sha": "3e0f843ce691bb2a0ac755c75e44623f587f8d20"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/background_task.py",
+    "sha": "57efbcb0129528f6d6a506598b8f9c8c331b08b5"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/collapsible_section.py",
+    "sha": "033482221256972dfaf288b182ce75354fef69bd"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/config_dialog.py",
+    "sha": "0670a0e6b144225a7fbff70c43a30182b63eab79"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/equation_dialog.py",
+    "sha": "af89b774eaa5d852f7b26c286eea0c15daa21707"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/help_dialog.py",
+    "sha": "d27c55f14f4218489ca4e676e3fc5fe282b70392"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/keyboard_nav.py",
+    "sha": "eb6fa7a2a8f670a475847705699f185a814dea02"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/loading_dialog.py",
+    "sha": "9c8b6eb2611276b158dab2c59e7fcfc469104e25"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/parameters_dialog.py",
+    "sha": "25ae7ecf20b542710b499470db10f836d0c2a83d"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/result_dialog.py",
+    "sha": "446debe37a81e04dfe5e97bab8ac44fb0a70d896"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/scrollable_frame.py",
+    "sha": "a89d75c0027ddb661415cb9eca68b392e2dbcca3"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/solve_session.py",
+    "sha": "6a72c03831758e7a24ddba79154cceb4522dd973"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/symbol_palette.py",
+    "sha": "7c2627539084b69d5cab766ceaf77bbd138fd731"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/tooltip.py",
+    "sha": "2be0107982913409886b696e6b8eb9cdb8679053"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/transform_dialog.py",
+    "sha": "15ddf9f6d7669e6b35bc42afae34e4d935196308"
+  },
+  {
+    "path": "src/frontend/ui_main_menu.py",
+    "sha": "77cb9d1ee20df968165a7a428bfc2d0c14b7070a"
+  },
+  {
+    "path": "src/frontend/window_utils.py",
+    "sha": "a7021dcf7d44e12152137112a05aca4187e00bc4"
+  },
+  {
+    "path": "src/main_program.py",
+    "sha": "9fa78d24dea83f419fab89711116bb24169ce6a5"
+  },
+  {
+    "path": "src/pipeline.py",
+    "sha": "2edb808833d296cfe59653f4421e7a6c7ef8b922"
+  },
+  {
+    "path": "src/plotting/__init__.py",
+    "sha": "a194472a46999a6a3a4709157211c6eafd3483e7"
+  },
+  {
+    "path": "src/plotting/animation_metadata.py",
+    "sha": "7959019d86d56c0fbc41d20a8e478a5bd4f1d07a"
+  },
+  {
+    "path": "src/plotting/coordinates.py",
+    "sha": "a1c89472a17c67aa93aa938bd240d2493dc9a09d"
+  },
+  {
+    "path": "src/plotting/math_labels.py",
+    "sha": "608abbd435aa38c798b0cf64e250fd88ef398d6a"
+  },
+  {
+    "path": "src/plotting/plot_utils.py",
+    "sha": "432279c870c902921ff95a170e577c1d3df33e35"
+  },
+  {
+    "path": "src/solver/__init__.py",
+    "sha": "f8d41f1dbe57b4b1aa468f09be6df76d194ac888"
+  },
+  {
+    "path": "src/solver/difference_solver.py",
+    "sha": "a65531178862df486f206f1353a2f766034b46c9"
+  },
+  {
+    "path": "src/solver/equation_parser.py",
+    "sha": "4dfb4a884f6abe8977a9c6eb775296af58f60992"
+  },
+  {
+    "path": "src/solver/error_metrics.py",
+    "sha": "66fbe7ead9abf9be9c03059fc289bdedd125e80a"
+  },
+  {
+    "path": "src/solver/notation.py",
+    "sha": "73765e66f26358add3a60a0d1c17d7435dda2991"
+  },
+  {
+    "path": "src/solver/ode_solver.py",
+    "sha": "9440a340c1db0e16d1e6c76fd532a55f3b039bb2"
+  },
+  {
+    "path": "src/solver/pde_3d_solver.py",
+    "sha": "a4b6b6a26f5fddf45c2cdd69a7bc6b66f83f7749"
+  },
+  {
+    "path": "src/solver/pde_assembly.py",
+    "sha": "f6bc2455f4c754fcccae8d5523bd921b862c1562"
+  },
+  {
+    "path": "src/solver/pde_boundary.py",
+    "sha": "f03931370d6ebc8bd0df83dced6543d74732df89"
+  },
+  {
+    "path": "src/solver/pde_solver.py",
+    "sha": "e7b96db8064789ff60c300a54ac0c648e0505f78"
+  },
+  {
+    "path": "src/solver/pde_system_solver.py",
+    "sha": "bf4c73caf218a103948897b239949bea2ed59843"
+  },
+  {
+    "path": "src/solver/pde_types.py",
+    "sha": "773b2297ff28c3697db078f4c3ad3c7b75f83773"
+  },
+  {
+    "path": "src/solver/pde_validation.py",
+    "sha": "59ea0c931ba586edfc72bc8fc25ee45b674c2d2d"
+  },
+  {
+    "path": "src/solver/predefined.py",
+    "sha": "b7a4d0323b1e012e05c4c3341e11bd3d798ccc51"
+  },
+  {
+    "path": "src/solver/statistics.py",
+    "sha": "f605bfcd118973d03703b583fb86727c660634ef"
+  },
+  {
+    "path": "src/solver/validators.py",
+    "sha": "0cc5ed561e3f8e8b1c2f7e0937f46e18e4f8f23d"
+  },
+  {
+    "path": "src/transforms/__init__.py",
+    "sha": "19157f417f67a6f8036ea9cb0fda71f33d0dcbe9"
+  },
+  {
+    "path": "src/transforms/function_parser.py",
+    "sha": "82dc43d96f6bc4191cab08636777d17d3dfc98ca"
+  },
+  {
+    "path": "src/transforms/transform_engine.py",
+    "sha": "8fd94591b1452fca7b21dcbb7f2de6c52ed240a7"
+  },
+  {
+    "path": "src/utils/__init__.py",
+    "sha": "690e561a378463c5475af94d75200a5f8bfae7d9"
+  },
+  {
+    "path": "src/utils/exceptions.py",
+    "sha": "65b2fd56f7e83b00543b4edeead094f596d13e44"
+  },
+  {
+    "path": "src/utils/export.py",
+    "sha": "9016849b58fd31dc82c5930ab9f06cf086b1e36a"
+  },
+  {
+    "path": "src/utils/expression_parser_shared.py",
+    "sha": "27d797bb07a38d0c545b697d98454eb3d99e0630"
+  },
+  {
+    "path": "src/utils/logger.py",
+    "sha": "6cc00c36c545881a3044de84e1ee20388c5ecb42"
+  },
+  {
+    "path": "src/utils/update_checker.py",
+    "sha": "055063b7d478f8e9a60e585d1b587a408b875c67"
+  }
+]

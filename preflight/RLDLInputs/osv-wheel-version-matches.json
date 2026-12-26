@@ -1,0 +1,142 @@
+{
+  "scope": "version matches only, not reachability; 2026-12-26",
+  "results": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "ids": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "ids": []
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "ids": []
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "ids": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "ids": []
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "ids": []
+    },
+    {
+      "name": "fonttools",
+      "version": "4.69.1",
+      "ids": []
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "ids": []
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "ids": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "ids": []
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "ids": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "ids": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "ids": []
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "ids": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "ids": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "ids": []
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "ids": []
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "ids": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "ids": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "ids": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.5",
+      "ids": []
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "ids": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.5",
+      "ids": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "ids": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "ids": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "ids": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "ids": []
+    }
+  ]
+}

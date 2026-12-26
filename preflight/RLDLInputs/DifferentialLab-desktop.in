@@ -1,0 +1,9 @@
+# PROPOSED roots only; not a lock or approved build input.
+# Canonical source: de81fd03448d8e37866adffb07cfa9e533c15f95
+# pyproject.toml Git blob: 831ef8f410c754112b7dba157c373385e7be2c1e
+numpy>=2.0,<3.0
+matplotlib>=3.10,<4.0
+scipy>=1.15,<2.0
+python-dotenv>=1.2.2,<2.0
+PyYAML>=6.0,<7.0
+Pillow # explicit historical Store artwork input; also a transitive Matplotlib dependency

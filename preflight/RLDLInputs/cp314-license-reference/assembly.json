@@ -1,0 +1,68 @@
+{
+  "scope": "CPython 3.14.11 Windows x64 installed reference notice, not final frozen inclusion or redistribution clearance",
+  "source_tag": "v3.14.11",
+  "archive_sha256": "eb3fd01000754d0468d880da444fab45d4352af0ccca00a7d65150600d46fff3",
+  "inputs": [
+    {
+      "root": "cpython",
+      "path": "LICENSE",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "line_endings": "CRLF"
+    },
+    {
+      "root": "cpython",
+      "path": "PC/crtlicense.txt",
+      "bytes": 1738,
+      "sha256": "3c71b3ae243121f6f227374cd1ef7c59ed07b1969b330d0e947f91a3a1b3fd73",
+      "line_endings": "CRLF"
+    },
+    {
+      "root": "notice",
+      "path": "bzip2-1.0.8/LICENSE",
+      "bytes": 1896,
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "line_endings": "LF"
+    },
+    {
+      "root": "notice",
+      "path": "libffi-3.4.4/LICENSE",
+      "bytes": 1132,
+      "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388",
+      "line_endings": "LF"
+    },
+    {
+      "root": "notice",
+      "path": "zstd-1.6.0/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "line_endings": "LF"
+    },
+    {
+      "root": "notice",
+      "path": "openssl-3.5.10/LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "line_endings": "CRLF"
+    },
+    {
+      "root": "notice",
+      "path": "tcl-9.0.5.0/library/license.terms",
+      "bytes": 2255,
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "line_endings": "CRLF"
+    },
+    {
+      "root": "notice",
+      "path": "tk-9.0.5.0/library/license.terms",
+      "bytes": 2267,
+      "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198",
+      "line_endings": "CRLF"
+    }
+  ],
+  "separator": "CRLF",
+  "trailing_separator": true,
+  "output_bytes": 35407,
+  "output_sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+  "owner_reported_output_match": true
+}

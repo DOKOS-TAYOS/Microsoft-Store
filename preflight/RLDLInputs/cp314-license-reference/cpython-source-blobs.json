@@ -1,0 +1,98 @@
+[
+  {
+    "path": "LICENSE",
+    "git_blob": "20cf39097c68baa17cc566b64e76d34ebf034044",
+    "bytes": 13804,
+    "archive_transform": "none",
+    "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+    "archive_member_sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+  },
+  {
+    "path": "PC/crtlicense.txt",
+    "git_blob": "f86841f263efe824f4336d162a6662881a7aad10",
+    "bytes": 1738,
+    "archive_transform": "none",
+    "sha256": "3c71b3ae243121f6f227374cd1ef7c59ed07b1969b330d0e947f91a3a1b3fd73",
+    "archive_member_sha256": "3c71b3ae243121f6f227374cd1ef7c59ed07b1969b330d0e947f91a3a1b3fd73"
+  },
+  {
+    "path": "PC/layout/main.py",
+    "git_blob": "8543e7c56e1c419ae0250f678f93da31e04140d4",
+    "bytes": 23915,
+    "archive_transform": "none",
+    "sha256": "87536e40bffcdd8f6c1f9eb7d6b09bb61aed7c023c301ebd6ed059c88c7a1bf7",
+    "archive_member_sha256": "87536e40bffcdd8f6c1f9eb7d6b09bb61aed7c023c301ebd6ed059c88c7a1bf7"
+  },
+  {
+    "path": "PCbuild/_decimal.vcxproj",
+    "git_blob": "ee7421484b531229612cfa2320168fe950a24c33",
+    "bytes": 8054,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "2b3accf48711cd6ecdb2024c811d0b046e8e1a54633647dd4660c0c618bf5b9a",
+    "archive_member_sha256": "98a96e657aa0b8b28d57cf241ab8f99e8c347b60fbb86bee32aee7d4a0488a8b"
+  },
+  {
+    "path": "PCbuild/_lzma.vcxproj",
+    "git_blob": "40107d4b76cd53b339a1acba0885e72449743f6b",
+    "bytes": 5046,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "ecd55a553123a8c7754bd8a52c6e12369662afcbdf67d31827cf81b5201b115b",
+    "archive_member_sha256": "64461af3ea0d9005ab580138dd6183b8a78af6b732f5fd5447645f0209ba7649"
+  },
+  {
+    "path": "PCbuild/get_externals.bat",
+    "git_blob": "76e18b7cbf1a44e61fb5e6ded663c394991cd46a",
+    "bytes": 4628,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "37a3b52c79042af9e57cdb3e9b9744a05c4f17859ef32a65daf8f698d4373754",
+    "archive_member_sha256": "442d536e8b27d6107a6c2b1e06cc1500fdd7c21d1b400b9c4aa6680ae646de37"
+  },
+  {
+    "path": "PCbuild/liblzma.vcxproj",
+    "git_blob": "9793869232849596ef99413d7737ac8a73549d12",
+    "bytes": 14685,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "5bc1f4530e05bd558a2fffcde3e2edaa9580f42392ec944147595535e91a6211",
+    "archive_member_sha256": "7a90d869fe3c8a7c41a30be1cf34f2cfa7e48ccc00b3406b947caf22e18d1db8"
+  },
+  {
+    "path": "PCbuild/python.props",
+    "git_blob": "f60cf9c07195dbee245cadeb328af119a046ef8e",
+    "bytes": 18805,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "5e862494e16b8b9c216c7fa29a6041ec6b2f034153c031b5a1e9d1328a5af30b",
+    "archive_member_sha256": "3052beaca50de3db66870c6cabcf25978b101efcdc33df72f39e8178aad3fdb9"
+  },
+  {
+    "path": "PCbuild/regen.targets",
+    "git_blob": "742597f5cb5ebd2385286e0a8fb75b7c7ab81e96",
+    "bytes": 10730,
+    "archive_transform": "none",
+    "sha256": "7c8924059672e889cfefb7151ed2d3f1e240decce53686b20bab0d7b2bac4f30",
+    "archive_member_sha256": "7c8924059672e889cfefb7151ed2d3f1e240decce53686b20bab0d7b2bac4f30"
+  },
+  {
+    "path": "PCbuild/tcl.vcxproj",
+    "git_blob": "ab68db9210fbe40d6eed74aea534074762898087",
+    "bytes": 3249,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "113e22404b51c73f9d61a23a911a558a6988ccdf3ba4e112fbf7b9ba8d8fb410",
+    "archive_member_sha256": "2fbf103ba468e2c660af2d192cf11d9cc110218f6e330d6b401b34a69b6a0a11"
+  },
+  {
+    "path": "PCbuild/tcltk.props",
+    "git_blob": "6eed55cc21c8e959f737e6a5ba544c6d5e182f9b",
+    "bytes": 4522,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "72ced77bffc970206a0528f4ca276eacbab70bd08d1330931bab0e1a4ed83dc3",
+    "archive_member_sha256": "4c039fe82e173365ffabe757507b1bd4d37a7407e3f1331c211a338dceea6e1c"
+  },
+  {
+    "path": "PCbuild/tk.vcxproj",
+    "git_blob": "b111969ca5de6c7c48922f051a2be3b8e9950125",
+    "bytes": 3541,
+    "archive_transform": "CRLF-to-LF",
+    "sha256": "15fdd2842ee92d55453fdc93a53cd226441ffc34a16dd11d1534a595ea32708c",
+    "archive_member_sha256": "8879464d1cf394c5e651bd8c4cec70d377ad76181a3e5131984e8a1e70e60127"
+  }
+]

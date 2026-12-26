@@ -13,7 +13,12 @@ from typing import Any
 from zipfile import ZipFile
 
 FREEZER_VERSION = "6.22.3"
-ENTRIES = {"tne": "TensorNetworkEditor.exe", "tt": "TransTools.exe"}
+ENTRIES = {
+    "tne": "TensorNetworkEditor.exe",
+    "tt": "TransTools.exe",
+    "rl": "RegressionLab.exe",
+    "dl": "DifferentialLab.exe",
+}
 BASE_LIBRARY = "_internal/base_library.zip"
 AFFECTED = re.compile(r"(?:^|[/.\\])(?:imagemath|_imagingmath)(?:$|[/.\\])", re.I)
 ARCHIVES = (".zip", ".whl", ".egg", ".pkg", ".pyz", ".msix", ".7z")

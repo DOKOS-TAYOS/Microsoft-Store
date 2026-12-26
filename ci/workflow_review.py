@@ -30,6 +30,7 @@ MANAGED = (
     "tt-soxr-source-preflight.yml",
     "tt-wheel-inventory-preflight.yml",
 )
+MANUAL_ONLY = {"store-build.yml"}
 WORKFLOWS = Path(".github/workflows")
 PRODUCT_ROOTS = ("apps/", "scripts/", "licenses/runtime/", "preflight/", "release/")
 REF = re.compile(
@@ -41,12 +42,30 @@ SHA = re.compile(r"[0-9a-f]{40}")
 FILENAME = re.compile(r"\.github/workflows/[a-zA-Z0-9_.-]+\.ya?ml")
 
 
-def trigger_errors(source: str) -> list[str]:
-    """Require explicit product paths and manual dispatch for managed workflows."""
+def trigger_errors(source: str, *, manual_only: bool = False) -> list[str]:
+    """Require manual-only or explicit product-path routing as appropriate."""
     match = re.search(r"^on:\s*\n((?: +[^\n]*\n|\n)*)", source, re.MULTILINE)
     if match is None:
         return ["expected block-style on: trigger"]
     trigger = match.group(1)
+    if manual_only:
+        events = re.findall(r"^  ([a-z_]+):[^\n]*$", trigger, re.MULTILINE)
+        if events != ["workflow_dispatch"]:
+            return ["candidate construction must be manual dispatch only"]
+        authorization = re.search(
+            r"^      authorize_candidate:\s*\n((?: {8,}[^\n]*\n)+)",
+            trigger,
+            re.MULTILINE,
+        )
+        if authorization is None or not re.search(r"^        type: boolean\s*$", authorization.group(1), re.MULTILINE):
+            return ["missing explicit boolean construction authorization"]
+        if not re.search(r"^        required: true\s*$", authorization.group(1), re.MULTILINE):
+            return ["construction authorization must be required"]
+        if not re.search(r"^        default: false\s*$", authorization.group(1), re.MULTILINE):
+            return ["construction authorization must default to false"]
+        if not re.search(r"^    if: .*inputs\.authorize_candidate == true.*$", source, re.MULTILINE):
+            return ["missing job-level construction authorization"]
+        return []
     pr = re.search(r"^  pull_request:\s*\n((?: {4,}[^\n]*\n|\n)*)", trigger, re.MULTILINE)
     if pr is None:
         return ["missing pull_request trigger"]
@@ -115,7 +134,7 @@ def main() -> int:
             if not path.is_file():
                 failures.append(f"{name}: missing managed workflow")
                 continue
-            failures.extend(f"{name}: {error}" for error in trigger_errors(path.read_text(encoding="utf-8")))
+            failures.extend(f"{name}: {error}" for error in trigger_errors(path.read_text(encoding="utf-8"), manual_only=name in MANUAL_ONLY))
         if failures:
             print("\n".join(failures))
             return 1

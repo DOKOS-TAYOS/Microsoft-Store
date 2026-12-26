@@ -1,0 +1,114 @@
+{
+  "scope": "selected official installer SBOM exact CPE; version matches only; missing CPE matches not clearance",
+  "results": [
+    {
+      "component": "bzip2",
+      "version": "1.0.8",
+      "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    },
+    {
+      "component": "CPython",
+      "version": "3.14.11",
+      "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*",
+      "total": 4,
+      "matches": [
+        "CVE-2009-2940",
+        "CVE-2009-3720",
+        "CVE-2020-29396",
+        "CVE-2021-32052"
+      ],
+      "query_status": "completed"
+    },
+    {
+      "component": "expat",
+      "version": "2.11.0",
+      "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    },
+    {
+      "component": "libffi",
+      "version": "3.4.4",
+      "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    },
+    {
+      "component": "openssl",
+      "version": "3.5.10",
+      "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*",
+      "total": 5,
+      "matches": [
+        "CVE-2009-1390",
+        "CVE-2009-3765",
+        "CVE-2009-3766",
+        "CVE-2009-3767",
+        "CVE-2019-0190"
+      ],
+      "query_status": "completed"
+    },
+    {
+      "component": "sqlite",
+      "version": "3.50.4.0",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.50.4.0:*:*:*:*:*:*:*",
+      "total": 14,
+      "matches": [
+        "CVE-2022-31631",
+        "CVE-2025-70873",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-119371",
+        "CVE-2026-119372",
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119375",
+        "CVE-2026-119376",
+        "CVE-2026-119377",
+        "CVE-2026-119378",
+        "CVE-2026-119379",
+        "CVE-2026-119591"
+      ],
+      "query_status": "completed"
+    },
+    {
+      "component": "tcl",
+      "version": "9.0.5.0",
+      "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5.0:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    },
+    {
+      "component": "xz",
+      "version": "5.2.5",
+      "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*",
+      "total": 2,
+      "matches": [
+        "CVE-2020-22916",
+        "CVE-2026-34743"
+      ],
+      "query_status": "completed"
+    },
+    {
+      "component": "zlib-ng",
+      "version": "2.2.5",
+      "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    },
+    {
+      "component": "zstd",
+      "version": "1.6.0",
+      "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*",
+      "total": 0,
+      "matches": [],
+      "query_status": "completed"
+    }
+  ]
+}

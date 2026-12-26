@@ -1,0 +1,399 @@
+{
+  "scope": "exact candidate wheel notice text review only, not a final payload or license clearance",
+  "preview_sha256": "a30290af8b615f77028272308bd56e0fa07d86cdd7308631e3c72babc970f5f3",
+  "groups": {
+    "dl": {
+      "wheels": 14,
+      "text_candidates_staged": 44,
+      "declared_license_files_matched": 33,
+      "unique_notice_hashes": 41,
+      "bytes": 370485,
+      "source_matches_not_staged": [
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/__init__.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+        },
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/_spdx.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+        }
+      ],
+      "per_wheel": [
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "wheel_sha256": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "wheel_sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "wheel_sha256": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+          "notice_count": 2,
+          "declared_count": 2
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "wheel_sha256": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "wheel_sha256": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+          "notice_count": 3,
+          "declared_count": 0
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "wheel_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+          "notice_count": 20,
+          "declared_count": 17
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "notice_count": 3,
+          "declared_count": 3
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "wheel_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "wheel_sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "wheel_sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "notice_count": 2,
+          "declared_count": 2
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.5",
+          "wheel_sha256": "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.5",
+          "wheel_sha256": "141dbb7ddd9207ca020721adc8e4ab8ace1e05303a9c92d0d22f1a40201d30e1",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "wheel_sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+          "notice_count": 5,
+          "declared_count": 0
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "notice_count": 2,
+          "declared_count": 2
+        }
+      ]
+    },
+    "rl": {
+      "wheels": 19,
+      "text_candidates_staged": 69,
+      "declared_license_files_matched": 57,
+      "unique_notice_hashes": 64,
+      "bytes": 459582,
+      "source_matches_not_staged": [
+        {
+          "wheel": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "member": "openpyxl/comments/author.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "3d907f7e342a8849bc05d1c36e56dfcc1d20ce416f1025aae62d6348778965ca"
+        },
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/__init__.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+        },
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/_spdx.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+        }
+      ],
+      "per_wheel": [
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "wheel_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "wheel_sha256": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "wheel_sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "wheel_sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+          "notice_count": 1,
+          "declared_count": 0
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "wheel_sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "notice_count": 3,
+          "declared_count": 3
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "wheel_sha256": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+          "notice_count": 2,
+          "declared_count": 2
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "wheel_sha256": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "wheel_sha256": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+          "notice_count": 3,
+          "declared_count": 0
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "wheel_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+          "notice_count": 20,
+          "declared_count": 17
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "notice_count": 3,
+          "declared_count": 3
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "wheel_sha256": "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6",
+          "notice_count": 19,
+          "declared_count": 19
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "wheel_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "wheel_sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "wheel_sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "notice_count": 2,
+          "declared_count": 2
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.5",
+          "wheel_sha256": "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.5",
+          "wheel_sha256": "141dbb7ddd9207ca020721adc8e4ab8ace1e05303a9c92d0d22f1a40201d30e1",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "wheel_sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+          "notice_count": 5,
+          "declared_count": 0
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "notice_count": 2,
+          "declared_count": 2
+        }
+      ]
+    },
+    "tools": {
+      "wheels": 9,
+      "text_candidates_staged": 68,
+      "declared_license_files_matched": 31,
+      "unique_notice_hashes": 34,
+      "bytes": 273766,
+      "source_matches_not_staged": [
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/__init__.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+        },
+        {
+          "wheel": "packaging-26.4-py3-none-any.whl",
+          "member": "packaging/licenses/_spdx.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+        },
+        {
+          "wheel": "pip-26.3.1-py3-none-any.whl",
+          "member": "pip/_vendor/packaging/licenses/__init__.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+        },
+        {
+          "wheel": "pip-26.3.1-py3-none-any.whl",
+          "member": "pip/_vendor/packaging/licenses/_spdx.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+        },
+        {
+          "wheel": "setuptools-84.2.1-py3-none-any.whl",
+          "member": "setuptools/_vendor/packaging/licenses/__init__.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+        },
+        {
+          "wheel": "setuptools-84.2.1-py3-none-any.whl",
+          "member": "setuptools/_vendor/packaging/licenses/_spdx.py",
+          "reason": "source-code filename matched broad candidate search",
+          "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+        }
+      ],
+      "per_wheel": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "wheel_sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "notice_count": 3,
+          "declared_count": 3
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "wheel_sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pip",
+          "version": "26.3.1",
+          "wheel_sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "notice_count": 42,
+          "declared_count": 22
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "wheel_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "wheel_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+          "notice_count": 1,
+          "declared_count": 1
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "wheel_sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+          "notice_count": 1,
+          "declared_count": 0
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "wheel_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+          "notice_count": 17,
+          "declared_count": 1
+        },
+        {
+          "name": "wheel",
+          "version": "0.48.0",
+          "wheel_sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+          "notice_count": 1,
+          "declared_count": 1
+        }
+      ]
+    }
+  }
+}

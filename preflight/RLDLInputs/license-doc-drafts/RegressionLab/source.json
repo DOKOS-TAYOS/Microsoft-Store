@@ -1,0 +1,6 @@
+{
+  "scope": "documentation-only preview; do not apply until source checks complete and base reverified",
+  "commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1",
+  "expected_blob": "68cb033c17dc0e612c2c925460497397cd1fd05e",
+  "patch_sha256": "c31c2979ffcdbc5b5d5555a1d34f2ea8f2caa9b0d8648cbcc5c10f5deb4354ef"
+}

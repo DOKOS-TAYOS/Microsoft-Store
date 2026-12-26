@@ -1,0 +1,10 @@
+--- a/scripts/build_store.py
++++ b/scripts/build_store.py
+@@ -325,6 +325,7 @@
+     command.extend(
+         ["--exclude-module", "streamlit", "--exclude-module", "streamlit_app"]
+     )
++    command.extend(["--exclude-module", "sqlite3", "--exclude-module", "_sqlite3"])
+     command.append(str(source / "main_program.py"))
+     env = dict(os.environ, PYTHONPATH=str(source))
+     subprocess.run(command, cwd=ROOT, env=env, check=True)
