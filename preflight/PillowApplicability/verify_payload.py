@@ -54,6 +54,46 @@ TT_FILES = (
 )
 
 
+# These are the analysis-only namespaces observed through TNE's collected
+# webview.__pyinstaller.hook-webview. The ordinary bootloader/runtime hooks
+# and setuptools/wheel are deliberately outside this narrowly reviewed profile.
+TNE_BUILD_TOOLING = (
+    "webview.__pyinstaller", "PyInstaller", "altgraph", "pefile", "win32ctypes",
+)
+
+
+def tne_build_tooling_presence(groups: dict[str, list[str]]) -> dict[str, Any]:
+    """Report named build-tool code; never infer import reachability or licensing."""
+
+    def matches(name: str, prefix: str, group: str) -> bool:
+        normalized = name.replace("\\", "/").casefold()
+        if group == "loose":
+            normalized = normalized.removeprefix("_internal/")
+        if any(part.endswith((".dist-info", ".egg-info")) for part in normalized.split("/")):
+            return False
+        normalized = normalized.replace("/", ".")
+        prefix = prefix.casefold()
+        return normalized == prefix or normalized.startswith(prefix + ".")
+
+    found = {
+        prefix: {
+            group: sorted(name for name in names if matches(name, prefix, group))
+            for group, names in groups.items()
+        }
+        for prefix in TNE_BUILD_TOOLING
+    }
+    return {
+        "profile": "reviewed-tne-webview-build-hook-exclusion",
+        "assessment": "build_tooling_names_found"
+        if any(names for groups_ in found.values() for names in groups_.values())
+        else "not_found",
+        "matches": found,
+        "scope": "Named analysis-tool namespaces only; ordinary PyInstaller runtime "
+                 "scripts, license metadata, setuptools and wheel are not excluded by this "
+                 "profile. Not import reachability, functionality or legal clearance.",
+    }
+
+
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -148,9 +188,16 @@ def app_component_presence(app: str, groups: dict[str, list[str]]) -> dict[str, 
 
 
 def verify(
-    root: Path, app: str, expected_entry: str, *, require_app_components: bool = False
+    root: Path,
+    app: str,
+    expected_entry: str,
+    *,
+    require_app_components: bool = False,
+    require_tne_no_build_tooling: bool = False,
 ) -> dict[str, Any]:
     """Bind the narrow check to the complete file roster and exact entry digest."""
+    if require_tne_no_build_tooling and app != "tne":
+        raise ValueError("Build-tooling exclusion profile applies only to TNE")
     if not SHA256.fullmatch(expected_entry):
         raise ValueError("Expected entry SHA-256 must be lowercase hex")
     files = tree_files(root)
@@ -218,6 +265,8 @@ def verify(
     }
     if require_app_components:
         report["app_components"] = app_component_presence(app, groups)
+    if require_tne_no_build_tooling:
+        report["tne_build_tooling"] = tne_build_tooling_presence(groups)
     return report
 
 
@@ -230,11 +279,17 @@ def main() -> int:
         "--require-app-components", action="store_true",
         help="Also require named code/resources for the reviewed CP314 x64 application recipe",
     )
+    parser.add_argument(
+        "--require-tne-no-build-tooling", action="store_true",
+        help="Require absence of the five reviewed TNE analysis-tool namespaces; "
+             "only for a separately approved candidate path",
+    )
     args = parser.parse_args()
     try:
         report = verify(
             args.root, args.app, args.entry_sha256,
             require_app_components=args.require_app_components,
+            require_tne_no_build_tooling=args.require_tne_no_build_tooling,
         )
     except Exception as error:
         # Never echo private paths or untrusted parser diagnostics.
@@ -248,6 +303,10 @@ def main() -> int:
         or (
             args.require_app_components
             and report["app_components"]["assessment"] != "required_names_present"
+        )
+        or (
+            args.require_tne_no_build_tooling
+            and report["tne_build_tooling"]["assessment"] != "not_found"
         )
     )
 

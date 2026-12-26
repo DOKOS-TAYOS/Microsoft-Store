@@ -43,6 +43,55 @@ class PayloadTests(unittest.TestCase):
         )
         self.assertEqual(len(result["inventory_sha256"]), 64)
 
+    def test_tne_analysis_tool_names_only(self) -> None:
+        groups = {
+            "loose": ["_internal/PyInstaller-6.22.3.dist-info/licenses/COPYING.txt",
+                      "_internal/webview/__pyinstaller/hook-webview.py",
+                      "_internal/win32ctypes/core/cffi/_authentication.py",
+                      "altgraph/Graph.py"],
+            "carchive": ["pyimod01_archive", "pyi_rth_setuptools", "pefile"],
+            "pyz": ["PyInstaller.building.utils", "altgraph.Graph", "setuptools",
+                    "wheel", "_pyi_rth_utils", "altgraph_extra"],
+            "base_library": ["PEFILE.pyc"],
+        }
+        result = gate.tne_build_tooling_presence(groups)
+        self.assertEqual(result["assessment"], "build_tooling_names_found")
+        self.assertEqual(result["matches"]["PyInstaller"]["loose"], [])
+        self.assertEqual(result["matches"]["PyInstaller"]["pyz"], ["PyInstaller.building.utils"])
+        self.assertEqual(result["matches"]["pefile"]["base_library"], ["PEFILE.pyc"])
+        self.assertEqual(result["matches"]["webview.__pyinstaller"]["loose"],
+                         ["_internal/webview/__pyinstaller/hook-webview.py"])
+        self.assertEqual(result["matches"]["altgraph"]["pyz"], ["altgraph.Graph"])
+        self.assertEqual(result["matches"]["altgraph"]["loose"], ["altgraph/Graph.py"])
+        self.assertEqual(result["matches"]["win32ctypes"]["loose"],
+                         ["_internal/win32ctypes/core/cffi/_authentication.py"])
+
+    def test_tne_analysis_tool_profile_not_bootloader_or_metadata(self) -> None:
+        groups = {
+            "loose": ["_internal/PyInstaller-6.22.3.dist-info/licenses/COPYING.txt"],
+            "carchive": ["pyiboot01_bootstrap", "pyimod01_archive", "pyi_rth_inspect"],
+            "pyz": ["_pyi_rth_utils", "setuptools", "wheel", "webview.platforms.winforms"],
+            "base_library": [],
+        }
+        self.assertEqual(gate.tne_build_tooling_presence(groups)["assessment"], "not_found")
+
+    def test_tne_analysis_tool_gate_opt_in_and_wrong_app(self) -> None:
+        self.mock_reader.return_value = (["PYZ.pyz", "pyi_rth_inspect"], ["PyInstaller.compat"])
+        self.assertNotIn("tne_build_tooling", self.verify())
+        result = gate.verify(self.root, "tne", self.sha, require_tne_no_build_tooling=True)
+        self.assertEqual(result["assessment"], "not_found")
+        self.assertEqual(result["tne_build_tooling"]["assessment"], "build_tooling_names_found")
+        with self.assertRaises(ValueError):
+            gate.verify(self.root, "tt", self.sha, require_tne_no_build_tooling=True)
+        args = ["verify_payload", "--root", str(self.root), "--app", "tne",
+                "--entry-sha256", self.sha, "--require-tne-no-build-tooling"]
+        with patch("sys.argv", args), redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gate.main(), 1)
+        self.assertEqual(json.loads(out.getvalue())["assessment"], "not_found")
+        self.mock_reader.return_value = (["PYZ.pyz", "pyi_rth_inspect"], ["webview"])
+        with patch("sys.argv", args), redirect_stdout(io.StringIO()):
+            self.assertEqual(gate.main(), 0)
+
     def test_native_extension_detected(self) -> None:
         target = self.root / "_internal/PIL/_imagingmath.cp314-win_amd64.pyd"
         target.parent.mkdir()

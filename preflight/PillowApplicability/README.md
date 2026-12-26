@@ -81,6 +81,40 @@ apply it to old CP312 evidence. Test actual image exports and app-specific
 features after separate authorization. No additional reader/install/freeze
 is necessary just to reuse the already retained original archive names.
 
+## Optional TNE analysis-tool namespace check (reviewed CP314 cleanup route)
+
+The independently verified corrective CP314 raw contains 57 PYZ names in
+five analysis-tool namespaces: `webview.__pyinstaller` (2), `PyInstaller`
+(23), `altgraph` (4), `pefile` (1) and `win32ctypes` (27). The retained
+PyInstaller log explicitly analyzes the hidden import
+`webview.__pyinstaller.hook-webview`; the retained cross-reference shows
+that hook importing `PyInstaller.compat` and `PyInstaller.utils.hooks`,
+with the other three namespaces pulled in by PyInstaller. This is separate
+from normal bootloader/loader and runtime-hook code and warrants its own
+license/distribution review. Do not equate name presence with runtime use.
+
+For a **separately approved** minimal cleanup candidate, add
+`--require-tne-no-build-tooling` (TNE only) to the same inspection, along
+with `--require-app-components`. The additional `tne_build_tooling`
+assessment reports exact matches in the four name groups; exit 1 if any
+remain. Default existing assessments/exit semantics are unchanged. Normal
+`pyi_rth_*`, `pyimod*`, `_pyi_rth_utils`, license metadata, `setuptools` and
+`wheel` are not prohibited by this profile. `wheel` is separately pulled
+by setuptools, whose runtime hook and CFFI edges merit their own review.
+Do not strip those by analogy. This is a narrow positive/negative named
+component check, not an exhaustive SBOM, import closure, functional test,
+legal determination or authorization to rebuild, prune or distribute.
+
+The existing raw is retained and still the subject of the approved
+isolated functional smoke. If cleanup is later chosen, the smallest
+recipe delta to review is exclusion of the **collected**
+`webview.__pyinstaller` namespace, preserving the installed hook's use by
+the freezer during analysis, required WebView2 resources, data and lazy
+renderer imports. Verify the actual new archive names rather than assuming
+exclusion argument semantics or manually editing PYZ. Any additional freeze
+requires separate owner authorization and targeted functional delta tests.
+Do not rerun or interrupt the current raw smoke for this optional check.
+
 ## Portable regression tests
 
 ```bash
