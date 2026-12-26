@@ -131,6 +131,55 @@ acceptance, legal/redistribution, certification and publication remain
 distinct. No new dependency installation or build performed here.
 
 
+### Retained CP314 raw review — rendering closure blocker (2026-12-26)
+
+The single authorized freeze is preserved; its archive and 586 payload member
+hashes, executable and four archive name inventories independently match
+the operator receipt. See the [current checkpoint](RELEASE_STATUS.md).
+The actual raw omits executable code for Matplotlib, Pillow and their
+rendering dependencies (metadata alone remains). In the exact wheel's
+`tensor_network_editor/rendering.py`, `_load_matplotlib_modules` invokes
+`import_module` for Matplotlib, pyplot, patches and path; SVG, PNG and PDF
+renderers are called by `app/routes.py`. The current raw cannot provide
+these exports as shipped. The two-module exclusion absence is verified,
+but it cannot validate an otherwise working Pillow/rendering closure.
+No startup or export has been run.
+
+Do not normalize this raw into a release candidate or retry the freeze
+under the consumed authorization. Preserve it as evidence. A proposed
+minimal correction to the same reviewed recipe (not authorized to execute)
+is explicit analysis of the lazy imports and supported non-GUI backends:
+
+```powershell
+--hidden-import matplotlib.pyplot --hidden-import matplotlib.patches `
+--hidden-import matplotlib.path --hidden-import matplotlib.backends.backend_agg `
+--hidden-import matplotlib.backends.backend_svg --hidden-import matplotlib.backends.backend_pdf `
+--hidden-import PIL.Image
+```
+
+These are additional arguments, not a standalone command. The exact
+PyInstaller 6.22.3 Matplotlib hook (Git blob `e628e9bbb0133ab3ba9f41793c48bb3ef2aaaeb3`)
+collects `mpl-data` and the Windows delvewheel library directory; verify
+actual outputs rather than collecting the whole package indiscriminately.
+Retain Agg,
+the original source/lock/venv bindings, existing backend exclusions and
+both Pillow exclusions while the affected version remains the selected
+conditional input. Do not collect every GUI backend or repin unrelated
+dependencies. A derived loose-wheel overlay would require separate review
+of missing transitive and stdlib closure and Windows import behavior; it
+is not a proven equivalent repair. Prefer one explicitly approved
+corrected freeze using the existing verified freeze venv if unchanged,
+into a fresh output directory, rather than a hand-assembled raw.
+
+Before any derivation, review actual archive/module/native/data presence:
+Matplotlib pyplot/patches/path, Agg/SVG/PDF backends, Pillow Image,
+Matplotlib data/fonts and native dependencies, plus absence of both
+affected modules. After separate launch authorization, exercise real
+editor SVG, PNG and PDF exports with a representative nonempty network
+and require valid SVG, PNG and PDF content (not just app startup/HTTP
+status). Then assess the new actual native/notice delta. No source changes,
+new freeze, launch, rights clearance, pack or publication performed.
+
 ## 2026-12-23 — exact replacement MSIX text review PASS; conditional upload-only authorization (r182)
 
 **Technical evidence review PASS for the actual new 1.1.1.0 x64 unsigned MSIX**, 26,807,078 bytes / SHA-256 `016a4f86086d6a3d1001ae777b06c6fb9d2b4f61f80759fb048fd6f257a5ba74`. Received the two exact retained JSONs: pack result 867 bytes SHA-256 `8bb1b30cdf790961855928d802aa6a2879066058670a3b9ab24582cbad0afd37`, postflight 892 bytes SHA-256 `5d6da99c9c4737a21dc4c85b7afc7b55ba73d95c107d01cdb109a19780a89132`. [Independent text review](evidence/tne-r182-pack-review.json) reconciles every field to the selected r180 inventory, actual reserved identity, independently generated exact 1,506-byte manifest SHA-256 `55374af6c87c40d2535a35413c1e0ab35cc37782c2c31936d9ad682410cb9bf2`, and actual packer evidence schema. 583 frozen + six logos + manifest = 590 payload files/59,835,981 bytes; +133,123 payload bytes vs freeze (logo bytes 131,617 by difference). Reported actual archive 592 members, the two SDK metadata names, 590/590 independent MakeAppx unpack agreement, zero mismatch, clean CRC, no signature member. Both independent reports agree on exact candidate SHA-256/size/identity/inventory. No physical MSIX bytes received by reviewer; local pack/CRC/ZIP/signature/unpack observations are publisher-reported and successfully reconciled, not an independent binary examination. WACK/install/signing/19041 compatibility untested; no upload or certification/publication yet.

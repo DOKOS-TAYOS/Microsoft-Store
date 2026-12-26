@@ -222,6 +222,18 @@ wheel/lock review instead of silently substituting it. Otherwise the proposed
 one private raw baseline excludes both named Pillow modules; actual payload
 inspection and functionality are still required.
 
+**2026-12-26 stop and correction:** The authorized attempt stopped before
+source preflight or PyInstaller: pip had only the first two find-links and
+could not locate the retained `cffi==2.1.1` wheel. The stop archive SHA-256
+`489bb411bd7b66874e94b2a3a3df0c6d27ddfa0accb95ed41fd0ae90215d9821`
+and all eight manifested members were independently verified; the 49
+reported file rows and three lock bytes match the unchanged roster. No
+install report or raw exists and no runtime was modified. Do not retry under
+the stopped authorization. Preserve that attempt; after renewed owner approval,
+use the same 49 retained wheels and a fresh separate freeze venv/output,
+with all three find-links and distinct reports as corrected below. No new
+acquisition, dependency resolution, source repin or second runtime install.
+
 After a separate explicit authorization only:
 
 1. Select the reviewed conventional CPython 3.14.11 x64 GIL installation.
@@ -234,12 +246,32 @@ After a separate explicit authorization only:
    Confirm interpreter identity, GIL, exact selected retained wheel bytes
    and hashes. Install both locks in one offline wheel-only hash-required
    transaction, with `--no-index --only-binary=:all: --require-hashes`,
-   selected local `--find-links`, both `-r` inputs and a genuine pip
-   `--report`. The overlap packaging is identical, 43 + 7 = 49 unique.
+   **all three** exact roster-listed local directories as `--find-links`:
+   `runtime-wheelhouse`, `tools-wheelhouse`, and `reused-from-tne` under the
+   retained TT input root. Match the directory set against the 49 roster
+   paths before pip (29 + 1 + 19 wheels); the commands must not search a
+   parent directory recursively or assume reused wheels were copied.
+   Supply both `-r` inputs and a genuine pip `--report`. The overlap
+   packaging is identical, 43 + 7 = 49 unique. Use distinct report paths:
+   `freeze-pip-install-report.json` for pip and `freeze-environment.json`
+   for the environment checker (which writes its output).
    Reconcile report wheel filenames/hashes with the exact roster, no extra
    packages or external paths. Run pip check and the existing
-   `inspect_freeze.py environment <runtime-lock> <tools-lock> <new-report>`
+   `inspect_freeze.py environment <runtime-lock> <tools-lock> <freeze-environment.json>`
    in the freeze venv. Retain reports and never reuse a changed input on trust.
+   With `$inputRoot` the exact retained TT input directory, `$py` the new
+   freeze-venv interpreter, `$runtimeLock`/`$toolsLock` the precise locks,
+   and `$evidence` an independent new evidence directory, the install is:
+
+   ```powershell
+   & $py -I -m pip --isolated install --no-index --only-binary=:all: --require-hashes `
+     --find-links (Join-Path $inputRoot 'runtime-wheelhouse') `
+     --find-links (Join-Path $inputRoot 'tools-wheelhouse') `
+     --find-links (Join-Path $inputRoot 'reused-from-tne') `
+     --report (Join-Path $evidence 'freeze-pip-install-report.json') `
+     -r $runtimeLock -r $toolsLock
+   ```
+
 2. Use a fresh checkout of `9924732e674939a7b876cc4085f561f1812a1a71`
    (tree `54ed11b10e3582c90decc37440f6df81aa78b90c`), with
    `core.autocrlf=false`; the new read-only `verify-cp314-source`
