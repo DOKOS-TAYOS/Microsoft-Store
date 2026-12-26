@@ -372,6 +372,14 @@ def test_pack_validates_before_single_mocked_sdk_call(prepared, tmp_path, monkey
         gate.pack(*args, "0" * 64, sdk, gate.file_sha(sdk))
     run.assert_not_called()
     actual = gate.fingerprint(gate.ledger(stage))
+    exclusions = Mock(side_effect=ValueError("Final exclusion scan requires review"))
+    monkeypatch.setattr(gate, "require_exclusions", exclusions)
+    with pytest.raises(ValueError, match="exclusion"):
+        gate.pack(*args, actual, sdk, gate.file_sha(sdk))
+    run.assert_not_called()
+    assert not (tmp_path / "out").exists()
+    exclusions.side_effect = None
+    exclusions.return_value = {"assessment": "NOT_FOUND"}
     with pytest.raises(RuntimeError, match="simulated SDK"):
         gate.pack(*args, actual, sdk, gate.file_sha(sdk))
     run.assert_called_once()

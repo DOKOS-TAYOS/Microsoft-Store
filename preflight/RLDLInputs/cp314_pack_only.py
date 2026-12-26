@@ -519,6 +519,18 @@ def require_pack_host() -> None:
         raise ValueError("Use the reviewed conventional Windows x64 CP314.11 runtime")
 
 
+def require_exclusions(stage: Path, app: str, expected_entry: str, files: dict) -> dict:
+    """Bind the final passive scan to the same reviewed file ledger."""
+    from verify_frozen_exclusions import verify
+
+    result = verify(stage, app, expected_entry)
+    if result["assessment"] != "NOT_FOUND":
+        raise ValueError("Final exclusion scan requires review; do not pack")
+    if ledger(stage) != files:
+        raise ValueError("Stage changed during exclusion scan")
+    return result
+
+
 def pack(
     raw: Path,
     stage: Path,
@@ -539,6 +551,9 @@ def pack(
     if makeappx.name.casefold() != "makeappx.exe":
         raise ValueError("Require the reviewed SDK MakeAppx.exe")
     require_hash(file_sha(makeappx), expected_sdk, "MakeAppx")
+    report["final_exclusion_report"] = require_exclusions(
+        stage, app, report["stage"][f"{APP[app][0]}.exe"]["sha256"], report["stage"]
+    )
     output.mkdir()
     target = output / f"{APP[app][0]}_{version}_x64.msix"
     # Exactly one call. On error preserve private output for investigation, no retry.

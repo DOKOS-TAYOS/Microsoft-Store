@@ -352,3 +352,42 @@ The first isolated GUI smoke was only partial; actual numeric/plot
 validation, native stage and licensing remain. No further DL freeze.
 The RL-only dry-run passed and one conditional retry is in progress
 according to the owner; do not initiate an additional attempt.
+
+### Unified private app-local stage readiness (no new freeze)
+
+Use `private_stage_preflight.py` from the exact reviewed hub commit,
+with the same conventional Windows x64 CP314.11 per-app venv and
+adapted source checkout, exact runtime and wheel notice preview roots,
+official reviewed x64 REDIST directory and owner-reviewed raw/entry
+fingerprints. Run **without** `--stage` initially; this is read-only
+and checks source, metadata, notices, actual exclusions, both OpenBLAS
+DLLs, CRT provider and exact aliased consumers:
+
+```powershell
+python preflight/RLDLInputs/private_stage_preflight.py --app dl --source SOURCE --raw RAW --redist REDIST --runtime RUNTIME_PREVIEW --wheels WHEEL_NOTICE_PREVIEW --raw-sha256 RAW_SHA256 --entry-sha256 EXE_SHA256
+```
+
+Replace placeholders with private actual paths and reviewed hashes;
+use `--app rl` with that app's own venv and inputs. Preserve the raw
+(especially recovered DL) and report. Do not copy or pack if any gate
+fails. For the later, explicitly authorized **staging only** operation,
+repeat the exact command with `--stage --initial NEW_INITIAL --final
+NEW_FINAL`, two separate unused directories outside raw/source, and
+temporarily set `STORE_CP314_NATIVE_STAGE_AUTHORIZED=1`. Clear the
+variable immediately after the operation, including on failure. The
+wrapper rechecks every input, copies the raw, adds exact missing
+notices, runs only the adapted `--stage-metadata` branch, normalizes
+the new copy, verifies the full native delta and repeats the passive
+exclusion scan on the final stage. Retain the report and both copies;
+no automatic retry, no pack, no signing, no application execution.
+Absence of the scoped exclusions does not constitute overall security,
+ABI, legal or release approval.
+
+Separately review native loader/ABI and functional evidence, rights,
+security status and exact final stage fingerprint before any pack
+authorization. The existing `cp314_pack_only.py pack` gate additionally
+repeats the actual exclusion scan on the exact approved stage bytes
+before creating its output or invoking MakeAppx. The archive comparison
+then binds the same reviewed payload bytes to the one private unsigned
+MSIX. No build/pack/sign/publish authorization inferred from either
+preflight or staging. Do not start another RL freeze or repeat DL.

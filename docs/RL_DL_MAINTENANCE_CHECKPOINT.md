@@ -757,3 +757,27 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   Source and recipe inputs unchanged. After the new RL result, review
   both exact candidates together, then request the next authorized
   staging operation. Do not rebuild either to collect missing evidence.
+
+## 2026-12-26 — unified stage and final pack exclusion gate
+
+- While the already authorized RL-only retry is running on the owner's
+  Windows PC, prepared a read-only `private_stage_preflight.py` and
+  separately gated stage-only wrapper. It reuses the same integrated
+  sources, notice inputs, exact raw/entry fingerprints, recorded
+  OpenBLAS binaries, official REDIST and independent native delta gate.
+  The wrapper does not invoke a freezer, MakeAppx, application or signing.
+  The optional stage operation uses two new directories and the existing
+  native-stage authorization; it is **not authorized or executed yet**.
+- The private pack gate now repeats the actual Pillow/SQLite exclusion
+  scan on the exact reviewed final stage before creating output or
+  calling the SDK. No match/indeterminate scan can proceed to pack.
+  A subsequent archive-byte comparison binds final staged payload to the
+  unsigned MSIX. 49 focused synthetic tests PASS; Ruff PASS; existing
+  pytest plugin deprecation warning. Windows staging/packing not tested.
+- Wait for actual RL retry report; DL remains the recovered exact
+  baseline above. Assess both read-only input readiness, then ask for
+  specific authorization to stage. Review actual native/functional,
+  licensing and stage evidence, request separate pack authorization only
+  if suitable. No publication, tags or releases. No change to canonical
+  sources, locks or freeze recipes. Partner Center additional license
+  terms remain pending due to service errors.
