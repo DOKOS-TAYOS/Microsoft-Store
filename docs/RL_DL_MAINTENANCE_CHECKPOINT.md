@@ -377,3 +377,34 @@ full original desktop/CLI channels, RegressionLab Streamlit, and Python >=3.12.
   installed Windows/WACK and submission. No reconstruction, build
   dispatch, merge, tags, release, upload, or Store change here. Other
   app paths untouched. This remote checkpoint replaces repetitive ZIP handoffs.
+
+## 2026-12-26 — public-reference-only license baseline
+
+- The public [App Developer Agreement](https://learn.microsoft.com/en-us/legal/windows/agreements/app-developer-agreement)
+  identifies version 8.11, published 2026-03-17 and effective
+  2026-04-17. Sections 4(c) and 4(i) and the official
+  [MSIX listing guidance](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information)
+  remain the relevant basis for reviewing FOSS licensing and publisher
+  terms. Do not copy private account or portal evidence into this
+  public checkpoint.
+- Reconcile with the already-public [release status](RELEASE_STATUS.md):
+  r67/r83/r86 record the historical review of the product terms, and
+  r94/r95 record subsequent localized listing updates. The previous
+  scope is useful as a baseline for review. Avoid redoing the broad
+  historical audit, replacing the existing terms with the working draft,
+  or altering the currently distributed packages solely to recover
+  listing evidence. New candidate review still needs comparison against
+  the final payload, current applicable terms and any required source
+  materials. Historical review does not establish current exact fields
+  or comprehensive redistribution clearance.
+- The current exact candidate desktop wheel locks contain no Certifi,
+  requests or Streamlit. Review any change to the previous RL Certifi
+  source reference against actual final frozen contents; preserve access
+  to source materials for earlier distributed releases. No new code or
+  dependency changes.
+- [Store workflow validation](https://github.com/DOKOS-TAYOS/Microsoft-Store/actions/runs/51961739652)
+  passed. The source security audit remains active; public
+  [Pillow distribution](https://pypi.org/project/pillow/) still shows
+  13.0.0. The native material/rights review and later actual freeze,
+  stage, installed acceptance and publication gates remain separate.
+  No construction, dispatch, tag, release, upload or merge.

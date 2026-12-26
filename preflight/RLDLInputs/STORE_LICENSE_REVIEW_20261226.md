@@ -157,3 +157,20 @@ the libquadmath rejection on the publishing builds? No inquiry was sent.
   mechanism remain distribution gates. The public source audit remains
   active for Pillow 13.0.0 (no upstream fixed version as of this review).
   No package reconstruction is justified just to repeat source checks.
+
+## Public historical baseline
+
+Use the repository's existing [release history](../../docs/RELEASE_STATUS.md)
+(r67, r83, r86, r94–r95) as a baseline for the terms comparison,
+rather than treating the working EN/ES draft above as a new replacement
+for previously reviewed listing terms. The final review is a focused
+delta against the actual candidate, native provider and source/notice
+obligations. Historical terms evidence cannot confirm current exact
+fields or downstream assent. Keep any private account and portal
+evidence outside this public document.
+
+The current candidate desktop wheel locks exclude Certifi, requests and
+Streamlit. Check the actual future frozen inventory before revising any
+RL-specific Certifi source reference for the new version and preserve
+source access for the existing distribution. No source or package
+change is made here.
