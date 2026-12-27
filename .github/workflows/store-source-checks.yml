@@ -40,15 +40,17 @@ jobs:
             python preflight/RLDLInputs/validate_integrated_recipe.py \
               --app "$app" --source "$RUNNER_TEMP/store-source-$app"
           done
-      - name: Install test runner only
+      - name: Install test runner and icon-test dependency
         run: |
-          python -m pip install --only-binary=:all: pytest==9.2.0
+          # Match the currently reviewed Pillow recipe for the checked-in icon test.
+          # The ImageMath advisory remains tracked; no untrusted images or expressions.
+          python -m pip install --only-binary=:all: pytest==9.2.0 Pillow==13.0.0
       - name: Synthetic pack-gate checks (no SDK or actual package)
         run: |
           python -m pytest -q preflight/RLDLInputs/test_cp314_pack_only.py \
             preflight/RLDLInputs/test_private_candidate_preflight.py \
             preflight/RLDLInputs/test_private_stage_preflight.py
       - name: DifferentialLab manifest version and worker entry tests (no build)
-        # These tests import only the builder, not the numerical application.
+        # These tests exercise the builder and checked-in icon, not the numerical application.
         # Avoid the general suite's NumPy/Tk-dependent conftest in this lightweight job.
         run: python -m pytest -q --noconftest "$RUNNER_TEMP/store-source-dl/tests/test_store_manifest.py"
