@@ -126,6 +126,34 @@ again to package an unchanged onedir. Verify exact payload and installed
 tests, WACK and licensing before separately authorized Store distribution.
 No public artifact retention for unpublished executables/MSIX.
 
+### Recover an existing unsigned MSIX after an archive-verifier failure
+
+Microsoft AppX/MSIX uses ZIP-based OPC packaging. The archive comparison
+recognizes the SDK spelling `%2B` (or `%2b`) for a literal plus sign in
+a staged path. It rejects all other percent escapes pending explicit
+review, including encoded separators, double encodings and collisions
+after decoding. Each decoded path must still match the exact stage
+name, size and SHA-256; only the two expected SDK metadata entries are
+allowed. This is intentionally not general URL decoding.
+
+If MakeAppx succeeded but the subsequent byte-comparison gate failed,
+preserve the existing private package. Investigate the failure before
+using this read-only recovery command with independently reviewed exact
+fingerprints, in the same reviewed Windows Python environment:
+
+```powershell
+python preflight/RLDLInputs/cp314_pack_only.py review-package --raw RAW --stage FINAL --raw-sha256 RAW_SHA --stage-sha256 FINAL_SHA --app APP --version VERSION --route ROUTE --package EXISTING_UNSIGNED_MSIX --package-sha256 MSIX_SHA --output NEW_PRIVATE_REPORT_JSON
+```
+
+The command reruns the stage and exclusion gates, rechecks every archive
+entry and all three fingerprints, and writes a new report only on
+success. The output must be a new private report file outside the raw,
+stage and package locations. It records that MakeAppx was **not**
+invoked. Preserve the prior failed attempt and SDK evidence separately;
+the report neither reconstructs historical success nor attests a new
+SDK signature, installation, WACK or legal approval. Never repeat a
+pack solely to recover evidence; stop if any mismatch remains.
+
 ## Optional Windows preflight only
 
 From a disposable checkout of this Store draft's exact reviewed commit,

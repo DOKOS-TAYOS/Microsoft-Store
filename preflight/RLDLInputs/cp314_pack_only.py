@@ -478,15 +478,31 @@ def review(
     }
 
 
+def archive_payload_name(name: str) -> str:
+    """Translate only the SDK's observed encoding of literal '+' in a path.
+
+    Unknown escapes (including encoded separators, dots, percent signs and
+    double encodings) need separate review. Never use form/URL plus decoding,
+    recursive decoding or case-insensitive lookup against the stage ledger.
+    """
+    decoded = re.sub(r"%2[bB]", "+", name)
+    if "%" in decoded or not safe_path(name) or not safe_path(decoded):
+        raise ValueError(f"Unexpected/unsafe archive path encoding: {name}")
+    return decoded
+
+
 def verify_archive(path: Path, expected: dict) -> None:
     """Check all staged file bytes and allow only SDK-created unsigned metadata."""
     with ZipFile(path) as archive:
         seen = set()
         actual = set()
         for item in archive.infolist():
-            name = item.filename
-            if item.is_dir() or not safe_path(name) or name.casefold() in seen:
-                raise ValueError(f"Unexpected/duplicate archive entry: {name}")
+            stored = item.filename
+            if item.is_dir() or item.orig_filename != stored:
+                raise ValueError(f"Unexpected archive entry: {stored}")
+            name = archive_payload_name(stored)
+            if name.casefold() in seen:
+                raise ValueError(f"Unexpected/duplicate archive entry: {stored}")
             seen.add(name.casefold())
             actual.add(name)
             if name in METADATA:
@@ -583,12 +599,53 @@ def pack(
     return report
 
 
+def review_package(
+    raw: Path,
+    stage: Path,
+    package: Path,
+    output: Path,
+    app: str,
+    version: str,
+    route: str,
+    expected_raw: str,
+    expected_stage: str,
+    expected_package: str,
+) -> dict:
+    """Recover evidence for existing unsigned bytes, without invoking MakeAppx."""
+    separate(raw, stage, package, output)
+    plain(package)
+    if package.suffix.lower() != ".msix" or output.exists():
+        raise ValueError("Require an existing MSIX and a new private report path")
+    require_hash(file_sha(package), expected_package, "existing MSIX")
+    report = review(raw, stage, app, version, route, expected_raw)
+    require_hash(report["stage_sha256"], expected_stage, "final stage")
+    report["final_exclusion_report"] = require_exclusions(
+        stage, app, report["stage"][f"{APP[app][0]}.exe"]["sha256"], report["stage"]
+    )
+    verify_archive(package, report["stage"])
+    if ledger(raw) != report["raw"] or ledger(stage) != report["stage"]:
+        raise ValueError("Raw/stage changed during package review")
+    require_hash(file_sha(package), expected_package, "existing MSIX after review")
+    report.update(
+        {
+            "operation": "review-existing-unsigned-package",
+            "package": package.name,
+            "package_bytes": package.stat().st_size,
+            "package_sha256": expected_package,
+            "makeappx_invoked": False,
+        }
+    )
+    with output.open("xb") as stream:
+        stream.write(json_bytes(report))
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     inventory = sub.add_parser("inventory")
     inventory.add_argument("--root", type=Path, required=True)
-    for command in ("copy-stage", "review-stage", "pack"):
+    for command in ("copy-stage", "review-stage", "review-package", "pack"):
         p = sub.add_parser(command)
         p.add_argument("--raw", type=Path, required=True)
         p.add_argument("--stage", type=Path, required=True)
@@ -597,9 +654,13 @@ def main() -> None:
             p.add_argument("--app", choices=APP, required=True)
             p.add_argument("--version", required=True)
             p.add_argument("--route", choices=("app-local", "vclibs"), required=True)
-        if command == "pack":
+        if command in ("pack", "review-package"):
             p.add_argument("--output", type=Path, required=True)
             p.add_argument("--stage-sha256", required=True)
+        if command == "review-package":
+            p.add_argument("--package", type=Path, required=True)
+            p.add_argument("--package-sha256", required=True)
+        if command == "pack":
             p.add_argument("--makeappx", type=Path, required=True)
             p.add_argument("--makeappx-sha256", required=True)
     args = parser.parse_args()
@@ -611,6 +672,19 @@ def main() -> None:
     elif args.command == "review-stage":
         result = review(
             args.raw, args.stage, args.app, args.version, args.route, args.raw_sha256
+        )
+    elif args.command == "review-package":
+        result = review_package(
+            args.raw,
+            args.stage,
+            args.package,
+            args.output,
+            args.app,
+            args.version,
+            args.route,
+            args.raw_sha256,
+            args.stage_sha256,
+            args.package_sha256,
         )
     else:
         result = pack(

@@ -1,9 +1,8 @@
 from unittest.mock import Mock
 from zipfile import ZipFile
 
-import pytest
-
 import cp314_pack_only as gate
+import pytest
 import verify_release_notices as notices
 import verify_stage_delta as delta
 
@@ -337,6 +336,103 @@ def test_archive_fixture_exact_bytes(tmp_path):
         file.writestr("unexpected.txt", b"extra")
     with pytest.raises(ValueError, match="Unreviewed"):
         gate.verify_archive(archive, expected)
+
+
+@pytest.mark.parametrize("stored", ["tz/GMT%2B0", "tz/GMT%2b0", "tz/GMT+0"])
+def test_archive_sdk_encoded_plus(tmp_path, stored):
+    expected = {"tz/GMT+0": {"bytes": 2, "sha256": gate.sha(b"ok")}}
+    archive = tmp_path / "fixture.zip"
+    with ZipFile(archive, "w") as file:
+        file.writestr(stored, b"ok")
+        for name in gate.METADATA:
+            file.writestr(name, b"fixture")
+    gate.verify_archive(archive, expected)
+
+
+@pytest.mark.parametrize(
+    "stored",
+    [
+        "tz/GMT%252B0",
+        "tz%2FGMT%2B0",
+        "tz%5cGMT%2B0",
+        "%2e%2e/GMT%2B0",
+        "tz/GMT%200",
+        "tz/GMT%2",
+        "tz/../GMT+0",
+        "tz/GMT%00%2B0",
+    ],
+)
+def test_archive_refuses_unreviewed_escapes(tmp_path, stored):
+    archive = tmp_path / "fixture.zip"
+    with ZipFile(archive, "w") as file:
+        file.writestr(stored, b"ok")
+    with pytest.raises(ValueError, match="unsafe archive path"):
+        gate.verify_archive(archive, {})
+
+
+@pytest.mark.parametrize("duplicate", ["tz/GMT+0", "tz/gmt%2b0", "tz/GMT%2b0"])
+def test_archive_refuses_decoded_collisions(tmp_path, duplicate):
+    expected = {"tz/GMT+0": {"bytes": 2, "sha256": gate.sha(b"ok")}}
+    archive = tmp_path / "fixture.zip"
+    with ZipFile(archive, "w") as file:
+        file.writestr("tz/GMT%2B0", b"ok")
+        file.writestr(duplicate, b"ok")
+        for name in gate.METADATA:
+            file.writestr(name, b"fixture")
+    with pytest.raises(ValueError, match="duplicate"):
+        gate.verify_archive(archive, expected)
+
+
+@pytest.mark.parametrize("failure", ["wrong-bytes", "missing", "signed", "wrong-case"])
+def test_archive_decoding_does_not_weaken_payload_checks(tmp_path, failure):
+    expected = {"tz/GMT+0": {"bytes": 2, "sha256": gate.sha(b"ok")}}
+    archive = tmp_path / "fixture.zip"
+    with ZipFile(archive, "w") as file:
+        if failure != "missing":
+            name = "tz/gmt%2B0" if failure == "wrong-case" else "tz/GMT%2B0"
+            file.writestr(name, b"no" if failure == "wrong-bytes" else b"ok")
+        for name in gate.METADATA:
+            file.writestr(name, b"fixture")
+        if failure == "signed":
+            file.writestr("AppxSignature.p7x", b"signature")
+    with pytest.raises(ValueError):
+        gate.verify_archive(archive, expected)
+
+
+def test_review_existing_package_without_pack(prepared, tmp_path, monkeypatch):
+    raw, stage, expected = prepared
+    package = tmp_path / "fixture.msix"
+    report_path = tmp_path / "review.json"
+    files = gate.ledger(stage)
+    with ZipFile(package, "w") as file:
+        for path in files:
+            file.write(stage / path, path)
+        for name in gate.METADATA:
+            file.writestr(name, b"fixture")
+    package_sha = gate.file_sha(package)
+    exclusions = Mock(return_value={"assessment": "NOT_FOUND"})
+    monkeypatch.setattr(gate, "require_exclusions", exclusions)
+    run = Mock(side_effect=AssertionError("Must not call SDK"))
+    monkeypatch.setattr(gate.subprocess, "run", run)
+    monkeypatch.delenv("STORE_CP314_PACK_AUTHORIZED", raising=False)
+    args = raw, stage, package, report_path, "rl", "1.1.6.0", "app-local", expected
+    with pytest.raises(ValueError, match="existing MSIX"):
+        gate.review_package(*args, gate.fingerprint(files), "0" * 64)
+    with pytest.raises(ValueError, match="final stage"):
+        gate.review_package(*args, "0" * 64, package_sha)
+    assert not report_path.exists()
+    result = gate.review_package(*args, gate.fingerprint(files), package_sha)
+    assert result["operation"] == "review-existing-unsigned-package"
+    assert result["makeappx_invoked"] is False
+    assert result["package_sha256"] == package_sha == gate.file_sha(package)
+    assert result["package_bytes"] == package.stat().st_size
+    assert result["raw_sha256"] == gate.fingerprint(gate.ledger(raw))
+    assert result["stage"] == gate.ledger(stage)
+    assert report_path.read_bytes() == gate.json_bytes(result)
+    exclusions.assert_called_once()
+    with pytest.raises(ValueError, match="new private report"):
+        gate.review_package(*args, gate.fingerprint(files), package_sha)
+    run.assert_not_called()
 
 
 def test_refuse_pack_without_authorization(prepared, tmp_path, monkeypatch):
