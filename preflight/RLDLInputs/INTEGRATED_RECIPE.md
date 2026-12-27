@@ -2,7 +2,7 @@
 
 **Integrated canonical source pins — private preparation only.** The owner
 approved integrating RegressionLab 1.2.0 and DifferentialLab 1.1.0,
-with matching four-part Store versions, without constructing packages.
+without constructing packages. Store versions are reviewed separately.
 Both source PRs were squash-merged through their protected paths; the
 resulting commit trees are identical to the already reviewed PR heads.
 The pins below refer to the merged commits on main, not released tags
@@ -14,12 +14,12 @@ technical direction for a future private Windows candidate. It replaces
 manual overlay application and the old CP312 build-and-repack sequence;
 published packages remain unchanged. The canonical source changes are now integrated.
 
-> **Superseding 2026-12-27 worker correction.** The current DL adapter and pack gate integrate the source-validated hidden worker proposal at `80d58182e02298f07d9ec13d51fe7763b5c23297`. It does not alter scientific source or dependency locks; RL is unchanged. Earlier raw/stage/package instructions below are historical for DL's original failed installed candidate. Do not stage or pack that entry with the new manifest. Retain the original gate at `e2c3ce860d12d63dbd668f114ea04187d900fb8b` for historical review only. Actual installed worker activation (including cancellation, startup failure and cleanup) remains a decisive gate. Confirm a safe version/update approach and separately authorize a single new private DL freeze before invoking construction. No automatic retries or new RL freeze. The new package-free CI checks both recipes and synthetic pack tests only. See the [current-state summary](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md#current-state-summary--2026-12-27-worker-correction).
+> **Superseding 2026-12-27 worker correction.** The current DL adapter and pack gate integrate the source-validated hidden worker proposal at `80d58182e02298f07d9ec13d51fe7763b5c23297`. It does not alter scientific source or dependency locks; RL is unchanged. Earlier raw/stage/package instructions below are historical for DL's original failed installed candidate. Do not stage or pack that entry with the new manifest. Retain the original gate at `e2c3ce860d12d63dbd668f114ea04187d900fb8b` for historical review only. Actual installed worker activation (including cancellation, startup failure and cleanup) remains a decisive gate. The owner explicitly approved a Store-only increment to 1.1.1.0; canonical source and its display version remain 1.1.0. This permits testing an in-place update rather than forcing an uninstall, without guaranteeing installation success. Separately authorize a single new private DL freeze before invoking construction. No automatic retries or new RL freeze. The new package-free CI checks both recipes and synthetic pack tests only. See the [current-state summary](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md#current-state-summary--2026-12-27-worker-correction).
 
 | App | Exact canonical source | Proposed Store version |
 | --- | --- | --- |
 | RegressionLab | `781b6f4a5183e9f1d7032b9d3ece26830fef9d71` | 1.2.0.0 |
-| DifferentialLab | `f75c04a6196cb587ba916f584a365a4b1bea9c96` | 1.1.0.0 |
+| DifferentialLab | `f75c04a6196cb587ba916f584a365a4b1bea9c96` | 1.1.1.0 |
 
 The [integrated RL](integrated/RegressionLab/source.json) and
 [integrated DL](integrated/DifferentialLab/source.json) manifests bind

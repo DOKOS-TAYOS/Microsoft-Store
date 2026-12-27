@@ -3,9 +3,8 @@
 import json
 from unittest.mock import Mock
 
-import pytest
-
 import private_candidate_preflight as guard
+import pytest
 from cp314_pack_only import fingerprint, ledger
 
 
@@ -98,3 +97,41 @@ def test_launch_guard_and_attempt_record(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         guard.launch_once(source, runtime, record)
     run.assert_called_once()
+
+
+def test_historical_recovery_refused_by_new_recipe(tmp_path, monkeypatch):
+    import sys
+
+    monkeypatch.setattr(
+        guard, "check_source", lambda *_: {"proposed_store_version": "1.1.1.0"}
+    )
+    prepare = Mock()
+    monkeypatch.setattr(guard, "prepared_notices", prepare)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "guard",
+            "--app",
+            "dl",
+            "--source",
+            str(tmp_path),
+            "--runtime-preview",
+            str(tmp_path),
+            "--wheel-preview",
+            str(tmp_path),
+            "--raw",
+            str(tmp_path),
+            "--raw-sha256",
+            "0" * 64,
+            "--entry-sha256",
+            "0" * 64,
+            "--recover-to",
+            str(tmp_path / "new"),
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        guard.main()
+    assert exc.value.code == 2
+    prepare.assert_not_called()
+    assert not (tmp_path / "new").exists()

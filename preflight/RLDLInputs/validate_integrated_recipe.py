@@ -71,9 +71,21 @@ def check_source(app: str, checkout: Path) -> dict:
         project["requires-python"] != canonical["requires-python"]
         or canonical["version"] != spec["source_version"]
         or project["version"] != canonical["version"]
-        or project["version"] + ".0" != spec["proposed_store_version"]
     ):
         raise ValueError("Unexpected source compatibility or Store version")
+    identity = json.loads((checkout / "packaging/store_identity.json").read_bytes())
+    if app == "dl":
+        if (
+            project["version"] != "1.1.0"
+            or identity.get("store_version") != "1.1.1"
+            or spec["proposed_store_version"] != "1.1.1.0"
+        ):
+            raise ValueError("Unexpected reviewed DL Store-only version")
+    elif (
+        "store_version" in identity
+        or project["version"] + ".0" != spec["proposed_store_version"]
+    ):
+        raise ValueError("Unexpected Store version override")
     roots = set(project["dependencies"])
     old_roots = set(canonical["dependencies"])
     if app == "rl":
@@ -112,7 +124,11 @@ def check_metadata_and_freeze_plan(app: str, checkout: Path, spec: dict) -> None
     finally:
         sys.dont_write_bytecode = old
     identity = json.loads((checkout / "packaging/store_identity.json").read_bytes())
-    version = spec["proposed_store_version"].removesuffix(".0")
+    version = spec["source_version"]
+    if app == "dl":
+        version = builder.selected_store_version(version, identity)
+    if builder.package_version(version) != spec["proposed_store_version"]:
+        raise ValueError("Builder version does not match the reviewed pin")
     with tempfile.TemporaryDirectory(prefix="store-source-metadata-") as tmp:
         path = Path(tmp)
         for route, vclibs in (("app-local", None), ("vclibs", "14.0.33728.0")):
@@ -130,6 +146,45 @@ def check_metadata_and_freeze_plan(app: str, checkout: Path, spec: dict) -> None
             raise ValueError("Invalid framework version unexpectedly accepted")
         if invalid.exists():
             raise ValueError("Invalid framework input wrote metadata")
+
+        if app == "dl":
+            stage = path / "synthetic-stage"
+            stage.mkdir()
+            (stage / "DifferentialLab.exe").touch()
+            attribution = stage / "licenses/native/OpenBLAS/ATTRIBUTION.json"
+            attribution.parent.mkdir(parents=True)
+            attribution.touch()
+            with (
+                patch.dict(os.environ, {"STORE_CP314_CONSTRUCTION_AUTHORIZED": "1"}),
+                patch.object(
+                    sys, "argv", [str(script), "--stage-metadata", str(stage)]
+                ),
+                patch.object(sys, "platform", "win32"),
+                patch.object(
+                    sys,
+                    "version_info",
+                    type("Version", (tuple,), {"releaselevel": "final"})((3, 14, 11)),
+                ),
+                patch.object(builder.platform, "machine", return_value="AMD64"),
+                patch.object(
+                    builder.platform, "python_implementation", return_value="CPython"
+                ),
+                patch.object(builder.sysconfig, "get_config_var", return_value=0),
+                patch.object(builder, "make_assets") as assets,
+                patch.object(builder, "freeze") as freeze,
+                patch.object(builder.subprocess, "run") as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                builder.main()
+                assets.assert_called_once()
+                freeze.assert_not_called()
+                run.assert_not_called()
+            validate_manifest(
+                (stage / "AppxManifest.xml").read_bytes(),
+                app,
+                spec["proposed_store_version"],
+                "app-local",
+            )
 
         # Mock subprocess and file existence. No freezer, SDK, exe or MSIX
         # is invoked or generated. Inspect the actual command construction.

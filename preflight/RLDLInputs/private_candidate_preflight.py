@@ -21,7 +21,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 import tomllib
-
 from cp314_pack_only import fingerprint, ledger, require_hash, separate, sha
 from cp314_recipe_preflight import require_target
 from validate_integrated_recipe import APPS, ROOT, check_source
@@ -249,6 +248,12 @@ def main() -> None:
         p.error("Recovery requires all four raw/entry/recover arguments")
     if all(recovery) and args.app != "dl":
         p.error("Notice-only recovery is currently scoped to the existing DL partial")
+    if all(recovery):
+        spec = check_source(args.app, args.source.resolve())
+        if spec["proposed_store_version"] != "1.1.0.0":
+            p.error(
+                "Historical DL recovery requires its original pinned 1.1.0.0 recipe"
+            )
     # No write to the source, preview, or raw, and no executable generation.
     with tempfile.TemporaryDirectory(prefix="rl-dl-notice-dry-run-") as tmp:
         notices = Path(tmp)

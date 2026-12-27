@@ -3,8 +3,8 @@
   "commit": "f75c04a6196cb587ba916f584a365a4b1bea9c96",
   "status": "DRAFT_NOT_AUTHORIZED",
   "source_version": "1.1.0",
-  "proposed_store_version": "1.1.0.0",
-  "patch_sha256": "4ce8bdbeed77e1c974c375830c511eb98af5efbcbe917e32e1d4481e55ac39c9",
+  "proposed_store_version": "1.1.1.0",
+  "patch_sha256": "1b1d3ad7b2de9fd1977154b2733ea9ddd54b0e938a8c678c376e5cb28637a0e9",
   "component_patch_sha256": {
     "base_adapter": "4bf20550bc56f1ae11d05f03a11938037235c79e14291707646412001886ba46",
     "sqlite-exclusions": "321c360276b97beb73cf192a93bee6cefcddea1b3e095cc40e94f9334cdbfde2",
@@ -41,8 +41,8 @@
   "expected_blobs": {
     "NOTICE": "1e1fa51ed2084425efc3a8af1cfd517c866367ec",
     "THIRD_PARTY_LICENSES.md": "52c2791b87f2293648e80339b602c6fb560bffee",
-    "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
-    "scripts/build_store.py": "1b0b5428cfd1e8a9ec40370c382e201740b18400",
+    "packaging/store_identity.json": "02ea4a2dd84b138b79b5f62271d46507b68dabf8",
+    "scripts/build_store.py": "bf7e86c9f2e10ff79e7a616eb09483021489645b",
     "src/config/env.py": "2195f5ce6bc0b0197d2eefa6aa5ac729600194f2",
     "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
     "src/config/protected_settings.py": "a096dc3436ffe71dbcc69466cc08359466febb48",
@@ -60,7 +60,7 @@
     "tests/test_frozen_updates.py": "9899ee7cc6063fe2fa621e8aaf6040007b656438",
     "tests/test_protected_settings.py": "2e5900eda12318950849eac269b2a473306957b0",
     "tests/test_store_activation.py": "73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190",
-    "tests/test_store_manifest.py": "7f734d30d2bfd8f7254a5a9ae29a2bf7be34b2de",
+    "tests/test_store_manifest.py": "07a0b4eb779520086c9dff62430e422420633a9d",
     "tests/test_store_worker.py": "78a7072fbe3963633bb170ca273623d99f099fc5",
     "tests/utils/test_logger.py": "d68c3bb86c3616cf05ef474772f106b866f210ad"
   },
@@ -75,9 +75,11 @@
     "images/DifferentialLab_icon.png": "43edd9abcf1b822abe1af051beafaebac9f033df591cc18d62ce0df0e3e84f41",
     "images/DifferentialLab_logo.png": "ad74d9f699b827aecdcc925406f6a99a6a7f0733b606777b863a88bfd351c54a"
   },
-  "revision": "Source-validated registered worker adapter (Windows CPython 3.14.11, checkpoints 57 and 59); installed activation pending. Previous 1.1.0.0 candidate remains pinned separately. Private construction requires new authorization.",
+  "revision": "Source-validated registered worker adapter plus owner-approved Store-only version 1.1.1.0 (canonical 1.1.0). Installed activation pending; no private construction authorized.",
   "previous_integrated_commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
   "reviewed_source_pr_head": "0e467332520112c97489b0790cb14ed1534713af",
   "canonical_source_tree": "9b80b75e53237548fcc1fd7cd58edb0344d2daeb",
-  "source_pr_number": 39
+  "source_pr_number": 39,
+  "store_version_override_reason": "Owner approved a Store-only increment to update the installed private 1.1.0.0 without a same-version package conflict.",
+  "previous_worker_validated_patch_sha256": "4ce8bdbeed77e1c974c375830c511eb98af5efbcbe917e32e1d4481e55ac39c9"
 }
