@@ -6,3 +6,6 @@ licenses/runtime/cpython-tcltk-8.6.15.2/**/license.terms -text
 licenses/runtime/cpython-3.12.10/**/LICENSE.txt -text
 # Preserve the exact archived r105 CRLF inventory byte for byte.
 docs/evidence/tne-r105-frozen-inventory.json -text !eol
+
+# Preserve exact upstream native-license reference bytes.
+licenses/runtime/tt-lp64-references/** -text !eol

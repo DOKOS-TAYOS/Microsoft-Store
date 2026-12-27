@@ -1,0 +1,50 @@
+{
+  "schema": "tt-cp314-retained-native-replacements-v1",
+  "baseline_inventory_file_sha256": "9728637a10b0636f2103921cb93dc1d4acc7d8a2b6be479cda0dc114335442af",
+  "baseline_inventory_sha256": "7b5b29749fa9b366757ceeeb352225293eaa27fdaafc6caa95cbf94c235f0daa",
+  "replacement_inputs": {
+    "sndfile": {
+      "before": {
+        "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+        "bytes": 2364416,
+        "sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559"
+      },
+      "after": {
+        "path": "_internal/_soundfile_data/libsndfile_x64.dll",
+        "bytes": 483328,
+        "sha256": "f7a18637e3f71b3727c5483e97ce7c2a96338f0e479aba8eeb98dbb8a9479a6a"
+      },
+      "native_review_sha256": "a0a5378336d2a564621ed1293c625f34e94a6e2d6e8fc02981b88c92897aa691",
+      "material_manifest_sha256": "2579c917f08fa9dc900841ccad492d33c7568cf9e3b1dbffba3d822e690ed291"
+    },
+    "lp64": {
+      "before": {
+        "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "bytes": 20262912,
+        "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5"
+      },
+      "after": {
+        "path": "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "bytes": 20262912,
+        "sha256": "eeebcb551abccf6c2402c07556e168b76a67e60e8e9018eb695bb410de573e64"
+      },
+      "native_review_sha256": "80494f93f999966b19ed5a74be52c0ddd8af111422b8d91e82e8fb998fd5b5ce",
+      "material_manifest_sha256": "b9a3bc84267203646d2a5deb41475c43b4ef04242646cb54411b8c7421773cf5"
+    },
+    "soxr": {
+      "before": {
+        "path": "_internal/soxr/soxr_ext.pyd",
+        "bytes": 422912,
+        "sha256": "918ef705fe64480030e07691f8a6b86c8518c30bd385c497360a125c80865b49"
+      },
+      "after": {
+        "path": "_internal/soxr/soxr_ext.pyd",
+        "bytes": 422912,
+        "sha256": "49edba84ed566730e245a2ef7c4b4043eb2d40256bbd75585b5f9a7cabefcbbb"
+      },
+      "native_review_sha256": "5274706e61b6f755df46d94000d4ddeb532042ae3a4c6d196022852120e4840a",
+      "material_manifest_sha256": "910a7de4033dc09f93afe148edf496d52a783bdb325580b4cbf9a119f86a7cbc"
+    }
+  },
+  "expected_native_inventory_sha256": "c0c9d8e325f0bd427aa15232955aedf701db04012acc04535a8ecdfb95049850"
+}
