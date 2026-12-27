@@ -291,13 +291,29 @@ def test_stage_refuses_nested_destination(prepared):
         gate.stage_copy(raw, raw / "nested", expected)
 
 
-def test_ledger_refuses_link_and_windows_names(tmp_path):
+def test_ledger_refuses_link(tmp_path):
     payload = tmp_path / "payload"
     payload.mkdir()
     (payload / "file").write_bytes(b"model")
-    (payload / "link").symlink_to(payload / "file")
+    try:
+        (payload / "link").symlink_to(payload / "file")
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows symlink creation requires a privilege unavailable here")
+        raise
     with pytest.raises(ValueError, match="Linked"):
         gate.ledger(payload)
+
+
+def test_plain_rejects_windows_reparse_attribute():
+    # Exercise the actual guard even when Windows cannot create a symlink.
+    path = Mock()
+    path.lstat.return_value = Mock(st_file_attributes=0x400, st_mode=0o100644)
+    with pytest.raises(ValueError, match="Linked"):
+        gate.plain(path)
+
+
+def test_ledger_refuses_windows_names():
     assert not gate.safe_path("a/../file")
     assert not gate.safe_path("a/CON.txt")
     assert not gate.safe_path("a/file:stream")
@@ -321,6 +337,37 @@ def test_manifest_routes():
         )
     with pytest.raises(ValueError, match="dependency"):
         gate.validate_manifest(manifest(route="vclibs"), "rl", "1.1.6.0", "app-local")
+
+
+def test_manifest_broker_worker():
+    previous = manifest("dl", "1.1.0.0")
+    with pytest.raises(ValueError, match="activation"):
+        gate.validate_manifest(previous, "dl", "1.1.0.0", "app-local")
+    worker = (
+        '<Application Id="CalculationWorker" Executable="DifferentialLab.exe" '
+        'uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">'
+        f'<VisualElements xmlns="{gate.UAP[1:-1]}" AppListEntry="none"/>'
+        "</Application>"
+    ).encode()
+    corrected = previous.replace(b"</Applications>", worker + b"</Applications>")
+    gate.validate_manifest(corrected, "dl", "1.1.0.0", "app-local")
+    for modified in (
+        corrected.replace(b'AppListEntry="none"', b'AppListEntry="default"'),
+        corrected.replace(b'Id="CalculationWorker"', b'Id="UnexpectedWorker"'),
+        corrected.replace(b'Executable="DifferentialLab.exe"', b'Executable="Other.exe"'),
+        corrected.replace(b"</Applications>", worker + b"</Applications>"),
+    ):
+        with pytest.raises(ValueError, match="activation"):
+            gate.validate_manifest(modified, "dl", "1.1.0.0", "app-local")
+    rl = manifest("rl", "1.2.0.0")
+    gate.validate_manifest(rl, "rl", "1.2.0.0", "app-local")
+    with pytest.raises(ValueError, match="activation"):
+        gate.validate_manifest(
+            rl.replace(b"</Applications>", worker + b"</Applications>"),
+            "rl",
+            "1.2.0.0",
+            "app-local",
+        )
 
 
 def test_archive_fixture_exact_bytes(tmp_path):

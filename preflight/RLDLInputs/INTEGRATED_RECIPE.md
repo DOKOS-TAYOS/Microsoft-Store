@@ -14,6 +14,8 @@ technical direction for a future private Windows candidate. It replaces
 manual overlay application and the old CP312 build-and-repack sequence;
 published packages remain unchanged. The canonical source changes are now integrated.
 
+> **Superseding 2026-12-27 worker correction.** The current DL adapter and pack gate integrate the source-validated hidden worker proposal at `80d58182e02298f07d9ec13d51fe7763b5c23297`. It does not alter scientific source or dependency locks; RL is unchanged. Earlier raw/stage/package instructions below are historical for DL's original failed installed candidate. Do not stage or pack that entry with the new manifest. Retain the original gate at `e2c3ce860d12d63dbd668f114ea04187d900fb8b` for historical review only. Actual installed worker activation (including cancellation, startup failure and cleanup) remains a decisive gate. Confirm a safe version/update approach and separately authorize a single new private DL freeze before invoking construction. No automatic retries or new RL freeze. The new package-free CI checks both recipes and synthetic pack tests only. See the [current-state summary](../../docs/RL_DL_MAINTENANCE_CHECKPOINT.md#current-state-summary--2026-12-27-worker-correction).
+
 | App | Exact canonical source | Proposed Store version |
 | --- | --- | --- |
 | RegressionLab | `781b6f4a5183e9f1d7032b9d3ece26830fef9d71` | 1.2.0.0 |

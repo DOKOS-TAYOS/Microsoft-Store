@@ -27,6 +27,7 @@ from verify_release_notices import review_notices
 APP = {"rl": ("RegressionLab", (1, 1, 5, 0)), "dl": ("DifferentialLab", (1, 0, 2, 0))}
 PUBLISHER = "CN=C9F72B23-F122-4038-8C0F-6C4448ADE087"
 F = "{http://schemas.microsoft.com/appx/manifest/foundation/windows10}"
+UAP = "{http://schemas.microsoft.com/appx/manifest/uap/windows10}"
 UAP10 = "{http://schemas.microsoft.com/appx/manifest/uap/windows10/10}"
 RESCAP = F[:-1] + "/restrictedcapabilities}"
 NOTICE_SHA = "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
@@ -370,13 +371,26 @@ def validate_manifest(raw: bytes, app: str, version: str, route: str) -> None:
     }:
         raise ValueError("Store identity/version/architecture mismatch")
     apps = root.findall(f"{F}Applications/{F}Application")
-    if len(apps) != 1 or apps[0].attrib != {
-        "Id": "App",
-        "Executable": f"{name}.exe",
-        UAP10 + "RuntimeBehavior": "win32App",
-        UAP10 + "TrustLevel": "mediumIL",
-    }:
+    # RL retains the original one-app contract. Require DL's worker for any
+    # new 1.1.0.0-or-newer build; the superseded retained 1.1.0.0 package can
+    # only be reviewed with its original pinned verifier.
+    required_ids = (
+        ["App", "CalculationWorker"] if app == "dl" and v >= (1, 1, 0, 0) else ["App"]
+    )
+    if [node.get("Id") for node in apps] != required_ids:
         raise ValueError("Unexpected activation model")
+    for node, app_id in zip(apps, required_ids):
+        if node.attrib != {
+            "Id": app_id,
+            "Executable": f"{name}.exe",
+            UAP10 + "RuntimeBehavior": "win32App",
+            UAP10 + "TrustLevel": "mediumIL",
+        }:
+            raise ValueError("Unexpected activation model")
+        if app_id == "CalculationWorker":
+            visual = node.find(UAP + "VisualElements")
+            if visual is None or visual.get("AppListEntry") != "none" or len(node) != 1:
+                raise ValueError("Unexpected calculation worker activation model")
     targets = root.findall(f"{F}Dependencies/{F}TargetDeviceFamily")
     if (
         len(targets) != 1
