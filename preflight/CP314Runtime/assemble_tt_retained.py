@@ -80,7 +80,7 @@ def selected_additions(plan, native_plan_sha):
 
 
 def project(hub, baseline_inventory, native_plan_path, native_plan_sha, assembly_plan_path,
-            assembly_plan_sha, prior_report, extra_report):
+            assembly_plan_sha, prior_report, extra_report, *, include_hacl: bool = False):
     base=baseline(baseline_inventory)
     native_plan=read_pinned(native_plan_path,native_plan_sha)
     native=project_native(base,native_plan)
@@ -90,7 +90,7 @@ def project(hub, baseline_inventory, native_plan_path, native_plan_sha, assembly
             "Assembly native digest differs")
     prior=notices_from_report(prior_report,PRIOR_SHA,108)
     extra=notices_from_report(extra_report,EXTRA_SHA,54)
-    shared=extra_material(hub)
+    shared=extra_material(hub, include_hacl=include_hacl)
     generated={CHANGE_NOTICE:replacement_notice(native_plan)}
     common={n:row(n,b) for n,b in (shared|generated).items()}
     common[BASE_LICENSE["path"]]=BASE_LICENSE
@@ -165,11 +165,13 @@ def common_args(parser):
         parser.add_argument("--"+name,type=Path,required=True)
     for name in ("native-plan-sha256","assembly-plan-sha256"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--include-hacl-notice", action="store_true")
 
 
 def from_args(args):
     return project(args.hub,args.baseline_inventory,args.native_plan,args.native_plan_sha256,
-                   args.assembly_plan,args.assembly_plan_sha256,args.prior_report,args.extra_report)
+                   args.assembly_plan,args.assembly_plan_sha256,args.prior_report,args.extra_report,
+                   include_hacl=args.include_hacl_notice)
 
 
 def main():

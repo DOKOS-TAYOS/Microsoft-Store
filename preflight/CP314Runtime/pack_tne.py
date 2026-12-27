@@ -14,6 +14,7 @@ from pathlib import Path
 
 from derive_tne import require, safe_path, sha, file_sha, inventory_digest, load_plan
 from collect_tne_notices import material
+from assemble_tne import extra_material
 
 
 def reviewed_inventory(path, selected_sha, native_plan):
@@ -44,6 +45,7 @@ def main():
     for name in ("hub","raw-zip","payload","inventory","identity","makeappx","work","evidence"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--inventory-sha256",required=True)
+    parser.add_argument("--include-hacl-notice", action="store_true")
     parser.add_argument("--confirm-reviewed-inventory-identity-and-private-pack",action="store_true")
     args=parser.parse_args()
     require(args.confirm_reviewed_inventory_identity_and_private_pack,
@@ -72,6 +74,8 @@ def main():
     frozen=args.payload.resolve(strict=True)
     verify_tree(frozen,expected)
     notices=material(hub,args.raw_zip,frozen/"licenses/runtime/WebView2-SDK/LICENSE.txt")
+    if args.include_hacl_notice:
+        notices.update(extra_material(hub, include_hacl=True))
     for name,data in notices.items():
         require(name in expected and expected[name]["sha256"]==sha(data)
                 and expected[name]["bytes"]==len(data),"Required reviewed notice missing or changed")

@@ -25,16 +25,26 @@ NOTICE_ROWS = (
 )
 
 
-def extra_material(hub):
+# CPython 3.14.11 compiles HACL* generated code into python314.dll.
+# Opt in for the next candidate only; historical projections stay immutable.
+HACL_NOTICE_ROW = (
+    "HACL-star/LICENSE.generated-MIT.txt", 1207,
+    "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c",
+)
+
+
+def extra_material(hub: Path, *, include_hacl: bool = False) -> dict[str, bytes]:
+    selected = NOTICE_ROWS + ((HACL_NOTICE_ROW,) if include_hacl else ())
     return {f"{SUPPLEMENT}/{path}": git_text(hub, f"{SUPPLEMENT}/{path}", h, n)
-            for path, n, h in NOTICE_ROWS}
+            for path, n, h in selected}
 
 
-def project(hub, raw_zip, sdk_notice=None, base_license=None, base_license_sha=None):
+def project(hub, raw_zip, sdk_notice=None, base_license=None, base_license_sha=None,
+            *, include_hacl: bool = False):
     plan = load_plan(hub)
     _, native = predict(raw_zip, plan)
     notices = material(hub, raw_zip, sdk_notice)
-    notices.update(extra_material(hub))
+    notices.update(extra_material(hub, include_hacl=include_hacl))
     require((base_license is None) == (base_license_sha is None),
             "Installed license and independently reviewed SHA-256 must be supplied together")
     if base_license is not None:
@@ -109,10 +119,12 @@ def main():
     for name in ("sdk-notice","base-license","native-payload","output"):
         parser.add_argument("--"+name,type=Path)
     parser.add_argument("--base-license-sha256")
+    parser.add_argument("--include-hacl-notice", action="store_true")
     parser.add_argument("--confirm-private-assembly",action="store_true")
     args = parser.parse_args()
     hub = args.hub.resolve(strict=True)
-    native,notices,expected = project(hub,args.raw_zip,args.sdk_notice,args.base_license,args.base_license_sha256)
+    native,notices,expected = project(hub,args.raw_zip,args.sdk_notice,args.base_license,args.base_license_sha256,
+                                     include_hacl=args.include_hacl_notice)
     if args.confirm_private_assembly:
         require(all((args.sdk_notice,args.base_license,args.native_payload,args.output)),
                 "Complete exact material inputs and explicit private assembly confirmation required")

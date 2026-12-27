@@ -1,0 +1,50 @@
+{
+  "schema": "tne-tt-cp314-hacl-notice-delta-review-v1",
+  "scope": "Preparation only; no pack, signing, install, release, or clearance.",
+  "same_cpython_dll_sha256": "b197419fe856549a3615d2040de386aca089b8c4a76905079dd2fed2bad528b4",
+  "same_installed_cpython_license_sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+  "evidence": {
+    "shared_RL_DL_PR_head": "e2c3ce860d12d63dbd668f114ea04187d900fb8b",
+    "cpython_tag": "v3.14.11",
+    "pythoncore_vcxproj_blob": "43a26c05a2acdedbb9697145adbb22a0d1a92760",
+    "refresh_sh_blob": "72ceb27b7f70e8ecb119e9c1e99a56436ded766a",
+    "generated_sha2_source_blob": "d2ee0c9ef5172104df324002881df9da700619bd",
+    "hacl_upstream_commit": "8ba599b2f6c9701b3dc961db895b0856a2210f76",
+    "upstream_dist_license_blob": "ffdc21a61431e8c4de5bdd83f63fc91bbf3331c3",
+    "upstream_path": "dist/LICENSE.txt",
+    "license_scope": "Generated HACL* code MIT; upstream repository-root Apache-2.0 is a separate reference, not inferred as the generated-code license.",
+    "witness": "CPython Windows pythoncore.vcxproj compiles Hacl_Hash_MD5/SHA1/SHA2/SHA3, HMAC, Blake2 and SIMD sources into pythoncore; PC/config.c declares built-in modules. Both candidate inventories have the same official python314.dll, no HACL-specific notice; installed composite notice has no HACL attribution."
+  },
+  "required_addition": {
+    "path": "licenses/runtime/cp314-native-supplement/HACL-star/LICENSE.generated-MIT.txt",
+    "bytes": 1207,
+    "sha256": "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c"
+  },
+  "existing_recipe_switch": "--include-hacl-notice (explicit opt-in; historical default unchanged)",
+  "candidate_projections": {
+    "tne": {
+      "previous_unsigned_msix_sha256": "fc339b4dfba3b7d267b32fc9519deda20070500d0de58fe56a47e947624591a3",
+      "previous_assembly_inventory_sha256": "5fb985e28dc282ea8deb18b12b497b8ea900461abad4bc131260b0f86865b82f",
+      "unchanged_native_projection_sha256": "1d0383a51ccf34a38d9e65b739603338748522051036413e920c17b1186e90a6",
+      "previous_prepack_files": 1399,
+      "notice_only_projected_prepack_files": 1400,
+      "notice_only_projected_prepack_bytes": 93746787,
+      "notice_only_projected_prepack_inventory_sha256": "a5902e44e2fcae8165ecafdf6fba5fe13414c69b07c80af66c659a5afef8ac29",
+      "notice_only_projected_inventory_file_sha256": "085f60481f112aae268825f50433c0a87e3652b43f2cffef10b9c2b64b2e273f",
+      "projected_package_payload_file_count": 1407,
+      "status": "TNE projection only; final rights/acceptance and separate pack authorization required"
+    },
+    "tt": {
+      "previous_unsigned_msix_sha256": "f5c2e2314c93c52a35a10c76b4948bd51857ebf644468858f17060d68bf69ec8",
+      "previous_assembly_inventory_sha256": "7054d1afdd128bcfbf8c909db5fd7e6abcb89664d1b0372f2a674a2427a69925",
+      "unchanged_native_projection_sha256": "c0c9d8e325f0bd427aa15232955aedf701db04012acc04535a8ecdfb95049850",
+      "previous_prepack_files": 1771,
+      "notice_only_projected_prepack_files": 1772,
+      "notice_only_projected_prepack_bytes": 346848404,
+      "notice_only_projected_prepack_inventory_sha256": "6ab15ba1e90a4b4e7a2383bb7750d5d9f136273593749ed05338f5e18a880f27",
+      "notice_only_projected_inventory_file_sha256": "107943ebda9c6aec66715705bc737e109c8a4568ec0a206ed4c59898f1e933e6",
+      "projected_package_payload_file_count": 1779,
+      "status": "TT notice-only hypothetical; remaining font and source-material decisions can alter projection; not pack-ready"
+    }
+  }
+}
