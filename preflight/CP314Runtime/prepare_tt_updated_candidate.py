@@ -12,7 +12,7 @@ import shutil
 import sys
 import zipfile
 
-from derive_tne import file_sha, inventory_digest, require, safe_path, sha
+from derive_tne import file_sha, inventory_digest, require, row, safe_path, sha
 from preview_tt_reportlab_font_exclusion import BASE_FILE_SHA, project, safe_root
 from stage_tt_retained_native import inventory, link, read_pinned, verify_tree
 
@@ -27,6 +27,45 @@ LOCALES = {
     "_internal/locales/es.json": "a2f7be9630fe0ed9809935ef0c49965064202a1ced7dead1a9b550c4d9649122",
 }
 ALLOWED = {APP, BASE_ZIP, *LOCALES}
+# Exact step56d EXE and Git-pinned data bytes. CRLF hashes are derived solely
+# by replacing every LF of the exact source blob with CRLF.
+ENTRY_SHA = "9cf3ef155fd445a41de36dc6023e063f0c902c1bb09653e6e8b77b341c30fac3"
+CONTACTS = "_internal/data/contacts.json"
+JSON_PINS = {
+    CONTACTS: (
+        14690, "4577ddb613759216b8352989cabcc3c995cba7a67accaf04c3c7feef2e2bd57c",
+        15042, "42e90e1c512ca6025c9b5e17b7a93932e15c55500af9f0e2a758c14ad5f42ebe",
+    ),
+    "_internal/locales/en.json": (
+        39376, LOCALES["_internal/locales/en.json"],
+        39925, "8086f43d4a81a41cf1cc86f6a36a8e517a815e05b693dc517e965d0a25a7c2a0",
+    ),
+    "_internal/locales/es.json": (
+        42337, LOCALES["_internal/locales/es.json"],
+        42887, "a311f758ad4e154154a8984899626114fb7136e104e788fb034c5d094af9ff29",
+    ),
+}
+
+
+def reconcile_eol(old: dict, raw: dict, root: Path) -> tuple[dict, dict[str, bytes]]:
+    """Only three named JSON paths, with both exact byte identities pinned."""
+    canonical = dict(raw)
+    normalized = {}
+    for name, (size, digest, crlf_size, crlf_digest) in JSON_PINS.items():
+        expected = {"path": name, "bytes": size, "sha256": digest}
+        converted = {"path": name, "bytes": crlf_size, "sha256": crlf_digest}
+        require(raw.get(name) in (expected, converted), "Unreviewed source JSON bytes: " + name)
+        if name == CONTACTS:
+            require(old.get(name) == expected, "Original contacts differ from pinned source")
+        data = (root / name).read_bytes()
+        require(row(name, data) == raw[name], "Source JSON changed after scan: " + name)
+        if raw[name] == converted:
+            lf = data.replace(b"\r\n", b"\n")
+            require(b"\r" not in lf and lf.replace(b"\n", b"\r\n") == data
+                    and row(name, lf) == expected, "Not exact LF-to-CRLF conversion: " + name)
+            canonical[name] = expected
+            normalized[name] = lf
+    return canonical, normalized
 
 
 def scan(root):
@@ -107,7 +146,9 @@ def main():
     native = inventory(read_pinned(args.native_inventory, BASE_FILE_SHA))
     verify_tree(old_root, old)
     verify_tree(native_root, native)
-    new = scan(new_root)
+    raw = scan(new_root)
+    require(raw.get(APP, {}).get("sha256") == ENTRY_SHA, "Wrong step56d EXE")
+    new, normalized = reconcile_eol(old, raw, new_root)
     result, delta = selected(old, new, native)
     require(imports(old_root / APP) == imports(new_root / APP), "EXE native imports changed")
     require(archive_names(old_root / APP) == archive_names(new_root / APP), "Executable archive module names changed")
@@ -120,13 +161,21 @@ def main():
         source = (new_root if name in delta else native_root) / name
         target = payload / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        with source.open("rb") as inp, target.open("xb") as out:
-            shutil.copyfileobj(inp, out, length=1024 * 1024)
+        if name in delta and name in normalized:
+            with target.open("xb") as out:
+                out.write(normalized[name])
+        else:
+            with source.open("rb") as inp, target.open("xb") as out:
+                shutil.copyfileobj(inp, out, length=1024 * 1024)
     verify_tree(payload, result)
     output = (json.dumps(sorted(result.values(), key=lambda r: r["path"]), indent=2) + "\n").encode()
     (dst / "candidate-inventory.json").write_bytes(output)
     report = {"scope": "Private test copy only", "source_commit": SOURCE, "source_tree": SOURCE_TREE,
-              "old_raw_digest": RAW_DIGEST, "new_raw_digest": inventory_digest(new),
+              "old_raw_digest": RAW_DIGEST, "new_raw_digest": inventory_digest(raw),
+              "canonical_raw_digest": inventory_digest(new),
+              "observed_raw_delta": sorted(n for n in old if old[n] != raw[n]),
+              "verified_eol_corrections": [{"path": n, "raw": raw[n], "canonical": new[n]}
+                                           for n in sorted(normalized)],
               "changed_raw_paths": delta, "retained_native_files": len(result),
               "candidate_digest": inventory_digest(result), "candidate_inventory_sha256": sha(output),
               "new_exe_sha256": new[APP]["sha256"], "optional_reportlab_fonts_removed": 48,
