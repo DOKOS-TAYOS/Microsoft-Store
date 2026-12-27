@@ -1,0 +1,685 @@
+diff --git a/scripts/build_store.py b/scripts/build_store.py
+index e659337..8069cc7 100644
+--- a/scripts/build_store.py
++++ b/scripts/build_store.py
+@@ -428,6 +428,31 @@ def write_stage_manifest(
+         raise ValueError("Unexpected original activation metadata")
+     application.set(f"{{{uap10}}}RuntimeBehavior", "win32App")
+     application.set(f"{{{uap10}}}TrustLevel", "mediumIL")
++    # A separate hidden identity is essential: a broker activation must not
++    # redirect a calculation to the interactive application or its PID.
++    applications = root.find(f"{{{FOUNDATION}}}Applications")
++    if applications is None:
++        raise ValueError("Missing manifest Applications")
++    worker = ET.SubElement(
++        applications,
++        f"{{{FOUNDATION}}}Application",
++        {
++            "Id": "CalculationWorker",
++            "Executable": f"{APP}.exe",
++            f"{{{uap10}}}RuntimeBehavior": "win32App",
++            f"{{{uap10}}}TrustLevel": "mediumIL",
++        },
++    )
++    ET.SubElement(
++        worker,
++        f"{{{UAP}}}VisualElements",
++        DisplayName=identity["display_name"],
++        Description="Numerical calculation worker",
++        Square150x150Logo=r"Assets\Square150x150Logo.png",
++        Square44x44Logo=r"Assets\Square44x44Logo.png",
++        BackgroundColor="transparent",
++        AppListEntry="none",
++    )
+     root.set("IgnorableNamespaces", root.get("IgnorableNamespaces", "") + " uap10")
+     if vclibs_min_version is not None:
+         value = vclibs_min_version
+diff --git a/src/config/store_worker.py b/src/config/store_worker.py
+new file mode 100644
+index 0000000..1263f70
+--- /dev/null
++++ b/src/config/store_worker.py
+@@ -0,0 +1,352 @@
++"""Broker-activated numerical workers for the registered MSIX edition only.
++
++The ordinary source/frozen-onedir path still uses multiprocessing spawn. A
++registered worker is a separate, hidden manifest application, not a restart of
++an interactive instance. Only the matching application processes can exchange
++an internal task over the one-use local pipe (the kernel supplies both PIDs).
++"""
++
++from __future__ import annotations
++
++import ctypes
++import os
++import pickle
++import re
++import sys
++import threading
++from collections.abc import Callable
++from ctypes import wintypes
++from functools import cache
++from multiprocessing.connection import Client, Listener
++from pathlib import Path
++from time import monotonic
++from typing import Any
++from uuid import uuid4
++
++from config.store_activation import _activate, _current_aumid
++
++WORKER_ID = "CalculationWorker"
++WORKER_ARG = "--dl-calculation-worker"
++_STARTUP_TIMEOUT = 30.0
++
++
++@cache
++def _kernel() -> Any:
++    return ctypes.WinDLL(  # type: ignore[attr-defined]
++        "kernel32.dll", winmode=0x800, use_last_error=True
++    )
++
++
++def _checked(value: Any, action: str) -> Any:
++    if not value:
++        error = ctypes.get_last_error()  # type: ignore[attr-defined]
++        raise OSError(f"{action}: Win32 error {error}")
++    return value
++
++
++class _NoPackage(OSError):
++    """The process has no MSIX package identity."""
++
++
++def _identity(handle: int, api: str) -> str:
++    query = getattr(_kernel(), api)
++    query.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD), wintypes.LPWSTR]
++    query.restype = wintypes.LONG
++    size = wintypes.DWORD()
++    status = query(handle, ctypes.byref(size), None)
++    if status == 15700:  # APPMODEL_ERROR_NO_PACKAGE
++        raise _NoPackage("Process has no package identity")
++    if status != 122 or not size.value:
++        raise OSError(f"{api}: {status}")
++    buffer = ctypes.create_unicode_buffer(size.value)
++    status = query(handle, ctypes.byref(size), buffer)
++    if status or not buffer.value:
++        raise OSError(f"{api}: {status}")
++    return buffer.value
++
++
++def _current_package() -> str:
++    query = _kernel().GetCurrentProcess
++    query.argtypes = []
++    query.restype = wintypes.HANDLE
++    return _identity(query(), "GetPackageFullName")
++
++
++class _ProcessHandle:
++    """Keep the kernel handle, never signal a process by a reusable PID."""
++
++    def __init__(self, pid: int, *, aumid: str, can_terminate: bool) -> None:
++        kernel = _kernel()
++        open_process = kernel.OpenProcess
++        open_process.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
++        open_process.restype = wintypes.HANDLE
++        access = 0x00100000 | 0x1000  # SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION
++        if can_terminate:
++            access |= 1  # PROCESS_TERMINATE
++        self.handle: int = _checked(open_process(access, False, pid), "OpenProcess")
++        try:
++            if (
++                _identity(self.handle, "GetApplicationUserModelId") != aumid
++                or _identity(self.handle, "GetPackageFullName") != _current_package()
++            ):
++                raise OSError("Process is not the expected application in this package")
++        except BaseException:
++            self.close()
++            raise
++
++    def wait(self, timeout: float | None = None) -> bool:
++        wait = _kernel().WaitForSingleObject
++        wait.argtypes = [wintypes.HANDLE, wintypes.DWORD]
++        wait.restype = wintypes.DWORD
++        milliseconds = 0xFFFFFFFF if timeout is None else min(0xFFFFFFFE, int(timeout * 1000))
++        status = wait(self.handle, milliseconds)
++        if status == 0:
++            return True
++        if status == 258:
++            return False
++        raise OSError(f"WaitForSingleObject: {status}")
++
++    def terminate(self) -> None:
++        terminate = _kernel().TerminateProcess
++        terminate.argtypes = [wintypes.HANDLE, wintypes.UINT]
++        terminate.restype = wintypes.BOOL
++        if not self.wait(0) and not terminate(self.handle, 1) and not self.wait(0):
++            _checked(False, "TerminateProcess")
++
++    def exitcode(self) -> int:
++        get_code = _kernel().GetExitCodeProcess
++        get_code.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
++        get_code.restype = wintypes.BOOL
++        code = wintypes.DWORD()
++        _checked(get_code(self.handle, ctypes.byref(code)), "GetExitCodeProcess")
++        return code.value
++
++    def close(self) -> None:
++        close = _kernel().CloseHandle
++        close.argtypes = [wintypes.HANDLE]
++        close.restype = wintypes.BOOL
++        _checked(close(self.handle), "CloseHandle")
++
++
++def _pipe_address(nonce: str) -> str:
++    if re.fullmatch(r"[0-9a-f]{32}", nonce) is None:
++        raise ValueError("Invalid calculation nonce")
++    return rf"\\.\pipe\LOCAL\DifferentialLab-{nonce}"
++
++
++def _peer_pid(connection: Any, *, server: bool) -> int:
++    kernel = _kernel()
++    query = kernel.GetNamedPipeServerProcessId if server else kernel.GetNamedPipeClientProcessId
++    query.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.ULONG)]
++    query.restype = wintypes.BOOL
++    pid = wintypes.ULONG()
++    _checked(query(connection.fileno(), ctypes.byref(pid)), "GetNamedPipePeerProcessId")
++    return pid.value
++
++
++def _wait_for_pipe(address: str, stop: threading.Event) -> bool:
++    """Do not block Tk while an activated Python process initializes."""
++    wait = _kernel().WaitNamedPipeW
++    wait.argtypes = [wintypes.LPCWSTR, wintypes.DWORD]
++    wait.restype = wintypes.BOOL
++    while not stop.is_set():
++        if wait(address, 100):
++            return not stop.is_set()
++        stop.wait(0.05)
++    return False
++
++
++def _packaged_aumid() -> str | None:
++    if sys.platform != "win32" or not getattr(sys, "frozen", False):
++        return None
++    try:
++        return _current_aumid()
++    except OSError:
++        try:
++            _current_package()
++        except _NoPackage:
++            # The genuine unpackaged onedir keeps the ordinary spawn route.
++            return None
++        except OSError:
++            pass
++        # A packaged or indeterminate process must not retry direct spawn.
++        return ""
++
++
++def use_store_worker() -> bool:
++    aumid = _packaged_aumid()
++    return aumid == "" or (aumid is not None and aumid.endswith("!App"))
++
++
++class StoreWorkerProcess:
++    """Process interface used by _ProcessTask; all numeric work stays in the child."""
++
++    def __init__(self, task: Callable[[], Any], output: Path) -> None:
++        self._task = task
++        self._output = output
++        self._handle: _ProcessHandle | None = None
++        self._sender: threading.Thread | None = None
++        self._stop = threading.Event()
++        self._state_lock = threading.Lock()
++        self._connected = False
++        self._abandoned = False
++        self._sent = threading.Event()
++        self._failure: Exception | None = None
++        self._deadline = 0.0
++        self.pid: int | None = None
++
++    def start(self) -> None:
++        aumid = _packaged_aumid()
++        if not aumid or not aumid.endswith("!App"):
++            raise OSError("Calculation activation requires the installed application")
++        # Serialize before activation, preserving ordinary spawn's input contract.
++        payload = pickle.dumps((self._task, self._output), protocol=pickle.HIGHEST_PROTOCOL)
++        nonce = uuid4().hex
++        address = _pipe_address(nonce)
++        worker_aumid = aumid.rsplit("!", 1)[0] + "!" + WORKER_ID
++        pid = _activate(worker_aumid, f"{WORKER_ARG} {nonce} {os.getpid()}")
++        if pid <= 0 or pid == os.getpid():
++            raise OSError("Windows did not activate an independent calculation worker")
++        self._handle = _ProcessHandle(pid, aumid=worker_aumid, can_terminate=True)
++        self.pid = pid
++        self._deadline = monotonic() + _STARTUP_TIMEOUT
++
++        def send_task() -> None:
++            try:
++                if not _wait_for_pipe(address, self._stop):
++                    return
++                with Client(address, family="AF_PIPE") as connection:
++                    if _peer_pid(connection, server=True) != pid:
++                        raise OSError("Unexpected calculation pipe server")
++                    # Do not signal a broker-returned PID until the unique
++                    # calculation channel proves it belongs to this task.
++                    with self._state_lock:
++                        if self._stop.is_set():
++                            return
++                        self._connected = True
++                    connection.send_bytes(payload)
++                    self._sent.set()
++            except Exception as exc:
++                self._failure = exc
++
++        self._sender = threading.Thread(target=send_task, daemon=True, name="DL-worker-input")
++        try:
++            self._sender.start()
++        except BaseException:
++            self._stop.set()
++            # The worker has not received a task and will exit on its startup deadline.
++            self._handle.close()
++            self._handle = None
++            raise
++
++    def is_alive(self) -> bool:
++        handle = self._handle
++        if self._abandoned or handle is None or handle.wait(0):
++            return False
++        if not self._sent.is_set() and monotonic() > self._deadline and self._failure is None:
++            self._failure = TimeoutError("The registered calculation worker did not connect")
++        if self._failure is not None:
++            self.terminate()
++        return not self._abandoned and not handle.wait(0)
++
++    def terminate(self) -> None:
++        with self._state_lock:
++            self._stop.set()
++            if not self._connected:
++                # No task was sent. Never kill a possibly redirected activation
++                # belonging to another app instance. The worker's startup
++                # watchdog bounds a legitimate unconnected activation.
++                self._abandoned = True
++                return
++        if self._handle is not None:
++            self._handle.terminate()
++
++    kill = terminate
++
++    def join(self, timeout: float | None = None) -> None:
++        if self._handle is not None and not self._abandoned:
++            self._handle.wait(timeout)
++
++    @property
++    def failure(self) -> Exception | None:
++        return self._failure
++
++    @property
++    def exitcode(self) -> int | None:
++        if self._abandoned:
++            return 1
++        handle = self._handle
++        return None if handle is None or not handle.wait(0) else handle.exitcode()
++
++    def close(self) -> None:
++        self._stop.set()
++        if self._sender is not None and self._sender.is_alive():
++            # A waiting connection is bounded by the stdlib's pipe timeout; it
++            # owns no process handles or writable candidate files.
++            self._sender.join(timeout=0.1)
++        if self._handle is not None:
++            self._handle.close()
++            self._handle = None
++
++
++def _run_worker(nonce: str, parent_pid: int, aumid: str) -> int:
++    """Accept one request only from the verified main application process."""
++    address = _pipe_address(nonce)
++    parent_aumid = aumid.rsplit("!", 1)[0] + "!App"
++    if parent_pid <= 0 or parent_pid == os.getpid():
++        raise ValueError("Invalid calculation parent")
++    parent = _ProcessHandle(parent_pid, aumid=parent_aumid, can_terminate=False)
++    ready = threading.Event()
++    finished = threading.Event()
++    deadline = monotonic() + _STARTUP_TIMEOUT
++
++    def watch_parent() -> None:
++        try:
++            while not finished.is_set():
++                if parent.wait(0.1) or (not ready.is_set() and monotonic() >= deadline):
++                    os._exit(1)
++        except OSError:
++            os._exit(1)
++
++    watchdog = threading.Thread(target=watch_parent, daemon=True, name="DL-worker-parent")
++    try:
++        watchdog.start()
++        with Listener(address, family="AF_PIPE") as listener:
++            with listener.accept() as connection:
++                if _peer_pid(connection, server=False) != parent_pid or parent.wait(0):
++                    raise OSError("Unexpected calculation pipe client")
++                # Unlike a CLI/file pickle, this channel is established by the
++                # verified parent process from the same package and bound to its PID.
++                task, output = pickle.loads(connection.recv_bytes())
++                if not callable(task) or not isinstance(output, Path):
++                    raise ValueError("Invalid calculation request")
++            ready.set()
++        from frontend.ui_dialogs.background_task import _worker_main
++
++        _worker_main(task, output)
++        return 0
++    finally:
++        finished.set()
++        if watchdog.is_alive():
++            watchdog.join()
++        parent.close()
++
++
++def dispatch_store_worker() -> int | None:
++    """Return an exit code for a worker activation; None is ordinary startup."""
++    args = sys.argv[1:]
++    aumid = _packaged_aumid()
++    requested_worker = bool(args and args[0] == WORKER_ARG)
++    worker_identity = bool(aumid and aumid.endswith("!" + WORKER_ID))
++    if not requested_worker and not worker_identity:
++        # Packaged launches use the broker path, not untrusted spawn CLI data.
++        if aumid is not None and args and args[0] == "--multiprocessing-fork":
++            return 2
++        return None
++    if not requested_worker or not worker_identity or len(args) != 3 or aumid is None:
++        return 2
++    try:
++        os.environ["LOG_FILE"] = ""
++        return _run_worker(args[1], int(args[2]), aumid)
++    except Exception:
++        return 1
+diff --git a/src/frontend/ui_dialogs/background_task.py b/src/frontend/ui_dialogs/background_task.py
+index 57efbcb..de163d5 100644
+--- a/src/frontend/ui_dialogs/background_task.py
++++ b/src/frontend/ui_dialogs/background_task.py
+@@ -10,11 +10,13 @@ import tkinter as tk
+ import traceback
+ from collections.abc import Callable
+ from dataclasses import dataclass
++from multiprocessing.process import BaseProcess
+ from pathlib import Path
+ from time import monotonic
+ from tkinter import messagebox
+ from typing import Any, TypeVar
+ 
++from config.store_worker import StoreWorkerProcess, use_store_worker
+ from frontend.ui_dialogs.loading_dialog import LoadingDialog
+ from utils import DifferentialLabError, get_logger
+ 
+@@ -94,12 +96,16 @@ class _ProcessTask:
+         self._task = task
+         self._directory = tempfile.TemporaryDirectory(prefix="differentiallab-calculation-")
+         self.output = Path(self._directory.name) / "result.pickle"
+-        self.process = mp.get_context("spawn").Process(
+-            target=_worker_main,
+-            args=(task, self.output),
+-            daemon=True,
+-            name="DifferentialLab-calculation",
+-        )
++        self.process: BaseProcess | StoreWorkerProcess
++        if use_store_worker():
++            self.process = StoreWorkerProcess(task, self.output)
++        else:
++            self.process = mp.get_context("spawn").Process(
++                target=_worker_main,
++                args=(task, self.output),
++                daemon=True,
++                name="DifferentialLab-calculation",
++            )
+         self.started = False
+ 
+     def start(self) -> None:
+@@ -136,6 +142,8 @@ class _ProcessTask:
+         if self.is_alive():
+             raise RuntimeError("The calculation has not finished")
+         if self.process.exitcode != 0:
++            if isinstance(self.process, StoreWorkerProcess) and self.process.failure is not None:
++                raise RuntimeError("Calculation worker activation failed") from self.process.failure
+             raise RuntimeError(f"Calculation process exited unexpectedly ({self.process.exitcode})")
+         # This is the app's own trusted child output, not external pickle data.
+         with self.output.open("rb") as stream:
+diff --git a/src/main_program.py b/src/main_program.py
+index 9fa78d2..ffef183 100644
+--- a/src/main_program.py
++++ b/src/main_program.py
+@@ -71,6 +71,14 @@ def main() -> None:
+     Sets up the application environment, checks for updates, and starts
+     the Tkinter main loop with the main menu window.
+     """
++    # Registered calculation activations never open another user interface.
++    if sys.platform == "win32" and getattr(sys, "frozen", False):
++        from config.store_worker import dispatch_store_worker
++
++        worker_exit = dispatch_store_worker()
++        if worker_exit is not None:
++            raise SystemExit(worker_exit)
++
+     # Must run before GUI initialization (including PyInstaller spawned children).
+     multiprocessing.freeze_support()
+ 
+diff --git a/tests/test_store_worker.py b/tests/test_store_worker.py
+new file mode 100644
+index 0000000..78a7072
+--- /dev/null
++++ b/tests/test_store_worker.py
+@@ -0,0 +1,216 @@
++"""Broker lifecycle and pipe trust checks without a registered Windows package."""
++
++from __future__ import annotations
++
++import importlib.util
++import multiprocessing as mp
++import os
++import pickle
++import sys
++import tempfile
++import threading
++import unittest
++import xml.etree.ElementTree as ET
++from pathlib import Path
++from unittest.mock import MagicMock, patch
++from uuid import uuid4
++
++from config import store_worker as worker
++
++
++def _native_pipe_server(address: str) -> None:
++    with worker.Listener(address, family="AF_PIPE") as listener:
++        with listener.accept() as connection:
++            connection.send_bytes(str(worker._peer_pid(connection, server=False)).encode())
++
++
++class StoreWorkerTests(unittest.TestCase):
++    @unittest.skipUnless(sys.platform == "win32", "requires actual Windows named pipes")
++    def test_native_pipe_peer_ids(self) -> None:
++        address = worker._pipe_address(uuid4().hex)
++        child = mp.get_context("spawn").Process(target=_native_pipe_server, args=(address,))
++        stop = threading.Event()
++        timer = threading.Timer(10, stop.set)
++        child.start()
++        timer.start()
++        try:
++            self.assertTrue(worker._wait_for_pipe(address, stop))
++            with worker.Client(address, family="AF_PIPE") as connection:
++                self.assertEqual(worker._peer_pid(connection, server=True), child.pid)
++                self.assertTrue(connection.poll(5))
++                self.assertEqual(int(connection.recv_bytes()), os.getpid())
++        finally:
++            timer.cancel()
++            child.join(5)
++            if child.is_alive():
++                child.kill()
++                child.join()
++            child.close()
++
++    def test_process_task_selects_only_registered_backend(self) -> None:
++        from frontend.ui_dialogs import background_task
++
++        with (
++            patch.object(background_task, "use_store_worker", return_value=True),
++            patch.object(background_task, "StoreWorkerProcess") as broker,
++            patch.object(background_task.mp, "get_context") as spawn,
++        ):
++            task = background_task._ProcessTask(str)
++            try:
++                broker.assert_called_once_with(str, task.output)
++                spawn.assert_not_called()
++            finally:
++                task.close()
++
++    def test_registered_main_only(self) -> None:
++        for aumid, expected in (
++            (None, False),
++            ("", True),
++            ("family!App", True),
++            ("family!CalculationWorker", False),
++        ):
++            with patch.object(worker, "_packaged_aumid", return_value=aumid):
++                self.assertEqual(worker.use_store_worker(), expected)
++
++    def test_invalid_activation_does_not_run_a_task_or_gui(self) -> None:
++        for aumid, args in (
++            ("family!CalculationWorker", []),
++            ("family!App", [worker.WORKER_ARG, "0" * 32, "123"]),
++            (None, [worker.WORKER_ARG, "0" * 32, "123"]),
++            ("family!App", ["--multiprocessing-fork", "parent_pid=123"]),
++            ("", ["--multiprocessing-fork", "parent_pid=123"]),
++            ("family!CalculationWorker", [worker.WORKER_ARG, "bad", "123"]),
++        ):
++            with (
++                patch.object(worker, "_packaged_aumid", return_value=aumid),
++                patch.object(worker.sys, "argv", ["app.exe", *args]),
++                patch.dict(os.environ),
++            ):
++                self.assertIn(worker.dispatch_store_worker(), (1, 2))
++
++    def test_activation_redirect_to_current_process_is_rejected(self) -> None:
++        process = worker.StoreWorkerProcess(str, Path("result.pickle"))
++        with (
++            patch.object(worker, "_packaged_aumid", return_value="family!App"),
++            patch.object(worker, "_activate", return_value=os.getpid()),
++            patch.object(worker, "_ProcessHandle") as handle,
++            self.assertRaisesRegex(OSError, "independent"),
++        ):
++            process.start()
++        handle.assert_not_called()
++        process.close()
++
++    def test_abandon_unconfirmed_activation_does_not_kill_another_worker(self) -> None:
++        handle = MagicMock()
++        handle.wait.return_value = False
++        process = worker.StoreWorkerProcess(str, Path("result.pickle"))
++        process._handle = handle
++        process.terminate()
++        self.assertFalse(process.is_alive())
++        self.assertEqual(process.exitcode, 1)
++        handle.terminate.assert_not_called()
++        process.close()
++        handle.close.assert_called_once()
++
++    def test_cancel_proven_worker_uses_retained_handle(self) -> None:
++        handle = MagicMock()
++        process = worker.StoreWorkerProcess(str, Path("result.pickle"))
++        process._handle = handle
++        process._connected = True
++        process.terminate()
++        handle.terminate.assert_called_once()
++        process.close()
++
++    def test_sender_accepts_only_the_broker_returned_peer(self) -> None:
++        for peer, expected in ((56789, True), (56790, False)):
++            handle = MagicMock()
++            handle.wait.return_value = False
++            connection = MagicMock()
++            client = MagicMock()
++            client.__enter__.return_value = connection
++            process = worker.StoreWorkerProcess(str, Path("result.pickle"))
++            with (
++                patch.object(worker, "_packaged_aumid", return_value="family!App"),
++                patch.object(worker, "_activate", return_value=56789) as activate,
++                patch.object(worker, "_ProcessHandle", return_value=handle),
++                patch.object(worker, "_wait_for_pipe", return_value=True),
++                patch.object(worker, "Client", return_value=client),
++                patch.object(worker, "_peer_pid", return_value=peer),
++            ):
++                process.start()
++                assert process._sender is not None
++                process._sender.join(2)
++                self.assertFalse(process._sender.is_alive())
++                self.assertEqual(process._connected, expected)
++                self.assertEqual(connection.send_bytes.called, expected)
++                self.assertEqual(activate.call_args.args[0], "family!CalculationWorker")
++                if expected:
++                    self.assertEqual(pickle.loads(connection.send_bytes.call_args.args[0])[0], str)
++                process.terminate()
++                self.assertEqual(handle.terminate.called, expected)
++                process.close()
++
++    def test_worker_rejects_wrong_pipe_client_before_unpickling(self) -> None:
++        parent = MagicMock()
++        parent.wait.return_value = False
++        connection = MagicMock()
++        listener = MagicMock()
++        listener.__enter__.return_value.accept.return_value.__enter__.return_value = connection
++        with (
++            patch.object(worker, "_ProcessHandle", return_value=parent),
++            patch.object(worker, "Listener", return_value=listener),
++            patch.object(worker, "_peer_pid", return_value=56790),
++            patch.object(worker.pickle, "loads") as loads,
++            self.assertRaisesRegex(OSError, "Unexpected calculation pipe client"),
++        ):
++            worker._run_worker("0" * 32, 56789, "family!CalculationWorker")
++        loads.assert_not_called()
++        connection.recv_bytes.assert_not_called()
++        parent.close.assert_called_once()
++
++    def test_verified_worker_executes_only_one_request(self) -> None:
++        parent = MagicMock()
++        parent.wait.return_value = False
++        connection = MagicMock()
++        listener = MagicMock()
++        listener.__enter__.return_value.accept.return_value.__enter__.return_value = connection
++        with tempfile.TemporaryDirectory() as directory:
++            output = Path(directory) / "result.pickle"
++            connection.recv_bytes.return_value = pickle.dumps((str, output))
++            with (
++                patch.object(worker, "_ProcessHandle", return_value=parent),
++                patch.object(worker, "Listener", return_value=listener),
++                patch.object(worker, "_peer_pid", return_value=56789),
++            ):
++                self.assertEqual(worker._run_worker("1" * 32, 56789, "family!CalculationWorker"), 0)
++            self.assertEqual(pickle.loads(output.read_bytes()), ("success", ""))
++            connection.recv_bytes.assert_called_once()
++            parent.close.assert_called_once()
++
++    def test_manifest_declares_hidden_worker_without_altering_main(self) -> None:
++        import json
++
++        root = Path(__file__).resolve().parents[1]
++        spec = importlib.util.spec_from_file_location("dl_builder", root / "scripts/build_store.py")
++        assert spec is not None and spec.loader is not None
++        builder = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(builder)
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "AppxManifest.xml"
++            identity = json.loads((root / "packaging/store_identity.json").read_text())
++            builder.write_stage_manifest(path, identity, "1.1.1")
++            ns = {"f": builder.FOUNDATION, "uap": builder.UAP, "uap10": builder.UAP + "/10"}
++            apps = ET.parse(path).findall("f:Applications/f:Application", ns)
++            self.assertEqual([app.get("Id") for app in apps], ["App", worker.WORKER_ID])
++            self.assertEqual([app.get("Executable") for app in apps], ["DifferentialLab.exe"] * 2)
++            self.assertEqual(
++                [app.get(f"{{{ns['uap10']}}}RuntimeBehavior") for app in apps], ["win32App"] * 2
++            )
++            main_visual, worker_visual = [app.find("uap:VisualElements", ns) for app in apps]
++            assert main_visual is not None and worker_visual is not None
++            self.assertIsNone(main_visual.get("AppListEntry"))
++            self.assertEqual(worker_visual.get("AppListEntry"), "none")
++
++
++if __name__ == "__main__":
++    unittest.main()
