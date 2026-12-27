@@ -1,0 +1,2540 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "Tensor Network Editor private Store candidate",
+      "version": "1.2.0.0",
+      "bom-ref": "msix:Alejandro-Mata-Ali.TensorNetworkEditor:1.2.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc339b4dfba3b7d267b32fc9519deda20070500d0de58fe56a47e947624591a3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:artifact",
+          "value": "unsigned private MSIX"
+        },
+        {
+          "name": "dokos:candidate:upstream",
+          "value": "1.1.1"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "dokos:candidate:status",
+        "value": "DRAFT: evidence-derived candidate inventory, not release clearance"
+      },
+      {
+        "name": "dokos:candidate:source-identity",
+        "value": "TNE 1.1.1 wheel; tested tooling-clean step 15, private MSIX step 32"
+      },
+      {
+        "name": "dokos:candidate:upstream-application-version",
+        "value": "1.1.1"
+      },
+      {
+        "name": "dokos:candidate:store-version",
+        "value": "1.2.0.0"
+      },
+      {
+        "name": "dokos:candidate:target",
+        "value": "Windows x64 CPython 3.14.11"
+      },
+      {
+        "name": "dokos:candidate:raw-evidence-zip-sha256",
+        "value": "b11afb145d0e977708117f53aac4dcee595d3648140ee856758a0a699dd15d54"
+      },
+      {
+        "name": "dokos:candidate:pyz-toc-sha256",
+        "value": "fdb221433ab66af858aff409102e19e12f86f0c6d8a8d72e8686a408abcba5db"
+      },
+      {
+        "name": "dokos:candidate:pip-evidence-zip-sha256",
+        "value": "2d203d8c7ac48feaff859fa7908991737e4e3a250e68b91e36704e51503e8585"
+      },
+      {
+        "name": "dokos:candidate:pip-report-sha256",
+        "value": "de91baec0006aca9b8a88ece235621ffee321b385651fc431bf1db69aa35d5ad"
+      },
+      {
+        "name": "dokos:candidate:assembly-evidence-zip-sha256",
+        "value": "aa08e626de5f294a05052632d2b40fff813ebfbdc206df562bd8f4eb6024e498"
+      },
+      {
+        "name": "dokos:candidate:prepack-inventory-file-sha256",
+        "value": "38fab4528a8680b62a23463f606c655fd868c733a81f9a9158b72f1fc2fa0293"
+      },
+      {
+        "name": "dokos:candidate:final-payload-rows-compact-json-sha256",
+        "value": "92f9c34f9b0d02367ae06a0443886caaf30b63efd5496c68bef319106d54629f"
+      },
+      {
+        "name": "dokos:candidate:payload-files",
+        "value": "1406"
+      },
+      {
+        "name": "dokos:candidate:payload-bytes",
+        "value": "93878703"
+      },
+      {
+        "name": "dokos:candidate:native-file-count",
+        "value": "63"
+      },
+      {
+        "name": "dokos:candidate:top-level-license-file-count",
+        "value": "41"
+      },
+      {
+        "name": "dokos:candidate:runtime-pypi-components",
+        "value": "24"
+      },
+      {
+        "name": "dokos:candidate:build-input-components",
+        "value": "4"
+      },
+      {
+        "name": "dokos:candidate:dependency-scope",
+        "value": "base Requires-Dist markers evaluated against installer environment; optional extra and native transitive edges incomplete"
+      },
+      {
+        "name": "dokos:candidate:missing-base-requirements",
+        "value": "none"
+      },
+      {
+        "name": "dokos:candidate:excluded-builder-requirements",
+        "value": "pyinstaller: altgraph; pyinstaller: pefile>=2022.5.30; sys_platform == \"win32\"; pyinstaller: pyinstaller-hooks-contrib>=2026.7; pyinstaller: pywin32-ctypes>=0.2.1; sys_platform == \"win32\""
+      },
+      {
+        "name": "dokos:candidate:limits",
+        "value": "No private MSIX bytes in evidence; native component attribution, data/fonts, complete transitive materials and legal decisions remain open. No release/security/redistribution approval."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/altgraph@0.17.5",
+      "name": "altgraph",
+      "version": "0.17.5",
+      "purl": "pkg:pypi/altgraph@0.17.5",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "altgraph-0.17.5-py2.py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "build input only; no direct runtime PYZ namespace witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: MIT License"
+        }
+      ],
+      "scope": "excluded"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/bottle@0.13.5",
+      "name": "bottle",
+      "version": "0.13.5",
+      "purl": "pkg:pypi/bottle@0.13.5",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "bottle-0.13.5-py2.py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "34b4b21ca35a387d7870a5d05550620eb4eedc19210b8746040f809358f7ffa8"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"bottle\":1}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "cffi-2.1.1-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"cffi\":16}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/clr-loader@0.3.1",
+      "name": "clr-loader",
+      "version": "0.3.1",
+      "purl": "pkg:pypi/clr-loader@0.3.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "clr_loader-0.3.1-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "cbad189de20d202a7d621956b0fc38049e13c9bf7ca2923441eff725cd121aa1"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"clr_loader\":15}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/contourpy@1.4.0",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/contourpy@1.4.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "contourpy-1.4.0-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"contourpy\":9}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cycler@0.12.1",
+      "name": "cycler",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/cycler@0.12.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "cycler-0.12.1-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"cycler\":1}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: BSD License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fonttools@4.69.1",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "purl": "pkg:pypi/fonttools@4.69.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "fonttools-4.69.1-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"fontTools\":220}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/kiwisolver@1.5.1",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "purl": "pkg:pypi/kiwisolver@1.5.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "kiwisolver-1.5.1-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"kiwisolver\":2}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: BSD License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/matplotlib@3.11.2",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "purl": "pkg:pypi/matplotlib@3.11.2",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "matplotlib-3.11.2-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"matplotlib\":99,\"mpl_toolkits\":5}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: Python Software Foundation License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.5.5",
+      "name": "numpy",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "numpy-2.5.5-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"numpy\":137}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opt-einsum@3.4.0",
+      "name": "opt-einsum",
+      "version": "3.4.0",
+      "purl": "pkg:pypi/opt-einsum@3.4.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "opt_einsum-3.4.0-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "69bb92469f86a1565195ece4ac0323943e83477171b91d24c35afe028a90d7cd"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"opt_einsum\":28}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "packaging-26.4-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"packaging\":16}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pefile@2024.8.26",
+      "name": "pefile",
+      "version": "2024.8.26",
+      "purl": "pkg:pypi/pefile@2024.8.26",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pefile-2024.8.26-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "build input only; no direct runtime PYZ namespace witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "scope": "excluded"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pillow-13.0.0-cp314-cp314-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"PIL\":75}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:security",
+          "value": "CVE-2026-137940; affected ImageMath modules excluded in frozen raw; original wheel audit remains blocked"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/proxy-tools@0.1.0",
+      "name": "proxy-tools",
+      "version": "0.1.0",
+      "purl": "pkg:pypi/proxy-tools@0.1.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "proxy_tools-0.1.0-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "bf1380f661257bacefb81c6c07e82cf1f7b3fa03c9617df8e4b435d7ab5e4d01"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"proxy_tools\":1}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: MIT License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pycparser-3.12-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"pycparser\":5}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyinstaller@6.22.3",
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "purl": "pkg:pypi/pyinstaller@6.22.3",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pyinstaller-6.22.3-py3-none-win_amd64.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"_pyi_rth_utils\":3}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:projection-detail",
+          "value": "bootloader and runtime support only; analysis machinery not implied"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyinstaller-hooks-contrib@2026.11",
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "purl": "pkg:pypi/pyinstaller-hooks-contrib@2026.11",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "build input only; no direct runtime PYZ namespace witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: Apache Software License; License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+        }
+      ],
+      "scope": "excluded"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.4",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "purl": "pkg:pypi/pyparsing@3.3.4",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pyparsing-3.3.4-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"pyparsing\":12}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dateutil@4.0.0",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "python_dateutil-4.0.0-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"dateutil\":17}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pythonnet@3.2.1",
+      "name": "pythonnet",
+      "version": "3.2.1",
+      "purl": "pkg:pypi/pythonnet@3.2.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "dd5668b74b0c903d9a24e1ba86f728fc490f8e919d56b3c24bf06739b9ee2b7f"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"clr\":1,\"pythonnet\":1}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywebview@6.2.1",
+      "name": "pywebview",
+      "version": "6.2.1",
+      "purl": "pkg:pypi/pywebview@6.2.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pywebview-6.2.1-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "9d07275f53894ab4d5e2e0e996227193e7187dec276d9b624dccbce029216b46"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"webview\":42}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        },
+        {
+          "name": "dokos:candidate:legacy-license-classifiers",
+          "value": "License :: OSI Approved :: BSD License"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "purl": "pkg:pypi/pywin32-ctypes@0.2.3",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "pywin32_ctypes-0.2.3-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "build input only; no direct runtime PYZ namespace witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "scope": "excluded"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@84.1.0",
+      "name": "setuptools",
+      "version": "84.1.0",
+      "purl": "pkg:pypi/setuptools@84.1.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "setuptools-84.1.0-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "5231689c6ac8156cd155cfb98c3fd6fb252c3e7e9bd3d78b64d3c55f132624c9"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"_distutils_hack\":2,\"setuptools\":122}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tensor-network-editor@1.1.1",
+      "name": "tensor-network-editor",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/tensor-network-editor@1.1.1",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "tensor_network_editor-1.1.1-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "73eeea1bfa145ca25cd3943038b94590390b6410d63b47a822f223f7347bd47e"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"tensor_network_editor\":172}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "typing_extensions-4.16.0-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"typing_extensions\":1}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzdata@2026.6",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "tzdata-2026.6-py2.py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"tzdata\":22}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/wheel@0.46.2",
+      "name": "wheel",
+      "version": "0.46.2",
+      "purl": "pkg:pypi/wheel@0.46.2",
+      "properties": [
+        {
+          "name": "dokos:candidate:input-wheel",
+          "value": "wheel-0.46.2-py3-none-any.whl"
+        },
+        {
+          "name": "dokos:candidate:input-wheel-sha256",
+          "value": "33ae60725d69eaa249bc1982e739943c23b34b58d51f1cb6253453773aca6e65"
+        },
+        {
+          "name": "dokos:candidate:runtime-pyz-top-level-counts",
+          "value": "{\"wheel\":3}"
+        },
+        {
+          "name": "dokos:candidate:projection",
+          "value": "runtime Python module witness"
+        },
+        {
+          "name": "dokos:candidate:license-basis",
+          "value": "wheel metadata only; bundled native/data and final rights review separate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "name": "CPython",
+      "version": "3.14.11",
+      "bom-ref": "runtime:cpython:3.14.11:win-x64",
+      "properties": [
+        {
+          "name": "dokos:candidate:installed-license-sha256",
+          "value": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68"
+        },
+        {
+          "name": "dokos:candidate:architecture",
+          "value": "x64"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "embedded runtime; additional native provider files listed individually"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "TensorNetworkEditor.exe",
+      "bom-ref": "file:TensorNetworkEditor.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5326411fe8445849aaaea604dbd68418035924686aca9ce057d99bf0e4781ed"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "13169140"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/PIL/_avif.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/PIL/_avif.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a11e1e5a381572355e3ecbcf65ff5a9f4a9876f65c7264a530a3b4d08fbe9e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "7890432"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/PIL/_imaging.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/PIL/_imaging.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ca27b1a45178437d9b57e0d3024ed535226f5150ff16fd2363d90171856f0d8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "2654208"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "358c2378268f96e283c590e45a4c8864df0f5400814f1b84e555336a15484ee3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "272384"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/PIL/_imagingtk.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/PIL/_imagingtk.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4e95439db8008cdede934b11ae8984b48ebf658140cb243d48fe5751dd7b96e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "14336"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/PIL/_webp.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/PIL/_webp.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a52c832b08413721f0bb09b7bdd496ef7b10e5e22a27e64a756f7daa184b425"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "415744"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_asyncio.pyd",
+      "bom-ref": "file:_internal/_asyncio.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0769db6f2f5aa2cdad8d2e92cfa98cbd9b69699f6b523f5073c736c73663be7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "79584"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_bz2.pyd",
+      "bom-ref": "file:_internal/_bz2.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a85fcb38e8085ea0d11c43b2507bdbb2b493ce869b6ce0cddb1c027790b8e62"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "88288"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_cffi_backend.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/_cffi_backend.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e99b2184c60f21a88cafc374386ded3559e8694ed7cf111f2869e066d303334"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "181248"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_ctypes.pyd",
+      "bom-ref": "file:_internal/_ctypes.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e934dd40386d47440609a03dc5c6562b237641a3b88ed14ea7fde38148f62e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "143584"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_decimal.pyd",
+      "bom-ref": "file:_internal/_decimal.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1afa71cd986fa8c2fa0baf9c06d9c2aa706c441c0b15bc7916d9be37d3646d3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "290528"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_elementtree.pyd",
+      "bom-ref": "file:_internal/_elementtree.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1de03f0426c753ff3f67ab2ceba79b0c26f5570e3cf9c9c3065b66ff9539552f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "146144"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_hashlib.pyd",
+      "bom-ref": "file:_internal/_hashlib.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6c1a2850a0c82244213342c4a033428a2ce81c77c295635b6f244d95671e5b3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "68832"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_lzma.pyd",
+      "bom-ref": "file:_internal/_lzma.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "805b2ed6207e859d848aa5e2e5cf555aefdbebef4a4b914738b2d881abbba078"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "160480"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_multiprocessing.pyd",
+      "bom-ref": "file:_internal/_multiprocessing.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc2e984d22fdd1f988046a539b5b96fb633d007a60b9192e487b472aa6e846bb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "38624"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_overlapped.pyd",
+      "bom-ref": "file:_internal/_overlapped.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6b106707d0745fa860d29371483ce97122af3fe4d3a88234e640c1c5a3132ab"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "58080"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_queue.pyd",
+      "bom-ref": "file:_internal/_queue.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2771e7aaa765480b4be7cff81d96c8ce743c11006b89ade05f2f7036065db5c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "36576"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_socket.pyd",
+      "bom-ref": "file:_internal/_socket.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a0c05b2d54cf20ebe5acc0975cd485af88a681f88b83acaa8006b1e12794589"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "88288"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_ssl.pyd",
+      "bom-ref": "file:_internal/_ssl.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c60e5bed939f140a2e121cbb06fe4ee2e5cd02ae1e0ade26ea644059f9326ce"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "193248"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_uuid.pyd",
+      "bom-ref": "file:_internal/_uuid.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b9cbe06acffb155224e5f5c0dd02cc1761784ecbe3dcbd2cd1fb9bb95875352"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "28384"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_wmi.pyd",
+      "bom-ref": "file:_internal/_wmi.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a9bd388eac7bca294c2f4518fd818e1c99977d2969f7a62e564a78b04525b2f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "40160"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_zoneinfo.pyd",
+      "bom-ref": "file:_internal/_zoneinfo.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c34e122879b42f3b6aa3bce31b2b22241379d746e72372bc874aba3dd5d78353"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "51936"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/_zstd.pyd",
+      "bom-ref": "file:_internal/_zstd.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "503008"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/clr_loader/ffi/dlls/amd64/ClrLoader.dll",
+      "bom-ref": "file:_internal/clr_loader/ffi/dlls/amd64/ClrLoader.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07f62bcb1b70320f221ffb2cfc5ce6133815195f3e7cdb8d833222506188c2ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "10752"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/contourpy/_contourpy.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/contourpy/_contourpy.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "574a46d3b0ba6712955ddf0f355b95abb63dd2ac15edd16913ccafc31e36d759"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "491520"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/fontTools/misc/bezierTools.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/fontTools/misc/bezierTools.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f43d6b625b79e13c6658c4c8981b2d5adaf9666d28e26b7196314fcb7d6b079"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "339968"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/fontTools/varLib/iup.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/fontTools/varLib/iup.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "05ab2e74d671f8e90053481ce0c3cce8fb5610a68747d1bf780c2c4cdaf1a3d7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "160768"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/kiwisolver/_cext.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/kiwisolver/_cext.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "933c9b5cddd28435706cea54f82c6c96a7a349878bc6979b05a5dc4d60cbee99"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "152064"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/libcrypto-3.dll",
+      "bom-ref": "file:_internal/libcrypto-3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e9c9fc7863e9eeb8bc5a75b6e149425fe89e55bd6215928daeedba495baa01a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "6060280"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/libffi-8.dll",
+      "bom-ref": "file:_internal/libffi-8.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "39696"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/libssl-3.dll",
+      "bom-ref": "file:_internal/libssl-3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb341d208efc9bd568ee39200c7fe590057a4ffc08f1553978e11cd740e0caa9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "1323768"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/_c_internal_utils.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/_c_internal_utils.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1d95db8da05b0014b020195b1734b8315ab4bf84ec56e52584c6be52b4153c6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "182272"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/_image.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/_image.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "331042f0586b374b37d797238d4cd65072fa603eae802c432c0ef69299c1c315"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "448512"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/_path.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/_path.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9acbe8c81e487af2d7564a9f6dc4085c8c28a944bad73a2df654da2c65d3ed68"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "348160"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/_qhull.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/_qhull.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b2545e2306102b1970237f4dc76aea7fe74164c0cefeae26a33f1dca445b560"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "618496"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/_tri.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/_tri.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fff3d2bd7045321177b15d978284a931e17bac3706dc57e5dd7169d07c000fd4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "333824"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/backends/_backend_agg.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/backends/_backend_agg.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2096bf1eaaca7aca09c2d3b786c1e248f52305d06f16f1e39471f3607a4daaae"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "491520"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/matplotlib/ft2font.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/matplotlib/ft2font.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2222eb903bd5b0ae708cc526706d052bd2bad0942eeaa7e893280a95d2f3b9e7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "2326528"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/msvcp140.dll",
+      "bom-ref": "file:_internal/msvcp140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "652136"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "bom-ref": "file:_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "20589568"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/_core/_multiarray_tests.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/_core/_multiarray_tests.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "980d123aac29bae022933cb6121569d19f5b934a58641e018cdc0c6d2da8a755"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "66048"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "80f3748ffd7bcd703f27dec52b449fdb48475867d9632eef2366fd1b195e18da"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "3865600"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e1901187696df976d40232970931c052cc3642687be80da63f6d143c33df61ce"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "276480"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/linalg/_umath_linalg.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/linalg/_umath_linalg.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67415292ec9f9b94c4ed04f229d27191c32ed69befd2d59fa9621bcd7240bc9f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "113152"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_bounded_integers.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_bounded_integers.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ebfc564e7894926148556327cdd29b54898888028bb6b06ce605046ef2a6d11e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "215552"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_common.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_common.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22a8c7dd82b30f2d6641903dd91954c7cf2838db464a5581e69555fbbcbb60c6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "182272"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_generator.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_generator.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "240427da5374cc1d7a22b6a03f6ccdf6aa09ffabcb12b16f6baa0c8649bc58a4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "636928"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_mt19937.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_mt19937.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74a472dd332c6be785caab08008c6deffd75ec6abbd83e05cf9be0b6d3b021a7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "93696"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_pcg64.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_pcg64.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0dfae06110b27a3390ee0e69c72dd028c295409164f14c494ef06b690b91fc4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "105472"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_philox.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_philox.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d127960babc709d50bbfa182ba28190fec21a71c47dd46ef5f37ae268328e128"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "93696"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/_sfc64.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/_sfc64.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c5992e8e108e92d05abccc26391bdf6907b223167f735cf71bcce25d2b305f7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "62976"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/bit_generator.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/bit_generator.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2030deea9289e4210314f609e579047d585cd2a3fcd91bcaa8326972f06933c1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "175616"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/numpy/random/mtrand.cp314-win_amd64.pyd",
+      "bom-ref": "file:_internal/numpy/random/mtrand.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b36455e0ab6a4812237f3c33060161f8a5509092d7f191f87571b6f2d6ab985d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "530944"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/pyexpat.pyd",
+      "bom-ref": "file:_internal/pyexpat.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f8236e40300835922004375e1994400903d706021c67d0630822d02641542a2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "213216"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/python314.dll",
+      "bom-ref": "file:_internal/python314.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b197419fe856549a3615d2040de386aca089b8c4a76905079dd2fed2bad528b4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "6824160"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/pythonnet/runtime/Python.Runtime.dll",
+      "bom-ref": "file:_internal/pythonnet/runtime/Python.Runtime.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ebd4492e28442ef1f1af587afe5b3a090c2ebfa220758ded4f1450f2a27f13a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "451584"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/select.pyd",
+      "bom-ref": "file:_internal/select.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa93f8e8ba90cddf92d27e5462794f4ee36e0b30b112167267492c08cb49d9af"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "33504"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/unicodedata.pyd",
+      "bom-ref": "file:_internal/unicodedata.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c7c354a1543d76580816ecac6b078b282ab3146c7370ea8d58b274098b33a761"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "758496"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/vcruntime140.dll",
+      "bom-ref": "file:_internal/vcruntime140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "176488"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/vcruntime140_1.dll",
+      "bom-ref": "file:_internal/vcruntime140_1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "50544"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/webview/lib/Microsoft.Web.WebView2.Core.dll",
+      "bom-ref": "file:_internal/webview/lib/Microsoft.Web.WebView2.Core.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8219a3135436c147f8eb02fb831e99596103eebc18b6d7b794ca93f4c67018a2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "649800"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/webview/lib/Microsoft.Web.WebView2.WinForms.dll",
+      "bom-ref": "file:_internal/webview/lib/Microsoft.Web.WebView2.WinForms.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c48f8d729dc531288d2c53a6241effe7922ed1b947850b2442008a945c098c48"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "39016"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "_internal/webview/lib/runtimes/win-x64/native/WebView2Loader.dll",
+      "bom-ref": "file:_internal/webview/lib/runtimes/win-x64/native/WebView2Loader.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb5335edeaa6f2122c044e82aab2351dc8c9b4e0fe5e578c71922fb61be285e7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dokos:candidate:bytes",
+          "value": "161864"
+        },
+        {
+          "name": "dokos:candidate:scope-detail",
+          "value": "final candidate file; path is package-relative"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "msix:Alejandro-Mata-Ali.TensorNetworkEditor:1.2.0.0",
+      "dependsOn": [
+        "pkg:pypi/tensor-network-editor@1.1.1",
+        "runtime:cpython:3.14.11:win-x64"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/bottle@0.13.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.12"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/clr-loader@0.3.1",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/contourpy@1.4.0",
+      "dependsOn": [
+        "pkg:pypi/numpy@2.5.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cycler@0.12.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fonttools@4.69.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/kiwisolver@1.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/matplotlib@3.11.2",
+      "dependsOn": [
+        "pkg:pypi/contourpy@1.4.0",
+        "pkg:pypi/cycler@0.12.1",
+        "pkg:pypi/fonttools@4.69.1",
+        "pkg:pypi/kiwisolver@1.5.1",
+        "pkg:pypi/numpy@2.5.5",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/pyparsing@3.3.4",
+        "pkg:pypi/python-dateutil@4.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/numpy@2.5.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opt-einsum@3.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pillow@13.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/proxy-tools@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyinstaller@6.22.3",
+      "dependsOn": [
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/setuptools@84.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyparsing@3.3.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dateutil@4.0.0",
+      "dependsOn": [
+        "pkg:pypi/tzdata@2026.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pythonnet@3.2.1",
+      "dependsOn": [
+        "pkg:pypi/clr-loader@0.3.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pywebview@6.2.1",
+      "dependsOn": [
+        "pkg:pypi/bottle@0.13.5",
+        "pkg:pypi/proxy-tools@0.1.0",
+        "pkg:pypi/pythonnet@3.2.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/setuptools@84.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tensor-network-editor@1.1.1",
+      "dependsOn": [
+        "pkg:pypi/matplotlib@3.11.2",
+        "pkg:pypi/opt-einsum@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tzdata@2026.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wheel@0.46.2",
+      "dependsOn": [
+        "pkg:pypi/packaging@26.4"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "msix:Alejandro-Mata-Ali.TensorNetworkEditor:1.2.0.0"
+      ]
+    }
+  ]
+}
