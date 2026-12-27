@@ -18,8 +18,8 @@ from stage_tt_retained_native import inventory, link, read_pinned, verify_tree
 
 RAW_FILE_SHA = "c540f77bd54c4577f8927f47ade2859dbda175e3cb4ea6e56e76d64162af543a"
 RAW_DIGEST = "85425eafe62fe94ce53cb2b1f68c8f2121b761308a3c61f1c712fddc721ab82d"
-SOURCE = "1ad6f3bf7ee9428460eb898bdae897a2c81497fa"
-SOURCE_TREE = "fb63e43b650c8746695d740d9227e514a6d5d698"
+SOURCE = "2d32ebf135f110d6078822d58a8a9d9e60581127"
+SOURCE_TREE = "659ff6adb6c55a3894a95cf4cd1e9fd7e6dd5942"
 APP = "TransTools.exe"
 BASE_ZIP = "_internal/base_library.zip"
 LOCALES = {
