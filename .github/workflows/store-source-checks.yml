@@ -49,4 +49,6 @@ jobs:
             preflight/RLDLInputs/test_private_candidate_preflight.py \
             preflight/RLDLInputs/test_private_stage_preflight.py
       - name: DifferentialLab manifest version and worker entry tests (no build)
-        run: python -m pytest -q "$RUNNER_TEMP/store-source-dl/tests/test_store_manifest.py"
+        # These tests import only the builder, not the numerical application.
+        # Avoid the general suite's NumPy/Tk-dependent conftest in this lightweight job.
+        run: python -m pytest -q --noconftest "$RUNNER_TEMP/store-source-dl/tests/test_store_manifest.py"
