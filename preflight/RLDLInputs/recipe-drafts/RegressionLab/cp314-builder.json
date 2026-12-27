@@ -1,0 +1,21 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "source_commit": "49b751ea304409cb49e8ee1e3a1e8c9c761328a1",
+  "base_adapter_sha256": "ab5a292caccfa44059511d0cb64fcc6594f24eed98e6a22b775d25a5c592f065",
+  "previous_sqlite_exclusion_patch_sha256": "f0e1752d314b155c9280c1be5dd7045d465592d708855d3e54b0152e96f538d2",
+  "preimage_git_blob": "f752713068496bb342ab8e3ce578bfde7ac9c9da",
+  "postimage_git_blob": "2bb770b60e044b43fe18ed368af17819dc368d9c",
+  "patch_sha256": "14ab8f71808eb62ed3f88b8d41e2159a4beb211d4f55c4b10f3f468c65f60631",
+  "path": "scripts/build_store.py",
+  "runtime": "CPython 3.14.11 conventional Windows x64",
+  "sqlite_exclusions": [
+    "sqlite3",
+    "_sqlite3"
+  ],
+  "conditional_pillow_exclusions": [
+    "PIL.ImageMath",
+    "PIL._imagingmath"
+  ],
+  "old_version_guard_retained": true,
+  "construction_authorized": false
+}

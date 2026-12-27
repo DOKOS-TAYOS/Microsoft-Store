@@ -1,0 +1,366 @@
+{
+  "commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+  "tree": "c2ef989a093a65b0d1907486348299487cbf139f",
+  "entries": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bce0d61ff6b78507effd7cd78c9f0fc31f4fa67"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5c6110d0a146971fac422640199b889657bdfc04"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9d6850f2cf76cc29fbe69141dbdb85b8fb19f89"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "98aa0323f2da9d88c2c294e2e088fe83ff52aed8"
+    },
+    {
+      "path": ".github/workflows/checks.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "045d18abe985bd05c72a4c5438548449eb44e063"
+    },
+    {
+      "path": ".github/workflows/posix.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e1b8b3b73549eda048c52c2fb42eb17f3f5e46c"
+    },
+    {
+      "path": ".github/workflows/publish.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "835e3b2ea3c33f910f2c92475bdd81889ec85d18"
+    },
+    {
+      "path": ".github/workflows/windows-arm.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "060ff817942ce7f7f5365830064cf62810b39a26"
+    },
+    {
+      "path": ".github/workflows/windows.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303c422f76bda95de1c203267d7013ac36975dd7"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f0c81a06bce2b8c7d35b798d11adfe679e1ed13"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "546361d9b77b544b0ec6b185a30fe5a5183ff3ef"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da5c7414e57e85d2cb7e901e9d704835765d5331"
+    },
+    {
+      "path": "LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1dbb57acb876439b5b34e0a748403d57d6ef123"
+    },
+    {
+      "path": "OpenBLAS",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "509a569839b7c83cb13c0b02d77cdbaffee4067f"
+    },
+    {
+      "path": "build-openblas.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "20145b3320a1f28dbb3bc637997118b4fd4e0ab4"
+    },
+    {
+      "path": "ci-before-build.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f9d7e98807d25db56f10f4d56d4ba85dc7578caf"
+    },
+    {
+      "path": "ci-repair-wheel.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0758ee1a1c0feeea0a51303ed210e699c73684df"
+    },
+    {
+      "path": "ci-test.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8330f6fbe0cc126c02629e37968b8daa9ee3e2d2"
+    },
+    {
+      "path": "downloads",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a94f29a3cbca34c73ba7e45508d99a53b8900a1e"
+    },
+    {
+      "path": "downloads/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72e8ffc0db8aad71a934dd11e5968bd5109e54b4"
+    },
+    {
+      "path": "github_commit.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ee68f2b9c22daa8067005e7751a6837a8d36dd2"
+    },
+    {
+      "path": "local",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6a4eb672cfa5eb6eea3665055cd432b1eb9bd776"
+    },
+    {
+      "path": "local/scipy_openblas64",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0b62ab5a6ff7fbad5053f7b9ac75ab248c5fcbe7"
+    },
+    {
+      "path": "local/scipy_openblas64/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59e7214acefe617e66b29994fe7e54c06f6ac709"
+    },
+    {
+      "path": "local/scipy_openblas64/__main__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f35d32ef3462e489cc94d7acbe789ced0fcf7dfc"
+    },
+    {
+      "path": "objconv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "197bd94caf88c2e02c195c09ada530e8b490f691"
+    },
+    {
+      "path": "objconv/LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0df3b8c98b712553842ae1c8e47f95119917ed2"
+    },
+    {
+      "path": "objconv/changelog.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfdd874306b14586a575f871563d3e8af9f0165a"
+    },
+    {
+      "path": "objconv/sort-zipfile.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b4f9fd866115b116eee76465970c05abede93a6d"
+    },
+    {
+      "path": "objconv/source.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d9a38b9e6ba52577c32bdf4dc700e279730f965"
+    },
+    {
+      "path": "openblas_commit.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4123da13a53aa662826830a7497582c59176aacb"
+    },
+    {
+      "path": "patches-windows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e03451203b36100e97a573296b25192298e0c72c"
+    },
+    {
+      "path": "patches-windows/openblas-make-libs.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fd3ba994a72cbe4116a2e3340db3c9a9552de17"
+    },
+    {
+      "path": "patches-windows/openblas-win32-pool-queue-link.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f78387f84a41fc984f3d93b69a721dfbe3108e"
+    },
+    {
+      "path": "patches",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d4542964f7d01fc8104af0cca62130b4853f5f17"
+    },
+    {
+      "path": "patches/0001-allow-building-without-libgfortran.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c9a3bb8c14e29162faea4a6f8772402939963bf"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69ed4ff27927c0e594dcc650ef736d51b7f98615"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "84737fdfd237b368e2d1cab25c1004447bb5b7bd"
+    },
+    {
+      "path": "scripts/fuse_openblas.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e11a624a2a655ef722f253c36dab12a16e71f7f"
+    },
+    {
+      "path": "setup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd0a2c067ab058c05536be37cee0533d9bb8b5a0"
+    },
+    {
+      "path": "test.f90",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c025eca8671aba9b48ffab267be8d471adb096c2"
+    },
+    {
+      "path": "test64_.f90",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb7b31d734fb2f08cdec120271a032a266b0b6ce"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "86905c841fcc59f0cda49587304cc9726d5ee6e8"
+    },
+    {
+      "path": "tools/LICENSE_posix.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59b7095af4e777f8f08c48884367628408019cee"
+    },
+    {
+      "path": "tools/LICENSE_win32.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "686114181ae99af3e14673455bf4c7b9f1c96008"
+    },
+    {
+      "path": "tools/build_gfortran.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d70d372a533a5d127a94bbd3b83d6f79b21cb14"
+    },
+    {
+      "path": "tools/build_objconv.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f42508c194e443eebe1f58eaf52c1b9a0c0452a"
+    },
+    {
+      "path": "tools/build_prepare_wheel.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca5a500228054db5b79b1fb45433659538ded79e"
+    },
+    {
+      "path": "tools/build_steps.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db1ab1d60baadd46e86a29ed0ddcf319fef66f7e"
+    },
+    {
+      "path": "tools/build_steps_win_arm64.bat",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d585a71c8df32f53dd147bb610acb8083b531ec0"
+    },
+    {
+      "path": "tools/build_steps_windows.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fbb9ae83a62a6a83f7bb1950fab762b1cb316c1"
+    },
+    {
+      "path": "tools/download-wheels.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfd79ac9c213e4f41170eda70763a909389acc2f"
+    },
+    {
+      "path": "tools/gfortran_compat.c",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1811a4e91890305473bb1b3826d58dfcd1273fc9"
+    },
+    {
+      "path": "tools/gfortran_compat.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ab4b2c0b5cdc1d7d4fa1d89affd46fc29ca65b3"
+    },
+    {
+      "path": "tools/gfortran_utils.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30040a66354ee8a7ac4fefa272e7c41d8e9348ed"
+    },
+    {
+      "path": "tools/local_build.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tools/local_build.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "572020367f898f17a6933423548955eeee967362"
+    },
+    {
+      "path": "tools/update_changelog.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e40824f56be4872f954aef70d395d1a50b35b1f4"
+    },
+    {
+      "path": "tools/upload_to_anaconda_staging.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf6da2ed41bd916aac6d4d4574d2057e9ba61190"
+    }
+  ]
+}

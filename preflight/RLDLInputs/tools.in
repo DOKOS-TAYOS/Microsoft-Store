@@ -1,0 +1,9 @@
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pip==26.3.1
+setuptools>=84.1.0
+wheel>=0.46.2
+
+# Windows marker dependencies explicitly included; validate target metadata below.
+pefile
+pywin32-ctypes

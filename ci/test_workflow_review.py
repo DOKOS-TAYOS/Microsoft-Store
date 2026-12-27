@@ -18,6 +18,22 @@ permissions:
 """
 
 
+MANUAL_CANDIDATE = """name: manual candidate
+on:
+  workflow_dispatch:
+    inputs:
+      authorize_candidate:
+        required: true
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    if: ${{ inputs.authorize_candidate == true }}
+    runs-on: windows-2025
+"""
+
+
 class ReviewTests(unittest.TestCase):
     def test_product_and_dispatch_paths(self) -> None:
         self.assertEqual(trigger_errors(TEMPLATE), [])
@@ -30,6 +46,17 @@ class ReviewTests(unittest.TestCase):
 
     def test_missing_manual_route(self) -> None:
         self.assertTrue(trigger_errors(TEMPLATE.replace("  workflow_dispatch:\n", "")))
+
+    def test_candidate_manual_only(self) -> None:
+        self.assertEqual(trigger_errors(MANUAL_CANDIDATE, manual_only=True), [])
+
+    def test_candidate_automatic_route_rejected(self) -> None:
+        self.assertTrue(trigger_errors(TEMPLATE, manual_only=True))
+        self.assertTrue(trigger_errors(MANUAL_CANDIDATE.replace("on:\n", "on:\n  push:\n"), manual_only=True))
+
+    def test_candidate_unguarded_rejected(self) -> None:
+        self.assertTrue(trigger_errors(MANUAL_CANDIDATE.replace("default: false", "default: true"), manual_only=True))
+        self.assertTrue(trigger_errors(MANUAL_CANDIDATE.replace("inputs.authorize_candidate == true", "true"), manual_only=True))
 
     def test_routine_action_change(self) -> None:
         self.assertTrue(classify("      - uses: actions/checkout@v7\n", "      - uses: actions/checkout@abc # v7.0.1\n").startswith("Action references only"))

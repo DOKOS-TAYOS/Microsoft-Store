@@ -1,6 +1,24 @@
 # Centralized Store build
 
-The archived upstream projects remain the canonical scientific source. The Store editions are generated from exact public commits, with small reviewed per-app patches. No private repository, history, authentication token, local path, or unpublished privacy notice is needed to reconstruct the build.
+The upstream projects remain the canonical scientific source. The Store editions are generated from exact public commits, with small reviewed per-app patches. No private repository, history, authentication token, local path, or unpublished privacy notice is needed to reconstruct the build.
+
+## Current RL/DL preparation (draft, no construction)
+
+For the next RegressionLab and DifferentialLab candidates use the
+[CP314 integrated recipe](preflight/RLDLInputs/INTEGRATED_RECIPE.md).
+It contains the exact source adapters, separate desktop scope and
+private one-freeze/one-pack path. The proposed manual workflow validates
+source materialization only; no runner constructs or uploads MSIX.
+Construction and distribution require separate approval and actual
+native rights and evidence review. This draft does not change the
+published Store products or the original scientific repositories.
+
+## Historical CP312 procedure (retained for published-release evidence only)
+
+**Do not use the following historical workflow/commands to prepare the
+CP314 candidates.** They document the prior release/tooling model,
+including a historical initial build and repack. The draft manual source
+workflow above supersedes that execution route for RL/DL.
 
 ## Source preparation
 

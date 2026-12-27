@@ -1,0 +1,262 @@
+[
+  {
+    "path": "src/__init__.py",
+    "sha": "1f7dcd5eff229f32538f7a51c9dc0adc9d2aa49e"
+  },
+  {
+    "path": "src/config/__init__.py",
+    "sha": "af984e233998ed19f1a11cdcb21dfb3f02e88f01"
+  },
+  {
+    "path": "src/config/color_utils.py",
+    "sha": "9a3a947b27a8dfc750e122790aeae82bfb67c896"
+  },
+  {
+    "path": "src/config/constants.py",
+    "sha": "000d1ab51a9bbabb9bd5f5796f08728b42dcb188"
+  },
+  {
+    "path": "src/config/env.py",
+    "sha": "f114305f4b2d707aae64616e20bc543dee394877"
+  },
+  {
+    "path": "src/config/equation_registry.py",
+    "sha": "8210f416de31e2f73953ebab20f008d314b473c4"
+  },
+  {
+    "path": "src/config/paths.py",
+    "sha": "8feb3f7e6cffec2a80a4cdcb351672fd6290b47f"
+  },
+  {
+    "path": "src/config/theme.py",
+    "sha": "8ff5e7a04f1f4d67a6711e673c36dd9f61025cdf"
+  },
+  {
+    "path": "src/data_analysis/__init__.py",
+    "sha": "f0def0e40fcda1614ab0384f2c67a3183dfc21f5"
+  },
+  {
+    "path": "src/data_analysis/_utils.py",
+    "sha": "cec42bb5952b8f5167291a1c2382cc7166a4228d"
+  },
+  {
+    "path": "src/data_analysis/cleaning.py",
+    "sha": "a58a63ee0a425989fc1aa1ed859ccd14199540ca"
+  },
+  {
+    "path": "src/data_analysis/transforms.py",
+    "sha": "11ba42f2cfcdea644070654ab0f52daf1cbad2a8"
+  },
+  {
+    "path": "src/fitting/__init__.py",
+    "sha": "1ad467bf684fe131f74c58238239ef2cddb6dd7d"
+  },
+  {
+    "path": "src/fitting/custom_function_evaluator.py",
+    "sha": "f0f66037d8f3595500ccd5721f7bd2ea09b951ef"
+  },
+  {
+    "path": "src/fitting/estimators.py",
+    "sha": "78ba8775f9e9505206ec24abece699deb3b5f3bf"
+  },
+  {
+    "path": "src/fitting/fitting_functions/__init__.py",
+    "sha": "9af4177fcbf8d06d1a11c15677dd783915a173eb"
+  },
+  {
+    "path": "src/fitting/fitting_utils.py",
+    "sha": "5873f0b4dd53345c3157397b09dd0574310c304f"
+  },
+  {
+    "path": "src/fitting/functions/__init__.py",
+    "sha": "47d97e11c92f2137610fcd7d45908c75de45753e"
+  },
+  {
+    "path": "src/fitting/functions/_base.py",
+    "sha": "6b9f31efc8e8770450068cf07206df103015f47d"
+  },
+  {
+    "path": "src/fitting/functions/inverse.py",
+    "sha": "bce04c79b7e5abee67cd8e93854198da08861a46"
+  },
+  {
+    "path": "src/fitting/functions/polynomials.py",
+    "sha": "b746137a134c4ea853fd49de7e91b80536bc8687"
+  },
+  {
+    "path": "src/fitting/functions/special.py",
+    "sha": "4616a71035ba5b194edc74555dfc623f25473130"
+  },
+  {
+    "path": "src/fitting/functions/trigonometric.py",
+    "sha": "2fd2039637eefe0eaada04a4a58cf610cf72d6d8"
+  },
+  {
+    "path": "src/fitting/workflow_controller.py",
+    "sha": "30a8220f54b8517379ceaa300a69aadd8879271f"
+  },
+  {
+    "path": "src/frontend/__init__.py",
+    "sha": "42ce966daac7d113f6e9cfffa68c6dbcd8cf1b3a"
+  },
+  {
+    "path": "src/frontend/image_utils.py",
+    "sha": "196bb5cb351ffc22ff02fca83a121587c1c67867"
+  },
+  {
+    "path": "src/frontend/keyboard_nav.py",
+    "sha": "3f44b932396e5eca70ff861b3d3a8fc3cd412a69"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/__init__.py",
+    "sha": "6a8c07763ec97d7b63e926540111b9dd0224516f"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/config_dialog.py",
+    "sha": "5a1bc44c8ccd5423e8026ba9cdef678464ba0a21"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/data_selection.py",
+    "sha": "4b95acd22ff01daac10c54499ed7a6c5fdf49ea1"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/equation.py",
+    "sha": "470f8cdd3269793971995fa35b2f442811268603"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/help.py",
+    "sha": "ac7c656ffb0957893781d7f8c8a78336965d47b8"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/load_data_dialog.py",
+    "sha": "76f2e292f13168e2baba4a14030ae6cb5db35d06"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/result.py",
+    "sha": "f3b85b4d2154ca27b1e2dd1f7069b4c3683f411a"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/save_data_dialog.py",
+    "sha": "a7c1c2a2495bb35177d058f08d993e25566595b9"
+  },
+  {
+    "path": "src/frontend/ui_dialogs/tooltip.py",
+    "sha": "4f30d99c05a20a9fa06249a919fdc377cd5a1020"
+  },
+  {
+    "path": "src/frontend/ui_main_menu.py",
+    "sha": "a2f84294cc5aa9a8721da7bbfd0dbef0f7b5ca8f"
+  },
+  {
+    "path": "src/frontend/window_utils.py",
+    "sha": "d33946ebe71f2be5112b554036f770135f5ac508"
+  },
+  {
+    "path": "src/i18n.py",
+    "sha": "aa3a0dcc5071afab7fcdd06429ba24024dc65e68"
+  },
+  {
+    "path": "src/loaders/__init__.py",
+    "sha": "ba10f80578665a4bfc4100024d2d8de5c876a8eb"
+  },
+  {
+    "path": "src/loaders/data_loader.py",
+    "sha": "c87e49e5d31906387c0a9cf7c7ad74903326830d"
+  },
+  {
+    "path": "src/loaders/loading_utils.py",
+    "sha": "80c8e2b20f7f71e7ad9abd5229b4aeb9b3f1f194"
+  },
+  {
+    "path": "src/loaders/saving_utils.py",
+    "sha": "4fa68dfa3517fc2e9dde3eb223d82ad037d23cc9"
+  },
+  {
+    "path": "src/main_program.py",
+    "sha": "126fe1d1c2a37bad0e56ec500b2763a3f4960da1"
+  },
+  {
+    "path": "src/plotting/__init__.py",
+    "sha": "327ccbcdc8e79c36c715c327b0a88232073c3181"
+  },
+  {
+    "path": "src/plotting/plot_utils.py",
+    "sha": "fb778604ef33305b9133e6f8ea5aad497c1e6914"
+  },
+  {
+    "path": "src/regressionlab/__init__.py",
+    "sha": "47f80435756d6442c6fb02807755e190a322a356"
+  },
+  {
+    "path": "src/regressionlab/config/__init__.py",
+    "sha": "18e5861959c527db9c8af059f1b631e9487ba01d"
+  },
+  {
+    "path": "src/regressionlab/main_program.py",
+    "sha": "f9ca01ac0844257c43dcd71a60039b46d5f980d8"
+  },
+  {
+    "path": "src/regressionlab/streamlit_runner.py",
+    "sha": "9a81b3e42e10bd7b7938f35708e73ed998e2d2e2"
+  },
+  {
+    "path": "src/streamlit_app/__init__.py",
+    "sha": "f0137b2a492bdc5ba52fee61dba1683406ed86f6"
+  },
+  {
+    "path": "src/streamlit_app/app.py",
+    "sha": "b04f8ab9ddea426b996f3bb949e7f8a18955d490"
+  },
+  {
+    "path": "src/streamlit_app/sections/__init__.py",
+    "sha": "2008e8f6c55db02ab9b7b03e98e9cf1fffd3cef2"
+  },
+  {
+    "path": "src/streamlit_app/sections/data.py",
+    "sha": "e23f819b6dbe5faa21b8da6e7303a462fe1c25d3"
+  },
+  {
+    "path": "src/streamlit_app/sections/fitting.py",
+    "sha": "9bc87c8f68b5e0fdf09095a842c2f91f6134a47d"
+  },
+  {
+    "path": "src/streamlit_app/sections/help_section.py",
+    "sha": "352fed910dc6c93fbd5330cef265a3e6f491a698"
+  },
+  {
+    "path": "src/streamlit_app/sections/modes.py",
+    "sha": "f44a29efc162ff7088e3920e87a90027f94b291e"
+  },
+  {
+    "path": "src/streamlit_app/sections/results.py",
+    "sha": "9a63e9bd8e372885cd9a3f8133e24fb34e232488"
+  },
+  {
+    "path": "src/streamlit_app/sections/sidebar.py",
+    "sha": "82cbf7418c1a5ab6c1af545f8aad0cfb52414b4f"
+  },
+  {
+    "path": "src/streamlit_app/theme.py",
+    "sha": "fda7485a6002593cb1cca21bc5636c659e5d4429"
+  },
+  {
+    "path": "src/utils/__init__.py",
+    "sha": "0de6bc3ca871b4c4b711a38326cf5687fc80f335"
+  },
+  {
+    "path": "src/utils/exceptions.py",
+    "sha": "67052b3701f4d96be688d439fa0f398a566c9502"
+  },
+  {
+    "path": "src/utils/logger.py",
+    "sha": "3681a15a795fe3b1add0ec2edf773f2a70837298"
+  },
+  {
+    "path": "src/utils/update_checker.py",
+    "sha": "43267ae8d9d5b6533de8ce9ef162dd8ebc23c71d"
+  },
+  {
+    "path": "src/utils/validators.py",
+    "sha": "e397aa474eebfa3347ee42943a23c355dbfcff8c"
+  }
+]

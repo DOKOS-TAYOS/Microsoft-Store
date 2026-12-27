@@ -1,6 +1,8 @@
 """Offline tests; no source app, dependency install or Windows build."""
 
 import copy
+import hashlib
+import re
 import json
 import unittest
 from pathlib import Path
@@ -18,6 +20,39 @@ class MonitorTests(unittest.TestCase):
         changed["snapshots"] = [s for s in changed["snapshots"] if s["app"] != "RegressionLab"]
         with self.assertRaises(ValueError):
             monitor.validate(changed)
+
+    def test_rl_dl_private_input_snapshots(self) -> None:
+        root = Path(__file__).parent.parent
+        for app, short, count in (("regressionlab", "rl", 19), ("differentiallab", "dl", 14)):
+            snapshots = {s["id"]: s for s in self.data["snapshots"]}
+            row = snapshots[f"{app}-cp314-private-inputs"]
+            self.assertEqual(row["stage"], "private_reference")
+            self.assertEqual(snapshots[f"{app}-published"]["stage"], "published_reference")
+            expected = {}
+            bound = {s["path"]: s for s in row["sources"]}
+            for group, role, size in ((short, "environment_or_candidate", count), ("tools", "build_or_freezer_environment", 9)):
+                path = f"preflight/RLDLInputs/{group}-evidence/requirements.lock.txt"
+                # Byte-addressed evidence must be preserved by .gitattributes.
+                data = (root / path).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), bound[path]["sha256"])
+                parsed = [re.fullmatch(r"([^=]+)==([^ ]+) --hash=sha256:[0-9a-f]{64}", line).groups()
+                          for line in data.decode().splitlines() if line and not line.startswith("#")]
+                self.assertEqual(len(parsed), size)
+                for name, version in parsed:
+                    expected.setdefault(name, (version, role))
+            actual = {p["name"]: (p["version"], p["role"]) for p in row["packages"]}
+            self.assertEqual(actual, expected)
+            self.assertEqual(actual["pip"], ("26.3.1", "build_or_freezer_environment"))
+            self.assertNotIn("streamlit", actual)
+            self.assertNotIn("SQLite", {n["name"] for n in row["native"]})
+            sbom_path = "preflight/RLDLInputs/cpython-3.14.11-amd64.exe.spdx.json"
+            sbom_data = (root / sbom_path).read_bytes()
+            self.assertEqual(hashlib.sha256(sbom_data).hexdigest(), bound[sbom_path]["sha256"])
+            sbom = json.loads(sbom_data)
+            source_cpes = {r["referenceLocator"] for p in sbom["packages"]
+                           for r in p.get("externalRefs", []) if r["referenceType"] == "cpe23Type"}
+            self.assertTrue({n["cpe"] for n in row["native"]} <= source_cpes)
+            self.assertEqual(len(row["native"]), 9)
 
     def test_duplicate_pin(self) -> None:
         self.data["snapshots"][0]["packages"].append(self.data["snapshots"][0]["packages"][0])
@@ -68,7 +103,13 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(report["osv_check"], "completed")
         self.assertEqual(report["native_check"], "incomplete")
         self.assertEqual(report["pypi_matches"][0]["name"], "pillow")
-        self.assertEqual(len(report["pypi_matches"][0]["snapshots"]), 6)
+        expected = {
+            s["id"] for s in self.data["snapshots"]
+            if any(p["name"] == "pillow" and p["version"] == "13.0.0" for p in s["packages"])
+        }
+        actual = {s["snapshot"] for s in report["pypi_matches"][0]["snapshots"]}
+        self.assertEqual(actual, expected)
+        self.assertTrue({"regressionlab-cp314-private-inputs", "differentiallab-cp314-private-inputs"} <= actual)
         self.assertEqual(monitor.result_code(report), 2)
         self.assertIn("not confirmed exploitation", monitor.summary(report))
         self.assertEqual(monitor.result_code(monitor.scan(self.data, False, fetch)), 1)

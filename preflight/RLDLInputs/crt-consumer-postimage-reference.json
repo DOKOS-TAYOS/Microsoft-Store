@@ -1,0 +1,40 @@
+{
+  "scope": "in-memory exact locked wheel consumer import rewrite only; no candidate, CRT copy, ABI, signature or rights claim",
+  "alias": "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+  "replacement": "msvcp140.dll",
+  "records": [
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "wheel_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "member": "numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "preimage_sha256": "5c8ceac911dd4bdac732613e30bdf3ccb94cd2c2a147e33797b0525639390af6",
+      "expected_postimage_sha256": "e1901187696df976d40232970931c052cc3642687be80da63f6d143c33df61ce",
+      "bytes": 276480,
+      "changed_bytes": 37,
+      "import_string_offset": 270596,
+      "machine": 34404
+    },
+    {
+      "wheel": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "wheel_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "member": "numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "preimage_sha256": "9ce47bc6e10314e94e5e8c07e11e16297a7b43d24d14c0a5c81d0c91649a9c2e",
+      "expected_postimage_sha256": "80f3748ffd7bcd703f27dec52b449fdb48475867d9632eef2366fd1b195e18da",
+      "bytes": 3865600,
+      "changed_bytes": 37,
+      "import_string_offset": 3581166,
+      "machine": 34404
+    },
+    {
+      "wheel": "pandas-3.1.2-cp314-cp314-win_amd64.whl",
+      "wheel_sha256": "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6",
+      "member": "pandas/_libs/window/aggregations.cp314-win_amd64.pyd",
+      "preimage_sha256": "1a0a42c1ca31813619deafcd1fcbcd36582207872800d988c23a8f1e3ce0ded5",
+      "expected_postimage_sha256": "ac6ae2197d61d6ffa6663aed8798d369f6cc6071550c851a4f5f3c0989e03418",
+      "bytes": 235520,
+      "changed_bytes": 37,
+      "import_string_offset": 228574,
+      "machine": 34404
+    }
+  ]
+}
