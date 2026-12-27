@@ -1,8 +1,18 @@
 diff --git a/scripts/build_store.py b/scripts/build_store.py
-index e659337..8069cc7 100644
+index e659337..1b0b542 100644
 --- a/scripts/build_store.py
 +++ b/scripts/build_store.py
-@@ -428,6 +428,31 @@ def write_stage_manifest(
+@@ -186,7 +186,8 @@ def dependency_notice_items(dist: metadata.Distribution) -> list[tuple[Path, Pat
+             re.IGNORECASE,
+         ):
+             continue
+-        if relative.is_absolute() or ".." in relative.parts or ":" in name or "\\" in name:
++        # A Windows root without a drive is anchored but not absolute.
++        if relative.anchor or ".." in relative.parts or ":" in name or "\\" in name:
+             raise ValueError(f"Unsafe dependency notice path: {item}")
+         source = Path(dist.locate_file(item))
+         if not source.resolve().is_relative_to(dist_root):
+@@ -428,6 +429,31 @@ def write_stage_manifest(
          raise ValueError("Unexpected original activation metadata")
      application.set(f"{{{uap10}}}RuntimeBehavior", "win32App")
      application.set(f"{{{uap10}}}TrustLevel", "mediumIL")
@@ -461,6 +471,33 @@ index 9fa78d2..ffef183 100644
      # Must run before GUI initialization (including PyInstaller spawned children).
      multiprocessing.freeze_support()
  
+diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
+index 91259ba..7f734d3 100644
+--- a/tests/test_store_manifest.py
++++ b/tests/test_store_manifest.py
+@@ -170,6 +170,21 @@ def test_dependency_notice_candidates_outside_metadata(tmp_path: Path) -> None:
+     observed = build_store.dependency_notice_items(FixtureDistribution(paths))
+     assert [relative.as_posix() for _, relative in observed] == paths[:3]
+ 
+-    for unsafe in ("../LICENSE", "/LICENSE", "C:/LICENSE"):
++    for unsafe in (
++        "../LICENSE",
++        "/LICENSE",
++        "//server/share/LICENSE",
++        "C:/LICENSE",
++        "C:folder/LICENSE",
++        "nested/../LICENSE",
++        "folder\\sub/LICENSE",
++    ):
+         with pytest.raises(ValueError, match="Unsafe dependency notice path"):
+             build_store.dependency_notice_items(FixtureDistribution([unsafe]))
++
++    class OutsideDistribution(FixtureDistribution):
++        def locate_file(self, item: str | PackagePath) -> Path:
++            return super().locate_file(item) if not item else tmp_path.parent / "LICENSE"
++
++    with pytest.raises(ValueError, match="Dependency notice outside installation"):
++        build_store.dependency_notice_items(OutsideDistribution(["LICENSE"]))
 diff --git a/tests/test_store_worker.py b/tests/test_store_worker.py
 new file mode 100644
 index 0000000..78a7072

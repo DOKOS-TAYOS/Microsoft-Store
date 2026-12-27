@@ -77,10 +77,10 @@ index 0000000..a31de9c
 +}
 diff --git a/scripts/build_store.py b/scripts/build_store.py
 new file mode 100644
-index 0000000..8069cc7
+index 0000000..1b0b542
 --- /dev/null
 +++ b/scripts/build_store.py
-@@ -0,0 +1,549 @@
+@@ -0,0 +1,550 @@
 +"""Freeze the Windows x64 application; prepare metadata separately from packaging.
 +
 +Run from a dedicated build environment with the project's runtime dependencies,
@@ -269,7 +269,8 @@ index 0000000..8069cc7
 +            re.IGNORECASE,
 +        ):
 +            continue
-+        if relative.is_absolute() or ".." in relative.parts or ":" in name or "\\" in name:
++        # A Windows root without a drive is anchored but not absolute.
++        if relative.anchor or ".." in relative.parts or ":" in name or "\\" in name:
 +            raise ValueError(f"Unsafe dependency notice path: {item}")
 +        source = Path(dist.locate_file(item))
 +        if not source.resolve().is_relative_to(dist_root):
@@ -2174,10 +2175,10 @@ index 0000000..73d5f37
 +    activation._check_hresult(0, "activation")
 diff --git a/tests/test_store_manifest.py b/tests/test_store_manifest.py
 new file mode 100644
-index 0000000..91259ba
+index 0000000..7f734d3
 --- /dev/null
 +++ b/tests/test_store_manifest.py
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,190 @@
 +"""Platform-independent tests for Store manifest generation."""
 +
 +import importlib.util
@@ -2350,9 +2351,24 @@ index 0000000..91259ba
 +    observed = build_store.dependency_notice_items(FixtureDistribution(paths))
 +    assert [relative.as_posix() for _, relative in observed] == paths[:3]
 +
-+    for unsafe in ("../LICENSE", "/LICENSE", "C:/LICENSE"):
++    for unsafe in (
++        "../LICENSE",
++        "/LICENSE",
++        "//server/share/LICENSE",
++        "C:/LICENSE",
++        "C:folder/LICENSE",
++        "nested/../LICENSE",
++        "folder\\sub/LICENSE",
++    ):
 +        with pytest.raises(ValueError, match="Unsafe dependency notice path"):
 +            build_store.dependency_notice_items(FixtureDistribution([unsafe]))
++
++    class OutsideDistribution(FixtureDistribution):
++        def locate_file(self, item: str | PackagePath) -> Path:
++            return super().locate_file(item) if not item else tmp_path.parent / "LICENSE"
++
++    with pytest.raises(ValueError, match="Dependency notice outside installation"):
++        build_store.dependency_notice_items(OutsideDistribution(["LICENSE"]))
 diff --git a/tests/test_store_worker.py b/tests/test_store_worker.py
 new file mode 100644
 index 0000000..78a7072
