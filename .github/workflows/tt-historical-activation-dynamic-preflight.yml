@@ -58,7 +58,7 @@ jobs:
           python -I -B preflight/TransToolsHostProviders/common/common_controls_probe.py --mode v6 --manifest preflight/TransToolsHostProviders/common/common-controls-v6.manifest --report (Join-Path $out 'common-controls-v6.json')
       - name: Retain diagnostic text reports only
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-r174-common-controls-correction-text
           path: |

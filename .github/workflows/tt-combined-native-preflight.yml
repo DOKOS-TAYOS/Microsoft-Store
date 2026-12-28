@@ -336,7 +336,7 @@ jobs:
           & $py preflight/TransToolsCombined/compare_runtime.py $baseReport $candidateReport .work/combined-evidence/combined-runtime-comparison.json
       - name: Retain allowlisted text only, not executables, wheels or profiles
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-combined-native-diagnostic-text
           path: |
