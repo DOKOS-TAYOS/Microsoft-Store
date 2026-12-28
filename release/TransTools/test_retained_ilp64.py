@@ -1,6 +1,8 @@
 """Portable controls; no Windows DLL is loaded and no native build is run."""
 import copy
 import ctypes as C
+import io
+import tarfile
 from pathlib import Path
 import tempfile
 import unittest
@@ -107,6 +109,61 @@ class ILP64Tests(unittest.TestCase):
             with patch.object(m.lp_prepare, "materialize_tree", return_value="bad"):
                 with self.assertRaises(ValueError):
                     m.retain_tree(root, members, root / "work2", root / "raw2")
+
+    def test_exact_retained_tar_materialization(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            archive = root / "source.tar"
+            values = [("a/file", b"one"), ("b", b"two")]
+            members = {name: (name, m.lp_prepare.blob(data)) for name, data in values}
+            manifest = b"".join(f"{oid}\t{name}\n".encode() for name, oid in sorted(members.values()))
+            with tarfile.open(archive, "w:") as tar:
+                for name, data in values:
+                    info = tarfile.TarInfo(name)
+                    info.size = len(data)
+                    tar.addfile(info, io.BytesIO(data))
+            pin = (archive.stat().st_size, m.file_sha(archive), m.sha(manifest))
+            m.check_archive(archive, pin)
+            with patch.object(m.lp_prepare, "materialize_tree", side_effect=AssertionError("Git blob retrieval")):
+                self.assertEqual(m.retain_archive(archive, members, root / "work", root / "raw", pin), pin[2])
+            self.assertEqual((root / "raw/a/file").read_bytes(), b"one")
+            self.assertEqual((root / "work/members.tsv").read_bytes(), manifest)
+            with self.assertRaisesRegex(ValueError, "reviewed bytes"):
+                m.check_archive(archive, (pin[0], "0" * 64, pin[2]))
+            with self.assertRaisesRegex(ValueError, "Git roster"):
+                m.retain_archive(archive, members, root / "work2", root / "raw2", (*pin[:2], "0" * 64))
+            self.assertFalse((root / "raw2").exists())
+
+    def test_retained_tar_rejects_unexpected_members(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            data = b"expected"
+            oid = m.lp_prepare.blob(data)
+            members = {"a": ("a", oid)}
+            roster = m.sha(f"{oid}\ta\n".encode())
+            for i, (name, content, link, extra) in enumerate((
+                ("../a", data, False, False),
+                ("a", data, True, False),
+                ("a", b"wrong", False, False),
+                ("a", data, False, True),
+            )):
+                archive = root / f"bad{i}.tar"
+                with tarfile.open(archive, "w:") as tar:
+                    info = tarfile.TarInfo(name)
+                    if link:
+                        info.type = tarfile.SYMTYPE
+                        info.linkname = "../outside"
+                        tar.addfile(info)
+                    else:
+                        info.size = len(content)
+                        tar.addfile(info, io.BytesIO(content))
+                    if extra:
+                        tar.addfile(tarfile.TarInfo("extra"), io.BytesIO(b""))
+                pin = (archive.stat().st_size, m.file_sha(archive), roster)
+                with self.assertRaises(ValueError):
+                    m.retain_archive(archive, members, root / f"work{i}", root / f"raw{i}", pin)
+            self.assertFalse((root / "a").exists())
+            self.assertFalse((root / "outside").exists())
 
 
 if __name__ == "__main__":
