@@ -10,7 +10,7 @@ on:
       - 'preflight/TransToolsMSIX/validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/test_validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/runtime_pin.json'
-      - '.github/workflows/tt-wheel-inventory-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       source_sha: ${{ steps.pin.outputs.source_sha }}
       source_tree: ${{ steps.pin.outputs.source_tree }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -68,10 +68,10 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: ${{ needs.wheel-inventory.outputs.source_sha }}
@@ -137,7 +137,7 @@ jobs:
           $environment | ConvertTo-Json | Set-Content -Encoding utf8 .work/tt-runtime-evidence/environment.json
           "Recorded and verified $($inventory.wheels.Count) runtime wheels; evidence only."
       - name: Retain text-only evidence (no wheels or binaries)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-runtime-text-evidence
           path: |

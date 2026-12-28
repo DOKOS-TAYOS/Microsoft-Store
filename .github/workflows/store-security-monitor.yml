@@ -1,0 +1,56 @@
+name: Store security surveillance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'security/**'
+      - '.github/workflows/store-security-monitor.yml'
+      - '.github/dependabot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'security/**'
+      - '.github/workflows/store-security-monitor.yml'
+  schedule:
+    - cron: '17 5 * * 1-6'
+    - cron: '17 5 * * 0'
+  workflow_dispatch:
+    inputs:
+      include_native:
+        description: Also query NVD for registered runtime CPEs
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-security-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  surveillance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Validate inventory and offline tests
+        run: |
+          python security/monitor.py --validate
+          python -m unittest discover -s security -v
+      - name: Query published advisory metadata (no builds)
+        if: github.event_name != 'pull_request'
+        env:
+          INCLUDE_NATIVE: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 5 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.include_native) }}
+        run: |
+          args=()
+          if [[ "$INCLUDE_NATIVE" == 'true' ]]; then
+            args+=(--native)
+          fi
+          python security/monitor.py "${args[@]}" --out "$RUNNER_TEMP/store-security-report.json" --summary "$GITHUB_STEP_SUMMARY"

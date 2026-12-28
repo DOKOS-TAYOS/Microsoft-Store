@@ -14,6 +14,84 @@ Scope: first unsigned x64 MSIX with the actual publisher-confirmed distinct prod
 
 <a id="current-status-preserve-the-retained-candidate-r119"></a>
 
+
+## 2026-12-25 — maintained-runtime recipe delta and CPython material references
+
+**Preparation only; no selection/build/pack authorization.** The
+[publisher-relayed local preflight](RELEASE_STATUS.md#2026-12-25--tne-maintained-runtime-preparation)
+establishes a clean pinned source checkout, separate user-owned private
+workspace and empty conventional 3.14.11 x64 venv; the interpreter reports
+OpenSSL 3.5.10. Original r181/r182 MSIX/frozen payload unavailable in scoped
+checks. Preserve the certified submission and manual hold; do not rebuild
+3.12.10 as a workaround. Keep the approved source pin
+`bf42778b909861884142192a69e7a278b016a773`, product identity, UI/artwork,
+privacy and scope unless a specific reviewed delta requires change.
+
+### Reference inputs (not an actual candidate inventory)
+
+Python's [official x64 installer release SPDX SBOM](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json)
+is distinct from the final PyInstaller payload and does not conclude the
+licenses of its constituents. The exact upstream
+[3.14.11 PCbuild external inputs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat)
+also identify OpenSSL 3.5.10, bzip2 1.0.8, libffi 3.4.4, mpdecimal 4.0.0,
+SQLite 3.50.4.0, xz 5.2.5, Tcl/Tk 9.0.5.0, zlib-ng 2.2.5 and zstd 1.6.0.
+The vendored [Expat header](https://github.com/python/cpython/blob/v3.14.11/Modules/expat/expat.h)
+identifies 2.11.0. The official SBOM and these source references are not
+proof that every component is bundled, actually loaded, patched against all
+current advisories, or legally cleared. In particular,
+[PCbuild/zlib-ng.vcxproj](https://github.com/python/cpython/blob/v3.14.11/PCbuild/zlib-ng.vcxproj)
+builds zlib-ng in compatibility mode: the old zlib 1.3.1 notice cannot simply
+be reused as the new compression-library attribution. Determine actual
+zlib-ng and possible zstd, libffi, mpdecimal, bzip2 and liblzma presence in
+the new native/static/archive closure rather than copying all installer
+components into the app. Preserve Tcl/Tk and optional backend exclusions
+unless an actual functional requirement changes.
+
+The following exact Git blob references were retrieved from the pinned
+upstream sources; preserve the actual selected component-specific text and
+additional file notices when assembling the new retained candidate. Root
+license texts are not blanket rights or complete attribution determinations.
+
+| Source notice reference | Git blob |
+| --- | --- |
+| [CPython 3.14.11 LICENSE](https://github.com/python/cpython/blob/v3.14.11/LICENSE) | `20cf39097c68baa17cc566b64e76d34ebf034044` |
+| [OpenSSL 3.5.10 LICENSE.txt](https://github.com/openssl/openssl/blob/openssl-3.5.10/LICENSE.txt), exact match to [CPython source-deps tag](https://github.com/python/cpython-source-deps/blob/openssl-3.5.10/LICENSE.txt) | `49cc83d2ee29d13453188217f0e4edd70c7f842f` |
+| [Vendored Expat COPYING](https://github.com/python/cpython/blob/v3.14.11/Modules/expat/COPYING) | `c6d184a8aae845ce7bf4d195b214d8244d457f8f` |
+| [zlib-ng 2.2.5 LICENSE.md](https://github.com/zlib-ng/zlib-ng/blob/2.2.5/LICENSE.md), exact match to [CPython source-deps tag](https://github.com/python/cpython-source-deps/blob/zlib-ng-2.2.5/LICENSE.md) | `e866d7ac18620a2229727e3a0512ab688176cbd8` |
+| [bzip2 1.0.8 LICENSE](https://github.com/python/cpython-source-deps/blob/bzip2-1.0.8/LICENSE) | `81a37eab7a5be1a34456f38adb74928cc9073e9b` |
+| [libffi 3.4.4 LICENSE](https://github.com/python/cpython-source-deps/blob/libffi-3.4.4/LICENSE) | `75d1bce11f9118ccfd96b24a2e49af078da1b469` |
+| [mpdecimal 4.0.0 COPYRIGHT.txt](https://github.com/python/cpython-source-deps/blob/mpdecimal-4.0.0/COPYRIGHT.txt) | `a78c3f6abf749f384a54d1fad0a2800457cfead7` |
+| [xz 5.2.5 COPYING](https://github.com/python/cpython-source-deps/blob/xz-5.2.5/COPYING) (file-specific public-domain/other terms; actual linker inputs matter) | `20e60d5b2427334e1fec6701e7c5ad0da0bc8a5d` |
+| [zstd 1.6.0 BSD LICENSE](https://github.com/python/cpython-source-deps/blob/zstd-1.6.0/LICENSE) and [GPL COPYING](https://github.com/python/cpython-source-deps/blob/zstd-1.6.0/COPYING) (determine actual inclusion and applicable terms) | `75800288cc243f164b9d130f125e2ffae28f8e39`, `ecbc0593737be657aef92e3adcf3bcbd6fdb812e` |
+
+### Concrete adaptation of existing controls, not a second framework
+
+| Existing control | Required candidate-dependent delta |
+| --- | --- |
+| [runtime-constraints.txt](../release/TensorNetworkEditor/runtime-constraints.txt) and historical [workflow](../.github/workflows/tne-release-preparation.yml) | 20 recorded old runtime pins. Keep versions where compatible and secure, resolve complete conventional cp314 Windows x64 runtime and separate build-tool closure with exact official input hashes. Pillow 13.0.0 stays blocked; require the released fixed official compatible wheel. Retain the exact source provenance for proxy-tools and app wheel/build inputs, not invented wheel hashes. |
+| [evidence.py](../release/TensorNetworkEditor/evidence.py) | Explicitly stops outside 3.12.10; old OpenSSL/Expat/zlib Git blob constants are not valid approval for the new runtime. Bind actual installer/runtime and new notices; retain exact runtime closure/installed-version checks, exact existing PyInstaller 6.22.3 bootloader exception if the selected bytes match, source/vendor notice and missing-notice gates. |
+| [native_review.py](../release/TensorNetworkEditor/native_review.py) and [openblas_crt_review.py](../release/TensorNetworkEditor/openblas_crt_review.py) | Reuse unchanged WebView2 SDK/pywebview/clr-loader source and pruning controls only after exact identity match. Compare actual new NumPy wheel/frozen OpenBLAS DLL with retained exact scipy-openblas64 reference; prior match not transferable to a changed DLL. Compare actual native consumers/exports/dynamic provider leads. Keep independent Evergreen WebView2 route. |
+| [normalize_crt.py](../release/TensorNetworkEditor/normalize_crt.py) | Historical input guard pins two cp312 unsigned NumPy consumers, three original CRT input identities, three exact VC143 redists and exact path. Determine actual cp314 consumers, original DLLs and eligible serviced app-local provider; do not reuse TT VC145 bytes or old VC143 eligibility without review. If normalization remains needed, adapt only the verified input/postimage and provider values, preserve unsigned-only import-name edits, full symbol/delay-import checks, exact unchanged OpenBLAS bytes, Microsoft signature verification and modification attribution. |
+| [prepare_msix.py](../preflight/TensorNetworkEditorMSIX/prepare_msix.py), [sanitizer](../preflight/TensorNetworkEditorMSIX/sanitize_private_freeze.py) and [packer](../preflight/TensorNetworkEditorMSIX/pack_private.py) | Ten historical r101 reference pins include cp312 postimages, actual VC143 files and modification notice; select the new independently reviewed native/artwork/notice identities rather than weakening them. Preserve full inventory digest/closed-tree, private-origin exclusion, identity, manifest/asset derivation, exact payload/CRC/unpack gates. Recheck actual signed SDK MakeAppx. Do not select or substitute a new Store version without recorded product/version decision. |
+
+When the official fixed Pillow wheel is available, authorize only the
+necessary private input acquisition, clean exact-hash resolution/installation
+and affected source compatibility checks first. Capture full resolver
+markers, pip check, actual native wheel file/notice hashes and official
+installer/SBOM provenance; inspect changed wheel/stdlib PE bytes and
+advisories before selecting the smallest reviewed provider route. Reuse all
+unchanged historical evidence; do not trigger the old hosted workflow or
+modify a historical pin merely to make a preflight pass. Only after the
+actual inputs and adapted recipe are reviewed, request the single retained
+freeze authorization. New generated frozen postimages/complete inventory
+are measurable only after that build; keep them private and require
+separate reviewed digest and pack authorization. The subsequent passive
+CArchive/PYZ and provider/notice checks, actual unpackaged startup, installed
+functional and accessibility acceptance remain distinct. No code change,
+dependency installation, candidate, legal determination or portal action
+in this review.
+
+
 ## 2026-12-23 — exact replacement MSIX text review PASS; conditional upload-only authorization (r182)
 
 **Technical evidence review PASS for the actual new 1.1.1.0 x64 unsigned MSIX**, 26,807,078 bytes / SHA-256 `016a4f86086d6a3d1001ae777b06c6fb9d2b4f61f80759fb048fd6f257a5ba74`. Received the two exact retained JSONs: pack result 867 bytes SHA-256 `8bb1b30cdf790961855928d802aa6a2879066058670a3b9ab24582cbad0afd37`, postflight 892 bytes SHA-256 `5d6da99c9c4737a21dc4c85b7afc7b55ba73d95c107d01cdb109a19780a89132`. [Independent text review](evidence/tne-r182-pack-review.json) reconciles every field to the selected r180 inventory, actual reserved identity, independently generated exact 1,506-byte manifest SHA-256 `55374af6c87c40d2535a35413c1e0ab35cc37782c2c31936d9ad682410cb9bf2`, and actual packer evidence schema. 583 frozen + six logos + manifest = 590 payload files/59,835,981 bytes; +133,123 payload bytes vs freeze (logo bytes 131,617 by difference). Reported actual archive 592 members, the two SDK metadata names, 590/590 independent MakeAppx unpack agreement, zero mismatch, clean CRC, no signature member. Both independent reports agree on exact candidate SHA-256/size/identity/inventory. No physical MSIX bytes received by reviewer; local pack/CRC/ZIP/signature/unpack observations are publisher-reported and successfully reconciled, not an independent binary examination. WACK/install/signing/19041 compatibility untested; no upload or certification/publication yet.

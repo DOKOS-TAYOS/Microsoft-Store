@@ -1,0 +1,196 @@
+[
+  {
+    "component": "bzip2",
+    "version": "1.0.8",
+    "status": "archive hash verified",
+    "sha256": "ab8d1b0cc087c20d4c32c0e4fcf7d0c733a95da12cedc6d63b3f0a9af07427e2",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/bzip2-1.0.8.tar.gz",
+    "bytes": 818771,
+    "notice_candidates": [
+      "cpython-source-deps-bzip2-1.0.8/LICENSE"
+    ],
+    "archive": "bzip2-1.0.8.tar.gz"
+  },
+  {
+    "component": "expat",
+    "version": "2.11.0",
+    "status": "archive hash verified",
+    "sha256": "b3e3fcbb629e4d357a9cc0af5b146b85959bcf1cefe87e529d2c0a9234be737f",
+    "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz",
+    "bytes": 892738,
+    "notice_candidates": [
+      "expat-2.11.0/COPYING"
+    ],
+    "archive": "expat-2.11.0.tar.gz"
+  },
+  {
+    "component": "hacl-star",
+    "version": "8ba599b2f6c9701b3dc961db895b0856a2210f76",
+    "status": "archive hash verified",
+    "sha256": "61e48893f37cb2280d106cefacf6fb5afe84edf625fec39572d0ee94e1018f26",
+    "url": "https://github.com/hacl-star/hacl-star/archive/8ba599b2f6c9701b3dc961db895b0856a2210f76.zip",
+    "bytes": 13091579,
+    "notice_candidates": [
+      "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/LICENSE",
+      "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/dist/LICENSE.txt",
+      "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76/vale/LICENSE"
+    ],
+    "archive": "hacl-star-8ba599b2f6c9701b3dc961db895b0856a2210f76.zip"
+  },
+  {
+    "component": "libffi",
+    "version": "3.4.4",
+    "status": "archive hash verified",
+    "sha256": "9d802681adfea27d84cae0487a785fb9caa925bdad44c401b364c59ab2b8edda",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/libffi-3.4.4.tar.gz",
+    "bytes": 1375889,
+    "notice_candidates": [
+      "cpython-source-deps-libffi-3.4.4/LICENSE",
+      "cpython-source-deps-libffi-3.4.4/LICENSE-BUILDTOOLS"
+    ],
+    "archive": "libffi-3.4.4.tar.gz"
+  },
+  {
+    "component": "mpdecimal",
+    "version": "4.0.0",
+    "status": "archive hash verified",
+    "sha256": "338fac3fb8cdd60f406b6326431338756f58a8af94229ffd9bf1e7c2b1ad71ca",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/mpdecimal-4.0.0.tar.gz",
+    "bytes": 319629,
+    "notice_candidates": [
+      "cpython-source-deps-mpdecimal-4.0.0/COPYRIGHT.txt",
+      "cpython-source-deps-mpdecimal-4.0.0/doc/COPYRIGHT.txt"
+    ],
+    "archive": "mpdecimal-4.0.0.tar.gz"
+  },
+  {
+    "component": "mpdecimal",
+    "version": "2.5.1",
+    "status": "archive hash verified",
+    "sha256": "9f9cd4c041f99b5c49ffb7b59d9f12d95b683d88585608aa56a6307667b2b21f",
+    "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-2.5.1.tar.gz",
+    "bytes": 2584021,
+    "notice_candidates": [
+      "mpdecimal-2.5.1/doc/LICENSE.txt",
+      "mpdecimal-2.5.1/LICENSE.txt"
+    ],
+    "archive": "mpdecimal-2.5.1.tar.gz"
+  },
+  {
+    "component": "openssl",
+    "version": "3.5.10",
+    "status": "archive hash verified",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/openssl-3.5.10.tar.gz",
+    "sha256": "e73e3bc2b979da1799ec008945d6b054bbba8540a0998d5ca231b495b66edb00",
+    "bytes": 53517754,
+    "notice_candidates": [
+      "cpython-source-deps-openssl-3.5.10/LICENSE.txt",
+      "cpython-source-deps-openssl-3.5.10/external/perl/Text-Template-1.56/LICENSE",
+      "cpython-source-deps-openssl-3.5.10/util/perl/OpenSSL/copyright.pm"
+    ],
+    "archive": "openssl-3.5.10.tar.gz"
+  },
+  {
+    "component": "sqlite",
+    "version": "3.50.4.0",
+    "status": "archive hash verified",
+    "sha256": "fb5ab81f27612b0a7b4861ba655906c76dc85ee969e7a4905d2075aff931e8d0",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/sqlite-3.50.4.0.tar.gz",
+    "bytes": 2845090,
+    "notice_candidates": [],
+    "archive": "sqlite-3.50.4.0.tar.gz"
+  },
+  {
+    "component": "tcl",
+    "version": "9.0.5.0",
+    "status": "archive hash verified",
+    "sha256": "9c3381e61dfae86a3e40667899a114498345c0b1a0edf40ab5f81830c5e5a151",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/tcl-9.0.5.0.tar.gz",
+    "bytes": 12114100,
+    "notice_candidates": [
+      "cpython-source-deps-tcl-9.0.5.0/compat/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/compat/zlib/LICENSE",
+      "cpython-source-deps-tcl-9.0.5.0/compat/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+      "cpython-source-deps-tcl-9.0.5.0/compat/zlib/contrib/minizip/LICENSE.Info-Zip",
+      "cpython-source-deps-tcl-9.0.5.0/doc/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/library/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/libtommath/LICENSE",
+      "cpython-source-deps-tcl-9.0.5.0/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/macosx/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/itcl4.3.9/doc/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/itcl4.3.9/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/sqlite3.54.1/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbc1.1.15/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcmysql1.1.15/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcodbc1.1.15/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcpostgres1.1.15/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/tdbcsqlite3-1.1.15/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/pkgs/thread3.0.7/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/tests/license.terms",
+      "cpython-source-deps-tcl-9.0.5.0/tests/zipfiles/LICENSE-libzip",
+      "cpython-source-deps-tcl-9.0.5.0/win/license.terms"
+    ],
+    "archive": "tcl-9.0.5.0.tar.gz"
+  },
+  {
+    "component": "tk",
+    "version": "9.0.5.0",
+    "status": "archive hash verified",
+    "sha256": "c66fc22e95f85bfc52ae3b70427c27c1ff667cab528c23e516646e864274e233",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/tk-9.0.5.0.tar.gz",
+    "bytes": 4742698,
+    "notice_candidates": [
+      "cpython-source-deps-tk-9.0.5.0/doc/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/library/demos/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/library/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/macosx/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/tests/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/unix/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/win/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/xlib/X11/license.terms",
+      "cpython-source-deps-tk-9.0.5.0/xlib/license.terms"
+    ],
+    "archive": "tk-9.0.5.0.tar.gz"
+  },
+  {
+    "component": "xz",
+    "version": "5.2.5",
+    "status": "archive hash verified",
+    "sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/xz-5.2.5.tar.gz",
+    "bytes": 1744796,
+    "notice_candidates": [
+      "cpython-source-deps-xz-5.2.5/COPYING",
+      "cpython-source-deps-xz-5.2.5/COPYING.GPLv2",
+      "cpython-source-deps-xz-5.2.5/COPYING.GPLv3",
+      "cpython-source-deps-xz-5.2.5/COPYING.LGPLv2.1"
+    ],
+    "archive": "xz-5.2.5.tar.gz"
+  },
+  {
+    "component": "zlib-ng",
+    "version": "2.2.5",
+    "status": "archive hash verified",
+    "sha256": "a9734c94080792af0b50d9c51c2cc8845c2f8ecfa4db87f6462a9b260af67f96",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/zlib-ng-2.2.5.tar.gz",
+    "bytes": 2416478,
+    "notice_candidates": [
+      "cpython-source-deps-zlib-ng-2.2.5/LICENSE.md"
+    ],
+    "archive": "zlib-ng-2.2.5.tar.gz"
+  },
+  {
+    "component": "zstd",
+    "version": "1.6.0",
+    "status": "archive hash verified",
+    "sha256": "eb34eed79af88b8dd7c07481d55192520b9545f865416c31c828b96b01d335d3",
+    "url": "https://github.com/python/cpython-source-deps/archive/refs/tags/zstd-1.6.0.tar.gz",
+    "bytes": 2565312,
+    "notice_candidates": [
+      "cpython-source-deps-zstd-1.6.0/COPYING",
+      "cpython-source-deps-zstd-1.6.0/LICENSE"
+    ],
+    "archive": "zstd-1.6.0.tar.gz"
+  }
+]

@@ -35,3 +35,113 @@ All 57 required names are distinct and present in the exact baseline export tabl
 6. **Publisher/final gates**: reviewer must select whether the existing attested DLL or a different controlled candidate is allowed and resolve linked-object/source/notice/exception/recombination/servicing obligations, actual approved availability/material delivery and release scope. A controlled rebuild cannot retroactively recover the historic link map or confer rights. Real clean/installed Windows minimum, actual device/privacy/migration/GUI, final assembly, signed MSIX/WACK and Partner Center remain separate and unvalidated.
 
 No native execution, upstream build script execution, source/tool installation, lock change, candidate replacement, private/full candidate build, production MSIX, Store action or release recommendation was performed. No equivalent prior diagnostic was repeated.
+
+## r196 — private retained ILP64 recipe prepared
+
+2026-12-24. The owner confirmed the conditional engineering/retention
+direction in r195. The existing original wheel is not selected for release.
+The dormant [adapter](../release/TransTools/retained_ilp64.py) uses the already
+tested LP64 raw Git-blob materializer, PE/map reader and toolchain recipe
+without altering the LP64 diagnostics or any CI workflow. It binds the actual
+r174 JSON identity, materializes pristine 12,622 source blobs and all 49
+regular wrapper blobs after verifying the exact commits/trees and sole gitlink,
+and creates a separate build copy. Both patches and the version edit must
+match all four reviewed pre/post identities; all other source blobs must
+remain identical. It preserves member lists and both raw trees.
+
+The adapter derives the build script from the exact LP64 Git blob (not
+checkout line endings), SHA-256 `0079c6ce4d544e8ecb2b57c6345270efac58d3c7832a5f3d58f3226618cec77e`.
+The derived 2,986-byte ILP64 script has SHA-256
+`d4149675a882b560f263522218972de9354d56cf60b72a381c1ec3aaac99848a`.
+The deliberate differences are the reviewed ILP64 interface/suffix options,
+Fortran integer width, DLL name and private retention wording; the original
+historical compiler/version, map and other make flags remain unchanged.
+The adapter never executes the derived script.
+
+### Conditional execution on the trusted private builder
+
+Only after separately authorizing the actual retained build, closing source
+security and selecting/reviewing the toolchain/material and recipient route.
+Do not run this as a hosted diagnostic. The following assumes PowerShell from
+a clean hub checkout, independently verified Python 3.12.10 x64, Git, the
+two exact clean upstream checkouts above and paths chosen on private local
+disk. Supply their actual absolute paths; the output root must not exist.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$source = '<exact clean OpenBLAS checkout>'
+$wrapper = '<exact clean openblas-libs checkout>'
+$root = '<new private output directory>'
+python release/TransTools/retained_ilp64.py prepare $source $wrapper $root
+Get-FileHash -Algorithm SHA256 (Join-Path $root 'build-ilp64.sh')
+```
+
+Preparation must produce the digest above, retained `pristine`, `wrapper`,
+`source`, both material manifests and `evidence/source-inputs.json`; source
+directories are not to be deleted. A failure leaves an unapproved partial
+root; do not build it. Inspect the returned hashes and material plan.
+Full source bytes, Windows 3.12/toolchain paths and clean materialization have
+not yet been verified on the builder.
+
+For a separately authorized build, verify the exact historical Rtools
+archive **before** extraction and the extracted root before any execution
+using the existing LP64 `prepare.py archive` and `toolchain` commands and
+[validated workflow steps](../.github/workflows/tt-openblas-lp64-preflight.yml).
+The following reuses the actual reviewed tool invocation; assume the verified
+extracted root has been assigned to `$rtools` and the private output paths
+were prepared successfully:
+
+```powershell
+$env:MSYSTEM = 'UCRT64'
+$env:CHERE_INVOKING = 'yes'
+$env:TT_OPENBLAS_SOURCE = (Resolve-Path (Join-Path $root 'source')).Path
+$env:TT_OPENBLAS_EVIDENCE = (Resolve-Path (Join-Path $root 'evidence')).Path
+$env:TT_OPENBLAS_SCRIPT = (Resolve-Path (Join-Path $root 'build-ilp64.sh')).Path
+$bash = Join-Path $rtools 'usr/bin/bash.exe'
+& $bash --noprofile --norc -c 'exec /usr/bin/bash "$(cygpath -u "$TT_OPENBLAS_SCRIPT")"'
+```
+
+Expected outputs are the private source DLL `libscipy_openblas64_.dll`,
+the retained actual build tree, raw map, build transcript, compiler/archive
+identities and exact make command. Keep all actual generated/link materials
+and capture linked-member/recipient access evidence before cleanup. This
+script has no network, installation or artifact upload step.
+
+Before any native loading, use the exact retained original wheel as data,
+the existing pinned PE inspection tool lock (pefile 2024.8.26, privately
+verified in the inspection venv), and a fresh baseline destination. Use the
+actual observed `$wheel`, `$baseline`, `$candidate`, `$evidence` and
+`$py` (absolute inspection Python) paths:
+
+```powershell
+& $py release/TransTools/retained_ilp64.py extract $wheel $baseline
+& $py release/TransTools/retained_ilp64.py review $baseline $candidate $evidence
+```
+
+The two reports must pass the complete 10,064-name/ordinal/forwarder gate,
+57 exact NumPy consumer requirements, no additional imported DLL basenames
+or delay imports, and the original map conditions. Review actual import
+symbol differences and runtime/source materials separately, not just PASS.
+After independent review of both DLL hashes and dependency/load scope,
+run the reference and candidate probes in separate new x64 processes, from
+an unrelated empty CWD, without a foreign Python path. The probe accepts an
+externally reviewed expected SHA-256, verifies the loaded module path and
+ILP64 configuration, and checks column-major CBLAS GEMM and Fortran DGESV
+with guarded 64-bit pivot/INFO writes. Both must produce the same known
+answers. Normal NumPy, combined frozen and installed acceptance remain
+separate. No candidate DLL, map, Windows execution or release clearance is
+claimed by this preparation.
+
+### Portable validation actually performed
+
+150 existing/new release unittest cases passed; all seven unchanged LP64
+helper tests passed. Reapplied both exact patches plus version change to
+the four previously retained partial r174 source preimages and matched
+all four expected postimage digests. The exact original wheel was extracted
+passively and the expected DLL SHA-256 matched; `bash -n` accepted the
+derived script. Tests cover exact script derivation, evidence pin, gitlink,
+member manifest, altered ABI and guards distinguishing simulated 32-bit
+writes. No pefile dependency was installed in this review environment; the
+new PE-reader call, full source checkout, actual build/map, Windows probe,
+native numerical behavior and final combined candidate are untested.

@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsSystemProviders/**'
-      - '.github/workflows/tt-historical-system-provider-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -46,7 +46,7 @@ jobs:
           python -I preflight/TransToolsSystemProviders/historical_system_probe.py --roster preflight/TransToolsSystemProviders/historical-r168-system-roster.json --report (Join-Path $out 'historical-provider-report.json')
       - name: Retain diagnostic text report only
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-r173-historical-provider-text
           path: ${{ runner.temp }}/tt-r173-historical-providers/historical-provider-report.json

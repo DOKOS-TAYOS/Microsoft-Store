@@ -4,12 +4,12 @@
 
 ## r192 — confirmed first-edition scope and proposed component route
 
-Owner's explicit decisions, 2026-12-23:
+Owner's explicit decisions, 2026-12-23; package version updated by owner on 2026-12-25:
 
 | Item | Confirmed scope |
 | --- | --- |
 | Availability | Spain only; free; first test private to owner's account; manual publishing; ES and EN listings. Disable future markets as proposed implementation of Spain-only. No upload or publication authorized. |
-| Version | 0.2.2.0 (matches source version 0.2.2), replacing the 1.0.0.0 proposal. Reverify actual reservation and recipe/version inputs before build/staging; earlier snapshot remains historical evidence. |
+| Version | 1.0.0.0 (Microsoft Store package only; upstream application remains 0.2.2). Supersedes r192's 0.2.2.0 decision. Reverify actual reservation/version availability and recipe inputs before build/staging; existing reservation snapshot matches but is not portal validation. |
 | Target | Windows 11 x64; technical minimum 10.0.26100.0 (24H2 baseline), conditional on real testing on that minimum. Not a claim of all 24H2 editions remaining serviced, nor of Windows 10 compatibility. Market support and applicable Windows servicing lifecycle are separate. |
 | Audio behavior | Preserve current voice workflows and WAV recording/storage; no FLAC/MP3/OGG support promise. Owner accepts reduction of those three formats from the tested libsndfile surface. Preserve analysis and independent opt-in for saved audio. |
 
@@ -52,7 +52,7 @@ For every selected component route, record: **ID, precise chosen material/versio
 ## 2. Cross-cutting decisions before recipe adoption
 
 - **Customer delivery and retention:** review exact recipient materials, access method/duration, version/checksum index, accessible notices, applicable installation/recombination information and earlier release retention. Consider actual app/Store terms; private archive ≠ recipient delivery.
-- **Product/package contract:** confirm reserved TT identity (`Alejandro-Mata-Ali.TransTools`, Store ID `9NZBTTF6K2WZ`), final package version and executable icon/version policy, languages/resources and approved square artwork. `1.0.0.0` and technical floor 19041 remain proposals, not adopted defaults. Confirm actual recording/device and data behavior, permissions/capability decision, support scope, accurate ES/EN terms, privacy/product and reduced-format statements. See [recipe/payload preparation](TT_RELEASE_RECIPE_PREPARATION.md).
+- **Product/package contract:** confirm reserved TT identity (`Alejandro-Mata-Ali.TransTools`, Store ID `9NZBTTF6K2WZ`), final package version and executable icon/version policy, languages/resources and approved square artwork. `1.0.0.0` is the publisher-selected Store package version; technical floor 26100 remains conditional on actual matching clean-OS testing. The historical 19041 proposal is superseded. Confirm actual recording/device and data behavior, permissions/capability decision, support scope, accurate ES/EN terms, privacy/product and reduced-format statements. See [recipe/payload preparation](TT_RELEASE_RECIPE_PREPARATION.md).
 - **Build authorization is separate:** identify a trusted, nonconcurrent Windows x64 builder with durable private capacity, exact selected inputs and reviewed delta recipe before one retained build. Choose storage/access/retention responsibilities and keep all evidence apart from the distributed payload. No public binary artifacts, user data or secrets.
 
 ## 3. Ordered handoff — PC not needed for the decision packet

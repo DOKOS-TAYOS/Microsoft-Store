@@ -54,7 +54,8 @@ RECOMMENDED_ADDITIONAL_PATHS = {
      for n in TARGETS for theme in ("", "_altform-unplated", "_altform-lightunplated")}
 PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|FIXME|PLACEHOLDER|CHANGEME|UNREVIEWED)\b|\{\{|\}\}", re.I)
 MAX_ASSET_BYTES = 16 * 1024**2
-PROPOSED_BASELINE = (10, 0, 19041, 0)
+# Owner-selected first-edition technical floor (r192); actual OS acceptance is separate.
+PROPOSED_BASELINE = (10, 0, 26100, 0)
 PACKAGE_RESERVED_ROOT = frozenset({
     "assets", "appxmanifest.xml", "appxblockmap.xml", "appxsignature.p7x",
     "[content_types].xml", "appxmetadata",

@@ -1,0 +1,13 @@
+# PROPOSED roots only; not a lock or approved build input.
+# Canonical source: b436fb4d07aef96d85744b10551514c50a9c1bfa
+# pyproject.toml Git blob: 3268dc9b70301d56970f630f76a11cdc37f8a42c
+numpy>=2.0,<3.0
+matplotlib>=3.10,<4.0
+scipy>=1.17,<2.0
+pandas>=2.3,<4.0
+openpyxl>=3.1,<4.0
+defusedxml>=0.7.1,<1.0
+Pillow>=13.0.0,<14.0
+python-dotenv>=1.2.2,<2.0
+colorama>=0.4,<1.0
+PyYAML>=6.0,<7.0

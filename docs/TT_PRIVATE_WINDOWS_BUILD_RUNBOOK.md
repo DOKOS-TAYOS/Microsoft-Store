@@ -18,6 +18,20 @@ delta blobs before use. Never invoke TNE scripts with TT inputs.
 
 ## 0. Stop before a build: confirm the reviewed route and retention
 
+The r195 [owner decision in the current checkpoint](RELEASE_STATUS.md)
+confirms the intended technical route and durable private retention, not
+candidate-specific rights or execution. Prepare the separate controlled
+ILP64 fallback following [r174](TT_ILP64_CONTROLLED_SOURCE_PREPARATION.md)
+unless specific review resolves the original route. Acquire and verify all
+required source bytes and tool inputs, retain the actual raw/generated/link
+materials in the same private build, and require separate ILP64 ABI,
+integer-width and numerical results. Do not treat the r168 LP64 result as
+ILP64 evidence or run the historical destructive upstream script verbatim.
+
+Before any actual build also resolve the r195 source security-audit finding
+and review the exact pinned component versions against current advisories.
+A dependency that changes cannot inherit old hashes, notices or acceptance.
+
 Required explicit decisions before constructing a private production recipe:
 
 - Permission and place to perform **one retained private build** on a trusted
@@ -27,30 +41,39 @@ Required explicit decisions before constructing a private production recipe:
 - Exact final app/source and native recipes, including the actual license and
   source/relink/servicing route for libsndfile (incl. ALAC), SoXR, ILP64/LP64 and
   GCC runtime, MSVC 2026 REDIST eligibility and any other shipped component.
+  The publisher selected the proposed [versioned recipient-materials channel](TT_SOURCE_MATERIAL_DELIVERY.md)
+  and individual Visual Studio Community 2026 route, subject to actual
+  terms/eligibility review, not a license grant or publication authorization.
   Prior exact reference identities and technical diagnostics do not settle
   these choices. Neither SoXR nor ILP64 is newly built by r168; do not silently
   promise their object files or source closure. The later r171 [isolated SoXR
   diagnostic](TT_SOXR_CONTROLLED_SOURCE_PREPARATION.md#r171-execution-outcome-2026-12-22)
   passed but retained identities only, not emitted binary/object bytes. If
   a controlled SoXR route is selected, adapt and review the separate r171
-  recipe for actual private retention and final candidate revalidation; never
-  use the marked diagnostic extension in the release. Resolve a route needing any
+  recipe for actual private retention and final candidate revalidation using
+  the [r197 baseline-only adapter](#soxr-retain-only-the-unmarked-baseline);
+  never use the marked diagnostic extension in the release. Resolve a route needing any
   missing material before build authorization. A different native recipe or
   altered lock requires review and tailored validation, not a bypass.
 - Selected reservation/version, metadata and real executable file/icon version
   policy, resources/languages, manifest capability including actual microphone
   policy, privacy/product and licensing text, approved square artwork, intended
-  Windows floor and servicing. The owner selected version `0.2.2.0` and
-  Windows 11 x64 with proposed technical minimum 26100 in
+  Windows floor and servicing. The owner selected Store package `1.0.0.0`
+  on 2026-12-25 (application version 0.2.2 unchanged), superseding the
+  original r192 version decision; Windows 11 x64 with proposed technical
+  minimum 26100 remains as selected in
   [r192](TT_RELEASE_OWNER_DECISION_PACKET.md#r192--confirmed-first-edition-scope-and-proposed-component-route).
-  The previous 1.0.0.0 / 19041 proposal and reserved identity snapshot are
-  historical; verify actual reservation and recipe/version inputs before
-  adopting them. Validate the minimum on a matching clean OS; the build host
+  The 19041 proposal is historical. The reservation snapshot already matches
+  the selected package version; verify actual reservation/version availability
+  and recipe inputs before building/staging. Validate the minimum on a matching clean OS; the build host
   is not minimum-support evidence.
 - A reviewed retention plan resolving which artifacts are generated/material
   sources, object/relink inputs and review records, and who will retain and
   review them. Verify available disk and write permissions before bootstrapping;
-  no destructive cleanup during acquisition/build/verification.
+  no destructive cleanup during acquisition/build/verification. Verify the
+  retention archive can be read back and validate its manifest before
+  cleaning any temporary build material. Review delivery and servicing
+  separately; private retention does not provide recipient access.
 
 Use a new private work tree with the same relative `.work` names as the tested
 blocks where possible; distinct immutable/retained selected app root, asset
@@ -61,6 +84,162 @@ private storage of relevant permitted material and identities is separate from
 license permission to distribute it. Record any path normalization, environment
 and actual tool preflights. A change to this retention/adaptation code is a
 reviewed recipe change, not the previously validated binary recipe.
+
+### Two-host builder decision (r199)
+
+The publisher-relayed preflight established the current host is Windows 11
+x64 build 26300 with Python 3.12.10 x64, but did not find the required Visual
+Studio/vswhere, MSVC/VC145 references, exact Rtools or SDK/MakeAppx in
+inspected standard locations. Do not substitute the available MinGW-W64
+13.2.0 for the historical Rtools toolchain. The owner clarified in r200 this
+is the same machine used for the successful TNE r179/r181 replacement
+freeze/pack. [TNE private build evidence](TNE_PRIVATE_BUILD.md) documents the
+retained official VC143 VSIX extraction (three exact signed DLLs), SDK
+BuildTools 10.0.28000.3231 NuGet with signed x64 MakeAppx and successful
+pack/unpack. The r199 scan did not cover those known private caches. For
+the actual TT pack step, check the existing TNE MakeAppx cache first
+rather than install/download again, verify the actual tool bytes/version/
+signature and record applicability to the reviewed TT recipe. Do not use
+TNE's identity, payload, CRT or artwork. The prebuilt TNE runtime + VC143
+route and a standalone packaging tool are not the complete native
+compiler/SDK 26100 and VC145 route required to build TT's selected native
+replacements; the SDK BuildTools NuGet is not evidence that the full
+compiler SDK is installed.
+
+A separate owner computer has Visual Studio Community installed (owner
+report); its exact version and all other prerequisites are unknown. Do
+not rule out the current host or provision both computers. Compare only
+specific missing requirements of accessible hosts and choose one trusted
+private builder with the required exact toolchain, minimum disturbance
+and sufficient retained space. Existing TNE evidence is valid for TNE,
+not TT build/pack acceptance.
+
+On the chosen host, verify the exact toolset/compiler/linker and four REDIST
+file identities and signatures, SDK/CMake and other required tools, exact
+Rtools archive/extracted toolchain, CPython x64 and OS, private retention
+root/capacity and ability to run independently of other builds. Verify
+applicable terms separately; existing Community installation does not
+imply eligibility or the required toolset. Host compatibility is not
+minimum-OS functional acceptance. If a necessary input is lacking there,
+identify the exact official acquisition/installation route and obtain
+authorization; do not silently use newer substitutes. No speculative
+local scan or duplicate installation; the known cache check is bounded
+and distinct. Preserve the current host's dirty r189 checkout; use a
+distinct approved clean checkout for reviewed future execution. Do not
+assume any input checked on one host is verified on the other. The owner
+report and prior preflight do not authorize a build or acquisition.
+
+
+### Maintained-runtime preparation (2026-12-25; supersedes old runtime selection only)
+
+The intended host has the previously reported toolchain/VC145/Rtools/CMake
+preflight and approved separate TT retention direction. Its recent TNE
+preflight also reports conventional CPython 3.14.11 x64 / OpenSSL 3.5.10.
+Use an explicitly selected interpreter in an independent TT environment;
+not TNE's venv, a default PATH/py selection, or another project's checkout.
+No further broad local preflight or duplicate tool installation is requested.
+The historical r168 inputs below remain evidence, **not an executable
+current 3.12.10 recipe**.
+
+- [CPython 3.14 official-release wheel metadata ledger](evidence/tt-cp314-wheel-metadata-2026-12-25.json):
+  42/42 previous non-Pillow runtime pins and 7/7 freezer/tool pins (one
+  overlap, 48 unique) have conventional Windows x64 compatible file tags.
+  Captured exact published SHA-256 metadata; **35/48 match** the old lock
+  hashes (including all seven tools, cryptography cp311-abi3, soundfile
+  Windows-specific wheel, sounddevice, SoXR cp312-abi3); 13 differ:
+  cffi, charset-normalizer, contourpy, fonttools, kiwisolver, llvmlite,
+  matplotlib, msgpack, numba, numpy, pandas, scikit-learn and scipy.
+  The visible release Requires-Python ranges permit 3.14.11 for 47/48;
+  altgraph's range was not displayed. This is not a resolver, individual
+  wheel METADATA, byte acquisition, security audit or complete usable lock.
+  Soundfile's alternative generic wheel and cryptography's extra cp39-abi3
+  wheel are not selected; preserve the previously reviewed Windows/abi3
+  hashes as candidates. No new dependency version change proposed except
+  the required fixed Pillow and any actual resolver/security discrepancy.
+  Do not install Pillow 13.0.0 or materialize this ledger as an active lock.
+- Before a private retained freeze, update the exact compatible fixed
+  Pillow source/runtime requirements and audit the actual final TT draft
+  source pin. Resolve and verify complete runtime and freezer/tool
+  closures (markers, dependencies, exact official wheel identities,
+  offline hash-locked install, pip check), then bind changed native/media,
+  security/material scope and actual source pins. Reuse unchanged exact
+  wheel/input references and previous review only where actual bytes
+  match; no repeated audit of their historical bytes merely for breadth.
+  The ledger also supplies relevant matching-version TNE metadata but
+  is not its complete lock or permission to mix app workspaces.
+- CPython's [official x64 installer SBOM](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe.spdx.json)
+  and [external-input refs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat)
+  are candidates for the selected interpreter's origin review. Unlike TNE,
+  TT uses Tkinter: historical r175 covered 926 Tcl/Tk 8.6.15 data paths;
+  3.14.11 Windows inputs specify Tcl/Tk **9.0.5.0**. Tcl
+  [license.terms](https://github.com/python/cpython-source-deps/blob/tcl-9.0.5.0/license.terms)
+  Git blob `d8049cd9e7ca055f7e584a76f88861a294b30c9c` and Tk
+  [license.terms](https://github.com/python/cpython-source-deps/blob/tk-9.0.5.0/license.terms)
+  blob `01264352c87ca7e34771bd1ee18bed5201ef139f` equal the distinct
+  historical r175 source notice blobs. Preserve separate attributions;
+  actual new installer distributed notices, DLL/data/module contents,
+  additional notices and loaded identities still require candidate binding.
+  Also reuse the [CPython 3.14 notice source references](TNE_PRIVATE_BUILD.md#2026-12-25--maintained-runtime-recipe-delta-and-cpython-material-references)
+  for OpenSSL/Expat/zlib-ng and other relevant native/static libraries,
+  with TT-specific SQLite, decimal and Tcl/Tk data applicability review.
+  Verify actual Tk 9 UI behavior, bilingual text, dialogs, DPAPI/privacy
+  default-No/close, protected backup/export, WAV/device controls and
+  Matplotlib drawing in targeted compatibility/acceptance stages. Do not
+  repeat the entire r175 old installer attribution or assume Tk compatibility.
+
+### Actual native recipe adaptation after the selected wheel bytes
+
+Keep the existing r168/r196/r197 architecture, exact source retention and
+narrow numerical/PCM tolerances. The old stage cannot accept a new closure:
+
+- [stage_candidates.py](../preflight/TransToolsCombined/stage_candidates.py)
+  requires the r163 281 non-entry PE path/identity digest and two replacement
+  paths, the historical 15 LP64 consumers/1,644 names and old reviewed
+  reference DLL hashes. Bind actual cp314 wheel member paths, hashes,
+  consumer imports/exports/ordinals and the separately reviewed baseline
+  tree, including selected SoXR and conditional ILP64; never relax the closed
+  graph or generate approval pins merely from an unreviewed same-run output.
+  Source-built LP64/ILP64 native recipes are not CPython extension builds;
+  preserve their source/map/tool references where unchanged, but match
+  actual selected SciPy/NumPy new wheel native members and requirements
+  before choosing original vs controlled replacements. If an OpenBLAS
+  member hash is unchanged, reuse the exact historical evidence within its
+  scope. Do not apply a historical export-name count to a changed consumer
+  closure without comparing the actual set.
+- [run_diagnostic.py](../preflight/TransToolsSoXR/run_diagnostic.py)
+  fixes a 3.12.10 input manifest and the cp312-abi3 wheel output, and
+  [soxr_diagnostic.py](../preflight/TransToolsSoXR/soxr_diagnostic.py)
+  explicitly requires Python 3.12. The reference wheel is an unchanged
+  CPython 3.12 stable-ABI-tagged wheel by published metadata. Evaluate
+  retaining the validated isolated build-only r171/r197 route with
+  CPython 3.12 (trusted, bounded offline inputs, separately assessed
+  servicing risk; never deliver that interpreter) if appropriate, then
+  verify the actual retained unmarked built extension AND exact reference
+  in the selected target 3.14 environment. Otherwise scope the actual
+  CP314 controlled build/lock/ABI change. In both paths the new probe must
+  bind actual selected CPython/NumPy/runtime and extension/CRT identities
+  in both roles; keep bit-exact reference/retained output & stream
+  comparisons and actual retained-library upstream regressions. Do not
+  repeat marker or unchanged reference regression or silently change
+  interpreter/schema/required wheel-tag guards.
+- [combined_probe.py](../preflight/TransToolsCombined/combined_probe.py)
+  and [compare_runtime.py](../preflight/TransToolsCombined/compare_runtime.py)
+  currently bind four modules; adapt the actual staged/loaded identity
+  roster to include SoXR and the chosen ILP64 route, actual narrowed
+  provider/alias/VC145 and system import closure. Keep validated signed
+  unmodified REDIST payload identities and unsigned-only import
+  normalization, real LP64/ILP64 and audio synthetic calls, no competing
+  native images, protected entry, and complete raw source/notice/object
+  retention. New runtime labels and native pins must come from reviewed
+  actual data, not a bypass of the historical controls. Stage and verify
+  the independently reviewed actual output only after authorized build.
+
+No recipe code, lock, input installation or build is selected/authorized
+by this metadata preparation. The next observable result is the complete
+fixed-dependency source/lock/material and actual compatibility review,
+then a separately authorized private freeze; separately approve exact
+stage/pack, installation and publication.
+
 
 ## 1. Acquire and pin inputs before compilation
 
@@ -103,8 +282,9 @@ python -m unittest discover -s release/TransTools -p "test_*.py" -v
 
 ## 2. Build approved native replacements **once** and retain actual materials
 
-Conditional: only if the publisher-approved route uses these exact r168
-recipes. No substituted historical binaries from text evidence. Reuse build
+Conditional: only for the publisher-approved exact native routes, including
+the r168 and later reviewed adaptations. No substituted historical binaries
+from text evidence. Reuse build
 and checks from workflow 82–148, adapting retention before execution. Use
 `$ErrorActionPreference='Stop'` and
 `$PSNativeCommandUseErrorActionPreference=$true` for PowerShell blocks;
@@ -168,6 +348,49 @@ actual tool identity/configuration and relevant permitted relink inputs;
 objects/maps alone are **not a legal sufficiency/relink guarantee**. The
 validated result had 144 static upstream tests; exercise actual DLL below.
 
+### SoXR: retain only the unmarked baseline
+
+r171 already demonstrated the deliberately marked recombination diagnostic.
+Do not rebuild the marker or repeat the unchanged reference's upstream test
+suite. The pure r197
+[`retained_soxr_recipe.derive_retained_recipe`](../release/TransTools/retained_soxr_recipe.py)
+adapter accepts the exact raw Git runner blob
+`044b9d8c8f3f4d46cfe0139cf46158c55a094b91` (SHA-256
+`712e066700d30f4df626abfc7e93120b0c41f9f480c29b8eaaa3f9bf6974e901`)
+and derives 15,282 bytes, SHA-256
+`33a2b040da6b4719893c51a0a3d295ebf0d62745f4e99bcabbf4a8213a6b2a5d`.
+The original probe is separately pinned to SHA-256
+`fb3cb0ab5b899ed618161fbcd0694b884ec70638df52f17e28cc6fb31e118db2`.
+The historical runner, probe and hosted workflow are unchanged.
+
+Only after independent review and explicit private-build authorization,
+obtain the runner bytes from `git show HEAD:preflight/TransToolsSoXR/run_diagnostic.py`
+via a binary Python subprocess, derive and verify the exact bytes, and write
+a **new** file beside the original, e.g.
+`preflight/TransToolsSoXR/run_diagnostic.retained.py`, with exclusive binary
+creation. Confirm all input/tool/REDIST pins and the fresh private root
+outside the checkout. Run this derived script once with `--root` pointing
+to that approved private root; capture its console/build logs privately.
+Keep all downloads, pristine sdist, baseline prepared source, actual entire
+build tree, generated configuration/objects/link material and wheel,
+reference normalized package and evidence; no cleanup by this recipe.
+The original pinned wheel/CRT reference and the actual unmarked loaded
+candidate extension receive the same five focused probes. The adapter
+reuses the exact report guards, requires bitwise sample and stream behavior
+equality, matches engine/runtime/CRT/libsoxr identities, and runs upstream
+regressions only on the newly built baseline. Verify the wheel/materials
+receipts and actual retained bytes before any deletion. Do not copy the
+historical marked build into the app. Actual compiler, source closure,
+artifact identities, frozen candidate checks, and component-specific
+recipient delivery/recombination/servicing review remain separate gates.
+
+Portable verification: three new adapter tests passed, including fail-closed
+input/report/runtime/sample controls. The strict comparison of the retained
+r171 reference and unmarked probe reports passed all five cases, 90,448
+scalar outputs across one-shot and streaming; no new native run, build or
+rights conclusion. A fresh private candidate must still produce its own
+valid reports.
+
 ### LP64 OpenBLAS: preserve exact prebuild/patched source and generated inputs
 
 Existing exact preparer:
@@ -202,6 +425,14 @@ route requires additional source/build/relink material, that requirement
 must have been resolved at step 0; merely keeping the output tree does not
 satisfy it automatically.
 
+### Controlled ILP64 fallback
+
+If the original ILP64 route cannot be closed and the controlled route is
+selected, use the [r196 retained ILP64 recipe](TT_ILP64_CONTROLLED_SOURCE_PREPARATION.md#r196--private-retained-ilp64-recipe-prepared).
+Keep the actual emitted material; require the full export/ordinal and
+consumer-symbol controls and guarded 64-bit numerical/export acceptance.
+Do not select historical diagnostic hashes as newly emitted output pins.
+
 ## 3. Build real windowed onedir and pair diagnostics; never package the probe
 
 Use exact line blocks 149–219 (tool closure, source probe, actual onedir and
@@ -217,6 +448,15 @@ parents. `--clean` is scoped to fresh trees; no second freeze that invalidates
 material evidence. Verify archive contains exact `store_portaudio` and
 `store_portaudio_hook`; review actual entry `store_main`, resource paths,
 metadata contents and tool-derived shipped modules against actual archive.
+The [r198 literal source review](evidence/tt-r198-pillow-source-literal-review.json)
+of the exact PR #99 head found Pillow's image/logo use, no direct ImageMath
+or _imagingmath references. Prefer the fixed compatible wheel once available;
+re-review that pin, the actual native graph, notices and retained materials.
+Do not remove Pillow wholesale or suppress the dependency audit. If an
+independently reviewed affected-version disposition is ever authorized,
+evaluate explicit PIL.ImageMath and PIL._imagingmath exclusion on the actual
+archive and native inventory (not just source literal search); this is not
+a waiver or evidence of transitive non-reachability. No freeze is now authorized.
 Use `prune-portaudio` on each fresh tree as tested; selected sole non-ASIO
 x64 DLL must be 307,712 bytes /
 `ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481`.
@@ -251,18 +491,33 @@ Map exact blocks 230–336:
    built candidate hash checked before replacing isolated venv copy; use
    unchanged r157/r158 fixture acceptance model, no blanket 1-LSB tolerance.
    Actual MAT4 and protected synthetic-data checks must pass.
-5. Copy actual app/probe UCRT stage records to combined evidence, run
-   `stage_candidates.py` (305–316), creating fresh .work/tt-combined-staged
-   with actual fresh libsndfile and LP64. Require complete same-run PE graph,
-   no unreviewed adds/removals/changes or import regressions, correct selected
-   CRT/system provider scopes and retained ILP64/PortAudio. Review direct
-   provider symbols and exact staged hashes against the newly emitted outputs;
-   never use prior ephemeral DLL hashes as expected new output identities.
-6. Re-run paired baseline/combined frozen probe (317–336) with explicit
-   approved expected report paths, then compare_runtime.py. Keep all report
-   evidence; preserve app's actual full graph separately from probe. App GUI,
-   current-host vs minimum-OS compatibility, actual physical device, installed
-   lifecycle and privacy are still separate tests.
+5. Before authorizing the one selected build, adapt and review the private
+   combined staging inputs/recipe for the actual reviewed source and selected
+   native component route. The historical `stage_candidates.py` (305–316)
+   hardcodes two replacements (libsndfile and LP64), unchanged ILP64, and
+   the r163 2,507 files/282 x64 PE baseline and prior graph identities.
+   Do not execute it unchanged for a new lock or SoXR/controlled ILP64 route,
+   weaken the historical gates, or assume a historical count is a new pin.
+   Preserve the old diagnostic; bind the reviewed real baseline tree and
+   replacement slots to exact freshly emitted inputs. Stage the same actual
+   reviewed replacements in app and probe, including SoXR and controlled
+   ILP64 if selected (unchanged exact ILP64 otherwise). Require complete
+   actual pre/post inventories and PE graphs, expected delta only, correct
+   architecture/export and provider-symbol coverage with no unreviewed
+   additions/removals/import regressions and retained CRT/system/PortAudio
+   scopes. Bind provider identities to actual bytes and reject competing
+   copies, unintended host fallback or paths outside reviewed scope.
+6. Adapt the candidate-specific `combined_probe.py` and `compare_runtime.py`
+   contract before the paired baseline/combined frozen probe (317–336).
+   The historical four-module identity check expects original ILP64 and
+   does not establish a loaded SoXR identity. Keep its exact WAV, scoped PCM
+   and protected-source/DPAPI gates; add actual SoXR and selected ILP64
+   path/hash/loaded identity checks and reuse focused r197 exact resample
+   and r196 native numerical and export checks in the selected route. Keep
+   actual app graph separate from probe graph. Do not claim a new provider
+   is loaded merely because it was staged. Retain all actual reports;
+   app GUI, minimum-OS compatibility, physical device, installed lifecycle
+   and privacy remain separate tests.
 
 **Retention checkpoint before any cleanup:** keep exact complete
 `.work/tt-combined-staged/TransTools` app bytes, separate probes/parents,

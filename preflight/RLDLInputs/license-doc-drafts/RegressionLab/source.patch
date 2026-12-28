@@ -1,0 +1,76 @@
+--- a/THIRD_PARTY_LICENSES.md
++++ b/THIRD_PARTY_LICENSES.md
+@@ -4,14 +4,14 @@
+ 
+ This document lists the third-party libraries used and their licenses, to facilitate compliance with their terms when redistributing RegressionLab (as source code, installable package, binary, or installer).
+ 
+-> Note: This list is based on the dependencies declared in `pyproject.toml` (and the matching
++> Note: This source-level summary is based on the dependencies declared in `pyproject.toml` (and the matching
+ > `requirements.txt` / `requirements-dev.txt`). If you add or remove dependencies, update this file.
+ 
+ ---
+ 
+-### 1. Runtime Dependencies
++### 1. Runtime Dependencies (source project, including web edition)
+ 
+-These libraries are used at application runtime.
++These libraries are used by the source project. Streamlit belongs to the web edition; it is not intended for the Store desktop payload.
+ 
+ | Library       | Version Range           | License Type                             |
+ |------------------|----------------------------|----------------------------------------------|
+@@ -24,7 +24,7 @@
+ | **python-dotenv**| `>=1.2.2,<2.0`             | BSD-3-Clause                                 |
+ | **colorama**     | `>=0.4,<1.0`               | BSD-3-Clause                                 |
+ | **PyYAML**       | `>=6.0,<7.0`               | MIT                                          |
+-| **Pillow**       | `>=13.0.0,<14.0`           | PIL License / HPND (permissive, MIT-like)     |
++| **Pillow**       | `>=13.0.0,<14.0`           | MIT-CMU (current wheel metadata; bundled components have separate terms)     |
+ | **streamlit**    | `>=1.54.0,<2.0`            | Apache License 2.0                           |
+ 
+ ---
+@@ -105,7 +105,7 @@
+ - **Apache License 2.0 (Streamlit)**  
+   - Also allows commercial use, modification, integration, and redistribution.  
+   - Adds an explicit patent grant and additional attribution requirements.  
+-  - When redistributing RegressionLab, it is recommended to:
++  - When redistributing RegressionLab, preserve applicable license and attribution texts:
+     - Include the full text of the Apache License 2.0 (for example, in an aggregated licenses file).  
+     - Include Streamlit's `NOTICE` file if required, without modifying its content.
+ 
+@@ -115,3 +115,37 @@
+   - If you copy or directly modify source code from any of these libraries and redistribute it,
+     preserve their license headers and add, if applicable, a note such as
+     "Modified by RegressionLab".
++
++### Binary distributions and native components
++
++The application's original source remains MIT-licensed. Third-party components
++do not become MIT-licensed merely because they are included in a binary build.
++The tables above describe source-project dependency ranges, not the exact
++contents or licensing of any published executable or MSIX.
++
++A redistributor should inventory the actual frozen modules, native libraries,
++embedded assets, fonts, and runtime pieces; include their applicable exact
++copyright, license and attribution texts, preserve required modification
++notices, and satisfy any applicable source-material and redistribution
++conditions. In particular:
++
++- NumPy and SciPy wheels may bundle OpenBLAS, LAPACK and compiler runtime code
++  under distinct terms, including the GCC Runtime Library Exception where its
++  conditions are met. Preserve and review the exact wheel notices and native
++  provenance rather than relying solely on the top-level BSD license.
++- Matplotlib and Pillow may include fonts and native third-party libraries
++  subject to their own notices. Use the actual wheel and payload evidence.
++- CPython, Tcl/Tk, OpenSSL and other native runtime components have their own
++  license and attribution requirements when redistributed.
++- A PyInstaller-built executable may embed bootloader and runtime-hook code.
++  Review the matching PyInstaller exception, runtime-hook licenses and required
++  notices; build-only tools are not automatically distributed.
++- Microsoft redistributable components require their own applicable rights
++  and servicing review. No rights are granted for them by this project's MIT
++  license.
++
++For the desktop Microsoft Store edition, the version-specific package
++inventory and license evidence are maintained separately in
++[DOKOS-TAYOS/Microsoft-Store](https://github.com/DOKOS-TAYOS/Microsoft-Store).
++A source dependency list, a valid package signature, or Store certification
++does not by itself establish complete third-party license compliance.

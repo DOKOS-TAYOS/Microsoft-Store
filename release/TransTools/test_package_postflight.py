@@ -39,7 +39,7 @@ class PackageTests(unittest.TestCase):
         self.contract={'schema':m.SCHEMA,'identity':dict(m._RESERVATION),'version_review_ref':'synthetic review',
                        'architecture':'x64','entry':row('TransTools.exe',self.frozen['TransTools.exe']),
                        'process':{'application_id':'App','runtime_behavior':'win32App','trust_level':'mediumIL'},
-                       'os':{'device_family':'Windows.Desktop','min_version':'10.0.19041.0', 'max_version_tested':'10.0.26100.0','review_ref':'synthetic review'},
+                       'os':{'device_family':'Windows.Desktop','min_version':'10.0.26100.0', 'max_version_tested':'10.0.26100.0','review_ref':'synthetic review'},
                        'capabilities':['runFullTrust'],'capability_review_ref':'synthetic review','resource_languages':['en-US'],
                        'metadata_review_ref':'synthetic review','description':'Synthetic fixture only','background_color':'transparent','assets_review_ref':'synthetic review',
                        'assets':[dict(row(k,v),width=m.APPROVED_SHAPES[k],height=m.APPROVED_SHAPES[k],source_review_ref='synthetic review') for k,v in self.assets.items()]}

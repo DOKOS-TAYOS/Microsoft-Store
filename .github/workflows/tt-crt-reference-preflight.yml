@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsCRT/**'
-      - '.github/workflows/tt-crt-reference-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -57,7 +57,7 @@ jobs:
           python preflight/TransToolsCRT/review_reference.py preflight/TransToolsCRT/requirements.json .work/tt-crt-reference/selection-input.json $wheel[0].FullName .work/tt-crt-reference/evidence/reference-review.json
       - name: Retain allowlisted text evidence only
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-crt-reference-text
           path: .work/tt-crt-reference/evidence/reference-review.json

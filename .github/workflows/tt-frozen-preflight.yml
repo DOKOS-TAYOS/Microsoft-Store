@@ -8,7 +8,7 @@ on:
       - 'preflight/TransToolsFrozen/**'
       - 'preflight/TransToolsMSIX/freeze_source_pin.json'
       - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
-      - '.github/workflows/tt-frozen-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,10 +25,10 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: bf741382ab2c4202d33339acede164f1371d7e9f
@@ -180,7 +180,7 @@ jobs:
           & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/ucrt-pruned-probe.json .work/tt-evidence/ucrt-probe-comparison.json --ucrt-pruned
       - name: Retain allowlisted text only, not executables, wheels or profiles
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-frozen-diagnostic-text
           path: |

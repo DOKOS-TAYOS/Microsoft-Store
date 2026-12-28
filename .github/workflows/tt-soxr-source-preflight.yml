@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'preflight/TransToolsSoXR/**'
-      - '.github/workflows/tt-soxr-source-preflight.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -39,7 +39,7 @@ jobs:
           python -I preflight/TransToolsSoXR/run_diagnostic.py --root (Join-Path $env:RUNNER_TEMP 'tt-soxr-r171')
       - name: Retain text-only diagnostic records
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-soxr-r171-text
           path: |

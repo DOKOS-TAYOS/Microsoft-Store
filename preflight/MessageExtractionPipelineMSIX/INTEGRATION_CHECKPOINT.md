@@ -4,6 +4,12 @@
 Recheck live branches, CI, review requirements and repository instructions before
 acting. Do not copy the historical diagnostic pin into a release.
 
+## Latest continuation — 2026-12-28 (hub branch synchronization)
+
+The maintainer explicitly authorizes synchronization of draft hub PR #109 with current main and reconciliation of the two shared documents, preserving all other application work. This merge incorporates exact hub main `553001cdd12b69e1158113d570f29c4361502870` into the existing MEP branch at `1f5a26c73a3c0441fd11e93517e2d305ecd2b92a`, without rewriting history or merging the PR into main. The overlap is limited to RELEASE_STATUS.md and STORE_RELEASE_PLAYBOOK.md; exact three-way merges were clean and the current MEP section is dated separately from its historical record. All other main paths are preserved, and all 34 MEP-specific paths remain independent. Prior portable verification (65 tests) used exact unchanged MEP Python files and helpers at this same main SHA; no reason to repeat it merely for documentation. The actual merged tree and remote draft state must be verified after integration.
+
+The next action remains a bounded, read-only environment and retained-input inventory on the definitive Windows RTX 5070 host. Source for review is integrated MEP main `322f4e7978c567df8e8638b0b7c745d44bd77341`; the previous 4.0.1 CP314 alternative matches the integrated dependency manifests. Preserve historic diagnostic pin and previously recovered evidence. No freeze, package, model run, real data access, activation of shared CI, license clearance, or Partner Center action is authorized by this synchronization.
+
 ## Latest continuation — 2026-12-28 (shared-hub reconciliation and current upstream review)
 
 **Scope:** continue MEP only on the maintainer's definitive Windows RTX 5070 computer; prior RTX 2060 host is retired and must not be required. Existing private handoff evidence and data remain private; this remote review did not inspect the current Windows filesystem. Do not recover from the old PC, repeat source A/B acceptance, or execute model campaigns.

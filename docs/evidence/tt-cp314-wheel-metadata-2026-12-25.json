@@ -1,0 +1,733 @@
+{
+  "schema": "tt-cp314-wheel-release-metadata-candidate-v1",
+  "review_date": "2026-12-25",
+  "target": {
+    "python": "3.14.11",
+    "implementation": "CPython",
+    "architecture": "AMD64",
+    "gil_enabled": true,
+    "platform": "win_amd64"
+  },
+  "scope": "PyPI official public release-file names and published SHA-256 metadata, compared to historical lock. No wheel bytes downloaded/verified, no resolver, install, audit pass, candidate selection, build authorization, or final release lock. Requires-Python is project release metadata, not inspected wheel METADATA. Pillow excluded because the official fixed compatible release is not established.",
+  "historical_locks": [
+    {
+      "path": "preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt",
+      "git_blob": "0ea973785e639748c79d5e4b8f67f3d11242fab1",
+      "rows": 43
+    },
+    {
+      "path": "preflight/TransToolsFrozen/tools-windows-x64-py312.lock.txt",
+      "git_blob": "70bbf4f35c7efcd10aa083d35357997ce269bdd2",
+      "rows": 7
+    }
+  ],
+  "counts": {
+    "runtime_excluding_pillow": 42,
+    "freezer_tools": 7,
+    "shared": 1,
+    "unique": 48,
+    "same_metadata_hash": 35,
+    "changed_metadata_hash": 13,
+    "release_requires_python_accepts": 47,
+    "release_requires_python_not_displayed": 1
+  },
+  "blocked": [
+    {
+      "name": "pillow",
+      "historical": "13.0.0",
+      "required": "official fixed compatible release (upstream identifies 13.1.0)",
+      "advisory": "GHSA-rr9w-vmjp-9cg9"
+    }
+  ],
+  "wheel_metadata_candidates": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "groups": [
+        "tools"
+      ],
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256_published": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "sha256_historical_py312": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/altgraph/0.17.5/",
+      "requires_python_release_metadata": null,
+      "declared_range_accepts_3_14_11": null
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256_published": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "sha256_historical_py312": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/certifi/2026.11.20/",
+      "requires_python_release_metadata": ">=3.7",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "cffi-2.1.1-cp314-cp314-win_amd64.whl",
+      "sha256_published": "3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48",
+      "sha256_historical_py312": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/cffi/2.1.1/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "sha256_published": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4",
+      "sha256_historical_py312": "40b2ba91f0851aa864994b3c7022e4d96d09026717e6a72e44410d6fb3a74a13",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/charset-normalizer/3.5.3/",
+      "requires_python_release_metadata": ">=3.7",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+      "sha256_published": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "sha256_historical_py312": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/cloudpickle/3.1.3/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "contourpy-1.4.0-cp314-cp314-win_amd64.whl",
+      "sha256_published": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+      "sha256_historical_py312": "6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/contourpy/1.4.0/",
+      "requires_python_release_metadata": ">=3.12",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+      "sha256_published": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
+      "sha256_historical_py312": "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/cryptography/51.0.1/",
+      "requires_python_release_metadata": "!=3.9.0, !=3.9.1, >=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "cycler-0.12.1-py3-none-any.whl",
+      "sha256_published": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "sha256_historical_py312": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/cycler/0.12.1/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "decorator",
+      "version": "5.3.2",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "decorator-5.3.2-py3-none-any.whl",
+      "sha256_published": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+      "sha256_historical_py312": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/decorator/5.3.2/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "sha256_published": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "sha256_historical_py312": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/et-xmlfile/2.0.0/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "fonttools",
+      "version": "4.69.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "fonttools-4.69.1-cp314-cp314-win_amd64.whl",
+      "sha256_published": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+      "sha256_historical_py312": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/fonttools/4.69.1/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "idna-3.22-py3-none-any.whl",
+      "sha256_published": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "sha256_historical_py312": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/idna/3.22/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "joblib-1.6.0-py3-none-any.whl",
+      "sha256_published": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "sha256_historical_py312": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/joblib/1.6.0/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "kiwisolver-1.5.1-cp314-cp314-win_amd64.whl",
+      "sha256_published": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+      "sha256_historical_py312": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/kiwisolver/1.5.1/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "lazy-loader",
+      "version": "0.6",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "lazy_loader-0.6-py3-none-any.whl",
+      "sha256_published": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+      "sha256_historical_py312": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/lazy-loader/0.6/",
+      "requires_python_release_metadata": ">=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "librosa",
+      "version": "1.0.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "librosa-1.0.1-py3-none-any.whl",
+      "sha256_published": "bc26f947ca08307c5ff116b219560372aa340213d7f3cc2cf1f3f02b4e251147",
+      "sha256_historical_py312": "bc26f947ca08307c5ff116b219560372aa340213d7f3cc2cf1f3f02b4e251147",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/librosa/1.0.1/",
+      "requires_python_release_metadata": ">=3.12",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "llvmlite",
+      "version": "0.50.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "llvmlite-0.50.0-cp314-cp314-win_amd64.whl",
+      "sha256_published": "7ae211012c6849528a5f7cd17a78d8b2421a2813c7b4184d6c0b2ffa89a7d296",
+      "sha256_historical_py312": "c20595cc3a76e3c85140fdafbf9246c732ddf8e0e646ba2f4e4881f87567300d",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/llvmlite/0.50.0/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "matplotlib-3.11.2-cp314-cp314-win_amd64.whl",
+      "sha256_published": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+      "sha256_historical_py312": "c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/matplotlib/3.11.2/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "msgpack",
+      "version": "1.2.4",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "msgpack-1.2.4-cp314-cp314-win_amd64.whl",
+      "sha256_published": "80f5d4fda1ba373d95933f98e6c1d18247feffac839fda3930bdd85e6561bb5f",
+      "sha256_historical_py312": "6e38b123681df22373d545520f54bbeddc4706d9235a1161061f12bd6648497d",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/msgpack/1.2.4/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "narwhals",
+      "version": "2.31.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "narwhals-2.31.0-py3-none-any.whl",
+      "sha256_published": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+      "sha256_historical_py312": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/narwhals/2.31.0/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "numba",
+      "version": "0.68.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "numba-0.68.1-cp314-cp314-win_amd64.whl",
+      "sha256_published": "5d4bd6ff1923d0b32a2208eaf3e1940f4548a13fdba8bd1ee7893b8f4b8f55f8",
+      "sha256_historical_py312": "6d115039768cc2eb3cc99b32355ca507e1bbc653eca5492c83ab6399f218df27",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/numba/0.68.1/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "sha256_published": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "sha256_historical_py312": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/numpy/2.5.5/",
+      "requires_python_release_metadata": ">=3.12",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "sha256_published": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "sha256_historical_py312": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/openpyxl/3.1.5/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "groups": [
+        "runtime",
+        "tools"
+      ],
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "sha256_published": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "sha256_historical_py312": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/packaging/26.4/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "pandas-3.1.2-cp314-cp314-win_amd64.whl",
+      "sha256_published": "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6",
+      "sha256_historical_py312": "32a1b598e148b8c1ea028f3dc1324dd0d8f4d2850e968151638edf6efd31c276",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/pandas/3.1.2/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "groups": [
+        "tools"
+      ],
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "sha256_published": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "sha256_historical_py312": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pefile/2024.8.26/",
+      "requires_python_release_metadata": ">=3.6.0",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.16.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "platformdirs-4.16.0-py3-none-any.whl",
+      "sha256_published": "b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18",
+      "sha256_historical_py312": "b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/platformdirs/4.16.0/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pooch",
+      "version": "1.9.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "pooch-1.9.0-py3-none-any.whl",
+      "sha256_published": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+      "sha256_historical_py312": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pooch/1.9.0/",
+      "requires_python_release_metadata": ">=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "sha256_published": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "sha256_historical_py312": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pycparser/3.12/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "groups": [
+        "tools"
+      ],
+      "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "sha256_published": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "sha256_historical_py312": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pyinstaller/6.22.3/",
+      "requires_python_release_metadata": "<3.16, >=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "groups": [
+        "tools"
+      ],
+      "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "sha256_published": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "sha256_historical_py312": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pyinstaller-hooks-contrib/2026.11/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "pyparsing-3.3.4-py3-none-any.whl",
+      "sha256_published": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+      "sha256_historical_py312": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pyparsing/3.3.4/",
+      "requires_python_release_metadata": ">=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+      "sha256_published": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "sha256_historical_py312": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/python-dateutil/4.0.0/",
+      "requires_python_release_metadata": ">=3.11",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+      "sha256_published": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "sha256_historical_py312": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/python-dotenv/1.2.4/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "groups": [
+        "tools"
+      ],
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "sha256_published": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "sha256_historical_py312": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/pywin32-ctypes/0.2.3/",
+      "requires_python_release_metadata": ">=3.6",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "reportlab",
+      "version": "5.1.3",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "reportlab-5.1.3-py3-none-any.whl",
+      "sha256_published": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372",
+      "sha256_historical_py312": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/reportlab/5.1.3/",
+      "requires_python_release_metadata": "<4, >=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256_published": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "sha256_historical_py312": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/requests/2.34.2/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "scikit_learn-1.10.0-cp314-cp314-win_amd64.whl",
+      "sha256_published": "65590732e6a5b046c3fd4ff46f3f09e3cd3503ec1da4ab494e7ae3e52203d7d5",
+      "sha256_historical_py312": "3b5d917bf6bb63e5734b090b9a6b24ff686d04a220888c8de9e0dcf4c9af956e",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/scikit-learn/1.10.0/",
+      "requires_python_release_metadata": ">=3.12",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "scipy-1.18.1-cp314-cp314-win_amd64.whl",
+      "sha256_published": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+      "sha256_historical_py312": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+      "metadata_hash_unchanged": false,
+      "source": "https://pypi.org/project/scipy/1.18.1/",
+      "requires_python_release_metadata": ">=3.12",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "groups": [
+        "tools"
+      ],
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256_published": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "sha256_historical_py312": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/setuptools/84.2.1/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "sounddevice",
+      "version": "0.5.6",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "sounddevice-0.5.6-py3-none-win_amd64.whl",
+      "sha256_published": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4",
+      "sha256_historical_py312": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/sounddevice/0.5.6/",
+      "requires_python_release_metadata": ">=3.7",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "soundfile",
+      "version": "0.14.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "soundfile-0.14.0-py2.py3-none-win_amd64.whl",
+      "sha256_published": "299491d3499460fb1b74bb4bd78b57ffc2d243a5fafa7b6ec1b264875c78453e",
+      "sha256_historical_py312": "299491d3499460fb1b74bb4bd78b57ffc2d243a5fafa7b6ec1b264875c78453e",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/soundfile/0.14.0/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "soxr",
+      "version": "1.2.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "sha256_published": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+      "sha256_historical_py312": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/soxr/1.2.0/",
+      "requires_python_release_metadata": ">=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+      "sha256_published": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "sha256_historical_py312": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/threadpoolctl/3.8.0/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256_published": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "sha256_historical_py312": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "requires_python_release_metadata": ">=3.9",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256_published": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "sha256_historical_py312": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/tzdata/2026.6/",
+      "requires_python_release_metadata": ">=2",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "urllib3-2.8.1-py3-none-any.whl",
+      "sha256_published": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "sha256_historical_py312": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/urllib3/2.8.1/",
+      "requires_python_release_metadata": ">=3.10",
+      "declared_range_accepts_3_14_11": true
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.3.6",
+      "groups": [
+        "runtime"
+      ],
+      "filename": "xlsxwriter-3.3.6-py3-none-any.whl",
+      "sha256_published": "685797489e0a88470efa96c433ff463e0991edd136ca85f99811f549947efe0b",
+      "sha256_historical_py312": "685797489e0a88470efa96c433ff463e0991edd136ca85f99811f549947efe0b",
+      "metadata_hash_unchanged": true,
+      "source": "https://pypi.org/project/xlsxwriter/3.3.6/",
+      "requires_python_release_metadata": ">=3.8",
+      "declared_range_accepts_3_14_11": true
+    }
+  ],
+  "unselected_alternatives": [
+    {
+      "name": "cryptography",
+      "filename": "cryptography-51.0.1-cp39-abi3-win_amd64.whl",
+      "sha256_published": "f2fba05f966c2b3e7f04b7978ffaf79c6c857d1535b8345968bd81958ff3f89b",
+      "source": "https://pypi.org/project/cryptography/51.0.1/",
+      "reason": "The compatible alternative matching the historical exact wheel metadata hash was preferred; actual resolver and wheel bytes still required."
+    },
+    {
+      "name": "soundfile",
+      "filename": "soundfile-0.14.0-py2.py3-none-any.whl",
+      "sha256_published": "8ba81ae3a89fd5ab3bef8a8eb481fbbe794e806309675a89b4df48b8d31908a8",
+      "source": "https://pypi.org/project/soundfile/0.14.0/",
+      "reason": "The compatible alternative matching the historical exact wheel metadata hash was preferred; actual resolver and wheel bytes still required."
+    }
+  ]
+}

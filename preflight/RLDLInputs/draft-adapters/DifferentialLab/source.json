@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/DOKOS-TAYOS/DifferentialLab.git",
+  "commit": "13cae397465bbafa1bba4dfed28a1640ae9a3027",
+  "expected_blobs": {
+    "packaging/store_identity.json": "a31de9c26f5beb0bf4276a2b4798dbf2c2c1f3c7",
+    "pyproject.toml": "748d9f180f3bdf6eb2ea47cdfcc3919b50e9db23",
+    "scripts/build_store.py": "1043afa274025a6df7fd7c2a8796ec7ab56c1b04",
+    "src/config/env.py": "cfe6dbd12d8b1976c7bc13cd9434567bc4019a92",
+    "src/config/paths.py": "d082935da27270afe153ae1f1a2fd1e326c42ee8",
+    "src/config/protected_settings.py": "a096dc3436ffe71dbcc69466cc08359466febb48",
+    "src/config/runtime_paths.py": "6a7ab822cf9b3911ff7e4363de55ca9e891576de",
+    "src/config/store_activation.py": "b36fd3196c6b280ad1fe5638a66c296dade2dbf2",
+    "src/frontend/ui_dialogs/config_dialog.py": "cb0920d5f91509a00f44a18369bf443fc5426018",
+    "src/frontend/ui_main_menu.py": "15b681463e607a7e73e53f565796b7b76cb20be4",
+    "src/utils/logger.py": "7bf232ef5874c47a1f42c7542c38968fd24e23f1",
+    "src/utils/update_checker.py": "8ae7de5c164d6d42bd72af91d14d8d3ace6809b6",
+    "tests/frontend/test_main_menu.py": "ef810696be82cc129a2176fab69189ecc1bd866e",
+    "tests/test_frozen_paths.py": "cbb93e7102c44dc545ca05454de8b089de3dc919",
+    "tests/test_frozen_updates.py": "9899ee7cc6063fe2fa621e8aaf6040007b656438",
+    "tests/test_protected_settings.py": "2e5900eda12318950849eac269b2a473306957b0",
+    "tests/test_store_activation.py": "73d5f37b2e4eae7cc036a3caf9da8d9b7c0c6190",
+    "tests/test_store_manifest.py": "91259ba002d2900da5f0c243d92e162a15da3259",
+    "tests/utils/test_logger.py": "d68c3bb86c3616cf05ef474772f106b866f210ad"
+  }
+}

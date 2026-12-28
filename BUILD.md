@@ -1,6 +1,24 @@
 # Centralized Store build
 
-The archived upstream projects remain the canonical scientific source. The Store editions are generated from exact public commits, with small reviewed per-app patches. No private repository, history, authentication token, local path, or unpublished privacy notice is needed to reconstruct the build.
+The upstream projects remain the canonical scientific source. The Store editions are generated from exact public commits, with small reviewed per-app patches. No private repository, history, authentication token, local path, or unpublished privacy notice is needed to reconstruct the build.
+
+## Current RL/DL preparation (draft, no construction)
+
+For the next RegressionLab and DifferentialLab candidates use the
+[CP314 integrated recipe](preflight/RLDLInputs/INTEGRATED_RECIPE.md).
+It contains the exact source adapters, separate desktop scope and
+private one-freeze/one-pack path. The proposed manual workflow validates
+source materialization only; no runner constructs or uploads MSIX.
+Construction and distribution require separate approval and actual
+native rights and evidence review. This draft does not change the
+published Store products or the original scientific repositories.
+
+## Historical CP312 procedure (retained for published-release evidence only)
+
+**Do not use the following historical workflow/commands to prepare the
+CP314 candidates.** They document the prior release/tooling model,
+including a historical initial build and repack. The draft manual source
+workflow above supersedes that execution route for RL/DL.
 
 ## Source preparation
 
@@ -17,7 +35,7 @@ The app-specific build scripts and tests are kept unchanged from the previous su
 
 ## CI workflow
 
-The active workflow at `.github/workflows/store-build.yml` runs for pull requests to `main` that change `apps/**`, `scripts/**`, `licenses/runtime/**`, or the workflow itself. A manual run can select one application or both. It uses standard `windows-2025` GitHub-hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, and runs the app jobs one at a time. Source lint, formatting, full tests and applicable type checks gate a clean build. After a successful build, it records the resolved production Python dependencies, a CycloneDX SBOM, the complete frozen-file and unsigned MSIX inventories with hashes, native/runtime/license findings, bounded startup and output checks, and runner capabilities. The CPython license and Tcl/Tk license terms are copied from the packaging Python installation when available. If individual Tcl/Tk notices are missing, use the [verbatim official dependency notices](licenses/runtime/cpython-tcltk-8.6.15.2/README.md) only for the matching CPython 3.12.10 and Tcl/Tk 8.6.15 runtime. Set `STORE_TCLTK_LICENSE_DIR` to the absolute path of that directory for equivalent local builds. The official Windows CPython 3.12.10 build also requires the additional [OpenSSL, Expat and zlib notices](licenses/runtime/cpython-3.12.10/README.md). Set `STORE_CPYTHON_NOTICE_DIR` to the absolute path of that directory for equivalent local builds. Review the notices before changing Python versions. All copied notices are verified byte-for-byte inside the MSIX. A disposable runner may sign a temporary test copy with a temporary certificate, install/launch/uninstall it and run WACK when available; the original candidate remains unsigned. The temporary certificate and test copy are removed even when a check fails. JSON evidence is retained for seven days; a screenshot is included only when an interactive desktop and responsive application window are available. Normal CI and evidence-only dispatches do not upload MSIX binaries. They retain the actual license texts and a license-review fingerprint alongside the release evidence. An explicitly approved manual dispatch can retain a validated unsigned candidate as described below. It records the candidate SHA-256 digest in the run log.
+The active workflow at `.github/workflows/store-build.yml` runs for pull requests to `main` that change `apps/**`, `scripts/**` or `licenses/runtime/**`. Workflow-only changes go through the lightweight [Workflow validation](.github/workflows/workflow-validation.yml) check, not an automatic candidate build. A package-affecting execution change must receive a directed review and, where needed, a separate authorized manual validation before integration. A manual run can select one application or both. It uses standard `windows-2025` GitHub-hosted runners, Python 3.12, read-only permissions, no persisted checkout credentials, and runs the app jobs one at a time. Source lint, formatting, full tests and applicable type checks gate a clean build. After a successful build, it records the resolved production Python dependencies, a CycloneDX SBOM, the complete frozen-file and unsigned MSIX inventories with hashes, native/runtime/license findings, bounded startup and output checks, and runner capabilities. The CPython license and Tcl/Tk license terms are copied from the packaging Python installation when available. If individual Tcl/Tk notices are missing, use the [verbatim official dependency notices](licenses/runtime/cpython-tcltk-8.6.15.2/README.md) only for the matching CPython 3.12.10 and Tcl/Tk 8.6.15 runtime. Set `STORE_TCLTK_LICENSE_DIR` to the absolute path of that directory for equivalent local builds. The official Windows CPython 3.12.10 build also requires the additional [OpenSSL, Expat and zlib notices](licenses/runtime/cpython-3.12.10/README.md). Set `STORE_CPYTHON_NOTICE_DIR` to the absolute path of that directory for equivalent local builds. Review the notices before changing Python versions. All copied notices are verified byte-for-byte inside the MSIX. A disposable runner may sign a temporary test copy with a temporary certificate, install/launch/uninstall it and run WACK when available; the original candidate remains unsigned. The temporary certificate and test copy are removed even when a check fails. JSON evidence is retained for seven days; a screenshot is included only when an interactive desktop and responsive application window are available. Normal CI and evidence-only dispatches do not upload MSIX binaries. They retain the actual license texts and a license-review fingerprint alongside the release evidence. An explicitly approved manual dispatch can retain a validated unsigned candidate as described below. It records the candidate SHA-256 digest in the run log.
 
 GitHub Actions' public runner compute is free for eligible standard hosted runners. Artifact storage and other billable resources are separate; keep future diagnostic artifacts short-lived and only upload reviewed redistributable contents. Do not add a private-source token to this public workflow.
 

@@ -1,0 +1,13 @@
+# Byte-addressed evidence and patches: never translate line endings on checkout.
+rl-evidence/** -text !eol
+dl-evidence/** -text !eol
+tools-evidence/** -text !eol
+draft-adapters/** -text !eol
+recipe-drafts/** -text !eol
+cp314-native-reference/** -text !eol
+openblas-source-reference/** -text !eol
+runtime-notice-reference/** -text !eol
+cp314-license-reference/** -text !eol
+integrated/** -text !eol
+wheel-notice-gate.json -text !eol
+cpython-3.14.11-amd64.exe.spdx.json -text !eol

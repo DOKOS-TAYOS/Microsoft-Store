@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-26",
+  "scope": "Public GitHub exact-head read-only observations, not an audit waiver or release authorization",
+  "advisory": {
+    "id": "CVE-2026-137940",
+    "ghsa": "GHSA-rr9w-vmjp-9cg9",
+    "affected_observed": "13.0.0",
+    "fixed_version_available": false
+  },
+  "repositories": [
+    {
+      "name": "RegressionLab",
+      "pr": 50,
+      "branch": "maintenance/supported-python-runtimes",
+      "head": "4d8138ffb8a7519056be0eadc95f6fbf907e35ab",
+      "main": "7189eb494b2416c738be4ab9c47f4a59141a13b0",
+      "draft": true,
+      "mergeable": true,
+      "main_protection": {
+        "enabled": false,
+        "required_status_checks": {
+          "enforcement_level": "off",
+          "contexts": [],
+          "checks": []
+        }
+      },
+      "active_ruleset": {
+        "name": "RegressionLab",
+        "id": 19849866,
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": false,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "required-pr-ci"
+                }
+              ]
+            }
+          }
+        ],
+        "bypass": []
+      },
+      "functional": {
+        "name": "RegressionLab",
+        "run_id": 51961278956,
+        "jobs": [
+          {
+            "name": "Source tests (windows-latest, Python 3.14)",
+            "id": 160654904779,
+            "conclusion": "success"
+          },
+          {
+            "name": "Source tests (ubuntu-latest, Python 3.15)",
+            "id": 160654904969,
+            "conclusion": "success"
+          },
+          {
+            "name": "Source tests (ubuntu-latest, Python 3.14)",
+            "id": 160654905050,
+            "conclusion": "success"
+          },
+          {
+            "name": "Source tests (ubuntu-latest, Python 3.12)",
+            "id": 160654905085,
+            "conclusion": "success"
+          },
+          {
+            "name": "required-pr-ci",
+            "id": 160655567886,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "security_run": {
+        "id": 51961278980,
+        "name": "Security checks",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      "audit_jobs": [
+        {
+          "job_id": 160654904522,
+          "lines": [
+            "Found 1 known vulnerability in 1 package",
+            "pillow 13.0.0  CVE-2026-137940"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DifferentialLab",
+      "pr": 39,
+      "branch": "maintenance/supported-python-runtimes",
+      "head": "0e467332520112c97489b0790cb14ed1534713af",
+      "main": "3a522605695b20efeaa8846cd8b5f427cb3521f1",
+      "draft": true,
+      "mergeable": true,
+      "main_protection": {
+        "enabled": false,
+        "required_status_checks": {
+          "enforcement_level": "off",
+          "contexts": [],
+          "checks": []
+        }
+      },
+      "active_ruleset": {
+        "name": "DifferentialLab",
+        "id": 19849875,
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": false,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "required-pr-ci"
+                }
+              ]
+            }
+          }
+        ],
+        "bypass": []
+      },
+      "functional": {
+        "name": "DifferentialLab",
+        "run_id": 51961305845,
+        "jobs": [
+          {
+            "name": "Quality (Python 3.15)",
+            "id": 160655023468,
+            "conclusion": "success"
+          },
+          {
+            "name": "Package smoke (windows-latest, Python 3.14)",
+            "id": 160655023661,
+            "conclusion": "success"
+          },
+          {
+            "name": "Quality (Python 3.14)",
+            "id": 160655023673,
+            "conclusion": "success"
+          },
+          {
+            "name": "Package smoke (macos-latest, Python 3.12)",
+            "id": 160655023749,
+            "conclusion": "success"
+          },
+          {
+            "name": "Quality (Python 3.13)",
+            "id": 160655023757,
+            "conclusion": "success"
+          },
+          {
+            "name": "Package smoke (windows-latest, Python 3.12)",
+            "id": 160655023798,
+            "conclusion": "success"
+          },
+          {
+            "name": "Quality (Python 3.12)",
+            "id": 160655023843,
+            "conclusion": "success"
+          },
+          {
+            "name": "required-pr-ci",
+            "id": 160657026680,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "security_run": {
+        "id": 51961305843,
+        "name": "Security checks",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      "audit_jobs": [
+        {
+          "job_id": 160654989509,
+          "lines": [
+            "Found 1 known vulnerability in 1 package",
+            "pillow 13.0.0  CVE-2026-137940"
+          ]
+        },
+        {
+          "job_id": 160654989976,
+          "lines": [
+            "Found 1 known vulnerability in 1 package",
+            "pillow 13.0.0  CVE-2026-137940"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Classic branch protection endpoint denied by integration; public branch metadata and active repository ruleset read successfully.",
+    "Only observed current job environments; audit finding remains visible; not proof of no other future findings."
+  ]
+}

@@ -8,7 +8,7 @@ on:
       - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
       - 'preflight/TransToolsMSIX/inspect_locked_wheels.py'
       - 'preflight/TransToolsMSIX/test_inspect_locked_wheels.py'
-      - '.github/workflows/tt-locked-wheel-audit.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,10 +25,10 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           repository: DOKOS-TAYOS/TransTools
           ref: ad5ccb3e0bac2692bb452bffe64a4151a1b734bf
@@ -61,7 +61,7 @@ jobs:
           python -m pip --isolated --disable-pip-version-check --no-cache-dir download --require-hashes --no-deps --only-binary=:all: --dest .work/tt-locked-wheels --index-url https://pypi.org/simple -r $lock
           python preflight/TransToolsMSIX/inspect_locked_wheels.py .work/tt-locked-wheels $req $lock .work/tt-locked-evidence/locked-wheel-audit.json
       - name: Retain text-only notice and native inventory
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-locked-wheel-audit-text
           path: .work/tt-locked-evidence/locked-wheel-audit.json
