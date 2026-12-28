@@ -1,0 +1,31 @@
+{
+  "schema": "tne-step83-notice-addition-v1",
+  "scope": "Private exact notice-only derivative; no distribution approval",
+  "base_inventory_sha256": "ad448bb4a3fb8d41c18077226ec4ec3226c7d6c145b576fe9a2d859ef02a3691",
+  "base_canonical_digest": "942b4c20dfa8959e00969272584f66b598cdde6b83236e6f63e27ba8fe02888e",
+  "add_notice_rows": [
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING.LIB",
+      "bytes": 26527,
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/libbacktrace/SOURCE-NOTICES.txt",
+      "bytes": 16332,
+      "sha256": "b30b99218643fc42a751679af72ba973b7a9220372c3455b15095bf597a2ff06"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/soft-fp/SOURCE-NOTICES.txt",
+      "bytes": 14449,
+      "sha256": "2fc79ca4a1290354d1141f2e80516c7792c65ef5ff63e911c6c777fedbbe4e26"
+    }
+  ],
+  "result": {
+    "inventory_sha256": "481a3b448f306e94be3cae15cbae6128f39d272d21bd1deb7ea0e8753d746ac2",
+    "canonical_digest": "eee78815d20078fe2bef2a5efa36f38ac3dfdd8a1985322f34a5c0fda5b8c123",
+    "files": 1374,
+    "bytes": 93183964,
+    "native_count": 1311,
+    "native_digest": "4d3ac41ff0517b2dabe8d2034b4c6d0b9b218795b6b43f3f13268ccb7a5b5276"
+  }
+}

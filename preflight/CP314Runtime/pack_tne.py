@@ -46,7 +46,7 @@ def reviewed_inventory(path: Path, selected_sha: str, native_plan: dict[str, Any
                 and sum(r["bytes"] for r in rows.values()) == delta["bytes"]
                 and len(payload) == delta["native_count"]
                 and inventory_digest(payload) == delta["native_digest"],
-                "Payload is not the exact independently projected step81 derivative")
+                "Payload is not the exact independently projected selected derivative")
     require(sum(r["bytes"] for r in rows.values())<=1024**3,"Oversized payload")
     return rows
 
@@ -57,7 +57,9 @@ def main() -> None:
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--inventory-sha256",required=True)
     parser.add_argument("--include-hacl-notice", action="store_true")
-    parser.add_argument("--step81-selected-delta", action="store_true")
+    delta_group=parser.add_mutually_exclusive_group()
+    delta_group.add_argument("--step81-selected-delta", action="store_true")
+    delta_group.add_argument("--step83-notice-delta", action="store_true")
     parser.add_argument("--confirm-reviewed-inventory-identity-and-private-pack",action="store_true")
     args=parser.parse_args()
     require(args.confirm_reviewed_inventory_identity_and_private_pack,
@@ -77,6 +79,10 @@ def main() -> None:
         from prepare_tne_step81 import load_delta
         require(args.include_hacl_notice, "The selected step81 payload includes HACL attribution")
         selected_delta = load_delta(hub)
+    if args.step83_notice_delta:
+        from prepare_tne_step83 import load_delta as load_notice_delta, notice_material
+        require(args.include_hacl_notice, "The selected step83 payload includes HACL attribution")
+        selected_delta = load_notice_delta(hub)
     expected=reviewed_inventory(args.inventory,args.inventory_sha256,plan,selected_delta=selected_delta)
     require_no_install_origin(expected)
     recorded=validate_identity(json.loads((hub/"preflight/TensorNetworkEditorMSIX/store_identity.json").read_text("utf-8"),object_pairs_hook=_unique_json))
@@ -93,6 +99,8 @@ def main() -> None:
     notices=material(hub,args.raw_zip,frozen/"licenses/runtime/WebView2-SDK/LICENSE.txt")
     if args.include_hacl_notice:
         notices.update(extra_material(hub, include_hacl=True))
+    if args.step83_notice_delta:
+        notices.update(notice_material(hub, selected_delta))
     for name,data in notices.items():
         require(name in expected and expected[name]["sha256"]==sha(data)
                 and expected[name]["bytes"]==len(data),"Required reviewed notice missing or changed")
