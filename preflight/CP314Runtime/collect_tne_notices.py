@@ -46,8 +46,12 @@ def git_text(hub, path, digest, size):
     # A Git checkout may have core.autocrlf. Recover exact reviewed blob bytes
     # rather than normalizing the source material or silently changing notices.
     import subprocess
-    data=(hub/path).read_bytes()
-    if sha(data)!=digest or len(data)!=size:
+    try:
+        data=(hub/path).read_bytes()
+    except FileNotFoundError:
+        # A sparse checkout can omit a tracked notice. Read its committed blob.
+        data=None
+    if data is None or sha(data)!=digest or len(data)!=size:
         data=subprocess.check_output(["git","-C",str(hub),"show","HEAD:"+path])
     require(sha(data)==digest and len(data)==size,f"Notice content differs: {path}")
     return data

@@ -1,0 +1,121 @@
+{
+  "schema": "tne-tt-step85-reconciliation",
+  "receipt_sha256": "1344d584118420493d231f0d39b5e38aaac7bca979baf985276d23a863fc2cbc",
+  "receipt_crc": "PASS",
+  "receipt_manifest_verified_entries": 13,
+  "tne": {
+    "private_notice_delta": "PASS exact 1374-file inventory",
+    "pack": "Stopped before MakeAppx; pinned Git ref contains the exact missing notice",
+    "notice_source_path": "release/TensorNetworkEditor/licenses/proxy-tools-0.1.0/LICENSE.txt",
+    "notice_git_blob": "078411c7399fbc0454f36cbe8c8cdbaaba7ebc95",
+    "notice_bytes": 1436,
+    "notice_sha256": "a428fb8a2e762af3eb0a6edbbb88e9b42ccfee80fd9b423958bcacf9b9abbfe4",
+    "correction": "Fallback to pinned Git blob on FileNotFoundError; retain hash and size gate; no candidate changes."
+  },
+  "gcc_source_reference_check": {
+    "status": "HASH METHOD ERROR REPRODUCED; direct archive check pending",
+    "correct_method": "SHA1(ASCII blob-space-decimal-length + actual NUL byte + raw data)",
+    "erroneous_method": "SHA1(ASCII blob-space-decimal-length + literal backslash and digit zero + raw data)",
+    "matches": [
+      {
+        "path": "libgfortran/generated/pow_r4_i8.c",
+        "bytes": 1944,
+        "sha256_of_pinned_git_source": "1bd1ec75a63c39d9668bebf05347c821a37b85ed0bdcedd50fd7d7b31bb84057",
+        "correct_git_blob": "78b661a5fc8794dac4206707f759ed2e8fb30ef9",
+        "reproduced_erroneous_hash": "061a7fbe18fc7b754b3f1fc7da15ff94748f4e9e"
+      },
+      {
+        "path": "libgfortran/generated/pow_r8_i8.c",
+        "bytes": 1944,
+        "sha256_of_pinned_git_source": "b957d2657f3e123d89ae490cfc90e0b768175c05abbe0b2aa1a9fec14362abc2",
+        "correct_git_blob": "082502c6310e6dd3eae5344f7b5f10918f9e7046",
+        "reproduced_erroneous_hash": "04aadc88a0016be0afcfee9b0ad616a179ea3510"
+      }
+    ],
+    "scope": "Both previously reported mismatches are exactly reproduced on the pinned GCC file bytes. Strong evidence of a header-encoding error, not a byte mismatch; confirm directly against the retained source TAR via verify_gcc_pow_step85.py. No conclusion of exact object-to-source attribution."
+  },
+  "tt_libsndfile": {
+    "status": "Windows diagnostic rebuild and SoundFile wrapper roundtrip reported PASS; attached DLL independently hash verified and passively parsed",
+    "diagnostic_sha256": "a72409093318b617b3831ef237928f650ce459ae1f92b8e6ea2b0373bbade109",
+    "bytes": 483328,
+    "machine": "x64",
+    "imports": [
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll"
+    ],
+    "sf_named_exports": [
+      "sf_close",
+      "sf_command",
+      "sf_current_byterate",
+      "sf_error",
+      "sf_error_number",
+      "sf_error_str",
+      "sf_format_check",
+      "sf_get_chunk_data",
+      "sf_get_chunk_iterator",
+      "sf_get_chunk_size",
+      "sf_get_string",
+      "sf_next_chunk_iterator",
+      "sf_open",
+      "sf_open_fd",
+      "sf_open_virtual",
+      "sf_perror",
+      "sf_read_double",
+      "sf_read_float",
+      "sf_read_int",
+      "sf_read_raw",
+      "sf_read_short",
+      "sf_readf_double",
+      "sf_readf_float",
+      "sf_readf_int",
+      "sf_readf_short",
+      "sf_seek",
+      "sf_set_chunk",
+      "sf_set_string",
+      "sf_strerror",
+      "sf_version_string",
+      "sf_wchar_open",
+      "sf_write_double",
+      "sf_write_float",
+      "sf_write_int",
+      "sf_write_raw",
+      "sf_write_short",
+      "sf_write_sync",
+      "sf_writef_double",
+      "sf_writef_float",
+      "sf_writef_int",
+      "sf_writef_short"
+    ],
+    "production_sha256": "f7a18637e3f71b3727c5483e97ce7c2a96338f0e479aba8eeb98dbb8a9479a6a",
+    "proof": "SoundFile 0.14.0 loaded marker DLL, stereo six synthetic frames 48 kHz, equal PCM, report verified. Diagnostic DLL excluded from production."
+  },
+  "shared_source_materials": {
+    "source_commits": {
+      "mingw_source": {
+        "commit": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "tree": "45f05c5decb885f595b9225c4797ba6ac6f9a0c1",
+        "https_origin": "https://github.com/mingw-w64/mingw-w64.git"
+      },
+      "rtools_gcc_recipe": {
+        "commit": "c5344cc8c7e310ee4eee513b2381af2e75d65cb9",
+        "tree": "7bcb99432ff560b997c58e570b353f9db2b02a4a",
+        "https_origin": "https://github.com/r-windows/rtools-ucrt.git"
+      },
+      "rtools_crt_recipe": {
+        "commit": "7829913d813f0afaeb75083987286196710c1f94",
+        "tree": "b6909e58bf2c5bec5cf5ff63a49c9a95c0fc5859",
+        "https_origin": "https://github.com/r-windows/rtools-ucrt.git"
+      }
+    },
+    "remaining": "Materialize source-only selection and immutable manifest; no toolchains or private logs. Rtools winpthreads pkgrel 9800 vs package 1 remains a provenance limitation; exact MinGW source commit available. Do not equate exact upstream code with historical package-build attestation. No distribution or legal approval."
+  }
+}
