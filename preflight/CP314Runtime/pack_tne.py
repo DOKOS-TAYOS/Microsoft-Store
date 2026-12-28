@@ -11,13 +11,15 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 from derive_tne import require, safe_path, sha, file_sha, inventory_digest, load_plan
 from collect_tne_notices import material
 from assemble_tne import extra_material
 
 
-def reviewed_inventory(path, selected_sha, native_plan):
+def reviewed_inventory(path: Path, selected_sha: str, native_plan: dict[str, Any], *,
+                       selected_delta: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
     data=path.read_bytes()
     require(len(data)<=16*1024**2 and sha(data)==selected_sha,"Inventory digest not independently selected")
     value=json.loads(data)
@@ -33,19 +35,29 @@ def reviewed_inventory(path, selected_sha, native_plan):
         seen.add(name.casefold())
         rows[name]=r
     payload={k:v for k,v in rows.items() if not k.startswith("licenses/")}
-    require(inventory_digest(payload)==native_plan["expected_native_only_inventory_sha256"]
-            and len(payload)==native_plan["expected_native_only_count"],
-            "Payload is not the selected native CP314 derivative")
+    if selected_delta is None:
+        require(inventory_digest(payload)==native_plan["expected_native_only_inventory_sha256"]
+                and len(payload)==native_plan["expected_native_only_count"],
+                "Payload is not the selected native CP314 derivative")
+    else:
+        delta = selected_delta["result"]
+        require(selected_sha == delta["inventory_sha256"] and len(rows) == delta["files"]
+                and inventory_digest(rows) == delta["canonical_digest"]
+                and sum(r["bytes"] for r in rows.values()) == delta["bytes"]
+                and len(payload) == delta["native_count"]
+                and inventory_digest(payload) == delta["native_digest"],
+                "Payload is not the exact independently projected step81 derivative")
     require(sum(r["bytes"] for r in rows.values())<=1024**3,"Oversized payload")
     return rows
 
 
-def main():
+def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("hub","raw-zip","payload","inventory","identity","makeappx","work","evidence"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--inventory-sha256",required=True)
     parser.add_argument("--include-hacl-notice", action="store_true")
+    parser.add_argument("--step81-selected-delta", action="store_true")
     parser.add_argument("--confirm-reviewed-inventory-identity-and-private-pack",action="store_true")
     args=parser.parse_args()
     require(args.confirm_reviewed_inventory_identity_and_private_pack,
@@ -60,7 +72,12 @@ def main():
                               verify_tree, ICON, require_no_install_origin, _unique_json)
     from pack_private import add_package_files, inspect_unsigned_msix, write_evidence
     plan=load_plan(hub)
-    expected=reviewed_inventory(args.inventory,args.inventory_sha256,plan)
+    selected_delta = None
+    if args.step81_selected_delta:
+        from prepare_tne_step81 import load_delta
+        require(args.include_hacl_notice, "The selected step81 payload includes HACL attribution")
+        selected_delta = load_delta(hub)
+    expected=reviewed_inventory(args.inventory,args.inventory_sha256,plan,selected_delta=selected_delta)
     require_no_install_origin(expected)
     recorded=validate_identity(json.loads((hub/"preflight/TensorNetworkEditorMSIX/store_identity.json").read_text("utf-8"),object_pairs_hook=_unique_json))
     identity=validate_identity(json.loads(args.identity.read_text("utf-8-sig"),object_pairs_hook=_unique_json))

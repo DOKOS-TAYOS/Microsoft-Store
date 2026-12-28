@@ -1,0 +1,384 @@
+{
+  "schema": "tne-cp314-step81-private-delta-v1",
+  "status": "proposed and independently projected; no redistribution approval; materialize only after owner authorizes isolated candidate",
+  "step55_msix": {
+    "bytes": 46766409,
+    "sha256": "cc9f0269772d456ae42142ff015d78644a5b2f9148b4d386b82a4da8ae74e2a0"
+  },
+  "step55_inventory": {
+    "sha256": "085f60481f112aae268825f50433c0a87e3652b43f2cffef10b9c2b64b2e273f",
+    "canonical_digest": "a5902e44e2fcae8165ecafdf6fba5fe13414c69b07c80af66c659a5afef8ac29",
+    "files": 1400
+  },
+  "step74_inventory": {
+    "sha256": "ebcf2d119927593efa9fa11d3a387698dee61209173d93d96e43882aa1b2d39f",
+    "canonical_digest": "71571a3660159ecad43aac8d7221665767d88755ac54f0f174f69207b0c79c24",
+    "files": 1415
+  },
+  "supplemental_step74_notice_rows": [
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/LAPACK/LICENSE",
+      "bytes": 2266,
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/LAPACKE/LICENSE",
+      "bytes": 1545,
+      "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/MacPython/LICENSE.txt",
+      "bytes": 1319,
+      "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/MacPython/LICENSE_win32.txt",
+      "bytes": 44231,
+      "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/OpenBLAS/LICENSE",
+      "bytes": 1548,
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/ReLAPACK/LICENSE",
+      "bytes": 1079,
+      "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 10936,
+      "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/DISCLAIMER",
+      "bytes": 2245,
+      "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/DISCLAIMER.PD",
+      "bytes": 454,
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/reference/LICENSE",
+      "bytes": 963,
+      "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da"
+    }
+  ],
+  "replace": {
+    "before": {
+      "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "bytes": 20589568,
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a"
+    },
+    "after": {
+      "path": "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "bytes": 20589568,
+      "sha256": "e73e883d02912264233c7b4ff580df99f9b187432350c5ac1bf449768a1b47db"
+    }
+  },
+  "remove_legacy_afms": [
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmex10.afm",
+      "bytes": 12070,
+      "sha256": "6e54771119ab5415795ca9009c30a3e0d31e6158331fb717b49deee7dbbd1ae1"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmmi10.afm",
+      "bytes": 10416,
+      "sha256": "e6ac043a979d128efa6c351a872bae175ab4703f38b51ad7f95438a773257c1a"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmr10.afm",
+      "bytes": 10101,
+      "sha256": "583be00bf0f752418983dbbe27453a45a4f4da5178a33de54311ed835af7958c"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmsy10.afm",
+      "bytes": 8295,
+      "sha256": "01b9b3bc255605c78745f9917de27d13ac733904c52e4d14d730dfa5fdff31a3"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmti10.afm",
+      "bytes": 9645,
+      "sha256": "04d9dfff74b594974e0764539fba5221668cf2a05647a0a2973c3dda2533370f"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/cmtt10.afm",
+      "bytes": 6501,
+      "sha256": "e238bbfe64e979631af77a3f5070563ca0a7aac05f84924d9656add65240acfe"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pagd8a.afm",
+      "bytes": 17183,
+      "sha256": "8e316b8a0c244e960ba9adba729cd9bca40d068f8fb85e1b98356a68ce29316c"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pagdo8a.afm",
+      "bytes": 17255,
+      "sha256": "b2035075e632c7c27e8ad1b0f61df5cbde5a301893091be63523d35f0c12ef18"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pagk8a.afm",
+      "bytes": 17241,
+      "sha256": "654b5f1cf96836a72f18c1ccc5a2834a5b2184e723c21794c75e37470a467485"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pagko8a.afm",
+      "bytes": 17346,
+      "sha256": "623d70060e89b2aab3d4a05f851a09dc0091f82310a25f058ff64ce4d6758039"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pbkd8a.afm",
+      "bytes": 15157,
+      "sha256": "665e68e89fdd8bd6398f61291ed8dec3efec7e0efe5a879598ef4fcce6124d47"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pbkdi8a.afm",
+      "bytes": 15278,
+      "sha256": "2403a7a3ddf4893c9f6482cc7f5d6f5ad89a4e0ac970fa4fe8545346110c303e"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pbkl8a.afm",
+      "bytes": 15000,
+      "sha256": "509a898ce27ac500e00c12d7d79ee62a9a2120915598733e37ac76f83886bf5e"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pbkli8a.afm",
+      "bytes": 15181,
+      "sha256": "0168ac959da10dbb34a31fea396444ba0b1b4bcffc9692f8f0b3cc478d2aa62d"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pcrb8a.afm",
+      "bytes": 15352,
+      "sha256": "ea3d534b651cec359273ef25e364c60dcd6ed0583c26ca5e59fc456b28d4c22f"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pcrbo8a.afm",
+      "bytes": 15422,
+      "sha256": "b268379a397d41a043b5022dd3a928e46bdac4bb0ef50b53bd800db84e617c6d"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pcrr8a.afm",
+      "bytes": 15339,
+      "sha256": "ee7c45af4121cf8139286ff3484e5264e871447f0cc9f9c26f0fbbc79c2eeedc"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pcrro8a.afm",
+      "bytes": 15443,
+      "sha256": "34a133ed7b5d16487d700f0cbd8f92dd4399955d98fc9ded3045851718fb4128"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvb8a.afm",
+      "bytes": 17155,
+      "sha256": "340c783381e32fbbc034225b73eb64d38564a25f93d28697790dd3da1f9752f3"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvb8an.afm",
+      "bytes": 17086,
+      "sha256": "f1efe6c83f80424345eeaf5734b6f69bbebf957d9352bddae70a20fcb204d6c9"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvbo8a.afm",
+      "bytes": 17230,
+      "sha256": "f1f90146627e49663662b060f1f1728c9cab269f1d690e893cee8bbe133cc4f2"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvbo8an.afm",
+      "bytes": 17195,
+      "sha256": "69e551bd5e2bd79041bf1b91274306f191ee1f61d58ae22209892fb9aa669263"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvl8a.afm",
+      "bytes": 15627,
+      "sha256": "23231833e6e097e808eab1b412e659d8e2f397125f19e4a1f31aac874b7e7894"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvlo8a.afm",
+      "bytes": 15729,
+      "sha256": "b35d82f9e3672031c9fd455bba2a6b8f10630a21c86d2dd8f0e4530bea93a6e2"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvr8a.afm",
+      "bytes": 17839,
+      "sha256": "2adf0a69189db6cf3d10120adbd5f62689835040f1beba1e689cff44d4e2eabe"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvr8an.afm",
+      "bytes": 17781,
+      "sha256": "94be5f0074d1c0e0e5fac079987ec87ec0f5b679de6b8c9150afbf09ad9b4073"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvro8a.afm",
+      "bytes": 17919,
+      "sha256": "dcaa8adde7a3891e21205054ca7b925ffe2531d1365764f9f31385f255fe7f07"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/phvro8an.afm",
+      "bytes": 17877,
+      "sha256": "571f6b45fdd87dab0c63bb73fa78d2c73ebbc472a4f9f36437bc818b45f620fd"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pncb8a.afm",
+      "bytes": 16028,
+      "sha256": "6a85dea5370342d41afe6b297e530990414a79fcd71e8ca3cfa8a825523460d7"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pncbi8a.afm",
+      "bytes": 17496,
+      "sha256": "a42596d4c620cb4126bf0698b1a60968023f2dfaec2a60c0347bbb3e4d116a25"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pncr8a.afm",
+      "bytes": 16665,
+      "sha256": "d02201d812def6bfbafd697939b4534dff7c50eadece6190f193ae057e642e4b"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pncri8a.afm",
+      "bytes": 16920,
+      "sha256": "e51fa92d93a7687346f298d5e8c3f7022f9dd8e4d0611fdc6026f9cd08737d25"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pplb8a.afm",
+      "bytes": 15662,
+      "sha256": "dc4cd46cd9d7af916de5e14b634d16f685aee7dac73918035d4b8968ea0a379f"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pplbi8a.afm",
+      "bytes": 15810,
+      "sha256": "5fff6d56ca6fadc31eaf7392f2abddc23145aa90176199dec822f634703dd368"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pplr8a.afm",
+      "bytes": 15752,
+      "sha256": "8a331be3dec50c9f6755d54c6f6d45ed6dfe72ef6c6fff67174a2b885a529fc9"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pplri8a.afm",
+      "bytes": 15733,
+      "sha256": "f0a2136daadc514322fe176844b2e6347b65aacd13b4e48aaad3c57eded7e676"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/psyr.afm",
+      "bytes": 9644,
+      "sha256": "232b7c6a31380764e6df8a018f6a4ab5cb487fd90f7ead39b2e41e7eaf29dd1a"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/ptmb8a.afm",
+      "bytes": 17983,
+      "sha256": "6cbd5f035342e3f9d6d7866b9f1cf89c795725be1dcc42c93efa1da8a9d878c8"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/ptmbi8a.afm",
+      "bytes": 18070,
+      "sha256": "fbf522e9794a6854c71279284bffb51ad22be55b466b78054367b32ce607b34f"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/ptmr8a.afm",
+      "bytes": 17942,
+      "sha256": "20472c59c9b32728c2c2482cc38a3a848326ce5c975209496adf6cd4f64d9c45"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/ptmri8a.afm",
+      "bytes": 18068,
+      "sha256": "e3d7d0320e5f20682e67bae073fdacb7230ae793efe5b3d3b3bc02ceaa5c1a99"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/putb8a.afm",
+      "bytes": 21532,
+      "sha256": "a8c6874dda64acd2fe9b80d6863a712424a6818902bf5a88ccb9457ccd2b978d"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/putbi8a.afm",
+      "bytes": 21931,
+      "sha256": "83b015272893c5e329364ff57127e6620334f6e3547cf959c961afdc3d6f7009"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/putr8a.afm",
+      "bytes": 22148,
+      "sha256": "5d898d0b919081254064a4c861d61e364b04eb39cd9bd185ff44a6425ae2ab1d"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/putri8a.afm",
+      "bytes": 21891,
+      "sha256": "8bb7d57be88bc8bb50c427c06b82317711feb9f70798c93b85b0861b94f1018e"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pzcmi8a.afm",
+      "bytes": 16250,
+      "sha256": "c32ba821611939ca17ad2975b4fccb9046a18a4ee41a2f752498feb641511b80"
+    },
+    {
+      "path": "_internal/matplotlib/mpl-data/fonts/afm/pzdr.afm",
+      "bytes": 9467,
+      "sha256": "3328cb027cca61175005fa1fd56de4fe17f7d0cbea3a4a8bfff1b6da6439c70c"
+    }
+  ],
+  "add_notice_rows": [
+    {
+      "path": "licenses/runtime/cp314-native-supplement/FreeType-2.14.3/FTL.TXT",
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/FreeType-2.14.3/ATTRIBUTION.txt",
+      "bytes": 304,
+      "sha256": "c1f5fc15695af80a844dbf4e4a0cc33d7a9a5aaa490eaf9caa63c94d78d75bd9"
+    },
+    {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/REPLACEMENT.txt",
+      "bytes": 1306,
+      "sha256": "2057a43d17ba791f1f88d359749490c1e206256b39c7a1db8d5f9642dfd35d27"
+    }
+  ],
+  "result": {
+    "inventory_sha256": "ad448bb4a3fb8d41c18077226ec4ec3226c7d6c145b576fe9a2d859ef02a3691",
+    "canonical_digest": "942b4c20dfa8959e00969272584f66b598cdde6b83236e6f63e27ba8fe02888e",
+    "files": 1371,
+    "bytes": 93126656,
+    "native_count": 1311,
+    "native_digest": "4d3ac41ff0517b2dabe8d2034b4c6d0b9b218795b6b43f3f13268ccb7a5b5276"
+  },
+  "evidence": {
+    "step79_zip_sha256": "51eef527590412d87ef8a793db1c231362940bf5e7ea1f9e754a8fcd75e83a96",
+    "abi_report_sha256": "a90434223193049b1d186d139bd13dd9134b1aa0494481939012bd2cad3e245e",
+    "link_map_bytes": 6358223,
+    "link_map_sha256": "7e807986215106f4242b2b078e42983b8a9cc3c9129eb9e6c0ccc3493d29a97d",
+    "freetype_module_sha256": "2222eb903bd5b0ae708cc526706d052bd2bad0942eeaa7e893280a95d2f3b9e7",
+    "freetype_source": "https://github.com/freetype/freetype/blob/VER-2-14-3/docs/FTL.TXT",
+    "freetype_git_blob": "b9e8cbd66ffff526113350953f4a2f4252a92f49"
+  },
+  "scope": {
+    "preserve": "all other rows, including 14 PDF-core AFMs, font readme, all 40 TTFs and original license notices; no changes to source, exports or old MSIX",
+    "legacy_afm": "Conditional narrow fallback selected for private test only: no independently established redistribution grant for the legacy 47 AFMs (separate from PDF-core grant). TNE uses Agg/SVG/PDF with fonttype 42, not PS export. Mandatory exact candidate SVG/PNG/PDF smoke before selecting; no claim of unlicensed assets or removal in original source/PyPI.",
+    "notice": "Actual Matplotlib aggregate already contains BaKoMa and Last Resort; only FTL and explicit acknowledgement added. Also add separate ILP64 replacement notice; preserve historical CRT disclosure and original composite wheel note.",
+    "final_gates": "Actual map/member/source/rights review and documented recipient access, Pillow complete payload exclusion, focused functional validation, owner authorization for exact private pack; not a legal clearance or public release."
+  }
+}
