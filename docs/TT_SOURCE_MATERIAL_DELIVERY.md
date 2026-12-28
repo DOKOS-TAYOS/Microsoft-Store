@@ -1,6 +1,6 @@
 # TransTools Store package 1.0.0.0 — proposed versioned recipient materials channel
 
-**Preparation only, 2026-12-24 (r198); Store version updated 2026-12-25.** Upstream application version remains 0.2.2. The publisher confirms the intent
+**Preparation only, 2026-12-24 (r198); updated 2026-12-28 (step 80B).** Store version remains 1.0.0.0. The current privately projected application is 0.3.0, pinned to source commit `abcdc027bc306eb1e3a0f09365674914a6030d02` (step 75); the previous tested MSIX contained 0.2.2. The publisher confirms the intent
 to use a free, durable, versioned delivery channel on this support repository
 and identifies the individual Visual Studio Community 2026 licensing route,
 subject to their actual terms review and confirmation. No source offer, live
@@ -35,6 +35,8 @@ instructions. GitHub hosting alone is not a guarantee of duration.
 | SoXR | Exact unmarked wrapper/libsoxr/PFFFT/nanobind inputs, source and generated/build/recombination material required by the reviewed static-combination route, plus instructions and notices. r171 demonstrates a marker technique only; no original marker build is a deliverable. |
 | OpenBLAS LP64 and ILP64 | Separate exact sources/patches, applicable GCC/GFortran/MinGW/winpthreads obligations and reviewed source/material/notice scope. Include only required/distributable materials; retain raw maps and compiler/archive evidence privately. A diagnostic map or a wheel URL alone is not a recipient material kit. |
 | Other components | Candidate-specific attribution and any required source/material delivery for the actual CPython, embedded, wheel, bootloader/runtime and data contents. Do not treat identical text as a single attribution or automatically redistribute build tools. |
+
+The [step 80B notice crosswalk](evidence/tt-cp314-notice-crosswalk-step80b.json) binds the retained step 75 source archive and 28 loose notice rows, 93 previously reviewed wheel-notice inputs, 27 retained replacement notices, and the 45 prior Python runtime witnesses plus the collected hooks-contrib runtime hook. The 0.3.0 source LICENSE is byte-identical to the earlier MIT text; select exact NOTICE and THIRD_PARTY_LICENSES.md from the pinned source TAR or Git blobs into the app notice directory at final assembly (2,696 additional bytes). These source-repository documents are attribution inputs, not a description of the entire Store payload. Preserve the full earlier notice rosters and applicable CPython/HACL*, native and font notices. Do not select or claim a final assembled inventory until the independent step 79 selected-component evidence and reviewed deltas are available.
 
 Use the [component matrix](TT_COMPONENT_REVIEW_DECISION_MATRIX.md),
 [private build runbook](TT_PRIVATE_WINDOWS_BUILD_RUNBOOK.md) and
@@ -244,7 +246,7 @@ The original separate privacy draft remains private and is not included.
 
 **ES — propuesta de cláusulas**
 
-- Alcance. TransTools (paquete Microsoft Store 1.0.0.0; aplicación 0.2.2)
+- Alcance. TransTools (paquete Microsoft Store 1.0.0.0; aplicación 0.3.0)
   se ofrece gratuitamente mediante Microsoft Store. El código propio identificado bajo licencia MIT conserva todos
   los derechos y condiciones de esa licencia. Los componentes de terceros
   se rigen por sus respectivas licencias y avisos, incluidos en la
@@ -279,7 +281,7 @@ The original separate privacy draft remains private and is not included.
 
 **EN — proposed equivalent clauses**
 
-- Scope. TransTools (Microsoft Store package 1.0.0.0; application 0.2.2)
+- Scope. TransTools (Microsoft Store package 1.0.0.0; application 0.3.0)
   is made available free of charge through the Microsoft Store. The publisher's code identified as MIT-licensed retains
   all rights and conditions of that license. Third-party components are
   governed by their respective licenses and notices, included with the
