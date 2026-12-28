@@ -1,5 +1,17 @@
 # MEP integration checkpoint and Windows acceptance
 
+## Latest continuation — 2026-12-28 (Windows tool inventory and portable test result)
+
+**Current hub state.** The existing #109 branch has since advanced to merge commit `44aa94c972481e5e76c6029d7e430506354e2382`, with current main `553001cdd12b69e1158113d570f29c4361502870` as its second parent. The PR remains open and draft. Current-head status checks observed: Actions analysis, Python analysis and CodeQL pass. No Store packaging acceptance is represented by those checks.
+
+**Local tools.** `py -0p` lists CPython 3.12 only. CPython 3.14.10 is available from MSYS2 UCRT, but no regular official CPython 3.14 x64 installation or reviewed installer was identified. The MEP `.venv` has Python 3.12.10 and pytest 9.2.0; Pillow and PyInstaller are absent. The Microsoft-Store `.venv` has Python 3.12.10 and no pytest. Ruff is available on PATH. Windows SDK 10.0.26100.0 includes `makeappx.exe`, `signtool.exe`, and the App Certification Kit. None of the packaging, signing, installer or certification tools was run.
+
+**One local portable test run.** The seven MEP synthetic test files were run once on this Windows host with the existing MEP `.venv`: 50 passed, 31 subtests passed and 15 failed. Three artwork tests require unavailable Pillow. Twelve package-stage tests failed at the shared `final_file_ledger.hash_regular_file` comparison of path-stat and open-handle identities. The ledger did not change in the hub synchronization. No dependencies were installed and the tests were not repeated. The 65-test Linux result recorded above remains separate and does not resolve this Windows failure.
+
+**Packaging follow-up.** MEP candidate preparation records exact wheel bytes, lock and installed versions, but lacks a recorded binding from an actual pip install report to that wheelhouse and roster. Keep this as a focused CP314 pre-candidate review. Resolve or explain the Windows ledger identity failures before claiming local Windows stage verification. Do not copy TransTools identity, consent, version, native or worker rules into MEP. No code change, source-pin change, build or Store action was made here.
+
+**Publication.** The remote branch already contains the safe non-rewriting synchronization. Publish only this checkpoint update as a fast-forward to the existing branch, preserve draft state and do not merge #109. Recheck the new remote head and its automatic checks after pushing.
+
 2026-12-24. This is a draft integration record, not a release authorization.
 Recheck live branches, CI, review requirements and repository instructions before
 acting. Do not copy the historical diagnostic pin into a release.
