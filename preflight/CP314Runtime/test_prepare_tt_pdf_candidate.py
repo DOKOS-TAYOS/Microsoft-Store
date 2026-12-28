@@ -43,6 +43,41 @@ class ProjectionTests(unittest.TestCase):
             gate.select(self.old, self.new, {**self.base, gate.APP: row(gate.APP, b"other")})
 
 
+class OmittedLogoTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.logo = b"synthetic logo"
+        self.logo_row = row(gate.LOGO, self.logo)
+        self.old = {gate.APP: row(gate.APP, b"old"), gate.LOGO: self.logo_row}
+        self.new = {gate.APP: row(gate.APP, b"new")}
+        self.base = dict(self.old)
+
+    def reconcile(self, old: dict, new: dict, base: dict, logo: bytes) -> dict:
+        with patch.object(gate, "LOGO_ROW", self.logo_row):
+            return gate.reconcile_omitted_logo(old, new, base, logo)
+
+    def test_exact_omission_keeps_baseline_logo_without_mutating_raw(self) -> None:
+        reconciled = self.reconcile(self.old, self.new, self.base, self.logo)
+        result, delta = gate.select(self.old, reconciled, self.base)
+        self.assertEqual(delta, [gate.APP])
+        self.assertEqual(result[gate.LOGO], self.logo_row)
+        self.assertNotIn(gate.LOGO, self.new)
+
+    def test_other_roster_changes_rejected(self) -> None:
+        for new in ({}, {**self.new, "extra.dll": row("extra.dll", b"extra")},
+                    {**self.new, gate.LOGO: self.logo_row}):
+            with self.assertRaisesRegex(ValueError, "raw path roster"):
+                self.reconcile(self.old, new, self.base, self.logo)
+
+    def test_each_logo_identity_required(self) -> None:
+        changed = row(gate.LOGO, b"different")
+        for old, base, logo in (({**self.old, gate.LOGO: changed}, self.base, self.logo),
+                                (self.old, {**self.base, gate.LOGO: changed}, self.logo),
+                                (self.old, self.base, b"different"),
+                                (self.old, {gate.APP: self.old[gate.APP]}, self.logo)):
+            with self.assertRaisesRegex(ValueError, "Logo does not match"):
+                self.reconcile(old, self.new, base, logo)
+
+
 class FakeArchive:
     def __init__(self, module: bytes, other: bytes, outer: bytes = b"boot") -> None:
         self.options = []

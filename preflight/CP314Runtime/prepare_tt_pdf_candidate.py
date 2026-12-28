@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from derive_tne import inventory_digest, require, sha
+from derive_tne import inventory_digest, require, row, sha
 from prepare_tt_updated_candidate import (
     APP, BASE_ZIP, archive_names, imports, reconcile_eol, scan, zip_members,
 )
@@ -24,6 +24,14 @@ BASE_FILE_SHA = "927c7433c9ef58a0d42c957ee08fb7cdb701ba84193550c16b0484bde85e0ae
 BASE_DIGEST = "d12642f73b0595c7c4dee2b533b76684721316c78858d76e1a77977f9421a415"
 BASE_EXE = "9cf3ef155fd445a41de36dc6023e063f0c902c1bb09653e6e8b77b341c30fac3"
 EXPECTED_MODULE = "core.exporters"
+STEP74_EXE = "758f69207d1ac1bd401668eb0e92c14b1340a4df6c399669ec773ed48387dc30"
+LOGO = "images/TransTools_logo.png"
+LOGO_BLOB = "62e570d9fda25bbe0c31aaa06b561d4a39c4fda2"
+LOGO_ROW = {
+    "path": LOGO,
+    "bytes": 148066,
+    "sha256": "af2e4f1bb7958da47e05099be63bf5be7282946212d5ca45ce594adaf5f13bd1",
+}
 SOURCE_ROSTER = "dbe31f650555c1791ec34acf4cfc44253b9ca6f57b2e3a1c3b7a2a5501ba9a47"
 
 
@@ -34,6 +42,16 @@ def source_rows(root: Path) -> list:
     roster = sha(b"".join(f"{oid}\t{name}\n".encode() for name, oid, _ in rows))
     require(not links and len(rows) == 147 and roster == SOURCE_ROSTER, "Source roster differs")
     return rows
+
+
+def reconcile_omitted_logo(old: dict, new: dict, baseline: dict, source_logo: bytes) -> dict:
+    """Step74 only: retain the reviewed root logo without editing either raw."""
+    require(set(old) - set(new) == {LOGO} and not set(new) - set(old),
+            "Unexpected raw path roster; only the step74 logo omission is reviewed")
+    require(old.get(LOGO) == LOGO_ROW and baseline.get(LOGO) == LOGO_ROW
+            and row(LOGO, source_logo) == LOGO_ROW,
+            "Logo does not match old raw, baseline and pinned source bytes")
+    return {**new, LOGO: baseline[LOGO]}
 
 
 def select(old: dict, new: dict, baseline: dict) -> tuple[dict, list[str]]:
@@ -101,8 +119,13 @@ def main() -> None:
     old, _ = reconcile_eol(base, old_raw, old_root)
     require(inventory_digest(old) == OLD_CANONICAL_DIGEST, "Wrong canonical old raw")
     new_raw = scan(new_root)
+    require(new_raw.get(APP) == {"path": APP, "bytes": 29580434, "sha256": STEP74_EXE},
+            "Wrong step74 EXE")
     new, _ = reconcile_eol(base, new_raw, new_root)
-    result, delta = select(old, new, base)
+    require(any(name == LOGO and oid == LOGO_BLOB for name, oid, _ in rows),
+            "Pinned source logo blob differs")
+    reconciled = reconcile_omitted_logo(old, new, base, git(source_root, "cat-file", "blob", LOGO_BLOB))
+    result, delta = select(old, reconciled, base)
     require(imports(old_root / APP) == imports(new_root / APP), "EXE native imports changed")
     module_delta = compare_archives(old_root / APP, new_root / APP)
     require(zip_members(old_root / BASE_ZIP) == zip_members(new_root / BASE_ZIP),
@@ -130,6 +153,9 @@ def main() -> None:
         "baseline_digest": BASE_DIGEST, "old_raw_digest": OLD_RAW_DIGEST,
         "new_raw_digest": inventory_digest(new_raw),
         "canonical_raw_digest": inventory_digest(new),
+        "reconciled_projection_input_digest": inventory_digest(reconciled),
+        "retained_raw_omission": {"row": LOGO_ROW, "source_git_blob": LOGO_BLOB,
+                                  "copied_from": "verified step61 baseline, not modified raw"},
         "changed_raw_paths": delta, "changed_pyz_modules": module_delta,
         "retained_native_files": len(result),
         "candidate_digest": inventory_digest(result),
