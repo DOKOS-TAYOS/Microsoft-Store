@@ -11,7 +11,10 @@ import os
 from pathlib import Path
 from typing import Any
 
-from final_file_ledger import canonical_rows, capture_tree, file_identity, ledger_digest, read_ledger, safe_stat, verify_tree
+from final_file_ledger import (
+    canonical_rows, capture_tree, file_identity, ledger_digest, read_ledger,
+    safe_stat, same_path_handle, unchanged_after_read, verify_tree,
+)
 from manifest_contract import read_contract, render_manifest
 from package_postflight import staged_ledger
 from review_candidate import read_plan, verify_candidate
@@ -45,14 +48,14 @@ def copy_reviewed_file(source: Path, destination: Path, row: dict[str,Any]) -> N
     count=0;digest=hashlib.sha256()
     with os.fdopen(fd,"rb") as src,destination.open("xb") as dst:
         opened=os.fstat(src.fileno())
-        require(file_identity(opened)==file_identity(before),"Source file changed before copying")
+        require(same_path_handle(before,opened),"Source file changed before copying")
         while chunk:=src.read(1024*1024):
             count+=len(chunk)
             require(count<=row["bytes"],"Source file exceeds reviewed size")
             digest.update(chunk);dst.write(chunk)
         after=os.fstat(src.fileno())
         require(file_identity(after)==file_identity(opened),"Source changed during copying")
-    require(file_identity(safe_stat(source,directory=False))==file_identity(after),"Source changed after copying")
+        require(unchanged_after_read(source,before,after,src.fileno()),"Source changed after copying")
     require(count==row["bytes"] and digest.hexdigest()==row["sha256"],"Copied content differs from review")
 
 
