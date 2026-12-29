@@ -16,6 +16,7 @@ import sys
 import sysconfig
 
 import freeze
+from verify_install_report import verify_report
 
 RECORDER_DIR = freeze.HERE.parent / "TransToolsMSIX"
 sys.path.insert(0, str(RECORDER_DIR))
@@ -132,7 +133,7 @@ def require_windows(pin: dict) -> None:
         raise ValueError("Build requires an isolated virtual environment")
     if importlib.metadata.version("PyInstaller") != pin["freezer"]:
         raise ValueError("Freezer version differs from candidate pin")
-    subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "check"], check=True, stdout=sys.stderr)
 
 
 def candidate_command(source: Path, output: Path, pin: dict) -> list[str]:
@@ -166,7 +167,7 @@ def prepare(source: Path, output: Path, pin_path: Path, installer: Path,
         "recipe_sha256": {
             path.name: freeze.sha256(path) for path in (
                 Path(__file__), freeze.HERE / "freeze.py", STORE_LAUNCHER,
-                RECORDER_DIR / "record_wheelhouse.py",
+                RECORDER_DIR / "record_wheelhouse.py", freeze.HERE / "verify_install_report.py",
             )
         },
         "command": candidate_command(source, output, pin),
@@ -176,23 +177,39 @@ def prepare(source: Path, output: Path, pin_path: Path, installer: Path,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("plan", "freeze"))
+    parser.add_argument("action", choices=("plan", "verify-install", "freeze"))
     for name in ("source", "output", "pin", "installer", "wheelhouse", "lock"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--install-report", type=Path)
+    parser.add_argument("--install-report-sha256")
     args = parser.parse_args()
+    if args.action != "plan" and not (args.install_report and args.install_report_sha256):
+        parser.error("verify-install and freeze require --install-report and --install-report-sha256")
     plan, wheels = prepare(args.source.resolve(), args.output.resolve(), args.pin.resolve(),
                            args.installer.absolute(), args.wheelhouse.resolve(), args.lock.resolve())
     if args.action == "plan":
         print(json.dumps(plan, indent=2))
         return
     require_windows(plan["pin"])
-    versions = sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
+    versions = []
+    prefix = Path(sys.prefix).resolve()
+    for distribution in importlib.metadata.distributions():
+        if not Path(distribution.locate_file("")).resolve().is_relative_to(prefix):
+            raise ValueError("Installed distribution is outside the isolated virtual environment")
+        versions.append((distribution.metadata["Name"], distribution.version))
+    versions.sort()
     freeze.verify_installed(args.lock, versions)
+    binding = verify_report(args.install_report, args.install_report_sha256, args.wheelhouse,
+                            wheels, plan["pin"]["python"], versions)
+    if args.action == "verify-install":
+        print(json.dumps(binding, indent=2))
+        return
+    plan["install_report_sha256"] = binding["report_sha256"]
     output = args.output.resolve()
     output.mkdir()
     (output / "spec").mkdir()
     for name, report in (("plan.json", plan), ("wheel-inventory.json", wheels),
-                         ("installed-versions.json", versions)):
+                         ("installed-versions.json", versions), ("install-binding.json", binding)):
         (output / name).write_text(json.dumps(report, indent=2), encoding="utf-8")
     env = dict(os.environ, PYINSTALLER_CONFIG_DIR=str(output / "pyinstaller-cache"))
     subprocess.run(plan["command"], cwd=output, env=env, check=True)

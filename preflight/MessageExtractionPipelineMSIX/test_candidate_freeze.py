@@ -101,6 +101,59 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(json.loads(proc.stdout)["pin"], self.data)
         self.assertFalse(self.output.exists())
 
+    def cli_args(self, action: str) -> list[str]:
+        return [str(Path(candidate.__file__)), action,
+                "--source", str(self.source), "--output", str(self.output),
+                "--pin", str(self.pin), "--installer", str(self.installer),
+                "--wheelhouse", str(self.wheelhouse), "--lock", str(self.lock)]
+
+    def test_freeze_and_verify_require_report_before_preparation(self) -> None:
+        for action in ("freeze", "verify-install"):
+            with self.subTest(action=action), patch.object(sys, "argv", self.cli_args(action)), \
+                    patch.object(candidate, "prepare") as prepare, \
+                    patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as exc:
+                    candidate.main()
+                self.assertEqual(exc.exception.code, 2)
+                prepare.assert_not_called()
+                self.assertFalse(self.output.exists())
+
+    def test_verify_install_calls_binding_without_creating_output(self) -> None:
+        class Distribution:
+            def __init__(self, name, version):
+                self.metadata = {"Name": name}
+                self.version = version
+
+            def locate_file(self, _):
+                return Path(sys.prefix) / "Lib" / "site-packages"
+
+        report = self.root / "pip-report.json"
+        digest = "a" * 64
+        args = self.cli_args("verify-install") + [
+            "--install-report", str(report), "--install-report-sha256", digest]
+        distributions = [Distribution("PyInstaller", "6.22.3"), Distribution("pip", "26.0")]
+        with patch.object(sys, "argv", args), patch.object(candidate, "require_windows"), \
+                patch.object(candidate.importlib.metadata, "distributions", return_value=distributions), \
+                patch.object(candidate, "verify_report", return_value={"report_sha256": digest}) as verify, \
+                patch("builtins.print"):
+            candidate.main()
+        verify.assert_called_once()
+        self.assertEqual(verify.call_args.args[0:3], (report, digest, self.wheelhouse))
+        self.assertFalse(self.output.exists())
+
+    def test_binding_failure_blocks_freeze_before_output(self) -> None:
+        report = self.root / "pip-report.json"
+        args = self.cli_args("freeze") + [
+            "--install-report", str(report), "--install-report-sha256", "a" * 64]
+        distribution = types.SimpleNamespace(metadata={"Name": "PyInstaller"}, version="6.22.3",
+                                              locate_file=lambda _: Path(sys.prefix) / "Lib")
+        with patch.object(sys, "argv", args), patch.object(candidate, "require_windows"), \
+                patch.object(candidate.importlib.metadata, "distributions", return_value=[distribution]), \
+                patch.object(candidate, "verify_report", side_effect=ValueError("Invalid report")):
+            with self.assertRaisesRegex(ValueError, "Invalid report"):
+                candidate.main()
+        self.assertFalse(self.output.exists())
+
     def test_never_accepts_historical_or_incomplete_pin(self) -> None:
         for changes in ({"commit": freeze.PIN["commit"]}, {"purpose": "unmerged diagnostic only"},
                         {"python": "3.12.10"}, {"python": "3.14.11t"},
