@@ -32,12 +32,30 @@ class LedgerTests(unittest.TestCase):
     def test_hash_rewritten_existing_file(self) -> None:
         # Actual regression on Windows/NTFS, portable on other filesystems.
         with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary) / "rewrite.txt"
-            path.write_bytes(b"before")
-            time.sleep(0.1)
-            path.write_bytes(b"after")
-            self.assertEqual((5, hashlib.sha256(b"after").hexdigest()),
-                             ledger.hash_regular_file(path))
+            for suffix in (".txt", ".exe", ".BAT", ".cmd", ".com"):
+                with self.subTest(suffix=suffix):
+                    path = Path(temporary) / ("rewrite" + suffix)
+                    path.write_bytes(b"before")
+                    time.sleep(0.1)
+                    path.write_bytes(b"after")
+                    self.assertEqual((5, hashlib.sha256(b"after").hexdigest()),
+                                     ledger.hash_regular_file(path))
+
+    def test_windows_path_synthesized_execute_bits_only(self) -> None:
+        path_info = file_observation(st_mode=0o100777)
+        handle_info = file_observation(st_mode=0o100666, st_ctime_ns=200)
+        with patch.object(ledger, "WINDOWS", True):
+            self.assertTrue(ledger.same_path_handle(path_info, handle_info))
+            self.assertFalse(ledger.same_path_handle(handle_info, path_info))
+            for mode in (0o100644, 0o100444, 0o100667, 0o040777):
+                with self.subTest(mode=oct(mode)):
+                    self.assertFalse(ledger.same_path_handle(
+                        path_info, file_observation(st_mode=mode, st_ctime_ns=200)))
+        with patch.object(ledger, "WINDOWS", False):
+            self.assertFalse(ledger.same_path_handle(path_info, handle_info))
+        # Same-view identity retains the complete mode and ctime.
+        self.assertNotEqual(ledger.file_identity(path_info), ledger.file_identity(
+            file_observation(st_mode=0o100666)))
 
     def test_path_handle_ctime_discrepancy_only_on_windows(self) -> None:
         path_info = file_observation()
@@ -57,8 +75,8 @@ class LedgerTests(unittest.TestCase):
             self.assertFalse(ledger.same_path_handle(path_info, handle_info))
 
     def test_windows_hash_stable_discrepant_views(self) -> None:
-        before = file_observation()
-        opened = file_observation(st_ctime_ns=200)
+        before = file_observation(st_mode=0o100777)
+        opened = file_observation(st_mode=0o100666, st_ctime_ns=200)
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "fixture"
             path.write_bytes(b"after")
@@ -69,17 +87,22 @@ class LedgerTests(unittest.TestCase):
                                  ledger.hash_regular_file(path))
 
     def test_windows_hash_rejects_changed_same_view_and_replacement(self) -> None:
-        before = file_observation()
-        opened = file_observation(st_ctime_ns=200)
+        before = file_observation(st_mode=0o100777)
+        opened = file_observation(st_mode=0o100666, st_ctime_ns=200)
         # Both path and handle retain independent ctime checks; the final
         # path recheck occurs while the handle remains open.
         scenarios = [
-            ("before hashing", [before], [file_observation(st_ctime_ns=200, st_ino=9)]),
-            ("during hashing", [before], [opened, file_observation(st_ctime_ns=201)]),
-            ("after hashing", [before, file_observation(st_ctime_ns=101)],
+            ("before hashing", [before], [file_observation(st_mode=0o100666, st_ctime_ns=200, st_ino=9)]),
+            ("during hashing", [before], [opened, file_observation(st_mode=0o100666, st_ctime_ns=201)]),
+            ("during hashing", [before], [opened, file_observation(st_mode=0o100777, st_ctime_ns=200)]),
+            ("after hashing", [before, file_observation(st_mode=0o100777, st_ctime_ns=101)],
              [opened, opened, opened]),
-            ("after hashing", [before, file_observation(st_ino=9)], [opened, opened, opened]),
-            ("after hashing", [before, before], [opened, opened, file_observation(st_ctime_ns=201)]),
+            ("after hashing", [before, file_observation(st_mode=0o100777, st_ino=9)],
+             [opened, opened, opened]),
+            ("after hashing", [before, file_observation(st_mode=0o100666)],
+             [opened, opened, opened]),
+            ("after hashing", [before, before], [opened, opened, file_observation(st_mode=0o100666, st_ctime_ns=201)]),
+            ("after hashing", [before, before], [opened, opened, file_observation(st_mode=0o100777, st_ctime_ns=200)]),
         ]
         for message, paths, handles in scenarios:
             with self.subTest(message=message, paths=paths, handles=handles), \

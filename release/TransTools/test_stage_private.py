@@ -20,8 +20,8 @@ import stage_private as s
 class CopyIdentityTests(unittest.TestCase):
     def test_copy_rewritten_file(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            source = Path(temporary) / "source"
-            destination = Path(temporary) / "destination"
+            source = Path(temporary) / "source.exe"
+            destination = Path(temporary) / "destination.exe"
             source.write_bytes(b"before")
             time.sleep(0.1)
             source.write_bytes(b"after")
@@ -30,15 +30,15 @@ class CopyIdentityTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), b"after")
 
     def test_windows_copy_accepts_discrepant_views_but_not_changed_handle(self) -> None:
-        before = file_observation()
-        opened = file_observation(st_ctime_ns=200)
+        before = file_observation(st_mode=0o100777)
+        opened = file_observation(st_mode=0o100666, st_ctime_ns=200)
         for changed in (False, True):
             with self.subTest(changed=changed), tempfile.TemporaryDirectory() as temporary:
                 source = Path(temporary) / "source"
                 destination = Path(temporary) / "destination"
                 source.write_bytes(b"after")
                 reviewed = {"bytes": 5, "sha256": hashlib.sha256(b"after").hexdigest()}
-                last = file_observation(st_ctime_ns=201) if changed else opened
+                last = file_observation(st_mode=0o100666, st_ctime_ns=201) if changed else opened
                 with patch.object(ledger, "WINDOWS", True), \
                         patch.object(s, "safe_stat", return_value=before), \
                         patch.object(ledger, "safe_stat", return_value=before), \

@@ -194,8 +194,20 @@ def same_path_handle(path_info: os.stat_result, handle_info: os.stat_result) -> 
     # CPython Windows path stat can expose creation time as ctime while fstat
     # exposes metadata change time (CPython #157671). Compare actual birthtime
     # across views; retain ctime in all same-view comparisons.
+    # CPython Windows path stat also synthesizes all execute bits for
+    # .exe/.bat/.cmd/.com; fstat derives mode from file attributes only.
+    # Permit precisely that regular-file path-only difference, not changes
+    # to file type, read/write bits or mode between observations of one view.
+    path_mode, handle_mode = path_info.st_mode, handle_info.st_mode
+    equivalent_mode = path_mode == handle_mode or (
+        stat.S_ISREG(path_mode)
+        and not (handle_mode & 0o111)
+        and path_mode == (handle_mode | 0o111)
+    )
     try:
-        return (path_identity[:5] == handle_identity[:5]
+        return (path_identity[:2] == handle_identity[:2]
+                and equivalent_mode
+                and path_identity[3:5] == handle_identity[3:5]
                 and path_identity[6] == handle_identity[6]
                 and path_info.st_birthtime_ns == handle_info.st_birthtime_ns)
     except AttributeError as exc:
