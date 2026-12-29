@@ -1,15 +1,54 @@
 """Synthetic staging fixtures only. No real candidate or production build."""
 from __future__ import annotations
 
+import hashlib
 import os
+import tempfile
+import time
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
+import final_file_ledger as ledger
 from final_file_ledger import ledger_digest,verify_tree
+from test_final_file_ledger import file_observation
 from package_postflight import staged_ledger
 import test_review_candidate as fixture_module
 import stage_private as s
+
+
+class CopyIdentityTests(unittest.TestCase):
+    def test_copy_rewritten_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "source"
+            destination = Path(temporary) / "destination"
+            source.write_bytes(b"before")
+            time.sleep(0.1)
+            source.write_bytes(b"after")
+            reviewed = {"bytes": 5, "sha256": hashlib.sha256(b"after").hexdigest()}
+            s.copy_reviewed_file(source, destination, reviewed)
+            self.assertEqual(destination.read_bytes(), b"after")
+
+    def test_windows_copy_accepts_discrepant_views_but_not_changed_handle(self) -> None:
+        before = file_observation()
+        opened = file_observation(st_ctime_ns=200)
+        for changed in (False, True):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as temporary:
+                source = Path(temporary) / "source"
+                destination = Path(temporary) / "destination"
+                source.write_bytes(b"after")
+                reviewed = {"bytes": 5, "sha256": hashlib.sha256(b"after").hexdigest()}
+                last = file_observation(st_ctime_ns=201) if changed else opened
+                with patch.object(ledger, "WINDOWS", True), \
+                        patch.object(s, "safe_stat", return_value=before), \
+                        patch.object(ledger, "safe_stat", return_value=before), \
+                        patch.object(ledger.os, "fstat", side_effect=[opened, opened, last]):
+                    if changed:
+                        with self.assertRaisesRegex(ValueError, "changed after copying"):
+                            s.copy_reviewed_file(source, destination, reviewed)
+                    else:
+                        s.copy_reviewed_file(source, destination, reviewed)
+                        self.assertEqual(destination.read_bytes(), b"after")
 
 
 class StageTests(unittest.TestCase):

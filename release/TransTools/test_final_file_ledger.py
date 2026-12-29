@@ -3,10 +3,13 @@ import json
 import os
 import stat
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+
+import final_file_ledger as ledger
 
 from final_file_ledger import (
     capture_tree, canonical_rows, encode_ledger, ledger_digest, read_ledger,
@@ -18,7 +21,77 @@ def row(path, data=b'example'):
     return {'path': path, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
 
 
+def file_observation(**changes: int) -> SimpleNamespace:
+    """Synthetic stat fields for path/handle observations of a regular file."""
+    fields = dict(st_dev=1, st_ino=2, st_mode=stat.S_IFREG | 0o644, st_size=5,
+                  st_mtime_ns=300, st_ctime_ns=100, st_nlink=1, st_birthtime_ns=100)
+    return SimpleNamespace(**(fields | changes))
+
+
 class LedgerTests(unittest.TestCase):
+    def test_hash_rewritten_existing_file(self) -> None:
+        # Actual regression on Windows/NTFS, portable on other filesystems.
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "rewrite.txt"
+            path.write_bytes(b"before")
+            time.sleep(0.1)
+            path.write_bytes(b"after")
+            self.assertEqual((5, hashlib.sha256(b"after").hexdigest()),
+                             ledger.hash_regular_file(path))
+
+    def test_path_handle_ctime_discrepancy_only_on_windows(self) -> None:
+        path_info = file_observation()
+        handle_info = file_observation(st_ctime_ns=200)
+        with patch.object(ledger, "WINDOWS", True):
+            self.assertTrue(ledger.same_path_handle(path_info, handle_info))
+            for field in ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns",
+                          "st_nlink", "st_birthtime_ns"):
+                with self.subTest(field=field):
+                    changed = file_observation(st_ctime_ns=200,
+                                               **{field: getattr(handle_info, field) + 1})
+                    self.assertFalse(ledger.same_path_handle(path_info, changed))
+            del handle_info.st_birthtime_ns
+            with self.assertRaisesRegex(ValueError, "birthtime"):
+                ledger.same_path_handle(path_info, handle_info)
+        with patch.object(ledger, "WINDOWS", False):
+            self.assertFalse(ledger.same_path_handle(path_info, handle_info))
+
+    def test_windows_hash_stable_discrepant_views(self) -> None:
+        before = file_observation()
+        opened = file_observation(st_ctime_ns=200)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fixture"
+            path.write_bytes(b"after")
+            with patch.object(ledger, "WINDOWS", True), \
+                    patch.object(ledger, "safe_stat", side_effect=[before, before]), \
+                    patch.object(ledger.os, "fstat", side_effect=[opened, opened, opened]):
+                self.assertEqual((5, hashlib.sha256(b"after").hexdigest()),
+                                 ledger.hash_regular_file(path))
+
+    def test_windows_hash_rejects_changed_same_view_and_replacement(self) -> None:
+        before = file_observation()
+        opened = file_observation(st_ctime_ns=200)
+        # Both path and handle retain independent ctime checks; the final
+        # path recheck occurs while the handle remains open.
+        scenarios = [
+            ("before hashing", [before], [file_observation(st_ctime_ns=200, st_ino=9)]),
+            ("during hashing", [before], [opened, file_observation(st_ctime_ns=201)]),
+            ("after hashing", [before, file_observation(st_ctime_ns=101)],
+             [opened, opened, opened]),
+            ("after hashing", [before, file_observation(st_ino=9)], [opened, opened, opened]),
+            ("after hashing", [before, before], [opened, opened, file_observation(st_ctime_ns=201)]),
+        ]
+        for message, paths, handles in scenarios:
+            with self.subTest(message=message, paths=paths, handles=handles), \
+                    tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / "fixture"
+                path.write_bytes(b"after")
+                with patch.object(ledger, "WINDOWS", True), \
+                        patch.object(ledger, "safe_stat", side_effect=paths), \
+                        patch.object(ledger.os, "fstat", side_effect=handles), \
+                        self.assertRaisesRegex(ValueError, message):
+                    ledger.hash_regular_file(path)
+
     def test_exact_hashes_and_deterministic_order(self):
         files = {'TransTools.exe': b'fake', '_internal/data/empty': b'',
                  '_internal/locales/es.json': b'\r\n', 'images/logo.png': b'abc'}

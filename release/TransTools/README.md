@@ -21,6 +21,12 @@ Read [the current checkpoint](../../docs/RELEASE_STATUS.md), [release recipe pre
 | `system_provider_gate.py` | Exact graph/ledger/inventory join, external/packaged basename separation, independently pinned per-DLL policy, native AMD64 Windows-only System32 direct/export-owner checks. Common Controls activation and optional TBB remain pending. |
 | `review_candidate.py` | Read-only composition of the above. Observes the actual candidate's PE headers separately from the pinned inventory; verifies only selected x64 PortAudio and no console probe; notices are physically checked inside the closed app-specified root. The optional unsigned-package check reruns the same candidate gates and requires independent stage/package pins. |
 
+## Windows file identity compatibility
+
+[CPython #157671](https://github.com/python/cpython/issues/157671) documents differing path-stat and open-handle `st_ctime_ns` for the same Windows file. A rewritten regular file reproduced the false rejection in the shared MEP/TT ledger on Windows CPython 3.12.10 (operator report). The corrected cross-view comparison requires the same device, inode, mode, size, modification time, link count and `st_birthtime_ns`; non-Windows uses the original complete identity. Same-view path and handle comparisons still include ctime, with a final handle recheck after the final path lookup and before closing the handle. Both hashing and reviewed copying use these checks. Canonical ledger rows, SHA-256, path/reparse/hardlink protections and exclusive staging requirements are unchanged. This is not a concurrent-filesystem adversary boundary.
+
+Focused verification on Linux: 136 tests across ledger, TT staging/manifest/postflight/candidate/notice/SBOM/source-material suites and 12 MEP package-stage tests using exact draft inputs. Synthetic Windows stat observations cover the discrepancy, replacements, changed timestamps, missing birthtime and the copy path; rewritten-file fixtures are portable. Actual Windows regression on conventional CPython 3.12 and 3.14 remains required before integration. No rebuild or invalidation of unchanged packages follows from this correction alone. TNE and RL/DL use separate package preparation paths; no changes to their recipes or evidence.
+
 ## Run the portable tests
 
 From the repository root with Python 3.12:
