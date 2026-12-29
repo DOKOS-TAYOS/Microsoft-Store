@@ -28,6 +28,7 @@ MAX_PATH_ENTRIES = MAX_FILES * 8
 MAX_FILE_BYTES = 2**63 - 1
 MAX_JSON_DEPTH = 64
 MAX_JSON_NODES = 1_000_000
+WINDOWS = os.name == "nt"
 
 
 def relative_path(value: Any) -> str:
@@ -184,20 +185,60 @@ def file_identity(info: os.stat_result) -> tuple[int, int, int, int, int, int, i
             info.st_mtime_ns, info.st_ctime_ns, info.st_nlink)
 
 
+def same_path_handle(path_info: os.stat_result, handle_info: os.stat_result) -> bool:
+    """Compare equivalent fields across a path lookup and an open handle."""
+    path_identity = file_identity(path_info)
+    handle_identity = file_identity(handle_info)
+    if not WINDOWS:
+        return path_identity == handle_identity
+    # CPython Windows path stat can expose creation time as ctime while fstat
+    # exposes metadata change time (CPython #157671). Compare actual birthtime
+    # across views; retain ctime in all same-view comparisons.
+    # CPython Windows path stat also synthesizes all execute bits for
+    # .exe/.bat/.cmd/.com; fstat derives mode from file attributes only.
+    # Permit precisely that regular-file path-only difference, not changes
+    # to file type, read/write bits or mode between observations of one view.
+    path_mode, handle_mode = path_info.st_mode, handle_info.st_mode
+    equivalent_mode = path_mode == handle_mode or (
+        stat.S_ISREG(path_mode)
+        and not (handle_mode & 0o111)
+        and path_mode == (handle_mode | 0o111)
+    )
+    try:
+        return (path_identity[:2] == handle_identity[:2]
+                and equivalent_mode
+                and path_identity[3:5] == handle_identity[3:5]
+                and path_identity[6] == handle_identity[6]
+                and path_info.st_birthtime_ns == handle_info.st_birthtime_ns)
+    except AttributeError as exc:
+        raise ValueError("Windows file identity lacks birthtime") from exc
+
+
+def unchanged_after_read(path: Path, before: os.stat_result, after: os.stat_result,
+                         fd: int) -> bool:
+    """Recheck the path and the still-open handle, including same-view ctime."""
+    final = safe_stat(path, directory=False)
+    last = os.fstat(fd)
+    return (file_identity(final) == file_identity(before)
+            and same_path_handle(final, after)
+            and file_identity(last) == file_identity(after)
+            and same_path_handle(final, last))
+
+
 def hash_regular_file(path: Path) -> tuple[int, str]:
     before = safe_stat(path, directory=False)
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0)
                  | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        if file_identity(opened) != file_identity(before):
+        if not same_path_handle(before, opened):
             raise ValueError(f"File changed before hashing: {path}")
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
         after = os.fstat(stream.fileno())
         if file_identity(after) != file_identity(opened):
             raise ValueError(f"File changed during hashing: {path}")
-    if file_identity(safe_stat(path, directory=False)) != file_identity(after):
-        raise ValueError(f"File changed after hashing: {path}")
+        if not unchanged_after_read(path, before, after, stream.fileno()):
+            raise ValueError(f"File changed after hashing: {path}")
     return after.st_size, digest
 
 
