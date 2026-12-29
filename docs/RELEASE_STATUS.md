@@ -1,6 +1,18 @@
 # Current release checkpoint
 
-Last updated: 2026-12-26 (r200 and dated continuations; step 17 TNE tooling-clean raw verified, TT diagnostic partial functional PASS).
+Last updated: 2026-12-29 (step 102 TransTools diagnostics; documentation diff prepared for coordinated integration).
+
+
+### 2026-12-29 — Step 102 TransTools recipient-material diagnostics
+
+- The step 90 recipient rebuild ZIP remains unchanged and matched its pinned SHA-256. In `recipes/hub-step34b-native-adapters.tar`, the three SoXR lock members are byte-for-byte the fixed commit's LF bytes converted to CRLF: bootstrap 91→92 bytes, build 874→883, test 660→667. Each member's SHA-256 and Git blob were reproduced exactly from that conversion, and `splitlines()` rows match the same pinned `inputs.json`. The archive members were retained unchanged.
+- The minimal helper supplement contains only `wave_diagnostic.py`, `pcm_reference.py`, their Git/SHA identities and the original MIT notice scoped to those two helper files. No third-party archive or binary rights are implied.
+- **libsndfile static audit PASS.** The retained diagnostic DLL (`10fff419a427fc0cac45a25742a8dae895685d3502922fb5e5353c37cfa15cc1`) preserved all 41 `sf_*` exports from the pinned SoundFile baseline. The static candidate-import check found no unexpected external DLL. This did not repeat the successful synthetic WAV roundtrip or compile and does not establish complete static-link or legal sufficiency.
+- **SoXR diagnostic variant PASS.** One marked `soxr-1.2.0-cp312-abi3-win_amd64.whl` was built once from the exact pinned source with the historical CPython 3.12.10 x64 recipe, CMake 4.5.1 and nine build-lock rows. Wheel hash `aa391ecd3d4017e73f27a3b14dc252a6631b46711cbb72ad21891c8957ad6d18`; the loaded extension hash was `e6cbeb1ccc2aa03483aa57d42918011761ab15ddc1abd0d6784abb4389551958`. The historical probe and regression passed, including 390/390 source tests. A separate CPython 3.14.11 x64 environment loaded that exact ABI3 extension, returned the unique diagnostic marker and passed a synthetic HQ 48 kHz→44.1 kHz resample (4,800→4,410 frames).
+- The exact Certifi 2026.11.20 source archive was recovered and verified at SHA-256 `af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e`.
+- These are engineering demonstrations only. The marker wheel is not a production input. No candidate, MSIX, installation, certificate, source repository or release was changed; redistribution/legal sufficiency remains **NOT APPROVED**. PR #196 ledger/staging tools were not run in this step.
+
+- Evidence: [sanitized Step 102 receipt and member identities](recipient-materials/TRANSTOOLS-STEP102-EVIDENCE.json). The original patch was validated against its exact base and postimage hashes; this documentation-only checkpoint adds that receipt and link. The earlier launch-path error did not execute the probe; the corrected run passed. Preserve TNE-first priority and separate source audit gates, and synchronize the merged PR #196 before any affected ledger/staging reuse. No legal sufficiency or publication approval is implied.
 
 ## Resume here (r200) — TNE first: owner-selected maintained replacement; TT independent
 

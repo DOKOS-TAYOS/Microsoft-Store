@@ -8,6 +8,12 @@ the separately staged shared and app-specific material indexes.
 
 ## Rebuild or recombine in a directory you control
 
+### Verify archived lock bytes without rewriting them
+
+A retained TAR member can represent the exact pinned Git lock after a line-ending conversion. If and only if a documented LF-to-CRLF conversion reproduces the member byte-for-byte, compare the original Git blob and the converted candidate against the actual TAR member's size, SHA-256 and Git blob ID. Compare parsed logical rows with the pinned input manifest as a separate check. Perform conversion in memory or on a temporary copy; never normalize, replace or repack the retained archive. Stop if any byte differs beyond that exact conversion. Do not generalize this exception to other files or transformations.
+
+For SoXR's combined wrapper/library diagnostic, build only from the fixed source, locks and flags. Confirm the wheel's `cp312-abi3-win_amd64` tag, `RECORD`, notices and extension identity before loading it. Test the one marked variant with the historical CPython 3.12.10 x64 diagnostic and, where compatibility is claimed, load the same extension in the target CPython 3.14.11 x64 environment using synthetic audio. Record the source marker returned by the loaded extension and the resample result. This demonstrates a local technical route only; it is not legal clearance or a production artifact. Static PE import/export checks likewise do not prove all calls, static linkage or redistribution rights.
+
 1. Unpack the selected application source TAR (not the older 0.2.2 source).
    Keep the source, local builds and any synthetic test profile separate
    from the signed Store installation and user data. Obtain conventional
