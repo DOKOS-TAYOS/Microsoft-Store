@@ -150,6 +150,31 @@ The freeze records the candidate plan (including distribution profile and Store 
 
 Portable guard tests from this directory: `python -m unittest -v test_freeze.py test_candidate_freeze.py test_verify_install_report.py`. The 2026-12-28 focused 32-test run passed on Linux; the older 37-test combined portable run also includes `test_package_stage.py test_package_assets.py`; it checks fixed profile dispatch without parsing arguments, failure without fallback, missing profile API and edition/executable-review mismatch. These use fictional Git objects, a synthetic non-executable installer and a synthetic wheel, never download or run anything native, and do not validate actual Python 3.14 execution. No new dependency or CI job is introduced.
 
+## Private VC145 read-only plan (exact CP314 candidate)
+
+[`vc145_plan.py`](vc145_plan.py) is a candidate-specific read-only adapter for the shared CRT parser and bounded import-name rewrite, not a generic freezer, normalizer or MSIX builder. It requires the retained raw freeze ledger with its recorded SHA-256, the separate owner-authorized derivative (exactly 44 host-origin runtime removals; all 693 remaining raw files unchanged; only provisional notice/evidence additions), its independently reviewed closed canonical ledger, the exact RapidFuzz CP314 wheel and the three original TT r161 x64 REDIST reference DLLs. Do not select different provider hashes or silently reuse a different freeze. Verify the actual stable REDIST origin, Authenticode identities, current license/version and servicing separately. The current model is conditional app-local, not a framework waiver.
+
+First verify the existing derived receipt and canonical ledger using the shared ledger helper (the `package_stage.py inventory` command below can record the canonical form only after independently reconciling the previous derived receipt). Use the existing CPython 3.14.11/PyInstaller 6.22.3 build venv. From the exact reviewed hub checkout:
+
+```powershell
+$Hub = (Get-Location).Path
+$Recipe = Join-Path $Hub 'preflight\MessageExtractionPipelineMSIX'
+$Py = Read-Host 'Existing private build-venv python.exe'
+$Derived = Read-Host 'Verified notice-added derivative directory'
+$OriginalLedger = Read-Host 'Retained frozen-sha256.original.json'
+$DerivedLedger = Read-Host 'Independently reviewed canonical derived ledger'
+$DerivedSHA = Read-Host 'SHA-256 of that canonical ledger'
+$Wheel = Read-Host 'Exact rapidfuzz-4.0.1-cp314-cp314-win_amd64.whl'
+$Redist = Read-Host 'Stable local VC/Redist/MSVC/14.52.37025/x64/Microsoft.VC145.CRT directory'
+$Report = Read-Host 'New private JSON report path outside the payload'
+& $Py "$Recipe\vc145_plan.py" --derived $Derived --original-ledger $OriginalLedger --derived-ledger $DerivedLedger --derived-sha256 $DerivedSHA --wheel $Wheel --redist $Redist --output $Report
+if ($LASTEXITCODE) { throw 'VC145 read-only plan refused' }
+```
+
+The plan checks exact 737/44/693 projection, 44 retained x64 PE files, all 353 raw CRT import references, seven in-memory PYD edits, full normal/delay descriptors, exact changed byte ranges, direct named provider exports (including inter-provider dependencies), and decompresses the CArchive/PYZ, base library and wheel source members to identify aliases and RapidFuzz loader markers. It emits proposed original/modified hashes, paths, provider projection, and a private report; no payload file, archive, wheel, package or input ledger is written. Signed, bound, delay or ordinal CRT edits, mismatching identities and unexpected bytes are refused. `REVIEW_REQUIRED` is not a pass to implement; `BLOCKED_ALIAS` reports a residual runtime or notice alias for manual classification. Inspect the actual RapidFuzz wheel and frozen loader logic (especially whether absence of `rapidfuzz.libs` is tolerated and whether a load-order/alias is assembled dynamically) and compare with independent dumpbin when reviewing the exact in-memory result. A byte-string scan cannot prove all dynamic behavior. Do not execute or re-freeze MEP, edit PYZ, retain a phantom empty directory to satisfy the ledger, or copy any proprietary DLL into the repository. A later exact normalized copy needs a newly reviewed plan, closed ledger, modification notice and effective SBOM, then clean-target acceptance before stage/pack.
+
+Portable checks: `python -m unittest -v test_vc145_plan` from this recipe directory. The native synthetic tests require the already pinned pefile, and skip when it is unavailable; the actual plan is Windows-candidate-specific.
+
 ## Private package stage and artwork
 
 The [product preparation worksheet](PRODUCT_PREPARATION.md) records the owner-confirmed product direction, proposed private acceptance scope, bilingual listing/privacy drafts, artwork brief and installed acceptance. It is not an approved live listing or release authorization. Read the [source/provider privacy review](PROVIDER_PRIVACY_REVIEW.md) before choosing the final public scope and consent/data protection design. The actual Partner Center reservation, supported Windows floor/languages, version, runtime/material route, notice payload and artwork must be reviewed before staging. No genuine MEP identity or artwork has been fabricated or assigned.
