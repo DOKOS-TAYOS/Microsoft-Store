@@ -37,7 +37,7 @@ OTHER_STORE_IDS = {"9MWSB69HRS4R", "9NMFN3JQW7N9", "9NZBTTF6K2WZ", "9NT9T20F509K
 OTHER_NAME_PARTS = {"regressionlab", "differentiallab", "transtools", "tensornetworkeditor",
                     "marketingwebanalytics"}
 REQUIRED_PAYLOAD = {EXECUTABLE, "_internal/licenses/upstream/LICENSE",
-                    "licenses/THIRD_PARTY_NOTICES.txt"}
+                    "THIRD_PARTY_NOTICES.txt", "licenses/third_party/SBOM.cdx.json"}
 
 
 def mapping(value: object, fields: set[str], label: str) -> dict:
@@ -172,7 +172,7 @@ def render_manifest(c: dict) -> bytes:
 def check_payload(rows: list[dict], payload: Path) -> None:
     names = {row["path"] for row in rows if row["bytes"] > 0}
     if not REQUIRED_PAYLOAD <= names:
-        raise ValueError("Missing executable, upstream license or reviewed notices index")
+        raise ValueError("Missing executable, upstream license, reviewed notices index or SBOM")
     for row in rows:
         parts = row["path"].casefold().split("/")
         leaf = parts[-1]

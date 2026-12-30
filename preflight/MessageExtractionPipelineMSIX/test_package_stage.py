@@ -104,6 +104,10 @@ class StageTests(unittest.TestCase):
         self.assertEqual([(x.tag, x.attrib) for x in caps], [("{" + package.RESCAP + "}Capability", {"Name": "runFullTrust"})])
         self.assertEqual(plan["stage_ledger_sha256"], package.ledger.ledger_digest(package.ledger.encode_ledger(rows)))
         self.assertFalse(self.output.exists())
+        names = {row["path"] for row in rows}
+        self.assertIn("THIRD_PARTY_NOTICES.txt", names)
+        self.assertIn("licenses/third_party/SBOM.cdx.json", names)
+        self.assertNotIn("licenses/THIRD_PARTY_NOTICES.txt", names)
         self.assertNotIn(b"startupTask", raw)
         self.assertNotIn(b"PackageDependency", raw)
 
@@ -145,12 +149,25 @@ class StageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected asset"):
             self.plan()
         extra.unlink()
-        # Avoid an unrepresented empty directory masking the missing-notice guard.
-        (self.payload / "licenses/THIRD_PARTY_NOTICES.txt").unlink()
-        (self.payload / "licenses/other.txt").write_text("fictional")
+        # A legacy notice path does not substitute for the reviewed root index.
+        notice = self.payload / "THIRD_PARTY_NOTICES.txt"
+        notice.rename(self.payload / "licenses/THIRD_PARTY_NOTICES.txt")
         self.record()
         with self.assertRaisesRegex(ValueError, "Missing executable"):
             self.plan()
+
+    def test_rejects_missing_or_empty_sbom(self) -> None:
+        sbom = self.payload / "licenses/third_party/SBOM.cdx.json"
+        # Avoid an unrepresented empty directory masking the missing-SBOM guard.
+        sbom.with_name("other.txt").write_text("fictional")
+        sbom.unlink()
+        for empty in (False, True):
+            with self.subTest(empty=empty):
+                if empty:
+                    sbom.touch()
+                self.record()
+                with self.assertRaisesRegex(ValueError, "SBOM"):
+                    self.plan()
 
     def test_rejects_reserved_root_and_sensitive_inputs(self) -> None:
         for name in ("AppxManifest.xml", "desktop-state.bin", "outlook-state.bin", "direct_url.json", "model.gguf", "orders.db", ".env.local"):
