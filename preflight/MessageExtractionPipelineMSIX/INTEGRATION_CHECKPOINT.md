@@ -1,5 +1,11 @@
 # MEP integration checkpoint and Windows acceptance
 
+## Latest continuation: 2026-12-30 (artwork inputs complete; initial version confirmed)
+
+The owner approved the generated icon and confirmed the proposed initial `1.0.0.0` version; final Partner Center verification remains necessary. The [approved artwork and initial version worksheet](PRODUCT_PREPARATION.md#2026-12-30-owner-approved-artwork-and-initial-version) records exact private ZIP and ledger identities and preparation/validation evidence. Nine package logos and one independent listing tile were generated through the existing recipe and verified for dimensions, bytes, SHA-256 and visual legibility on light/dark backgrounds; the nine package logos pass `check_assets`, all 17 portable staging/artwork tests passed on Linux. Asset ledger SHA-256 `8408e09c30578718d55dc66ab0fad57fb8e675f0dfcbfc47e3c74ec7ef0dc510`; private ZIP SHA-256 `9e218c7bbf0f4dfbdd743893842be4656ef63ff12fe42f76efd6bed1327a7ed3`. The owner's private archive is separate from the repository and from the 815-file candidate; never insert the listing/master/receipt into the staged payload. Windows shell and WACK checks and actual screenshots remain pending.
+
+No change to the actual payload/ledger, program, shared tools, Partner Center, or other products. No manifest, stage, MSIX, app execution, signing or install. Continue with the ongoing accepted-terms/REDIST, Certifi source-delivery and clean Windows evidence; the independent artwork input is now available without waiting for that work. The PR stays in draft.
+
 ## Latest continuation: 2026-12-30 (listing and draft artwork)
 
 [Current field-ready listing, reviewer note, screenshot plan and scoped privacy draft](PRODUCT_PREPARATION.md#2026-12-30-field-ready-wording-for-the-restricted-edition-draft-verify-before-use) are prepared in ES/EN for the exact keyless-local profile, not the broader upstream application. Microsoft listing, keyword, image and privacy/support guidance was checked on this date. All claims remain contingent on actual installed acceptance; the privacy/legal/consent gates and private support/report channel remain open. No listing, policy or submission is published. First-release version `1.0.0.0` is proposed, not confirmed in Partner Center.
