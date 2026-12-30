@@ -84,6 +84,82 @@ If this scope is later selected for public release, lead the description with th
 
 Do not claim zero network access, full data protection or actual model acceptance. Adapt the privacy notice and screenshots to the installed edition, not to the superset. A source/license attribution link is not an acquisition or feature-unlock flow; do not direct Store users to install the full edition to recover omitted features. Reassess the exact local runtime, licensing, security and reviewer setup.
 
+### 2026-12-30: field-ready wording for the restricted edition (draft; verify before use)
+
+Use the actual portal locales, provisioned and tested platform and release scope. Do not copy the full-source listing below. Keep the first-release “What's new” field blank. [Listing fields](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info), [keywords](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information) and [image requirements](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images) were checked on 2026-12-30. These are preparation drafts, not an accepted submission, a promise of functionality or a substitute for the private fixture.
+
+**es-ES — descripción breve**
+
+Convierte mensajes en propuestas de pedidos estructuradas, revísalas y exporta los resultados a Excel. La demostración usa datos ficticios; para la extracción con IA en modo conectado necesitas un motor y un modelo de inferencia local compatibles.
+
+**es-ES — descripción**
+
+Para utilizar la extracción con IA en modo conectado, instala y configura por separado un motor de inferencia local y un modelo compatibles. No se incluyen modelos ni se requiere una cuenta de un proveedor de IA en la edición propuesta.
+
+Message Extraction Pipeline es una herramienta de código abierto para organizar pedidos a partir de mensajes. Permite comenzar con una demostración de datos ficticios, trabajar con archivos de correo EML seleccionados o entradas JSON locales autorizadas, revisar las propuestas de pedidos y exportar el resultado a una hoja de cálculo XLSX.
+
+La extracción asistida puede producir datos incompletos o erróneos. Comprueba los productos, cantidades y campos propuestos antes de aceptar o utilizar un pedido. Utiliza únicamente datos cuyo tratamiento estés autorizado a realizar. Esta edición no configura cuentas de correo, WhatsApp ni claves API de servicios de IA remotos. La aplicación es gratuita; el motor, modelo y equipo que elijas tienen sus propios requisitos y condiciones.
+
+**es-ES — características** (one per field)
+
+- Demostración con datos ficticios
+- Importación de archivos EML seleccionados
+- Entradas JSON locales autorizadas
+- Extracción asistida mediante un modelo local compatible instalado por separado
+- Revisión manual de propuestas de pedidos
+- Exportación de resultados a XLSX
+
+**es-ES — palabras clave** (one per field): `extracción de mensajes`; `gestión de pedidos`; `datos estructurados`; `archivo EML`; `inferencia local`; `exportación XLSX`; `revisión de pedidos`.
+
+**en-US — short description**
+
+Turn messages into structured order proposals, review them and export results to Excel. The demo uses fictional data; connected AI extraction requires a compatible local inference runtime and model.
+
+**en-US — description**
+
+Connected AI extraction requires a compatible local inference runtime and model, installed and configured separately. Models are not included, and the proposed edition does not require an AI provider account. The initial application interface is in Spanish, subject to installed verification.
+
+Message Extraction Pipeline is an open-source tool for organizing orders from messages. Start with a fictional-data demo, work with selected EML message files or authorized local JSON input, review order proposals and export the results to an XLSX spreadsheet.
+
+AI-assisted extraction may produce incomplete or incorrect information. Check proposed products, quantities and other fields before accepting or using an order. Only process information you are authorized to handle. This edition does not configure mail accounts, WhatsApp or remote AI service API keys. The application is free; your chosen runtime, model and equipment have their own requirements and terms.
+
+**en-US — features** (one per field)
+
+- Fictional-data demo
+- Import of selected EML message files
+- Authorized local JSON input
+- AI extraction using a separately installed compatible local model
+- Manual review of order proposals
+- Export of results to XLSX
+
+**en-US — search terms** (one per field): `message extraction`; `order management`; `structured data`; `EML files`; `local inference`; `XLSX export`; `order review`.
+
+**Portal-only decisions:** select the real available productivity/business category, mark personal-information access accurately (EML and order data may be identifying even without a publisher backend), leave hardware requirements without invented RAM/GPU figures, and complete IARC from actual supported functionality. Do not publish a privacy/support link until the real policy and private channel are approved and available. Keep Spain/private audience/free/manual hold as the previously confirmed product direction, not observed portal settings. Additional terms and source delivery remain subject to the preceding REDIST/MPL gate. No automated portal mutation.
+
+**Proposed authorization explanation** (not a certification outcome): `runFullTrust` starts the packaged Win32 Python/Tk application at medium integrity to launch the local review service and browser, accept user-selected local files, store per-user settings/data and export reviewed results. It does not request administrator elevation, an auto-start task, a driver or a system service. Verify the actual installed behavior, loopback and process lifecycle before submitting this explanation. Do not imply that `runFullTrust` provides an OS network sandbox.
+
+**Draft reviewer note (EN; do not submit until the exact package fixture passes):** For the initial review, use the Demo mode and the supplied fictional fixture. No account, external model, real customer messages or API key is needed for the demo. Check that the local panel opens, review the fictional proposals, export one workbook to a user-selected location and close the app. Connected AI mode requires a separately provisioned compatible local runtime/model. Provide the exact tested version, offline provisioning instructions and a complete synthetic connected fixture before asking certification to exercise that mode. Confirm actual first-launch labels and steps from the installed candidate, not an earlier source screenshot. If a capability cannot be tested by reviewers with this setup, resolve the limitation rather than presenting the demo as full acceptance.
+
+**Screenshot capture plan** (only from an authorized installed run; no real messages, tokens, private paths or test account identifiers):
+
+| Order | Actual view to capture | ES caption | EN caption |
+| --- | --- | --- | --- |
+| 1 | Desktop launcher, initial demo selected | Inicia la demostración con datos ficticios. | Start the demo with fictional data. |
+| 2 | Synthetic review panel with a proposed order | Revisa los productos y cantidades propuestos. | Review proposed products and quantities. |
+| 3 | Review/confirmation of a fictional proposal | Comprueba los datos antes de aceptar el pedido. | Check the data before accepting an order. |
+| 4 | Actual workbook export from synthetic review | Exporta los resultados revisados a Excel. | Export reviewed results to Excel. |
+
+Capture native PNG at desktop resolution at least 1366×768 and at most 50 MB each; target four real views, one minimum, no marketing overlays/added logos and a separate caption for each active locale. Remove a view/claim if the actual accepted candidate does not support it. Do not generate fake interface screenshots.
+
+### 2026-12-30: candidate-specific privacy draft (not a live policy)
+
+Supersedes use of the earlier broad-scope privacy *draft* for this keyless-local edition only. Check actual controls, data categories, installed state/file locations, local endpoint/model behavior, crash reporting, support handling and retention before adoption. The [Store privacy/support guidance](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/support-info) requires an accurate personal-information declaration and a privacy policy when applicable. This is not a legal finding or a consent mechanism.
+
+- **ES:** La aplicación puede tratar el contenido de mensajes EML y entradas JSON locales que decidas aportar, incluidos datos de remitentes, referencias, productos, cantidades y datos de revisión/exportación; la demostración usa datos ficticios. El modo conectado requiere un motor de inferencia local compatible que tú instalas y configuras por separado; revisa su funcionamiento y sus condiciones antes de usar información real. Esta edición no configura cuentas de correo, WhatsApp ni servicios de IA remotos. El programa utiliza configuración y archivos de datos del usuario; los mensajes, bases de datos, exportaciones y copias no están protegidos automáticamente por el cifrado de las preferencias del usuario de Windows. La extracción asistida puede contener errores y debe revisarse. Solo utiliza datos para los que tengas autorización. Puedes detener el servicio y gestionar los archivos que importas o exportas; la aplicación no ofrece un mecanismo completo de supresión, rectificación o portabilidad de todas las copias. Comprueba las copias antes de eliminar datos o desinstalar. No aportes mensajes reales, credenciales ni datos de terceros a incidencias públicas. Para consultas privadas de privacidad o derechos y para comunicar problemas de resultados de IA, deberá existir un canal privado efectivo del titular, con su identidad, condiciones y plazos de conservación verificados.
+- **EN:** The app may process selected EML message contents and authorized local JSON input, including sender information, references, products, quantities and review/export records; the demo uses fictional data. Connected mode requires a compatible local inference runtime you install and configure separately; review its behavior and terms before using real information. This edition does not configure mail accounts, WhatsApp or remote AI services. The app uses user configuration and data files; messages, databases, exports and backups are not automatically protected by Windows user preference encryption. AI-assisted extraction may be incorrect and requires review. Only use information you are authorized to process. You can stop the service and manage imported/exported files; the application does not provide complete erasure, correction or portability of every copy. Check copies before deleting data or uninstalling. Do not include real messages, credentials or other people's information in public support issues. An effective private publisher channel for privacy/rights inquiries and AI-output reports, verified publisher identity, terms and retention periods must be settled before this policy is adopted.
+
+Open evidence gates: role and purpose of the actual processing, noncustomer permissions, sensitive-data handling and withdrawal, egress and third-party runtime, exact retention/offboarding, secure storage, private contact/report channel and adopted response process. Do not substitute a public issue tracker, infer that “local” means no egress, or publish the above with missing fields. Use actual owner-approved privacy/support URLs and final translated text only after review. Broader upstream functionality and its privacy documents remain unchanged.
+
 ### Earlier broader candidate copy (blocked for the keyless-local edition)
 
 The following preserves the earlier broad-scope draft for a future separately reviewed edition. Do not copy its cloud/credential claims into the current candidate listing.

@@ -1,5 +1,11 @@
 # MEP integration checkpoint and Windows acceptance
 
+## Latest continuation: 2026-12-30 (listing and draft artwork)
+
+[Current field-ready listing, reviewer note, screenshot plan and scoped privacy draft](PRODUCT_PREPARATION.md#2026-12-30-field-ready-wording-for-the-restricted-edition-draft-verify-before-use) are prepared in ES/EN for the exact keyless-local profile, not the broader upstream application. Microsoft listing, keyword, image and privacy/support guidance was checked on this date. All claims remain contingent on actual installed acceptance; the privacy/legal/consent gates and private support/report channel remain open. No listing, policy or submission is published. First-release version `1.0.0.0` is proposed, not confirmed in Partner Center.
+
+An original draft icon (white message bubble flowing into a turquoise grid on ink navy, no third-party brands, AI-generated for MEP) was created for the owner's visual selection. Static PNG 1254×1254 RGBA, 878978 bytes, SHA-256 `4703cff6bb2aec2104f8708fd87a7fffdb70d5c121e006b96b52b6e6e83c214e`. Visual and format review only, not owner approval or rights clearance; there are very low-alpha stray pixels outside the main icon and the small-size appearance must be checked. Retain the original in private working material until owner approval. Do not invoke the approved-artwork recipe or stage assets until the master is accepted. Actual package screenshots must come from the installed synthetic fixture, not generated imagery. No changes were made to the 815-file candidate, ledger, upstream code, shared recipes, or Partner Center.
+
 ## Latest continuation: 2026-12-30 (815-file closure and parallel package preparation)
 
 The coordinator reconciled the owner-supplied sanitized notice-closure report and exact canonical ledger, not the private Windows payload bytes. [Independent evidence reconciliation](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/109#issuecomment-8236040633): 815 files; ledger SHA-256 `b7243bceb941fb06cf314b8741927cfef9951b1c5d401f5786fb3949a10d2c98`; root notices SHA-256 `2c4ad9e31f49ffac181f94c88523f44763c29d5075115195a5fac4c7bc5d823b`; SBOM SHA-256 `79ba7cd2ca4a6fe08c713328454784edba5c7279473d6f6e1a43bd0074dfb14e`. The retired aliases/duplicates remain absent in the reported projection. The original freeze is untouched. The review state stays `REVIEW_REQUIRED`.
