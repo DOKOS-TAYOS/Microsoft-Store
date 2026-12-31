@@ -2,11 +2,13 @@
 name: TransTools OpenBLAS LP64 source preflight
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'preflight/TransToolsOpenBLAS/**'
   workflow_dispatch:
+    inputs:
+      authorize_native_diagnostic:
+        description: 'Authorize one native LP64 diagnostic build (no distribution)'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +19,7 @@ concurrency:
 
 jobs:
   lp64-diagnostic:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_native_diagnostic == true }}
     runs-on: windows-2025
     timeout-minutes: 90
     defaults:

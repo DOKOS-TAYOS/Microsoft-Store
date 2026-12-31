@@ -27,10 +27,13 @@ MANAGED = (
     "tt-libsndfile-preflight.yml",
     "tt-locked-wheel-audit.yml",
     "tt-openblas-lp64-preflight.yml",
+    "tt-openblas-lp64-source-checks.yml",
     "tt-soxr-source-preflight.yml",
     "tt-wheel-inventory-preflight.yml",
 )
 MANUAL_ONLY = {"store-build.yml"}
+LP64_NATIVE = "tt-openblas-lp64-preflight.yml"
+LP64_SOURCE = "tt-openblas-lp64-source-checks.yml"
 WORKFLOWS = Path(".github/workflows")
 PRODUCT_ROOTS = ("apps/", "scripts/", "licenses/runtime/", "preflight/", "release/")
 REF = re.compile(
@@ -40,6 +43,45 @@ REF = re.compile(
 )
 SHA = re.compile(r"[0-9a-f]{40}")
 FILENAME = re.compile(r"\.github/workflows/[a-zA-Z0-9_.-]+\.ya?ml")
+
+
+def lp64_route_errors(name: str, source: str) -> list[str]:
+    """Keep the explicit LP64 pair separate; never interpret a native skip as a pass."""
+    match = re.search(r"^on:\s*\n((?: +[^\n]*\n|\n)*)", source, re.MULTILINE)
+    trigger = match.group(1).rstrip() if match else ""
+    jobs = source.partition("\njobs:\n")[2]
+    job_names = re.findall(r"^  ([a-z0-9_-]+):[ \t]*$", jobs, re.MULTILINE)
+    guards = re.findall(r"^    if: (.+)$", jobs, re.MULTILINE)
+    errors = []
+    if name == LP64_NATIVE:
+        expected = """  workflow_dispatch:
+    inputs:
+      authorize_native_diagnostic:
+        description: 'Authorize one native LP64 diagnostic build (no distribution)'
+        required: true
+        type: boolean
+        default: false"""
+        if trigger != expected:
+            errors.append("LP64 native diagnostic must be manual-only with explicit false-default authorization")
+        if job_names != ["lp64-diagnostic"] or guards != [
+            "${{ github.event_name == 'workflow_dispatch' && inputs.authorize_native_diagnostic == true }}"
+        ]:
+            errors.append("LP64 native diagnostic must have one explicitly guarded job")
+    elif name == LP64_SOURCE:
+        expected = """  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsOpenBLAS/**'
+      - '.github/workflows/tt-openblas-lp64-preflight.yml'
+      - '.github/workflows/tt-openblas-lp64-source-checks.yml'
+  workflow_dispatch:"""
+        if trigger != expected:
+            errors.append("LP64 source checks must cover only the product and its paired workflow changes")
+        if job_names != ["lp64-source-checks"] or guards:
+            errors.append("LP64 source checks require one unconditionally executed job")
+    else:
+        raise ValueError(f"Not an LP64 paired workflow: {name}")
+    return errors
 
 
 def trigger_errors(source: str, *, manual_only: bool = False) -> list[str]:
@@ -134,7 +176,12 @@ def main() -> int:
             if not path.is_file():
                 failures.append(f"{name}: missing managed workflow")
                 continue
-            failures.extend(f"{name}: {error}" for error in trigger_errors(path.read_text(encoding="utf-8"), manual_only=name in MANUAL_ONLY))
+            source = path.read_text(encoding="utf-8")
+            errors = (
+                lp64_route_errors(name, source) if name in (LP64_NATIVE, LP64_SOURCE)
+                else trigger_errors(source, manual_only=name in MANUAL_ONLY)
+            )
+            failures.extend(f"{name}: {error}" for error in errors)
         if failures:
             print("\n".join(failures))
             return 1

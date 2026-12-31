@@ -1,0 +1,41 @@
+name: TransTools OpenBLAS LP64 source checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsOpenBLAS/**'
+      - '.github/workflows/tt-openblas-lp64-preflight.yml'
+      - '.github/workflows/tt-openblas-lp64-source-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-openblas-lp64-source-checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lp64-source-checks:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Validate Windows source helpers and pinned export contract without a build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -c "import struct,sys; assert sys.platform=='win32' and sys.version_info[:3]==(3,12,10) and struct.calcsize('P')==8"
+          python -m unittest discover -s preflight/TransToolsOpenBLAS -p 'test_*.py' -v
+          python -c "import hashlib,subprocess,sys; sys.path.insert(0,'preflight/TransToolsOpenBLAS'); import review; assert hashlib.sha256(subprocess.check_output(['git','show','HEAD:preflight/TransToolsOpenBLAS/lp64-required-exports.json'])).hexdigest()==review.REQ_SHA"
+          Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value 'Source checks only. Native compilation, ABI comparison and probes: NOT RUN.'
