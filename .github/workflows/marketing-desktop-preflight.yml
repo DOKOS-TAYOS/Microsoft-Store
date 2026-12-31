@@ -1,12 +1,13 @@
 name: Marketing desktop diagnostic
 
 on:
-  pull_request:
-    paths:
-      - 'preflight/MarketingWebAnalyticsMSIX/**'
-      - 'preflight/TransToolsMSIX/record_wheelhouse.py'
   workflow_dispatch:
     inputs:
+      authorize_diagnostic:
+        description: 'Authorize one complete isolated diagnostic; no distribution'
+        required: true
+        type: boolean
+        default: false
       scope:
         description: 'Evidence-only scope; Google collection remains unverified with live credentials'
         type: choice
@@ -25,6 +26,7 @@ concurrency:
 
 jobs:
   frozen-diagnostic:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_diagnostic == true }}
     runs-on: windows-2025
     timeout-minutes: 18
     steps:

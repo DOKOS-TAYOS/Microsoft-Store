@@ -1,0 +1,34 @@
+# Automatic portable source checks; complete build diagnostics require authorized dispatch.
+name: Marketing desktop source checks
+
+on:
+  pull_request:
+    paths:
+      - 'preflight/MarketingWebAnalyticsMSIX/**'
+      - 'preflight/TransToolsMSIX/record_wheelhouse.py'
+      - '.github/workflows/marketing-desktop-preflight.yml'
+      - '.github/workflows/marketing-desktop-source-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-desktop-source-checks-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+      - name: Validate scope contracts without freezing
+        run: python -B -m unittest discover -s preflight/MarketingWebAnalyticsMSIX -p test_preflight.py -v
+      - run: Write-Output 'Frozen diagnostic NOT RUN.'

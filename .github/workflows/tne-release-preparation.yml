@@ -2,12 +2,13 @@
 name: TNE release preparation
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'release/TensorNetworkEditor/**'
-      - 'preflight/TensorNetworkEditor/launch_editor.py'
   workflow_dispatch:
+    inputs:
+      authorize_diagnostic:
+        description: 'Authorize one complete isolated diagnostic; no distribution'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,6 +19,7 @@ concurrency:
 
 jobs:
   prepare:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_diagnostic == true }}
     runs-on: windows-2025
     timeout-minutes: 25
     defaults:
