@@ -1,6 +1,13 @@
 # Current release checkpoint
 
-Last updated: 2026-12-30 (step 108 branch synchronization; PR #192 remains open).
+Last updated: 2026-12-31 (steps 112–115, TNE/TT PR #192 remains open).
+
+## Resume here (steps 112–115)
+
+- Independent CI routing corrections [#199](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/199) and [#200](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/200) are integrated; the Step112 synchronized branch passed source checks, synthetic wheel inventory and CodeQL; native/runtime operations requiring authorization were not started. The independent [#201](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/201) OpenBLAS documentation is integrated. Preserve earlier checkpoints as history.
+- Step 113 read-only report: both exact unsigned MSIX, inventory and _zstd.pyd member identities match. All 102 TNE and 248 TT notice rows match; the Zstandard threading attribution is absent in both. See [scoped source and notice plan](recipient-materials/ZSTANDARD-THREADING-REVIEW.md) and [sanitized receipt](evidence/tne-tt-step113-zstd-review.SANITIZED.json). Exact prospective supplement only; no candidate notice set changed.
+- **Material availability gate:** the four original ZIP filenames were not located in the Step113 local review. Prior Step90 verification remains historical; do not claim new access or deletion. Locate exact retained bytes or approved backups, then identify missing inputs before any separately authorized new private recovery build/archive. No release/source offer. TNE first, TT independent.
+- [OpenBLAS runtime review](OPENBLAS_RUNTIME_LICENSE_REVIEW.md) and [Step114 TT MAT4 source/notice result](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/192#issuecomment-8266985347) narrow source attribution, not legal clearance. Step107 functional result NOT VERIFIED (no dedicated report). Existing Pillow Store exclusion and distinct source-security gate unchanged. No new freeze/package, signature, installation, WACK or publication.
 
 
 ### 2026-12-29 — Step 102 TransTools recipient-material diagnostics

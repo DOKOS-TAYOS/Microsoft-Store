@@ -13,3 +13,8 @@
 Use the existing [TNE/TransTools notice-material review](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/192#issuecomment-8166448874) and [TransTools technical checkpoint](https://github.com/DOKOS-TAYOS/Microsoft-Store/pull/192#issuecomment-8197886713) for the documented project scope and limitations. Keep TNE first and TransTools independent. Do not equate already recorded diagnostics with legal sufficiency. Preserve the existing versioned material identity records and provide effective recipient access only through the separately reviewed and approved delivery channel.
 
 A final release review must distinguish component identity, technical compatibility, applicable license conditions, notice/source delivery, and authorization. Keep the prior scoped Pillow payload assessment and separate source security gates unchanged. No release, tag, or package publication is authorized by these notes.
+
+## Step 115 scoped follow-up
+
+- [Zstandard threading attribution and material availability](ZSTANDARD-THREADING-REVIEW.md): exact source-only supplement, absent attribution confirmed in existing candidates; no redistribution clearance.
+- [OpenBLAS runtime license evidence](../OPENBLAS_RUNTIME_LICENSE_REVIEW.md): scoped GCC, MinGW and winpthreads source review, independently integrated in #201.
