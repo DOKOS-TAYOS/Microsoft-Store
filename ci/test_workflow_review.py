@@ -1,8 +1,9 @@
 """Regression tests for the CI routing policy and review classifier."""
 
 import unittest
+from pathlib import Path
 
-from workflow_review import classify, trigger_errors
+from workflow_review import LP64_NATIVE, LP64_SOURCE, classify, lp64_route_errors, trigger_errors
 
 TEMPLATE = """name: example
 on:
@@ -57,6 +58,47 @@ class ReviewTests(unittest.TestCase):
     def test_candidate_unguarded_rejected(self) -> None:
         self.assertTrue(trigger_errors(MANUAL_CANDIDATE.replace("default: false", "default: true"), manual_only=True))
         self.assertTrue(trigger_errors(MANUAL_CANDIDATE.replace("inputs.authorize_candidate == true", "true"), manual_only=True))
+
+    def lp64_workflow(self, name: str) -> str:
+        return (Path(__file__).resolve().parents[1] / ".github/workflows" / name).read_text(encoding="utf-8")
+
+    def test_lp64_pair_valid(self) -> None:
+        for name in (LP64_NATIVE, LP64_SOURCE):
+            with self.subTest(name=name):
+                self.assertEqual(lp64_route_errors(name, self.lp64_workflow(name)), [])
+
+    def test_lp64_native_rejects_automatic_events(self) -> None:
+        source = self.lp64_workflow(LP64_NATIVE)
+        for event in ("pull_request", "push", "schedule", "pull_request_target"):
+            with self.subTest(event=event):
+                self.assertTrue(lp64_route_errors(LP64_NATIVE, source.replace("on:\n", f"on:\n  {event}:\n", 1)))
+
+    def test_lp64_native_rejects_unapproved_dispatch(self) -> None:
+        source = self.lp64_workflow(LP64_NATIVE)
+        for old, new in (("default: false", "default: true"), ("required: true", "required: false"),
+                         ("type: boolean", "type: string"), ("&&", "||"),
+                         ("inputs.authorize_native_diagnostic == true", "true")):
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, source)
+                self.assertTrue(lp64_route_errors(LP64_NATIVE, source.replace(old, new, 1)))
+
+    def test_lp64_native_rejects_unguarded_job(self) -> None:
+        source = self.lp64_workflow(LP64_NATIVE)
+        self.assertTrue(lp64_route_errors(LP64_NATIVE, source + "\n  another-job:\n    runs-on: windows-2025\n"))
+        self.assertTrue(lp64_route_errors(LP64_NATIVE, "\n".join(
+            line for line in source.split("\n") if not line.startswith("    if: ")
+        )))
+
+    def test_lp64_source_rejects_missing_or_broader_coverage(self) -> None:
+        source = self.lp64_workflow(LP64_SOURCE)
+        for old, new in (("'preflight/TransToolsOpenBLAS/**'", "'preflight/**'"),
+                         ("'preflight/TransToolsOpenBLAS/**'", "'docs/**'"),
+                         ("      - '.github/workflows/tt-openblas-lp64-preflight.yml'\n", ""),
+                         ("branches: [main]", "branches: [other]"),
+                         ("  lp64-source-checks:\n", "  lp64-source-checks:\n    if: false\n")):
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, source)
+                self.assertTrue(lp64_route_errors(LP64_SOURCE, source.replace(old, new, 1)))
 
     def test_routine_action_change(self) -> None:
         self.assertTrue(classify("      - uses: actions/checkout@v7\n", "      - uses: actions/checkout@abc # v7.0.1\n").startswith("Action references only"))
