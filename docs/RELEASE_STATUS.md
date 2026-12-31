@@ -18,7 +18,7 @@ Last updated: 2026-12-30 (step 108 branch synchronization; PR #192 remains open)
 
 - The PR branch now incorporates `main` at `628657c4390103109f2669d6013b600a2b98fca4` and retains both step 102 documentation commits. PR #196 ledger/staging fixes, the PR #197 checklist, and the independent MEP, MWA, RegressionLab, and DifferentialLab work remain in the branch.
 - The TNE/TT payload-applicability controls remain unchanged in scope. Their combined synthetic tests pass; no Pillow applicability decision was reopened.
-- The step 107 functional result remains pending at this checkpoint. This synchronization did not rebuild, package, sign, install, run WACK, or publish an application.
+- The step 107 functional result remains pending. The push triggered the existing LP64 diagnostic workflow; its build step started and was cancelled. GitHub retained only a 51,232-byte text evidence artifact and no binary artifact. No package, signature, install, WACK, or publication was performed.
 - The step 102 evidence below remains an engineering record only. Redistribution/legal sufficiency is not approved.
 ### 2026-12-25 — r200 baseline (historical; superseded by step 108) — TNE first: owner-selected maintained replacement; TT independent
 
