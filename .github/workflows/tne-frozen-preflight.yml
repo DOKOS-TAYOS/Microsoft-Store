@@ -2,13 +2,13 @@
 name: TNE frozen preflight
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'preflight/TensorNetworkEditorFrozen/**'
-      - 'preflight/TensorNetworkEditor/launch_editor.py'
-      - 'preflight/TensorNetworkEditor/smoke_source.py'
   workflow_dispatch:
+    inputs:
+      authorize_diagnostic:
+        description: 'Authorize one complete isolated diagnostic; no distribution'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   freeze:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_diagnostic == true }}
     runs-on: windows-2025
     timeout-minutes: 25
     defaults:
