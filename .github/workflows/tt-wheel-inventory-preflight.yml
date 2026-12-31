@@ -10,7 +10,14 @@ on:
       - 'preflight/TransToolsMSIX/validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/test_validate_runtime_inputs.py'
       - 'preflight/TransToolsMSIX/runtime_pin.json'
+      - '.github/workflows/tt-wheel-inventory-preflight.yml'
   workflow_dispatch:
+    inputs:
+      authorize_runtime_resolution:
+        description: 'Authorize exact source runtime resolution and isolated wheel installation'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,7 +65,7 @@ jobs:
 
   runtime:
     needs: wheel-inventory
-    if: needs.wheel-inventory.outputs.ready == 'true'
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_runtime_resolution == true && needs.wheel-inventory.outputs.ready == 'true' }}
     runs-on: windows-2025
     timeout-minutes: 25
     env:

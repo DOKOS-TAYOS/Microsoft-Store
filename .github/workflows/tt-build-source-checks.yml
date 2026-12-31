@@ -1,0 +1,56 @@
+# Automatic portable source checks; complete build diagnostics require authorized dispatch.
+name: TransTools build source checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/TransToolsCombined/**'
+      - 'preflight/TransToolsFrozen/**'
+      - 'preflight/TransToolsMSIX/freeze_source_pin.json'
+      - 'preflight/TransToolsMSIX/runtime-windows-x64-py312.lock.txt'
+      - 'preflight/TransToolsAudio/**'
+      - 'preflight/TransToolsSoXR/**'
+      - 'preflight/TransToolsMSIX/record_wheelhouse.py'
+      - 'preflight/TransToolsMSIX/test_record_wheelhouse.py'
+      - 'preflight/TransToolsCRT/**'
+      - 'preflight/TransToolsOpenBLAS/**'
+      - '.github/workflows/tt-combined-native-preflight.yml'
+      - '.github/workflows/tt-frozen-preflight.yml'
+      - '.github/workflows/tt-libsndfile-preflight.yml'
+      - '.github/workflows/tt-soxr-source-preflight.yml'
+      - '.github/workflows/tt-build-source-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tt-build-source-checks-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Validate portable native and frozen helpers without building
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -B -m unittest discover -s preflight/TransToolsFrozen -p 'test_*.py' -v
+          python -B -m unittest discover -s preflight/TransToolsAudio -p 'test_*.py' -v
+          python -B -m unittest discover -s preflight/TransToolsSoXR -p 'test_*.py' -v
+          $priorPythonPath = $env:PYTHONPATH
+          $env:PYTHONPATH = @('preflight/TransToolsCombined','preflight/TransToolsFrozen','preflight/TransToolsCRT','preflight/TransToolsAudio','preflight/TransToolsOpenBLAS') -join [IO.Path]::PathSeparator
+          try { python -B -m unittest discover -s preflight/TransToolsCombined -p 'test_*.py' -v }
+          finally { if ($null -eq $priorPythonPath) { Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue } else { $env:PYTHONPATH = $priorPythonPath } }
+          Write-Output 'Native builds, freezes and runtime probes NOT RUN.'
