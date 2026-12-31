@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-12-25",
+  "reviewed_on": "2026-12-26",
   "native_reference": [
     {
       "ref": "8030fc6e24c725804d478449e0c0942de37f28c6",
@@ -1980,6 +1980,417 @@
         "Reconcile exact final payload and full SBOM, including transitive native libraries, embedded archives and vendor-specific advisories; environment version is not proof of inclusion or reachability.",
         "Review Microsoft MSRC/REDIST, Tcl/Tk, Expat, BLAS/compiler libraries and wheel-vendored components against exact native bytes.",
         "Review final integrated pin/closure, isolated artwork tools and separately obtained model/runtime."
+      ]
+    },
+    {
+      "id": "regressionlab-cp314-private-inputs",
+      "app": "RegressionLab",
+      "stage": "private_reference",
+      "version": "1.2.0.0",
+      "evidence_scope": "Exact 19 desktop input wheels and nine build/tool wheels (packaging shared), not exact final payload. Private raw freeze/recovery completed per owner-relayed Windows report; no MSIX yet. Selected CPython 3.14.11 installer SBOM CPEs are input references only, not claims of native inclusion.",
+      "sources": [
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/rl-evidence/requirements.lock.txt",
+          "sha256": "b56a5bcf85122a098a527b75dc10bac0683211f04d4a9f1e10b691be42d1c989"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/tools-evidence/requirements.lock.txt",
+          "sha256": "071e94a06114d7e722b728c71c9704a6ebc26cd8ac9196facba660e537f649cf"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/cpython-3.14.11-amd64.exe.spdx.json",
+          "sha256": "a44861a76619a099eb5bd66c19adc30ec0ffac14edd92dbba17756768bf964f6"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "docs/RL_DL_MAINTENANCE_CHECKPOINT.md",
+          "sha256": "b7978a09dddbe291df9f5bf324b6090fa1dcdd1f64d7f42c5a2e292b05b9f7cd"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "et-xmlfile",
+          "version": "2.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "openpyxl",
+          "version": "3.1.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pandas",
+          "version": "3.1.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pip",
+          "version": "26.3.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "wheel",
+          "version": "0.48.0",
+          "role": "build_or_freezer_environment"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.5.10",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Expat",
+          "version": "2.11.0",
+          "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "bzip2",
+          "version": "1.0.8",
+          "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "libffi",
+          "version": "3.4.4",
+          "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "xz",
+          "version": "5.2.5",
+          "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib-ng",
+          "version": "2.2.5",
+          "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zstd",
+          "version": "1.6.0",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Tcl/Tk",
+          "version": "9.0.5.0",
+          "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5.0:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final staged/MSIX production and native inventory independently; do not infer inclusion from locked wheels or installer SBOM.",
+        "Scoped Pillow affected modules and SQLite absent from the reported raw; repeat exclusion scan on exact final stage before packing. SQLite CPE not enrolled for these candidates given the intended and observed raw exclusion; revisit if the scope changes. Treat pip as build/tool only.",
+        "Check vendor advisories for OpenBLAS/compiler libraries, wheel-vendored components and official Microsoft CRT outside these CPEs. Tcl/Tk, zstd and other installer references are not final native proof. Review rights, native loader and stage evidence before distribution."
+      ]
+    },
+    {
+      "id": "differentiallab-cp314-private-inputs",
+      "app": "DifferentialLab",
+      "stage": "private_reference",
+      "version": "1.1.0.0",
+      "evidence_scope": "Exact 14 desktop input wheels and nine build/tool wheels (packaging shared), not exact final payload. Private raw freeze/recovery completed per owner-relayed Windows report; no MSIX yet. Selected CPython 3.14.11 installer SBOM CPEs are input references only, not claims of native inclusion.",
+      "sources": [
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/dl-evidence/requirements.lock.txt",
+          "sha256": "54cc9ef72de7189d62fd45232c7379bd8f76a5759ae180c43c9e83d70d11ed98"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/tools-evidence/requirements.lock.txt",
+          "sha256": "071e94a06114d7e722b728c71c9704a6ebc26cd8ac9196facba660e537f649cf"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "preflight/RLDLInputs/cpython-3.14.11-amd64.exe.spdx.json",
+          "sha256": "a44861a76619a099eb5bd66c19adc30ec0ffac14edd92dbba17756768bf964f6"
+        },
+        {
+          "ref": "fc420bb7a4ba667d28e991bd0e80c03ec61b5e78",
+          "path": "docs/RL_DL_MAINTENANCE_CHECKPOINT.md",
+          "sha256": "b7978a09dddbe291df9f5bf324b6090fa1dcdd1f64d7f42c5a2e292b05b9f7cd"
+        }
+      ],
+      "packages": [
+        {
+          "name": "altgraph",
+          "version": "0.17.5",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pefile",
+          "version": "2024.8.26",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pip",
+          "version": "26.3.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller",
+          "version": "6.22.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "version": "2026.11",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.4",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.5",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "role": "build_or_freezer_environment"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "role": "environment_or_candidate"
+        },
+        {
+          "name": "wheel",
+          "version": "0.48.0",
+          "role": "build_or_freezer_environment"
+        }
+      ],
+      "native": [
+        {
+          "name": "CPython",
+          "version": "3.14.11",
+          "cpe": "cpe:2.3:a:python:python:3.14.11:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "OpenSSL",
+          "version": "3.5.10",
+          "cpe": "cpe:2.3:a:openssl:openssl:3.5.10:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Expat",
+          "version": "2.11.0",
+          "cpe": "cpe:2.3:a:libexpat_project:libexpat:2.11.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "bzip2",
+          "version": "1.0.8",
+          "cpe": "cpe:2.3:a:bzip:bzip2:1.0.8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "libffi",
+          "version": "3.4.4",
+          "cpe": "cpe:2.3:a:libffi_project:libffi:3.4.4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "xz",
+          "version": "5.2.5",
+          "cpe": "cpe:2.3:a:tukaani:xz:5.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zlib-ng",
+          "version": "2.2.5",
+          "cpe": "cpe:2.3:a:zlib-ng:zlib-ng:2.2.5:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "zstd",
+          "version": "1.6.0",
+          "cpe": "cpe:2.3:a:facebook:zstandard:1.6.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "Tcl/Tk",
+          "version": "9.0.5.0",
+          "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5.0:*:*:*:*:*:*:*"
+        }
+      ],
+      "gaps": [
+        "Reconcile exact final staged/MSIX production and native inventory independently; do not infer inclusion from locked wheels or installer SBOM.",
+        "Scoped Pillow affected modules and SQLite absent from the reported raw; repeat exclusion scan on exact final stage before packing. SQLite CPE not enrolled for these candidates given the intended and observed raw exclusion; revisit if the scope changes. Treat pip as build/tool only.",
+        "Check vendor advisories for OpenBLAS/compiler libraries, wheel-vendored components and official Microsoft CRT outside these CPEs. Tcl/Tk, zstd and other installer references are not final native proof. Review rights, native loader and stage evidence before distribution."
       ]
     }
   ],

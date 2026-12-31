@@ -115,7 +115,7 @@ jobs:
           } finally { Pop-Location }
       - name: Retain allowlisted text only, not DLLs, wheels, archives or object files
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-openblas-lp64-diagnostic-text
           path: |

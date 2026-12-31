@@ -1,0 +1,114 @@
+{
+  "scope": "exact published wheel/DLL bytes and corroborating original-era public toolchain recipe references; not a linked-object map or legal clearance",
+  "tool": "pefile 2024.8.26 from exact tools lock",
+  "binaries": {
+    "ilp64": {
+      "dll_sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "reference_wheel_sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea175051993f0c44d",
+      "consumer_wheel_sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+      "consumer_dll_exact_equal": true,
+      "machine": "0x8664",
+      "coff_symbol_count": 0,
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-conio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 10064,
+      "static_markers": [
+        "gcc-10.3.0/libgfortran/io/read.c",
+        "gcc-10.3.0/libgfortran/io/unit.c",
+        "gcc-10.3.0/libgfortran/runtime/error.c",
+        "mingw-w64/mingw-w64-libraries/winpthreads/src/rwlock.c",
+        "Mingw-w64 runtime failure:"
+      ],
+      "quadmath_ascii_marker_found": false,
+      "quadmath_utf16le_marker_found": false,
+      "limitation": "absence from imports or strings cannot establish absence of stripped statically linked objects"
+    },
+    "lp64": {
+      "dll_sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+      "reference_wheel_sha256": "c45f36fbfd6a20245c4a0dc18ef95ed4557e28089736c6aa51b40f8bb9a3405f",
+      "consumer_wheel_sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+      "consumer_dll_exact_equal": true,
+      "machine": "0x8664",
+      "coff_symbol_count": 0,
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-conio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 9547,
+      "static_markers": [
+        "gcc-10.3.0/libgfortran/io/read.c",
+        "gcc-10.3.0/libgfortran/io/unit.c",
+        "gcc-10.3.0/libgfortran/runtime/error.c",
+        "mingw-w64/mingw-w64-libraries/winpthreads/src/rwlock.c",
+        "Mingw-w64 runtime failure:"
+      ],
+      "quadmath_ascii_marker_found": false,
+      "quadmath_utf16le_marker_found": false,
+      "limitation": "absence from imports or strings cannot establish absence of stripped statically linked objects"
+    }
+  },
+  "rtools_reference": {
+    "repo": "https://github.com/r-windows/rtools-ucrt",
+    "commit": "c5344cc8c7e310ee4eee513b2381af2e75d65cb9",
+    "selection": "latest commit before 2022-02-07T00:00:00Z in default-branch history, matching wrapper\u2019s Chocolatey installer date; original package assembly not attested",
+    "installer_package_version_in_both_wrapper_recipes": "4.0.0.20220206",
+    "package_recipes": {
+      "mingw-w64-winpthreads-git": {
+        "path": "mingw-w64-winpthreads-git/PKGBUILD",
+        "blob": "cd3dd04f6310e431d05fa6734d28db31576dbb6c",
+        "sha256": "e2909e0217d38e2a3fceb8e40bbf54c0fc951dd224714727030fd3f137ad4223",
+        "pkgver": "9.0.0.6214.acc9b9d9",
+        "pkgrel": "9800",
+        "source_commit": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "package_recipe_tree": "1199fe31458164550488c4be8dda6ef07b3545d4"
+      },
+      "mingw-w64-crt-git": {
+        "path": "mingw-w64-crt-git/PKGBUILD",
+        "blob": "c390a9fb860b4d97cf10e501756daccb020ec599",
+        "sha256": "c7ecb31ebd8fb4c75d03188c9cb708730b672f7dc63a98455c4d56b97a87cda4",
+        "pkgver": "9.0.0.6214.acc9b9d9",
+        "pkgrel": "1",
+        "source_commit": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "package_recipe_tree": "d0a3d55f2743065995cf26c0a91b28392911b495"
+      },
+      "mingw-w64-gcc": {
+        "path": "mingw-w64-gcc/PKGBUILD",
+        "blob": "481464f56f84e0cc77eccd3d50cc417647f0231a",
+        "sha256": "388dcdcbaac1236f6665b60bd6f68620133e3bdf9d369bdec1ac80234dbf9538",
+        "pkgver": "10.3.0",
+        "pkgrel": "9804",
+        "source_commit": null,
+        "package_recipe_tree": "ad8c4799a786958473441d76203727529912c940"
+      }
+    },
+    "gcc_source_archive_sha256": "64f404c1a650f27fc33da242e1f2df54952e3963a49e06e73f6940f3223ac344"
+  }
+}

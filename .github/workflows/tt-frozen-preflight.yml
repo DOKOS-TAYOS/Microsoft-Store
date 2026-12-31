@@ -180,7 +180,7 @@ jobs:
           & $py preflight/TransToolsFrozen/compare_crt_probe.py .work/tt-evidence/crt-candidate-probe.json .work/tt-evidence/ucrt-pruned-probe.json .work/tt-evidence/ucrt-probe-comparison.json --ucrt-pruned
       - name: Retain allowlisted text only, not executables, wheels or profiles
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-frozen-diagnostic-text
           path: |

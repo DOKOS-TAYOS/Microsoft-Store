@@ -16,9 +16,10 @@ Both Microsoft Store editions were publicly released in Spain on 2026-12-15, fre
 ### Users of the original applications
 
 The original scientific source and usage documentation remain in their respective
-archived repositories: [RegressionLab documentation](https://github.com/DOKOS-TAYOS/RegressionLab#readme)
+repositories: [RegressionLab documentation](https://github.com/DOKOS-TAYOS/RegressionLab#readme)
 and [DifferentialLab documentation](https://github.com/DOKOS-TAYOS/DifferentialLab#readme).
 Source installation and Store installation are different distribution paths.
+RegressionLab also retains its original standalone and Streamlit web entry points.
 
 ### Store users and authorized private testers
 
@@ -27,12 +28,19 @@ public releases in Spain. Check the release checkpoint for availability and
 remaining verification limits. For private testing, use the publisher's
 authorized distribution instructions and test account.
 
-The last publisher-reported installed private versions, on 2026-12-13, were
-RegressionLab 1.1.5.0 and DifferentialLab 1.0.2.0. These are historical
-observations, not a live Store listing. Check your actual installed version
+The last recorded publicly released versions were RegressionLab 1.1.5.0
+and DifferentialLab 1.0.2.0. Separately, the publisher has privately tested
+RegressionLab 1.2.0.0 and DifferentialLab 1.1.1.0; these updates are not
+publicly released. DifferentialLab retains scientific-source version 1.1.0
+(including the in-app version label). Check your actual installed version
 in Windows Settings or the application's version information before reporting
 a problem. Use [Support](SUPPORT.md) with a minimal synthetic example; do not
 upload private datasets or identifying logs.
+
+DifferentialLab MP4 export is optional and requires a separately installed
+FFmpeg executable available on the system PATH. It is not bundled with
+the Store edition. Without it, MP4 export is unavailable; ordinary solving,
+visualization, and other export options do not require FFmpeg.
 
 ### Maintainers
 

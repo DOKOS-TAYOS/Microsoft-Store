@@ -1,0 +1,143 @@
+--- a/scripts/build_store.py
++++ b/scripts/build_store.py
+@@ -17,6 +17,7 @@
+ import struct
+ import subprocess
+ import sys
++import sysconfig
+ import tempfile
+ import tomllib
+ import xml.etree.ElementTree as ET
+@@ -140,6 +141,7 @@
+         write_square_icon(source, directory / name, size)
+ 
+ 
++# Historical CP312 helper retained solely for old recipe compatibility tests.
+ def collect_tcltk_notices(
+     tcl_root: Path,
+     fallback_root: Path | None,
+@@ -212,33 +214,60 @@
+     licenses.mkdir()
+     for name in ("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"):
+         shutil.copy2(ROOT / name, licenses / name)
+-    runtime_root = Path(sys.base_prefix)
+-    python_license = runtime_root / "LICENSE.txt"
+-    if not python_license.is_file():
+-        raise FileNotFoundError(f"CPython license is missing: {python_license}")
+-    runtime_notices = [
+-        ("Python", python_license, Path("runtime") / "Python" / "LICENSE.txt")
+-    ]
+-    fallback = os.environ.get("STORE_TCLTK_LICENSE_DIR")
+-    runtime_notices.extend(
+-        collect_tcltk_notices(
+-            runtime_root / "tcl",
+-            Path(fallback) if fallback else None,
+-            sys.version_info[:3],
+-        )
+-    )
+-    extra_notices = os.environ.get("STORE_CPYTHON_NOTICE_DIR")
+-    if not extra_notices or sys.version_info[:3] != (3, 12, 10):
+-        raise ValueError("Review and supply the matching CPython runtime notices")
+-    for component in ("OpenSSL", "Expat", "zlib"):
+-        relative = Path(component) / "LICENSE.txt"
+-        runtime_notices.append(
+-            (component, Path(extra_notices) / relative, Path("runtime") / relative)
+-        )
+-    for _component, source, relative in runtime_notices:
+-        destination = licenses / relative
++    preview_value = os.environ.get("STORE_CP314_NOTICE_PREVIEW")
++    fingerprint = os.environ.get("STORE_CP314_NOTICE_PREVIEW_SHA256", "")
++    if not preview_value or not re.fullmatch(r"[a-f0-9]{64}", fingerprint):
++        raise ValueError("Supply the reviewed exact CP314 notice preview fingerprint")
++    preview = Path(preview_value)
++    index_bytes = (preview / "PREVIEW_ONLY.json").read_bytes()
++    if hashlib.sha256(index_bytes).hexdigest() != fingerprint:
++        raise ValueError("CP314 notice preview fingerprint mismatch")
++    index = json.loads(index_bytes)
++    if index["status"] != "NOT_APPROVED_FOR_BUILD":
++        raise ValueError("Expected CP314 reference-only notice index")
++    expected = {
++        "Python/LICENSE.txt",
++        "Tcl/license.terms",
++        "Tk/license.terms",
++        "OpenSSL/LICENSE.txt",
++        "Expat/LICENSE.txt",
++        "zlib-ng/LICENSE.md",
++        "libffi/LICENSE",
++        "LibTomMath/LICENSE",
++        "bzip2/LICENSE",
++        "HACL/LICENSE",
++        "HACL/dist-LICENSE.txt",
++        "mpdecimal/COPYRIGHT.txt",
++        "XZ/COPYING",
++        "zstd/LICENSE",
++    }
++    rows = {r["path"]: r for r in index["files"]}
++    if set(rows) != expected or len(rows) != len(index["files"]):
++        raise ValueError("Unexpected runtime notice roster")
++    python_hash = "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68"
++    if (
++        hashlib.sha256((Path(sys.base_prefix) / "LICENSE.txt").read_bytes()).hexdigest()
++        != python_hash
++        or rows["Python/LICENSE.txt"]["sha256"] != python_hash
++    ):
++        raise ValueError("Unexpected CP314 base license bytes")
++    for relative, row in rows.items():
++        source = preview / relative
++        if source.is_symlink() or not source.resolve().is_relative_to(
++            preview.resolve()
++        ):
++            raise ValueError("Linked/outside notice path")
++        data = source.read_bytes()
++        if (
++            len(data) != row["bytes"]
++            or hashlib.sha256(data).hexdigest() != row["sha256"]
++        ):
++            raise ValueError(f"Unreviewed runtime notice: {relative}")
++        destination = licenses / "runtime" / relative
+         destination.parent.mkdir(parents=True, exist_ok=True)
+-        shutil.copy2(source, destination)
++        destination.write_bytes(data)
++    # This is provenance for conservative reference notices, not clearance.
++    (licenses / "runtime" / "REFERENCE_INDEX.json").write_bytes(index_bytes)
+     records = []
+     for dist in metadata.distributions():
+         name = dist.metadata.get("Name") or "unknown"
+@@ -326,6 +355,10 @@
+         ["--exclude-module", "streamlit", "--exclude-module", "streamlit_app"]
+     )
+     command.extend(["--exclude-module", "sqlite3", "--exclude-module", "_sqlite3"])
++    # Conditional Pillow route: exact payload absence is mandatory later.
++    command.extend(
++        ["--exclude-module", "PIL.ImageMath", "--exclude-module", "PIL._imagingmath"]
++    )
+     command.append(str(source / "main_program.py"))
+     env = dict(os.environ, PYTHONPATH=str(source))
+     subprocess.run(command, cwd=ROOT, env=env, check=True)
+@@ -420,6 +453,8 @@
+         help="Generate the Store listing icon without building the Windows executable",
+     )
+     args = parser.parse_args()
++    if os.environ.get("STORE_CP314_CONSTRUCTION_AUTHORIZED") != "1":
++        parser.error("Draft CP314 recipe: separate authorized construction required.")
+     if args.listing_assets_only:
+         destination = ROOT / "dist" / "store-listing"
+         destination.mkdir(parents=True, exist_ok=True)
+@@ -433,8 +468,15 @@
+         or platform.machine().lower() not in ("amd64", "x86_64")
+     ):
+         parser.error("Use an x64 Windows Python environment.")
+-    if sys.version_info[:2] != (3, 12):
+-        parser.error("Use Python 3.12 for the initial Store build.")
++    if (
++        platform.python_implementation() != "CPython"
++        or sys.version_info[:3] != (3, 14, 11)
++        or sys.version_info.releaselevel != "final"
++        or sysconfig.get_config_var("Py_GIL_DISABLED")
++    ):
++        parser.error(
++            "Use conventional CPython 3.14.11 for the reviewed Windows x64 inputs."
++        )
+     makeappx = (
+         None if args.freeze_only else (args.makeappx or find_makeappx()).resolve()
+     )

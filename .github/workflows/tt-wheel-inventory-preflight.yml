@@ -137,7 +137,7 @@ jobs:
           $environment | ConvertTo-Json | Set-Content -Encoding utf8 .work/tt-runtime-evidence/environment.json
           "Recorded and verified $($inventory.wheels.Count) runtime wheels; evidence only."
       - name: Retain text-only evidence (no wheels or binaries)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-runtime-text-evidence
           path: |

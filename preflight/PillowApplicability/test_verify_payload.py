@@ -91,6 +91,23 @@ class PayloadTests(unittest.TestCase):
         self.mock_reader.return_value = (["PYZ.pyz", "pyi_rth_inspect"], ["webview"])
         with patch("sys.argv", args), redirect_stdout(io.StringIO()):
             self.assertEqual(gate.main(), 0)
+    def test_regression_and_differential_exact_entry_binding(self) -> None:
+        for app, filename in (
+            ("rl", "RegressionLab.exe"),
+            ("dl", "DifferentialLab.exe"),
+        ):
+            with self.subTest(app=app):
+                replacement = self.root / filename
+                self.entry.rename(replacement)
+                try:
+                    result = gate.verify(self.root, app, self.sha)
+                    self.assertEqual(result["app"], app)
+                    self.assertEqual(result["assessment"], "not_found")
+                    self.assertEqual(result["entry_sha256"], self.sha)
+                    with self.assertRaises(ValueError):
+                        gate.verify(self.root, "tne", self.sha)
+                finally:
+                    replacement.rename(self.entry)
 
     def test_native_extension_detected(self) -> None:
         target = self.root / "_internal/PIL/_imagingmath.cp314-win_amd64.pyd"

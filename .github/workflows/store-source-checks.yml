@@ -1,0 +1,56 @@
+name: Store source and pack-gate checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'preflight/RLDLInputs/**'
+      - '.github/workflows/store-source-checks.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'preflight/RLDLInputs/**'
+      - '.github/workflows/store-source-checks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-source-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Validate exact source recipes (no build)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for app in rl dl; do
+            python preflight/RLDLInputs/materialize_integrated_source.py \
+              --app "$app" --destination "$RUNNER_TEMP/store-source-$app"
+            python preflight/RLDLInputs/validate_integrated_recipe.py \
+              --app "$app" --source "$RUNNER_TEMP/store-source-$app"
+          done
+      - name: Install test runner and icon-test dependency
+        run: |
+          # Match the currently reviewed Pillow recipe for the checked-in icon test.
+          # The ImageMath advisory remains tracked; no untrusted images or expressions.
+          python -m pip install --only-binary=:all: pytest==9.2.0 Pillow==13.0.0
+      - name: Synthetic pack-gate checks (no SDK or actual package)
+        run: |
+          python -m pytest -q preflight/RLDLInputs/test_cp314_pack_only.py \
+            preflight/RLDLInputs/test_private_candidate_preflight.py \
+            preflight/RLDLInputs/test_private_stage_preflight.py
+      - name: DifferentialLab manifest version and worker entry tests (no build)
+        # These tests exercise the builder and checked-in icon, not the numerical application.
+        # Avoid the general suite's NumPy/Tk-dependent conftest in this lightweight job.
+        run: python -m pytest -q --noconftest "$RUNNER_TEMP/store-source-dl/tests/test_store_manifest.py"

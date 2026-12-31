@@ -1,0 +1,36 @@
+{
+  "scope": "API version CPE normalization; rechecked 2026-12-26; matches only",
+  "results": [
+    {
+      "component": "SQLite",
+      "version": "3.50.4",
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.50.4:*:*:*:*:*:*:*",
+      "query_status": "completed",
+      "total": 14,
+      "matches": [
+        "CVE-2022-31631",
+        "CVE-2025-70873",
+        "CVE-2026-11822",
+        "CVE-2026-11824",
+        "CVE-2026-119371",
+        "CVE-2026-119372",
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119375",
+        "CVE-2026-119376",
+        "CVE-2026-119377",
+        "CVE-2026-119378",
+        "CVE-2026-119379",
+        "CVE-2026-119591"
+      ]
+    },
+    {
+      "component": "Tcl/Tk",
+      "version": "9.0.5",
+      "cpe": "cpe:2.3:a:tcl_tk:tcl_tk:9.0.5:*:*:*:*:*:*:*",
+      "query_status": "completed",
+      "total": 0,
+      "matches": []
+    }
+  ]
+}
