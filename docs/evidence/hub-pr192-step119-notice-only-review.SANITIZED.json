@@ -1,0 +1,56 @@
+{
+  "schema": "hub-pr192-step119-notice-only-review-sanitized-v1",
+  "overall": "PARTIAL",
+  "original_report": {
+    "bytes": 3956,
+    "sha256": "54a792a77a2f2fd5e08425cdf84fa6627947ed43a93b095411e59b4526848bfa",
+    "canonical_sha256": "e6daa9d0d5af2b0c37c7bc4877ad4b43b1a94661babf9b8198470188d863f9a7",
+    "coordinator_integrity": "PASS"
+  },
+  "materials": [
+    {
+      "expected_bytes": 128901,
+      "expected_sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+      "name": "certifi-2026.11.20.tar.gz",
+      "sha256_verified": false,
+      "status": "NOT_LOCATED_IN_CHECKED_HISTORICAL_PATHS"
+    },
+    {
+      "bytes": 1632,
+      "expected_bytes": 1632,
+      "expected_sha256": "a484caa4be936bc1b54cc68f23ba36e70bbfb898fa4c8162f5483360a16b2452",
+      "name": "supplemental-index.json",
+      "sha256": "a484caa4be936bc1b54cc68f23ba36e70bbfb898fa4c8162f5483360a16b2452",
+      "sha256_verified": true,
+      "status": "PASS_EXACT"
+    }
+  ],
+  "notice_only_route": {
+    "status": "NO_READY_ROUTE_FOR_CURRENT_STEP85_CANDIDATES",
+    "tne": {
+      "helper_bytes": 5427,
+      "helper_sha256": "e869bfc8db0eacda14dee99fa982e1a94f659e8607dfbcabe3ee96b147b0db3e",
+      "packager_bytes": 7351,
+      "packager_sha256": "72eb9c9a83d8425b59773a7040dc162f3173ab0742af7acacedee69d87787f91",
+      "scope": "fixed to the old step-32 package/inventory and one exact HACL* notice; not directly reusable for the step-85 package",
+      "step83_projection": "prepare_tne_step83.py is tied to the step-81 base inventory and its fixed three-text delta; it is not a generic notice-only projection"
+    },
+    "transtools": {
+      "helper_bytes": 10572,
+      "helper_sha256": "4b661e82aeb1fae6310bce0957f5a686238e7f46d85ad29a338cbecfcce08280",
+      "mode": "assemble/pack for the pinned step-85 assembly plan, including its baseline, historic package and selected DLL inputs; no standalone notice-only mode was present in the checked checkout"
+    },
+    "future_operation_requirements": [
+      "Use a new reviewed projection bound to each exact step-85 candidate inventory and package identity.",
+      "Verify source notice bytes and hashes, path collision absence, and an exact inventory delta limited to the intended notice files.",
+      "Prove all pre-existing payload rows are unchanged byte-for-byte, especially EXEs and native DLL/PYD files.",
+      "If authorized later, pack once and use existing postflight checks for complete payload, manifest identity/version and final hashes."
+    ]
+  },
+  "limits": [
+    "Operator read-only; no download or candidate modification.",
+    "Historical Step102/105 Certifi receipts remain; Step119 absence does not invalidate them or prove deletion.",
+    "No legal approval, package/notice change or redistribution.",
+    "Local locations omitted."
+  ]
+}
