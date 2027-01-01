@@ -1,0 +1,74 @@
+{
+  "schema": "hub-pr192-step116-material-availability-sanitized-v1",
+  "result": "PASS_OPERATOR_EXACT_LOCAL_AVAILABILITY",
+  "original_report": {
+    "bytes": 4846,
+    "sha256": "13eff41476cb49c730cb3f367d67056a89fb502bb5002831d96908445669debe",
+    "canonical_sha256": "9eadc32ad04029c81c53996b448bbf1a2ac4abec3662eff0e06e30988bceecc7",
+    "coordinator_integrity": "PASS"
+  },
+  "assets": [
+    {
+      "name": "tne-1.2.0.0-notices.zip",
+      "bytes": 289820,
+      "sha256": "7fe15dfaa3aa7375983eac03f7f2fcd5fd825644af0ccea5ed20713e01e5f17e",
+      "crc": "PASS",
+      "status": "RECOVERED_EXACT"
+    },
+    {
+      "name": "transtools-1.0.0.0-notices.zip",
+      "bytes": 651952,
+      "sha256": "e6dfec19fa782d187c09b7e1bf9c3232fc254077d72d0855c4308f6a67fb68f4",
+      "crc": "PASS",
+      "status": "RECOVERED_EXACT"
+    },
+    {
+      "name": "transtools-1.0.0.0-rebuild-source-materials.zip",
+      "bytes": 28719837,
+      "sha256": "a6be9dc9cd195e49bad55e9e83f129f89c3548461dd82afd18a881f313ce5f13",
+      "crc": "PASS",
+      "status": "RECOVERED_EXACT"
+    },
+    {
+      "name": "openblas-ilp64-e73e883d0291-source-materials.zip",
+      "bytes": 116328308,
+      "sha256": "8b539b4248966d198afff0ea03c07832bb0b674341b7ea938f283316d1887499",
+      "crc": "PASS",
+      "status": "RECOVERED_EXACT"
+    }
+  ],
+  "complete_step90_index": {
+    "bytes": 94653,
+    "sha256": "bd74da4357faa0e8dc24af051143a0aadebd9811e2de10f0c7285a3e29444e2f",
+    "expected_sha256_match": true
+  },
+  "step87_plan": {
+    "bytes": 100616,
+    "commit": "0e6fd0ca41ee386ecfe89da2574ccf195c57c6db",
+    "expected_sha256_match": true,
+    "path": "docs/evidence/tne-tt-step87-recipient-assets-plan.json",
+    "repository": "DOKOS-TAYOS/Microsoft-Store",
+    "sha256": "c5859d378548ab7a56a426f8a78de41d93ac41fdc0416ce0359e80a54f78b5df"
+  },
+  "coordinator_plan_blob": "5fb867d42fad36438bbc22727e0165296aba5483",
+  "additional_historical_container": {
+    "name": "recipient-release-assets-step87.zip",
+    "bytes": 28944560,
+    "sha256": "8fa170a2c1348c31a3d9fe39cbe396c8a8aaf14dbb291704266f84c842c9809b",
+    "crc": "PASS",
+    "entries": 5,
+    "role": "historical outer archive; not one of the four requested inner assets"
+  },
+  "fallback_inputs": "NOT_REQUIRED",
+  "historical_receipt_steps": [
+    87,
+    89,
+    90,
+    92
+  ],
+  "limits": [
+    "Operator verified the original local ZIP bytes and CRC without extracting to disk; coordinator verified report integrity and exact index/plan correspondence, not raw Windows archives.",
+    "Original bytes remain unchanged. No operative source offer, public access, entitlement, legal approval, package change, or release authorization. No additional recovery/rebuild necessary for these four archives.",
+    "Relative local locations omitted from public receipt. Availability applies only to the four original ZIPs, not every supplement."
+  ]
+}

@@ -13,6 +13,10 @@ The [sanitized Step 113 receipt](../evidence/tne-tt-step113-zstd-review.SANITIZE
 
 ## Availability and restoration gate
 
+**Step116 availability PASS (supersedes the Step113 local search below).** All four exact original material archives, the complete Step90 index and the pinned Step87 plan were verified by the operator. [Sanitized receipt](../evidence/hub-pr192-step116-material-availability.SANITIZED.json). Coordinator verified the receipt and index/plan identities, not the Windows ZIP bytes. No fallback recovery or reconstruction needed for those four archives. This does not change the Step113 attribution finding, supplement status, candidate manifests, or the effective notice/recipient delivery gate.
+
+Historical Step113 finding follows:
+
 The four original material ZIP filenames in the Step 87/90 plan were not found in the operator's Step 113 local search. No new byte or CRC verification of the archives was possible. Prior verified identities remain historical evidence, not proof of current access. Do not assume irrecoverable deletion: check the exact prior output locations, retained evidence, and expressly approved backups before reconstruction. No package or notice file changed.
 
 If original archive bytes cannot be found, establish the exact retained input availability using plan identities. Actual candidate notices remain verifiable independently of ZIP container bytes. If separately authorized, reconstruct only from verified inputs in a new private location; record new container hashes unless exact original bytes are reproduced. Do not relabel an altered/new ZIP as the historical archive, infer source availability from URL metadata, or publish incomplete assets. Distinguish the shared ILP64 archive, TNE notice archive, TT notice archive, and TT rebuild archive. Record absence of any exact source/patch/build input before deciding recovery. TNE takes priority; TT-specific rebuild materials do not block TNE.
