@@ -1,0 +1,109 @@
+{
+  "certifi": {
+    "bytes": 128901,
+    "coordination": "DOKOS-TAYOS/Microsoft-Store PR #109 comment 8282320764 identifies the retained exact source; comment 8236040633 records the prior source-access review.",
+    "downloaded_again": false,
+    "installed": false,
+    "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+    "status": "PASS_REUSED_EXACT_RETAINED_COPY"
+  },
+  "certifi_source_receipt": {
+    "bytes": 6147,
+    "certifi_state": "downloaded-from-official-PyPI-metadata-and-verified",
+    "sha256": "63fe49041cfac2d2273b9af9a9adde4c4d98b4dbe4416158e926f980106b0cef"
+  },
+  "coordinator_verification": {
+    "checked": [
+      "Original report size/SHA256 and its canonical digest",
+      "Projector, test and three notice bytes from pinned Git blobs, hashes and sizes",
+      "Both original MSIX/inventory pins, notice allowlists, counts and arithmetic against pinned plan",
+      "Certifi size and hash against previous exact source reference and MEP coordination"
+    ],
+    "limits": [
+      "No original Windows inventory bytes or MSIX reread by coordinator; projected inventory and canonical hashes are operator-reported, not independently recomputed from full rosters.",
+      "No independent replay of tests, no Certifi sdist bytes inspected in ChatGPT, no staging or package produced.",
+      "No legal approval or publication."
+    ],
+    "status": "PASS_RECEIPT_AND_PIN_CROSSCHECK"
+  },
+  "hub_commit": "42ea6e0ab59e1ad9a4fc02e6d0c8faa71a02d670",
+  "operator_limits": [
+    "The projectors validate the original inventory and unsigned MSIX pins, then compute an exact proposed delta. They do not materialize or reread package members.",
+    "No candidate, package, repository or original source file was modified.",
+    "No assembly, packaging, signing, installation, WACK or publication was performed.",
+    "Technical projection and source receipt do not imply legal or redistribution approval."
+  ],
+  "projections": {
+    "tne": {
+      "added_notice_bytes": 2616,
+      "added_notice_count": 3,
+      "added_notices": [
+        {
+          "bytes": 468,
+          "path": "licenses/runtime/CPython-3.14.11/zstd/threading-NOTICE.txt",
+          "sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934"
+        },
+        {
+          "bytes": 1082,
+          "path": "licenses/application/frontend/Cytoscape-3.30.2-LICENSE.txt",
+          "sha256": "a29c0d78a54de204b78357976c3d272a573b8592d0478b9db07af3f1da31a65a"
+        },
+        {
+          "bytes": 1066,
+          "path": "licenses/application/frontend/Prism-1.30.0-LICENSE.txt",
+          "sha256": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b"
+        }
+      ],
+      "baseline_bytes": 93183964,
+      "baseline_inventory_sha256": "481a3b448f306e94be3cae15cbae6128f39d272d21bd1deb7ea0e8753d746ac2",
+      "baseline_rows": 1374,
+      "original_package_sha256": "f09c8ffa8ce293bc5d83dca995322218b38a07c62ebb275917e312a83a66ed95",
+      "projected_canonical_sha256": "8dd3059065a9b188ca4cdde407f0a41c8616a650c7dda1d8f5d5b4e5422e8c15",
+      "projected_inventory_sha256": "11c59c29d8dbfffe8c2bd92caa499801df45f1e19f6f05b12141f9936d828628",
+      "projected_prepack_bytes": 93186580,
+      "projected_prepack_rows": 1377,
+      "status": "PASS_READ_ONLY_PROJECTION",
+      "unchanged_base_rows": 1374
+    },
+    "transtools": {
+      "added_notice_bytes": 468,
+      "added_notice_count": 1,
+      "added_notices": [
+        {
+          "bytes": 468,
+          "path": "licenses/runtime/CPython-3.14.11/zstd/threading-NOTICE.txt",
+          "sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934"
+        }
+      ],
+      "baseline_bytes": 344500237,
+      "baseline_inventory_sha256": "18b3f68095779d9ba09d485b312f0bfa59174a0d9c622aff7a8dcee5c989200c",
+      "baseline_rows": 1702,
+      "original_package_sha256": "8c3e240b747c5db3f8306e5f8fca34de61e3876723415175536570655402cd21",
+      "projected_canonical_sha256": "36e4255e8ecb46bc22880d41fa60d471bafa03d43523a99c70c1eabca5f395eb",
+      "projected_inventory_sha256": "72cc81b5e0593a6f6c317db34849cac3a7a2b1e9e99f5d533b5d7d6d51680e48",
+      "projected_prepack_bytes": 344500705,
+      "projected_prepack_rows": 1703,
+      "status": "PASS_READ_ONLY_PROJECTION",
+      "unchanged_base_rows": 1702
+    }
+  },
+  "schema": "hub-pr192-step121-notice-projection-sanitized-v1",
+  "source_report": {
+    "bytes": 4605,
+    "canonical_sha256_excluding_integrity_object": "fe7a28250858b0a3b03a63368f36ada2415f835d82a2765f7e3149762a094b0a",
+    "sha256": "e0cad5768ece0d4e0852092b198296cdba2b11fe4237fae157b81887464fbcef"
+  },
+  "tooling": {
+    "projector_bytes": 9050,
+    "projector_path": "preflight/CP314Runtime/project_step85_notice_delta.py",
+    "projector_sha256": "8921c860eaecb90d0a0d138e72703169b9dde190bcba9f130a58cd8d565a5a5f",
+    "test_bytes": 5647,
+    "test_path": "preflight/CP314Runtime/test_project_step85_notice_delta.py",
+    "test_sha256": "9fc80d6e79b829d2c1e4156e49561de943f49df853191bd9f44838e5b1b943fd",
+    "tests": {
+      "failed": 0,
+      "passed": 15,
+      "status": "PASS"
+    }
+  }
+}

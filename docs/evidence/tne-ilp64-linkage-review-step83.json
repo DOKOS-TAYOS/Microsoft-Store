@@ -1,0 +1,367 @@
+{
+  "schema": "tne-ilp64-step83-linkage-review-v1",
+  "date": "2026-12-28",
+  "scope": "Technical attribution and notice-only correction; not legal or redistribution approval",
+  "basis": {
+    "step81_evidence_zip_sha256": "61d1cb818414713274d55483c55e1ec8f4b18d894c2ce8046a77d7d516484255",
+    "link_map_review_sha256": "0de4fecc31db1fc2fbe3034dfb452a3ae37d1b04cbc45cf88e121421b3cd89fc",
+    "link_map": {
+      "bytes": 6358223,
+      "sha256": "7e807986215106f4242b2b078e42983b8a9cc3c9129eb9e6c0ccc3493d29a97d"
+    },
+    "step81_inventory_sha256": "ad448bb4a3fb8d41c18077226ec4ec3226c7d6c145b576fe9a2d859ef02a3691",
+    "lp64_ledger_path": "docs/evidence/tt-r165-openblas-lp64-runtime-attribution.json",
+    "lp64_ledger_git_blob": "67d1fb561945f072e11ed86914cff81c68dd0026"
+  },
+  "map": {
+    "included_pairs": 9762,
+    "reference_only_pairs": 92,
+    "openblas_pairs": 9443,
+    "auxiliary_pairs": 319,
+    "same_named_pairs_in_lp64_ledger": 310,
+    "same_named_source_candidates": 129,
+    "same_named_generated_import_like": 181,
+    "additional_source_candidates": [
+      {
+        "archive": "libgfortran.a",
+        "member": "pow_r4_i8.o",
+        "classification": "source_candidate",
+        "license_header": "GPL-3.0-or-later with GCC Runtime Library Exception 3.1",
+        "path": "libgfortran/generated/pow_r4_i8.c",
+        "ref": "f00b5710a30f22efc3171c393e56aeb335c3cd39",
+        "repo": "gcc-mirror/gcc",
+        "git_blob": "78b661a5fc8794dac4206707f759ed2e8fb30ef9"
+      },
+      {
+        "archive": "libgfortran.a",
+        "member": "pow_r8_i8.o",
+        "classification": "source_candidate",
+        "license_header": "GPL-3.0-or-later with GCC Runtime Library Exception 3.1",
+        "path": "libgfortran/generated/pow_r8_i8.c",
+        "ref": "f00b5710a30f22efc3171c393e56aeb335c3cd39",
+        "repo": "gcc-mirror/gcc",
+        "git_blob": "082502c6310e6dd3eae5344f7b5f10918f9e7046"
+      },
+      {
+        "archive": "libmingwex.a",
+        "member": "lib64_libmingwex_a-fmax.o",
+        "classification": "source_candidate",
+        "license_header": "Public domain; DISCLAIMER.PD",
+        "path": "mingw-w64-crt/math/fmax.c",
+        "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "repo": "mingw-w64/mingw-w64",
+        "git_blob": "79f330c4992822337c90e02b2c3540b170461820"
+      },
+      {
+        "archive": "libmingwex.a",
+        "member": "lib64_libmingwex_a-llround.o",
+        "classification": "source_candidate",
+        "license_header": "Public domain; DISCLAIMER.PD",
+        "path": "mingw-w64-crt/math/llround.c",
+        "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "repo": "mingw-w64/mingw-w64",
+        "git_blob": "ef21bcb71c2325326639de7436e9b887cd70827d"
+      },
+      {
+        "archive": "libmingwex.a",
+        "member": "lib64_libmingwex_a-llroundf.o",
+        "classification": "source_candidate",
+        "license_header": "Public domain; DISCLAIMER.PD",
+        "path": "mingw-w64-crt/math/llroundf.c",
+        "ref": "acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+        "repo": "mingw-w64/mingw-w64",
+        "git_blob": "0a8da174f8d66ae04dd4f04094f9c03e9e27cfcf"
+      }
+    ],
+    "additional_import_like_name_candidates": [
+      {
+        "archive": "libkernel32.a",
+        "member": "dqoks00650.o",
+        "classification": "generated_import_like by name only; no symbol/object analysis"
+      },
+      {
+        "archive": "libkernel32.a",
+        "member": "dqoks00709.o",
+        "classification": "generated_import_like by name only; no symbol/object analysis"
+      },
+      {
+        "archive": "libmsvcrt.a",
+        "member": "dkvis01141.o",
+        "classification": "generated_import_like by name only; no symbol/object analysis"
+      },
+      {
+        "archive": "libmsvcrt.a",
+        "member": "dmmis00168.o",
+        "classification": "generated_import_like by name only; no symbol/object analysis"
+      }
+    ],
+    "source_like_total": 134,
+    "import_like_total": 185,
+    "quadmath_mentions": 0,
+    "limits": "Name correlation is not equality of object bytes, final retained section evidence or conclusive one-to-one source provenance. The 92 reference-only pairs remain excluded. Three multiple-source mappings and winpthreads recipe-package revision uncertainty remain."
+  },
+  "source_materials": [
+    {
+      "path": "build/build-ilp64.sh",
+      "bytes": 2986,
+      "sha256": "d4149675a882b560f263522218972de9354d56cf60b72a381c1ec3aaac99848a"
+    },
+    {
+      "path": "build/effective-make-command.txt",
+      "bytes": 713,
+      "sha256": "2d0ace5b3a4925e89d6208e4c9c1d905b547deabe702addeca46ea77ecfdd693"
+    },
+    {
+      "path": "build/openblas-ilp64-build-delta.patch",
+      "bytes": 3584,
+      "sha256": "dd6b0f1fa8acf5a94cc04f1fc9d75e579e56afa792a630ceb67f5294b9a98549"
+    },
+    {
+      "path": "build/source-inputs.json",
+      "bytes": 1218,
+      "sha256": "6a0bf5fd5bbe2193eae89e87a029f95a4811724ceb825c7c5e5e92625ca3a4ea"
+    },
+    {
+      "path": "gcc-10.3.0/gcc-10.3.0.tar.xz",
+      "bytes": 76692288,
+      "sha256": "64f404c1a650f27fc33da242e1f2df54952e3963a49e06e73f6940f3223ac344"
+    },
+    {
+      "path": "gcc-10.3.0/gcc-10.3.0.tar.xz.sig",
+      "bytes": 310,
+      "sha256": "38b618d5e3de8c1bde92547bfb19fd1e7c41c9b7ad715e3a968a516a951fbec2"
+    },
+    {
+      "path": "openblas/openblas-ilp64-recipe.tar",
+      "bytes": 2252800,
+      "sha256": "cd5bbfd1e1a23f89f500d11f25acea9a6c6137629bbada096dd97c4cb3bd0d62"
+    },
+    {
+      "path": "openblas/openblas-ilp64-source.tar",
+      "bytes": 195686400,
+      "sha256": "d0fb6f45da2cc5b9f6d4ac014a5f734e9b5129a41d9a85566d3ea6af32545a94"
+    }
+  ],
+  "source_pins": {
+    "openblas_commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+    "openblas_tree": "e7f527d234c6d020962007ecf039ea72203a569f",
+    "recipe_commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+    "recipe_tree": "c2ef989a093a65b0d1907486348299487cbf139f",
+    "gcc_source": "GCC 10.3.0"
+  },
+  "gcc_signature": {
+    "cryptographic_result": "GOODSIG/VALIDSIG",
+    "primary_fingerprint": "13975A70E63C361C73AE69EF6EEB81F8981C74C7",
+    "signing_subkey_fingerprint": "7F74F97C103468EE5D750B583AB00996FC26A641",
+    "trust": "TRUST_UNDEFINED in isolated keyring; signer fingerprint independently matched GCC official mirrors list on 2026-12-28. No ownertrust changes; primary key fingerprint not independently attested by that page.",
+    "official_signer_source": "https://gcc.gnu.org/mirrors.html",
+    "published_signer_fingerprint": "7F74F97C103468EE5D750B583AB00996FC26A641"
+  },
+  "notice_review": {
+    "new_notice_sources": [
+      {
+        "path": "libbacktrace/alloc.c",
+        "git_blob": "75aa0728aac19d30c4933fd3c0d144d21be70cf3"
+      },
+      {
+        "path": "libbacktrace/backtrace.c",
+        "git_blob": "5838dcb4c7aaa54ffb9853865130eb27ad269f46"
+      },
+      {
+        "path": "libbacktrace/dwarf.c",
+        "git_blob": "006c818162297b964d7e92a0687b4db160d20dee"
+      },
+      {
+        "path": "libbacktrace/fileline.c",
+        "git_blob": "fd5edbe5ddbea46d8128ae115e08284a8f9df9fc"
+      },
+      {
+        "path": "libbacktrace/pecoff.c",
+        "git_blob": "221571c862ea92fca92e313014be0ea119cc7471"
+      },
+      {
+        "path": "libbacktrace/posix.c",
+        "git_blob": "356e72b4a3bffedee628ce57a93e729c007caf87"
+      },
+      {
+        "path": "libbacktrace/read.c",
+        "git_blob": "57e4701bbeb9b2fbaeeb2d824a4ac5919b8503cd"
+      },
+      {
+        "path": "libbacktrace/simple.c",
+        "git_blob": "b9b971af95e52d302d626a77101156509be20aa4"
+      },
+      {
+        "path": "libbacktrace/sort.c",
+        "git_blob": "1f0647636158ec241748fd0b8cbc56f89a59b72c"
+      },
+      {
+        "path": "libbacktrace/state.c",
+        "git_blob": "bed780cef1e6693b20968028fe73e33938c0e57f"
+      },
+      {
+        "path": "libgcc/soft-fp/divtf3.c",
+        "git_blob": "3f23ce79b79c8033648f7fb0fd2adc41284d45a0"
+      },
+      {
+        "path": "libgcc/soft-fp/eqtf2.c",
+        "git_blob": "5feac41a0de91f4af34412481e8039e236c3519b"
+      },
+      {
+        "path": "libgcc/soft-fp/getf2.c",
+        "git_blob": "6c7e38f36fc8cb62be620abdb929eae25b44ef10"
+      },
+      {
+        "path": "libgcc/soft-fp/letf2.c",
+        "git_blob": "43d9f77bca9a4e44f11d013d8240ba955674beb1"
+      },
+      {
+        "path": "libgcc/soft-fp/multf3.c",
+        "git_blob": "377abef7d156d573526348a967731b42096d3e22"
+      },
+      {
+        "path": "libgcc/soft-fp/subtf3.c",
+        "git_blob": "09df5fe793dbbf84f47a5ea2b6579250d4e6fd92"
+      },
+      {
+        "path": "libgcc/soft-fp/unordtf2.c",
+        "git_blob": "b92e01291efc9b55b82131c9b97d05b16231c2b8"
+      },
+      {
+        "path": "COPYING.LIB",
+        "git_blob": "2d2d780e6014b850ca3b8437452e24eba5f96508"
+      },
+      {
+        "path": "libgcc/soft-fp/soft-fp.h",
+        "git_blob": "aee8e5d285c2812831b4c620212c745fedee036b"
+      },
+      {
+        "path": "libgcc/soft-fp/quad.h",
+        "git_blob": "ef860b4dd6bb008c36b5dec3b13dd862e00daef9"
+      }
+    ],
+    "source_header_groups": [
+      {
+        "path": "libbacktrace/alloc.c",
+        "git_blob": "75aa0728aac19d30c4933fd3c0d144d21be70cf3",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/backtrace.c",
+        "git_blob": "5838dcb4c7aaa54ffb9853865130eb27ad269f46",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/dwarf.c",
+        "git_blob": "006c818162297b964d7e92a0687b4db160d20dee",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/fileline.c",
+        "git_blob": "fd5edbe5ddbea46d8128ae115e08284a8f9df9fc",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/pecoff.c",
+        "git_blob": "221571c862ea92fca92e313014be0ea119cc7471",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/posix.c",
+        "git_blob": "356e72b4a3bffedee628ce57a93e729c007caf87",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/read.c",
+        "git_blob": "57e4701bbeb9b2fbaeeb2d824a4ac5919b8503cd",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/simple.c",
+        "git_blob": "b9b971af95e52d302d626a77101156509be20aa4",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/sort.c",
+        "git_blob": "1f0647636158ec241748fd0b8cbc56f89a59b72c",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libbacktrace/state.c",
+        "git_blob": "bed780cef1e6693b20968028fe73e33938c0e57f",
+        "notice_group": "libbacktrace"
+      },
+      {
+        "path": "libgcc/soft-fp/divtf3.c",
+        "git_blob": "3f23ce79b79c8033648f7fb0fd2adc41284d45a0",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/eqtf2.c",
+        "git_blob": "5feac41a0de91f4af34412481e8039e236c3519b",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/getf2.c",
+        "git_blob": "6c7e38f36fc8cb62be620abdb929eae25b44ef10",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/letf2.c",
+        "git_blob": "43d9f77bca9a4e44f11d013d8240ba955674beb1",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/multf3.c",
+        "git_blob": "377abef7d156d573526348a967731b42096d3e22",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/subtf3.c",
+        "git_blob": "09df5fe793dbbf84f47a5ea2b6579250d4e6fd92",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/unordtf2.c",
+        "git_blob": "b92e01291efc9b55b82131c9b97d05b16231c2b8",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/soft-fp.h",
+        "git_blob": "aee8e5d285c2812831b4c620212c745fedee036b",
+        "notice_group": "soft-fp"
+      },
+      {
+        "path": "libgcc/soft-fp/quad.h",
+        "git_blob": "ef860b4dd6bb008c36b5dec3b13dd862e00daef9",
+        "notice_group": "soft-fp"
+      }
+    ],
+    "existing_notices": "Retain all 15 prior reference texts and the step81 replacement/FTL attribution. New 2 Fortran source candidates have existing GPL3+runtime-exception texts; 3 new CRT source candidates have public-domain disclaimer already included.",
+    "gap": "The MacPython aggregate has no explicit libbacktrace or soft-fp notices. Exact source-file headers and LGPL 2.1 COPYING.LIB added for conservative attribution; soft-fp source declarations include separate unlimited permission for linked combinations. No compiler or separate static archives are conveyed.",
+    "added_rows": [
+      {
+        "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING.LIB",
+        "bytes": 26527,
+        "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+      },
+      {
+        "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/libbacktrace/SOURCE-NOTICES.txt",
+        "bytes": 16332,
+        "sha256": "b30b99218643fc42a751679af72ba973b7a9220372c3455b15095bf597a2ff06"
+      },
+      {
+        "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/soft-fp/SOURCE-NOTICES.txt",
+        "bytes": 14449,
+        "sha256": "2fc79ca4a1290354d1141f2e80516c7792c65ef5ff63e911c6c777fedbbe4e26"
+      }
+    ],
+    "app_native_changes": 0
+  },
+  "remaining": [
+    "Actual recipient access/complete source and build material delivery (including exact MinGW source and relevant recipe/patch inputs); private retention is not public delivery.",
+    "Reconcile winpthreads source/build recipe revision evidence; no blanket exception for every toolchain component.",
+    "Qualified per-component redistribution and Microsoft Store submission review; package-specific security and certification gates."
+  ],
+  "functional": "Step81 exact private candidate MPS SVG PNG PDF and close reported PASS; notice-only delta has no executable or native change."
+}

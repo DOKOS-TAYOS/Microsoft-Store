@@ -59,6 +59,59 @@ class RuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.read_lock((raw + "\n" + f"torch==1 --hash=sha256:{'a' * 64}").encode())
 
+    def test_freeze_lock_union_and_runtime_remains_strict(self) -> None:
+        runtime = {**self.lock, "packaging": ("26.4", "d" * 64)}
+        tools = {
+            name: ("26.4", "d" * 64) if name == "packaging" else ("1.0", "b" * 64)
+            for name in gate.FREEZE_TOOLS
+        }
+
+        def data(entries: dict) -> bytes:
+            return (
+                "\n".join(
+                    f"{n}=={v} --hash=sha256:{h}" for n, (v, h) in entries.items()
+                )
+            ).encode()
+
+        union, observed = gate.read_freeze_locks(runtime, data(tools))
+        self.assertEqual(observed, tools)
+        self.assertEqual(union, {**runtime, **tools})
+        with self.assertRaises(ValueError):
+            gate.read_lock(data(union))
+        with self.assertRaises(ValueError):
+            gate.read_freeze_locks(runtime, data({**tools, "torch": ("1", "f" * 64)}))
+        with self.assertRaises(ValueError):
+            gate.read_freeze_locks(
+                runtime, data({**tools, "packaging": ("26.4", "f" * 64)})
+            )
+        with self.assertRaises(ValueError):
+            gate.read_freeze_locks(
+                runtime, data({n: v for n, v in tools.items() if n != "pefile"})
+            )
+        with self.assertRaises(ValueError):
+            gate.read_lock(data({**runtime, "setuptools": ("1", "f" * 64)}))
+
+    def test_full_freeze_report_and_roster(self) -> None:
+        self.lock.update({name: ("1.0", "b" * 64) for name in gate.FREEZE_TOOLS})
+        self.report["install"].extend(
+            {
+                "metadata": {"name": name, "version": release},
+                "download_info": {
+                    "url": f"file:///private/{name}.whl",
+                    "archive_info": {"hashes": {"sha256": digest}},
+                },
+            }
+            for name, (release, digest) in self.lock.items()
+            if name in gate.FREEZE_TOOLS
+        )
+        self.installed.update(
+            {name: release for name, (release, _) in self.lock.items()}
+        )
+        self.check()
+        self.installed["torch"] = "1.0"
+        with self.assertRaises(ValueError):
+            self.check()
+
     def test_wrong_hash(self) -> None:
         self.report["install"][0]["download_info"]["archive_info"]["hashes"][
             "sha256"
@@ -122,6 +175,33 @@ class RuntimeTests(unittest.TestCase):
                         "bytes": len(data),
                         "sha256": gate.sha(data),
                     }
+                ],
+            )
+
+    def test_notice_alternate_text_suffixes_not_source_code(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            prefix = Path(directory)
+            members = [
+                "fonttools.dist-info/licenses/LICENSE.external",
+                "packaging.dist-info/licenses/LICENSE.APACHE",
+                "packaging.dist-info/licenses/LICENSE.BSD",
+                "packaging/licenses/_spdx.py",
+                "packaging/licenses/__init__.py",
+                "packaging/dist/LIBRARY.dll",
+            ]
+            dist = Mock()
+            dist.files = [PurePosixPath(member) for member in members]
+            dist.locate_file.side_effect = lambda record: prefix / record
+            data = b"synthetic notice"
+            for member in members:
+                path = prefix / member
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            self.assertEqual(
+                gate.notices(dist, prefix),
+                [
+                    {"member": member, "bytes": len(data), "sha256": gate.sha(data)}
+                    for member in sorted(members[:3])
                 ],
             )
 

@@ -1,4 +1,4 @@
-"""Reconcile a reviewed CP314 TNE runtime lock with an actual offline installation."""
+"""Reconcile reviewed CP314 TNE locks with an actual offline installation."""
 
 from __future__ import annotations
 
@@ -40,6 +40,18 @@ FORBIDDEN = {
     "pyside6",
     "tkinter",
 }
+# Opt-in only for a separate, fresh freeze venv. The default runtime
+# verification must still reject all extra installed build distributions.
+FREEZE_TOOLS = {
+    "altgraph",
+    "packaging",
+    "pefile",
+    "pyinstaller",
+    "pyinstaller-hooks-contrib",
+    "pywin32-ctypes",
+    "setuptools",
+    "wheel",
+}
 LOCK_LINE = re.compile(
     r"([a-z0-9][a-z0-9-]*)==([A-Za-z0-9.!+_-]+) --hash=sha256:([a-f0-9]{64})"
 )
@@ -49,7 +61,7 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def read_lock(data: bytes) -> dict[str, tuple[str, str]]:
+def parse_lock(data: bytes) -> dict[str, tuple[str, str]]:
     """One canonical exact name/version/hash per independently reviewed wheel."""
     entries = {}
     for raw in data.decode("utf-8").splitlines():
@@ -61,13 +73,36 @@ def read_lock(data: bytes) -> dict[str, tuple[str, str]]:
             raise ValueError("Expected an exact single-wheel SHA-256 lock")
         name, release, digest = match.groups()
         if canonical(name) != name or name in entries:
-            raise ValueError("Duplicate or noncanonical runtime lock name")
+            raise ValueError("Duplicate or noncanonical lock name")
         entries[name] = (release, digest)
-    if not REQUIRED <= entries.keys() or FORBIDDEN & entries.keys():
+    return entries
+
+
+def read_lock(data: bytes) -> dict[str, tuple[str, str]]:
+    entries = parse_lock(data)
+    if (
+        not REQUIRED <= entries.keys()
+        or FORBIDDEN & entries.keys()
+        or (FREEZE_TOOLS - {"packaging"}) & entries.keys()
+    ):
         raise ValueError(
             "Missing runtime roots or unexpected optional/build distribution"
         )
     return entries
+
+
+def read_freeze_locks(
+    runtime: dict[str, tuple[str, str]], tools_data: bytes
+) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+    """Permit only the reviewed tool roster and identical shared packaging."""
+    tools = parse_lock(tools_data)
+    if set(tools) != FREEZE_TOOLS:
+        raise ValueError("Unexpected freeze tool roster")
+    if set(runtime) & set(tools) != {"packaging"}:
+        raise ValueError("Unexpected runtime/tool lock overlap")
+    if runtime["packaging"] != tools["packaging"]:
+        raise ValueError("Conflicting shared runtime/tool wheel")
+    return {**runtime, **tools}, tools
 
 
 def check_install(
@@ -96,13 +131,13 @@ def check_install(
         observed[name] = (metadata["version"], digest)
     if observed != lock:
         raise ValueError(
-            "Install report differs from independently reviewed runtime lock"
+            "Install report differs from independently reviewed input lock"
         )
     if set(installed) != set(lock) | {"pip"} or any(
         installed[name] != release for name, (release, _) in lock.items()
     ):
         raise ValueError(
-            "Installed runtime roster differs from exact lock plus bootstrap pip"
+            "Installed roster differs from exact input lock plus bootstrap pip"
         )
     if lock["proxy-tools"][0] != "0.1.0":
         raise ValueError("Proxy-tools source review does not cover this release")
@@ -163,7 +198,20 @@ def notices(distribution: md.Distribution, prefix: Path) -> list[dict]:
             for word in ("license", "notice", "copying", "copyright")
         ):
             continue
-        if relative.suffix.lower() not in {"", ".txt", ".md", ".rst", ".lic", ".html"}:
+        # Reviewed wheels also use LICENSE.external, LICENSE.APACHE and
+        # LICENSE.BSD. Keep these text suffixes without admitting Python code
+        # under an unrelated package directory named "licenses".
+        if relative.suffix.lower() not in {
+            "",
+            ".txt",
+            ".md",
+            ".rst",
+            ".lic",
+            ".html",
+            ".external",
+            ".apache",
+            ".bsd",
+        }:
             continue
         path = Path(distribution.locate_file(record)).resolve(strict=True)
         if not path.is_relative_to(prefix) or not path.is_file():
@@ -185,13 +233,22 @@ def main() -> None:
     parser.add_argument("install_report", type=Path)
     parser.add_argument("proxy_binding", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--tools-lock", type=Path, help="Only for a separate freeze venv"
+    )
     args = parser.parse_args()
     prefix = host_check()
     lock_bytes, report_bytes, binding_bytes = (
         path.read_bytes()
         for path in (args.runtime_lock, args.install_report, args.proxy_binding)
     )
-    lock = read_lock(lock_bytes)
+    runtime_lock = read_lock(lock_bytes)
+    lock = runtime_lock
+    tools_lock_bytes = None
+    tools = {}
+    if args.tools_lock is not None:
+        tools_lock_bytes = args.tools_lock.read_bytes()
+        lock, tools = read_freeze_locks(runtime_lock, tools_lock_bytes)
     distributions = installed_distributions(prefix)
     check_install(
         lock,
@@ -207,7 +264,7 @@ def main() -> None:
         stderr=subprocess.DEVNULL,
     )
     runtime = {}
-    for name, (release, digest) in sorted(lock.items()):
+    for name, (release, digest) in sorted(runtime_lock.items()):
         dist = distributions[name]
         runtime[name] = {
             "version": release,
@@ -236,6 +293,16 @@ def main() -> None:
         ],
         "scope": "Runtime install identity and notice inventory only; no audit, native, rights or release clearance.",
     }
+    if tools_lock_bytes is not None:
+        result.update(
+            schema="tne-cp314-freeze-install-review-v1",
+            tools_lock_sha256=sha(tools_lock_bytes),
+            tools={
+                name: {"version": version, "wheel_sha256": digest}
+                for name, (version, digest) in sorted(tools.items())
+            },
+            scope="Separate freeze-venv input identity only; no build, payload, rights or release clearance.",
+        )
     with args.output.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(result, stream, indent=2, sort_keys=True)
         stream.write("\n")

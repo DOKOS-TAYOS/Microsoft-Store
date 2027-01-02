@@ -1,0 +1,246 @@
+{
+  "schema": "tt-step42-private-notice-inputs-v1",
+  "scope": "Reviewed standalone notice references and exact headers for separate notice extraction; not a final content or license determination.",
+  "files": [
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/COPYING",
+      "destination": "licenses/native-replacements/sndfile/COPYING.LGPL-2.1",
+      "bytes": 27021,
+      "sha256": "86de22012de4a9dbac1889c20014424d29b6c416bd43a76478eda3bf754c9706",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/src/ALAC/LICENSE",
+      "destination": "licenses/native-replacements/sndfile/ALAC/LICENSE",
+      "bytes": 9282,
+      "sha256": "6bb9bff2a409a058ae0c84d0b7db46dfdc1baba0e646a364918909da6724a39a",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/src/GSM610/COPYRIGHT",
+      "destination": "licenses/native-replacements/sndfile/GSM610/COPYRIGHT",
+      "bytes": 706,
+      "sha256": "a6c67ec33755bb1419acd0a84b42a4ea2e30243b38f131054cbb88d12228076a",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/src/G72x/g721.c",
+      "destination": "header-evidence/sndfile/G72x-g721.c",
+      "bytes": 5049,
+      "sha256": "fad80e8aaba8cb1071721e06e254a02882c75d769f4e1f6d933701e246bc173f",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/src/G72x/g72x.c",
+      "destination": "header-evidence/sndfile/G72x-g72x.c",
+      "bytes": 17837,
+      "sha256": "876ab252af87eb2350ba566b29f11826d73184a8efc190ddc6eaafdda3238ff9",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "libsndfile/source-checkout/include/sndfile.hh",
+      "destination": "header-evidence/sndfile/sndfile.hh",
+      "bytes": 14001,
+      "sha256": "4c4adf3e654a213b87c843bfc0d0226eb95d03cfe1f451fa88242ea7ef453d2d",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/baseline/COPYING.LGPL",
+      "destination": "licenses/native-replacements/soxr/wrapper/COPYING.LGPL",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/baseline/LICENSE.txt",
+      "destination": "licenses/native-replacements/soxr/wrapper/LICENSE.txt",
+      "bytes": 713,
+      "sha256": "aeeb7bce59a3dcc7bb08a48a2f012f340c6b28ec50cd22f0ad93194a7d254420",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/baseline/libsoxr/COPYING.LGPL",
+      "destination": "licenses/native-replacements/soxr/libsoxr/COPYING.LGPL",
+      "bytes": 26432,
+      "sha256": "f2f118b9029ec1871b953639ecc46651b2fc7b62e295e6cf3ef2ac4c9a058b33",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/baseline/libsoxr/LICENCE",
+      "destination": "licenses/native-replacements/soxr/libsoxr/LICENCE",
+      "bytes": 1024,
+      "sha256": "dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/baseline/cmake/LICENSE-PFFFT.txt",
+      "destination": "licenses/native-replacements/soxr/PFFFT/LICENSE-PFFFT.txt",
+      "bytes": 2122,
+      "sha256": "a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/builder/Lib/site-packages/nanobind-3.1.0.dist-info/licenses/LICENSE",
+      "destination": "licenses/native-replacements/soxr/nanobind/LICENSE",
+      "bytes": 1521,
+      "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/builder/Lib/site-packages/nanobind/ext/robin_map/include/tsl/robin_growth_policy.h",
+      "destination": "header-evidence/soxr/robin-map/robin_growth_policy.h",
+      "bytes": 12135,
+      "sha256": "db8e3a693a220f227207a8616c5dd68b7e6e3002025b4a31418d9bdf6df9f6b8",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/builder/Lib/site-packages/nanobind/ext/robin_map/include/tsl/robin_hash.h",
+      "destination": "header-evidence/soxr/robin-map/robin_hash.h",
+      "bytes": 52791,
+      "sha256": "c68eb9cac91221246a2bc6edc63cee7bae382ae5b2d345f0af3216ae28dd397c",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "soxr/run-root/builder/Lib/site-packages/nanobind/ext/robin_map/include/tsl/robin_map.h",
+      "destination": "header-evidence/soxr/robin-map/robin_map.h",
+      "bytes": 28770,
+      "sha256": "23bf96fe93dc5aea9b1e002d0df1cb91fa24cccbfa74ce0573f44bba865d20ab",
+      "kind": "header"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/source/LICENSE",
+      "destination": "licenses/native-replacements/lp64/OpenBLAS/LICENSE",
+      "bytes": 1548,
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/source/lapack-netlib/LICENSE",
+      "destination": "licenses/native-replacements/lp64/LAPACK/LICENSE",
+      "bytes": 2266,
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/source/lapack-netlib/LAPACKE/LICENSE",
+      "destination": "licenses/native-replacements/lp64/LAPACKE/LICENSE",
+      "bytes": 1545,
+      "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/source/relapack/LICENSE",
+      "destination": "licenses/native-replacements/lp64/ReLAPACK/LICENSE",
+      "bytes": 1079,
+      "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/source/reference/LICENSE",
+      "destination": "licenses/native-replacements/lp64/reference/LICENSE",
+      "bytes": 963,
+      "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/recipe-checkout/LICENSE.txt",
+      "destination": "licenses/native-replacements/lp64/MacPython/LICENSE.txt",
+      "bytes": 1344,
+      "sha256": "f91d56c46132504271b8d63395c92ce7f40b6b9a9947fae859ca06aa3793adae",
+      "kind": "notice"
+    },
+    {
+      "root": "retained",
+      "source": "openblas/recipe-checkout/tools/LICENSE_win32.txt",
+      "destination": "licenses/native-replacements/lp64/MacPython/LICENSE_win32.txt",
+      "bytes": 45111,
+      "sha256": "a16660d901baa2bf9471e3cceec62e3eeec6c1e9536a08950ba6ff4100f9826f",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/gcc-10.3.0/COPYING.RUNTIME",
+      "destination": "licenses/native-replacements/lp64/gcc-10.3.0/COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/gcc-10.3.0/COPYING3",
+      "destination": "licenses/native-replacements/lp64/gcc-10.3.0/COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 10936,
+      "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/DISCLAIMER",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/DISCLAIMER",
+      "bytes": 2245,
+      "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/DISCLAIMER.PD",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/DISCLAIMER.PD",
+      "bytes": 454,
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+      "kind": "notice"
+    },
+    {
+      "root": "hub",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+      "destination": "licenses/native-replacements/lp64/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "kind": "notice"
+    }
+  ]
+}

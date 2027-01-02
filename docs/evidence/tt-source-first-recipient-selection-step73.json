@@ -1,0 +1,240 @@
+{
+  "schema": "tt-source-first-recipient-selection-v1",
+  "status": "provisional-source-selection-not-final-recipient-authorization",
+  "scope": "Unchanged step42 native replacements only. Source-first route; include actual applicable materials after privacy, license and recombination review. Do not copy private review folders or old payloads; do not treat selection as a source offer.",
+  "private_input_manifest_sha256": "c2c95bc633fb42035eacd36f7796f22a7d77f72bb2fcebf4c7585f3cda608eea",
+  "private_input_count": 365,
+  "selected_source_and_configuration_rows": [
+    {
+      "component": "libsndfile",
+      "path": "libsndfile/sources/libsndfile-source.tar",
+      "bytes": 3840000,
+      "sha256": "68d59b8634c6ff5c1326b53ea740b0c4b341f2643d804eb5cd54b7066b8e6103"
+    },
+    {
+      "component": "libsndfile",
+      "path": "libsndfile/patches/mat4-negative-frames.patch",
+      "bytes": 425,
+      "sha256": "3094f954b46ff48d3c63c9bd277e24e5442856e582c9767cd2ab80d5778a6e29"
+    },
+    {
+      "component": "libsndfile",
+      "path": "libsndfile/selected/work/shared/src/config.h",
+      "bytes": 6501,
+      "sha256": "968c83af611231583af2a758307106666f57307b71716bc656ed89bc560e0670"
+    },
+    {
+      "component": "libsndfile",
+      "path": "libsndfile/selected/work/source-tree/src/mat4.c",
+      "bytes": 12114,
+      "sha256": "ed91a66c1a11ce20a70f5f3d86b354b4c23be22cf20e44f4832123c1f6c671d5"
+    },
+    {
+      "component": "soxr",
+      "path": "soxr/source-archives/soxr-1.2.0.tar.gz",
+      "bytes": 175870,
+      "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef"
+    },
+    {
+      "component": "soxr",
+      "path": "soxr/source-archives/nanobind-3.1.0.tar.gz",
+      "bytes": 1145390,
+      "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3"
+    },
+    {
+      "component": "soxr",
+      "path": "soxr/generated/src/soxr/_version.py",
+      "bytes": 544,
+      "sha256": "09b3fd0e1604c216820e96c851cd3e824ed90bd4108aa1bcc9cfb91ae9e9856d"
+    },
+    {
+      "component": "soxr",
+      "path": "soxr/configuration/build/cp312-abi3-win_amd64/libsoxr/soxr-config.h",
+      "bytes": 640,
+      "sha256": "bc7b79a8db4aa8333522b060f377b240b42fe6e3ea512a464326850442d9da33"
+    }
+  ],
+  "selected_bytes": 5181484,
+  "soxr_retained_exact_source_tree_fallback": {
+    "prefix": "soxr/source/",
+    "files": 168,
+    "bytes": 673388,
+    "canonical_rows_sha256": "6ddb35992e122e88ee0ff437c327013b27a029e7df66fb30a2e0aa1da4b87b7a",
+    "rule": "Compare exact retained source rows against the two source archives and generated/configured input roster. Include only missing source or modifications, including required PFFFT and robin-map materials; no assumption of archive equality. Keep .git metadata, caches, private paths and unrelated generated files out. The original source tree and archives remain private until inspection."
+  },
+  "pinned_recipe_texts": [
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/CP314Runtime/prepare_tt_retained_recipes.py",
+      "git_blob": "d5609c40414562dfadbf5d434bfe4315ad7e661d",
+      "bytes": 6979,
+      "sha256": "095c045b21d42e9f5adf71a6668a3bf0366e8da392302454fb1bd4d79a95ef0f"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsAudio/apply_source_patch.py",
+      "git_blob": "5d8768f863e5e7605f37cc3db719e5ffcc3e452f",
+      "bytes": 4850,
+      "sha256": "a750608c32bb78acf4a36fb3e10fc178f36e667ad77de2ab1253b16c39fa53a1"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsAudio/build_candidate.ps1",
+      "git_blob": "fc7ab69669af6d7cfd24b4887b75578c9647b0e2",
+      "bytes": 9287,
+      "sha256": "41a40a9080806c85c894dec5e8237313548f0537b19cf6fdd66eb727e7ebb845"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsAudio/native_audit.py",
+      "git_blob": "781e972171bd271426485ae0fac6c55cc88a2612",
+      "bytes": 9168,
+      "sha256": "f2cae9267cd30e92cf857b2c3255110f6cf6895cd765c580eb38fcaa373d32db"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsCRT/select_reference.ps1",
+      "git_blob": "062a87aa3ef6e54c4b099cc6c812fac955c582fb",
+      "bytes": 4432,
+      "sha256": "73cfed66c60c7eadd809eaebfbf518c9b8ea8053b0158e581a4bb836d6271e2e"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "755686862834814ad578289f14affd16fcbd6d96",
+      "path": "preflight/TransToolsFrozen/TransTools.recipient.spec",
+      "git_blob": "06eaaeff1a526d4c3750fa61011e6b6a93d1062c",
+      "bytes": 2096,
+      "sha256": "d2af5415a42775b4b8a34a7aebcba581146d87a93f00cae5a14b676e412e24d3"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "eadf6352101bc7c30695a5d9b44ba7181f5c99ba",
+      "path": "preflight/TransToolsFrozen/store_portaudio.py",
+      "git_blob": "315c1e4ef6093af3ee2455ba06a47e907caf0d06",
+      "bytes": 5219,
+      "sha256": "ee944350434c6e81f0db183e6bb642b750ff78f7e94bd4edf943446c7193f5da"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "eadf6352101bc7c30695a5d9b44ba7181f5c99ba",
+      "path": "preflight/TransToolsFrozen/store_portaudio_hook.py",
+      "git_blob": "2c6ee2afc86b7ec331a5b624303724d86c0cd4b1",
+      "bytes": 153,
+      "sha256": "21f6bf65ea20773df5a2b22bef6d0ac81e8cf582f11c434d261dfe891d37c9e6"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "e865aa963c5cc8c35104caa3d1f1d482c7ef03b4",
+      "path": "preflight/TransToolsOpenBLAS/build.sh",
+      "git_blob": "ff51bd8bea77b0ca0e5ffdc96fd9c4b91e6cde8c",
+      "bytes": 2911,
+      "sha256": "0079c6ce4d544e8ecb2b57c6345270efac58d3c7832a5f3d58f3226618cec77e"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "e865aa963c5cc8c35104caa3d1f1d482c7ef03b4",
+      "path": "preflight/TransToolsOpenBLAS/prepare.py",
+      "git_blob": "9124090af29c6c7a4bd37ce15b09ad6bde10f2c0",
+      "bytes": 13461,
+      "sha256": "ef9ba1f819e9af95894ce6968bcdbc458b537928d51851ff86a996b2459b1066"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsSoXR/inputs.json",
+      "git_blob": "d7b35a88ba2a3f24a6e2498832d8eb0af18f05ab",
+      "bytes": 31034,
+      "sha256": "a48141fb79c2a5cbf350e55dbc4c804ad84ba63b92fc27feb9e933ef1edadda6"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsSoXR/run_diagnostic.py",
+      "git_blob": "044b9d8c8f3f4d46cfe0139cf46158c55a094b91",
+      "bytes": 15296,
+      "sha256": "712e066700d30f4df626abfc7e93120b0c41f9f480c29b8eaaa3f9bf6974e901"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "preflight/TransToolsSoXR/soxr_diagnostic.py",
+      "git_blob": "41096c2faa0206ee6e3ce175ddad978c82d252e6",
+      "bytes": 24217,
+      "sha256": "fb3cb0ab5b899ed618161fbcd0694b884ec70638df52f17e28cc6fb31e118db2"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "release/TransTools/retained_sndfile_recipe.py",
+      "git_blob": "3eff7ef71b2a833bbee4b79e28f6b9214fd36dc6",
+      "bytes": 2450,
+      "sha256": "9e7b9e458358a99f12bbf13e6247cc18a9c32a80a60f27e87ee307779b847511"
+    },
+    {
+      "repository": "DOKOS-TAYOS/Microsoft-Store",
+      "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+      "path": "release/TransTools/retained_soxr_recipe.py",
+      "git_blob": "780074cd8b48815bbe40ff1905be2348963c25bf",
+      "bytes": 5889,
+      "sha256": "81838754a3764e9d719b65bcf0a28bbd86aa54bf0ee65cf83b276e8134fb4867"
+    },
+    {
+      "repository": "MacPython/openblas-libs",
+      "commit": "606fd9de93e44edfc20366c9be1a6a2667abdc01",
+      "path": "patches-windows/openblas-make-libs.patch",
+      "git_blob": "1e4d4aeb2772badd8244399303e583fcfec30941",
+      "bytes": 943,
+      "sha256": "d77d006b8f58267c2b416738fbd31e1a9e4ff629e82cccf8ca8565de182ecc17"
+    },
+    {
+      "repository": "MacPython/openblas-libs",
+      "commit": "606fd9de93e44edfc20366c9be1a6a2667abdc01",
+      "path": "tools/build_steps_windows.sh",
+      "git_blob": "5ae3cc36786d544b1fa4e679ca7deca03bde7dfe",
+      "bytes": 6622,
+      "sha256": "5e84ede0520887ef264d3abed7998ba7540b539f2c89c4a7a95846091be10714"
+    },
+    {
+      "repository": "OpenMathLib/OpenBLAS",
+      "commit": "5ffbf38b41a1fe494d038efcb09cf22f4d527c22",
+      "path": "exports/Makefile",
+      "git_blob": "176b1a7662517bc64c914506a83c67b29df330e9",
+      "bytes": 11209,
+      "sha256": "2aef9e82d7c5c4c45de15d85bb0805919ec6332127e7438290e36c0af2db485f"
+    }
+  ],
+  "recipe_text_check": {
+    "files": 18,
+    "bytes": 156216,
+    "source": "All raw Git blobs fetched at exact revisions and byte/Git identity checked. Targeted scan of user-specific paths and token/private-key patterns found no matches in all 18 texts; upstream script contains generic Windows drive paths. This is not a comprehensive nested archive or privacy review.",
+    "sndfile_adapter_sha256": "5cb05cf0e902b219e24ee8b03bdb6888ab9c5163ddeb1ce93406e1bfa98ba485",
+    "soxr_before_reuse_sha256": "33a2b040da6b4719893c51a0a3d295ebf0d62745f4e99bcabbf4a8213a6b2a5d",
+    "soxr_reuse_sha256": "5a6bacbffd451c9e887d3b7dba9407fe4800769cb15acd05e97ee18d290c3a86",
+    "openblas_patched_makefile_sha256": "a71f8411561f998118ebe65ce17e0e829af21c29fd094a94351603f72c942158",
+    "openblas_build_script_matches_private_step49b": true
+  },
+  "required_later_exact_inputs": [
+    {
+      "component": "OpenBLAS LP64",
+      "action": "Use recovered step53 raw-blob source and recipe archives and exact receipt, not step49b checkout TARs. Recipe gitlink must match source. Retain generated configuration and exact compiler source/patch materials as applicable; check path privacy before selection."
+    },
+    {
+      "component": "OpenBLAS ILP64",
+      "action": "Reuse shared step70 plan and step71 references only if DLL unchanged."
+    },
+    {
+      "component": "TransTools",
+      "action": "Exact final MIT source archive, fixed dependency locks and final application spec/hook/assembly differences; no old source TAR or step49b locks selected for final version."
+    },
+    {
+      "component": "Audio LGPL source and recombination",
+      "action": "Inspect nested archives and selected generated inputs. Demonstrate applicable source-based replacement or recombination from recipient materials in user-controlled directory; do not silently omit required object code. Retain both distinct g72x objects and all existing link inputs privately, including path-marked COFF objects. If source route insufficient, resolve required material before release."
+    }
+  ],
+  "not_selected": "All remaining private manifest rows are excluded from this provisional direct selection. They are retained for review; no raw binaries, private logs, maps, objects, CMakeCache/vcxproj, old LP64/TT TARs, certificate or proprietary SDK/toolchain binaries automatically exported. Include required material only after review. Stage52 TAR members still require byte/roster verification against selected Git texts; do not infer equality from matching paths. No final package binding, legal approval or publication."
+}

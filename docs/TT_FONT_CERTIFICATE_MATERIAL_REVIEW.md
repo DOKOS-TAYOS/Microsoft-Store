@@ -37,3 +37,55 @@ Add this exact sdist reference to the **proposed** release-specific retained sou
 - EN: Components covered by MPL 2.0 retain the rights and notices under that license. Where distributed in executable form, the corresponding Source Code Form and instructions for obtaining it will be available through the approved version-specific materials channel; no additional term restricts rights in that Source Code Form.
 
 This is not a standalone license or legal advice. Bind the real channel and material to the real candidate; review the final protective Microsoft terms, third-party notices, recipient rights, privacy and source-delivery arrangements together. All previous security, source retention, build, distribution and Store authorizations remain unchanged.
+
+## 2026-12-28 — step 80: exact selected font/data crosswalk and Certifi source route
+
+Independent comparison of the verified step75 TNE projected and TT
+candidate inventories finds **all 104** Matplotlib font/data paths exactly
+equal by relative path, byte count and SHA-256. The step77 TNE font
+review applies to these unchanged TT bytes too; do not repeat it or
+remove any resources in this step. The same 63,442-byte Matplotlib
+aggregate LICENSE is already pinned for TT by the step21 notice plan,
+SHA-256 `822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491`.
+Re-use the one step79 inspection of that exact text; confirm its eventual
+TT placement, actual linked FreeType version and any resulting notice
+delta. The selected TT projection contains zero `_internal/reportlab/fonts/`
+rows. Independent readback of its two synthetic exported PDFs preserved
+all 200 ordered markers, accented text and literal special characters,
+with 3 and 4 pages respectively. Retain the root ReportLab license from
+the existing notice plan. No new freeze, font deletion or PDF rerun.
+
+**Certifi identity and source link:** the exact official release tag
+`2026.11.20` resolves to [commit
+bf6a4859](https://github.com/certifi/python-certifi/tree/bf6a4859116b0cba96673893e394298bbe529b1f).
+Independently read and hashed the pinned raw repository bytes:
+
+- `certifi/cacert.pem`, Git blob
+  `cabacb43cad0290a0f99ddee068f46b2adf483a1`, 223,646 bytes, SHA-256
+  `bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1`:
+  **exact** match to `_internal/certifi/cacert.pem` in the step75 TT projection.
+- `LICENSE`, Git blob `62b076cdee58ec8f34034141ba0befd9015b0c7e`,
+  989 bytes, SHA-256
+  `e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7`:
+  exact step21 retained wheel-notice row, slated for final package
+  `licenses/python/certifi/certifi-2026.11.20.dist-info/licenses/LICENSE`.
+- `certifi/core.py`, Git blob
+  `1c9661cc7c2f6917c2506a30b2710002f81ab23a`, 3,394 bytes, SHA-256
+  `5c55f2727746e697f7edac9e17c377d8752e0da7ecca191531b3b80403d61dad`:
+  pinned upstream source identity, not a bytecode-to-source equivalence
+  assertion. Existing runtime module witness and step75 exact delta
+  evidence remain the frozen-Python basis.
+
+These results close the certificate data-to-pinned-source and license
+identity crosswalk, not all source-form, availability or redistribution
+requirements. Preserve the exact component notice, use the pinned
+repository and exact [PyPI source release](https://pypi.org/project/certifi/2026.11.20/)
+reference in the final TT material index, and retain the sdist with its
+previously recorded published SHA-256 if required by the approved
+delivery route. The source archive itself has not been acquired or
+hashed here. The applicable [MPL 2.0 sections 3.1–3.4](https://www.mozilla.org/en-US/MPL/2.0/)
+rights, actual source availability and no-extra-charge versioned
+recipient route must be preserved. No additional application-wide
+license, changed CA trust bundle, source offer, publication or legal
+approval inferred. TNE does not contain this Certifi data path; no
+Certifi clause or material asset is indicated for TNE by this review.

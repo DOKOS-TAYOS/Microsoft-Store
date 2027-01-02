@@ -1,0 +1,230 @@
+{
+  "applications": [
+    {
+      "added_notices": {
+        "licenses/application/frontend/Cytoscape-3.30.2-LICENSE.txt": {
+          "bytes": 1082,
+          "sha256": "a29c0d78a54de204b78357976c3d272a573b8592d0478b9db07af3f1da31a65a"
+        },
+        "licenses/application/frontend/Prism-1.30.0-LICENSE.txt": {
+          "bytes": 1066,
+          "sha256": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b"
+        },
+        "licenses/runtime/CPython-3.14.11/zstd/threading-NOTICE.txt": {
+          "bytes": 468,
+          "sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934"
+        }
+      },
+      "all_notice_rows_verified": 105,
+      "app": "tne",
+      "architecture": "x64",
+      "archive_members": 1386,
+      "assets": {
+        "Assets/Square150x150Logo.png": {
+          "bytes": 25790,
+          "sha256": "ab57de1fd54f48fd54408ad914d2f88f8c5d66ae912a389e04a0b8bba35d4c86"
+        },
+        "Assets/Square150x150Logo.scale-200.png": {
+          "bytes": 70719,
+          "sha256": "6186d264aabd4d956e4364af469e47cfcb22ecc703ab3c373cd66e6fddaae798"
+        },
+        "Assets/Square44x44Logo.png": {
+          "bytes": 3921,
+          "sha256": "f2a1e87ca05f59b1b00ddde9490221a0aec84b7df7eb146d1c396ec4e2022357"
+        },
+        "Assets/Square44x44Logo.scale-200.png": {
+          "bytes": 11928,
+          "sha256": "658fefe8380186ebf3186eea15b46f404b34ad10330f2464abbab673bc9d2103"
+        },
+        "Assets/StoreLogo.png": {
+          "bytes": 4872,
+          "sha256": "e147888d55f0f6d142eb632d09a727a0478d869a37b1b4994a2b01c624035ebe"
+        },
+        "Assets/StoreLogo.scale-200.png": {
+          "bytes": 14387,
+          "sha256": "ecdbbf06141a8fae54fd0bae319bc1d49a9eee0672d2cd0af130a5dbe29ac496"
+        }
+      },
+      "binary_count_unchanged": 63,
+      "blockmap_sha256": "1b068ab083bc451bc65e54fe42b735e0f6642d953c08d08068f2100d8951ff55",
+      "content_types_defaults": 37,
+      "content_types_overrides": 730,
+      "content_types_sha256": "ac4e5795b1397960af5aa9b68bb5b1c852c4cdd7812b6db5da6ca4342621e613",
+      "crc": "PASS",
+      "current_member_comparison_matches": true,
+      "local_header_size_rows_verified": 1384,
+      "logical_payload_bytes": 93319703,
+      "logical_payload_rows": 1384,
+      "manifest_sha256": "8bb2df70bbceb8b2a1e91775d0257d5944d51cbd128f43761140a9b5f5774a6c",
+      "notice_internal_wording_paths": [
+        "licenses/THIRD_PARTY_BINARY_MODIFICATIONS.txt"
+      ],
+      "original_comparison_report_only": true,
+      "prepack_bytes": 93186580,
+      "prepack_inventory_sha256": "11c59c29d8dbfffe8c2bd92caa499801df45f1e19f6f05b12141f9936d828628",
+      "prepack_rows": 1377,
+      "proposed_material_tag_literal_matches_in_scoped_notice_rows": [],
+      "selected_native": {
+        "TensorNetworkEditor.exe": {
+          "bytes": 13169140,
+          "sha256": "c5326411fe8445849aaaea604dbd68418035924686aca9ce057d99bf0e4781ed"
+        },
+        "_internal/_zstd.pyd": {
+          "bytes": 503008,
+          "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31"
+        },
+        "_internal/msvcp140.dll": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll": {
+          "bytes": 20589568,
+          "sha256": "e73e883d02912264233c7b4ff580df99f9b187432350c5ac1bf449768a1b47db"
+        },
+        "_internal/vcruntime140.dll": {
+          "bytes": 176488,
+          "sha256": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+        },
+        "_internal/vcruntime140_1.dll": {
+          "bytes": 50544,
+          "sha256": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+        }
+      },
+      "sha256_block_count": 2657,
+      "status": "PASS_DIRECT_READ_ONLY",
+      "step85_prepack_inventory_sha256": "481a3b448f306e94be3cae15cbae6128f39d272d21bd1deb7ea0e8753d746ac2",
+      "unchanged_prepack_rows": 1374,
+      "unsigned_msix_bytes": 46614625,
+      "unsigned_msix_sha256": "ca80d9a59c581045fd0a171def5bddd29ea4aa6c928cc298856ca2164ebcad26",
+      "unsigned_signature_member_absent": true,
+      "version": "1.2.0.0",
+      "whole_file_hash_count": 88
+    },
+    {
+      "added_notices": {
+        "licenses/runtime/CPython-3.14.11/zstd/threading-NOTICE.txt": {
+          "bytes": 468,
+          "sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934"
+        }
+      },
+      "all_notice_rows_verified": 249,
+      "app": "transtools",
+      "architecture": "x64",
+      "archive_members": 1712,
+      "assets": {
+        "Assets/Square150x150Logo.png": {
+          "bytes": 12060,
+          "sha256": "cd597559e4ba348f552b74db71c43ec1f0e0bcf0c5a6ece5b47a506f217a7eb5"
+        },
+        "Assets/Square150x150Logo.scale-200.png": {
+          "bytes": 35161,
+          "sha256": "e428aed53ce48e0ad5d8aea64512fa987c607eb12241d185ccc5fad5fa9597a5"
+        },
+        "Assets/Square44x44Logo.png": {
+          "bytes": 1627,
+          "sha256": "97208391c5a67246e8396fbd4790ff0dc3c905c685257f6a53037852b9c0ca4e"
+        },
+        "Assets/Square44x44Logo.scale-200.png": {
+          "bytes": 5047,
+          "sha256": "7967da1541360bbe986f5ce5f7d962694c84990041963815de65c2d87c57d7e5"
+        },
+        "Assets/StoreLogo.png": {
+          "bytes": 2101,
+          "sha256": "dd35ad20de9f3db7d76f283358495706406697a2267fbade39e2e87226221f7d"
+        },
+        "Assets/StoreLogo.scale-200.png": {
+          "bytes": 6102,
+          "sha256": "e93bf73f809dbe0d5ca4e2d58f42b493029c532028160a6e5a9ef40d2afe3d68"
+        }
+      },
+      "binary_count_unchanged": 284,
+      "blockmap_sha256": "0d620b36dce654e513f5636dc3d84633b0ddd0e510592566b043ca2bad55096a",
+      "content_types_defaults": 55,
+      "content_types_overrides": 777,
+      "content_types_sha256": "fb76adf0b5149e164288a557835ad68f62ce57a63791c1994a74a4686b729e1c",
+      "crc": "PASS",
+      "current_member_comparison_matches": true,
+      "local_header_size_rows_verified": 1710,
+      "logical_payload_bytes": 344564312,
+      "logical_payload_rows": 1710,
+      "manifest_sha256": "cbd9e7014eabadf6eaa47c276e08ff0d0b05c98b1f7ae2402c9b10d6ece6d099",
+      "notice_internal_wording_paths": [
+        "licenses/THIRD_PARTY_BINARY_MODIFICATIONS.txt",
+        "licenses/THIRD_PARTY_NATIVE_REPLACEMENTS.txt"
+      ],
+      "original_comparison_report_only": true,
+      "prepack_bytes": 344500705,
+      "prepack_inventory_sha256": "72cc81b5e0593a6f6c317db34849cac3a7a2b1e9e99f5d533b5d7d6d51680e48",
+      "prepack_rows": 1703,
+      "proposed_material_tag_literal_matches_in_scoped_notice_rows": [],
+      "selected_native": {
+        "TransTools.exe": {
+          "bytes": 29580434,
+          "sha256": "758f69207d1ac1bd401668eb0e92c14b1340a4df6c399669ec773ed48387dc30"
+        },
+        "_internal/MSVCP140.dll": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "_internal/VCOMP140.DLL": {
+          "bytes": 213864,
+          "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888"
+        },
+        "_internal/VCRUNTIME140.dll": {
+          "bytes": 176488,
+          "sha256": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+        },
+        "_internal/VCRUNTIME140_1.dll": {
+          "bytes": 50544,
+          "sha256": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+        },
+        "_internal/_soundfile_data/libsndfile_x64.dll": {
+          "bytes": 483328,
+          "sha256": "f7a18637e3f71b3727c5483e97ce7c2a96338f0e479aba8eeb98dbb8a9479a6a"
+        },
+        "_internal/_zstd.pyd": {
+          "bytes": 503008,
+          "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31"
+        },
+        "_internal/certifi/cacert.pem": {
+          "bytes": 223646,
+          "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+        },
+        "_internal/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll": {
+          "bytes": 20589568,
+          "sha256": "e73e883d02912264233c7b4ff580df99f9b187432350c5ac1bf449768a1b47db"
+        },
+        "_internal/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll": {
+          "bytes": 20262912,
+          "sha256": "eeebcb551abccf6c2402c07556e168b76a67e60e8e9018eb695bb410de573e64"
+        },
+        "_internal/sklearn/.libs/msvcp140.dll": {
+          "bytes": 652136,
+          "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+        },
+        "_internal/sklearn/.libs/vcomp140.dll": {
+          "bytes": 213864,
+          "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888"
+        },
+        "_internal/soxr/soxr_ext.pyd": {
+          "bytes": 422912,
+          "sha256": "49edba84ed566730e245a2ef7c4b4043eb2d40256bbd75585b5f9a7cabefcbbb"
+        }
+      },
+      "sha256_block_count": 6711,
+      "status": "PASS_DIRECT_READ_ONLY",
+      "step85_prepack_inventory_sha256": "18b3f68095779d9ba09d485b312f0bfa59174a0d9c622aff7a8dcee5c989200c",
+      "unchanged_prepack_rows": 1702,
+      "unsigned_msix_bytes": 150895724,
+      "unsigned_msix_sha256": "c24620b44554af651efa45ab4d0a22d7cf9922ee406a3d33c81a82ea79be2595",
+      "unsigned_signature_member_absent": true,
+      "version": "1.0.0.0",
+      "whole_file_hash_count": 275
+    }
+  ],
+  "evidence_manifest_sha256": "5faebadbe47c9c371d36aeca1488a66f24a00d57ac9ee8a765ba0763e7318e36",
+  "evidence_zip_sha256": "10442a12ef8beb3ae3ba1e77ca328c7b8a3021ea3236f3aa5d404934e0fe4fb2",
+  "schema": "tne-tt-step129-independent-msix-review-v1",
+  "scope": "Actual attached new MSIX ZIP/CRC, all file bytes, exact prepack and original prepack ledger pins, sampled notice texts, current manifest, assets, blockmap and content type coverage. Step85 packaged bytes, signature of MakeAppx, invocation and original package preservation are operator evidence only; no external execution, signing, install, WACK, legal or release approval.",
+  "step124_evidence_zip_sha256": "ff0dc1d50c8a10171fb2c13d408e6197d58b03ecdfee91cce575166451db21af"
+}

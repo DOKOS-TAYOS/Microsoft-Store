@@ -1,0 +1,524 @@
+{
+  "schema": "tt-step102-public-evidence-summary-v1",
+  "date": "2026-12-29",
+  "scope": "Sanitized documentation-only checkpoint. Original archives and diagnostic binaries are retained separately; no materials release or legal approval. The remote reviewer verified the supplied archive bytes, ZIP CRCs, every manifested member, helper Git-blob identities, identical attached/embedded patch, and exact patch postimages. Windows execution and download results are reported by the operator, not independently rerun.",
+  "attachments": [
+    {
+      "filename": "hub-pr192-tt-step102-evidence.zip",
+      "bytes": 44766,
+      "sha256": "51cca0cbc791b791a576424b45735c656c518119113f78c65dbd771e4bb72f4e"
+    },
+    {
+      "filename": "hub-pr192-tt-step102-helper-supplement.zip",
+      "bytes": 9311,
+      "sha256": "083eaf9a35a921c436f3eba45eb23572733c24618b30a23daff053b3e53a3e7c"
+    },
+    {
+      "filename": "hub-pr192-tt-step102-docs.patch",
+      "bytes": 4524,
+      "sha256": "48c6ebdc99023c6a08738d97544dab8cc45728cd9174093cb941af58f8e520cf"
+    }
+  ],
+  "evidence_manifest": {
+    "excluded": "No DLL, wheel, source archive, application payload, profile or private build log is included.",
+    "files": [
+      {
+        "bytes": 37806,
+        "path": "step102-report.json",
+        "sha256": "460c1b6791ec980af39e05fd0ce3fab3c62bafe06b6c0d887c10b5ff0523b160"
+      },
+      {
+        "bytes": 3741,
+        "path": "lock-reconciliation.json",
+        "sha256": "0804adf1e4820cba82eb40e9d369bf29caef331e4e423c1dd2738836ed6a1416"
+      },
+      {
+        "bytes": 6147,
+        "path": "input-receipt.json",
+        "sha256": "63fe49041cfac2d2273b9af9a9adde4c4d98b4dbe4416158e926f980106b0cef"
+      },
+      {
+        "bytes": 502,
+        "path": "libsndfile-native-audit-summary.json",
+        "sha256": "757feced6774a0a7a68abe28ec743a6bb971a15396cd21c566cc61be9f61526b"
+      },
+      {
+        "bytes": 1111,
+        "path": "soxr-marker-build.json",
+        "sha256": "bdada266ccc789664edbdf23a6542260912bd3318070768b0caa4e91adcad240"
+      },
+      {
+        "bytes": 29910,
+        "path": "soxr-marker-wheel-inspect.json",
+        "sha256": "f0f50b528794d6f15a0adf8e4e9bb97addd443632224b494b43134572c75348d"
+      },
+      {
+        "bytes": 89222,
+        "path": "soxr-marker-materials.json",
+        "sha256": "4a7995d2a36f133d265323cbf354de6dc4cade30a59549e886a17aa7b7d5638d"
+      },
+      {
+        "bytes": 6783,
+        "path": "soxr-marker-probe-summary.json",
+        "sha256": "e47e23191a0a5f4147ac1e0324ca3d8ee8bd95b5986c61eebaf1994505e2e251"
+      },
+      {
+        "bytes": 957,
+        "path": "soxr-marker-regression-cp312.json",
+        "sha256": "7cc054a67d414288207e0d8f2a473f4353597df729ce9c8ce2fbc627de6a1671"
+      },
+      {
+        "bytes": 628,
+        "path": "soxr-marker-cp314-synthetic.json",
+        "sha256": "5e43512f50a348856055fc1047fbc7234e9891590517ba4feb97b1e3ff73fbd4"
+      },
+      {
+        "bytes": 980,
+        "path": "docs-diff.json",
+        "sha256": "940ab964d89def358df98d3ea0b298a9b3964d16e4361b9a4f05f84acd443dec"
+      },
+      {
+        "bytes": 4524,
+        "path": "hub-pr192-step102-docs.patch",
+        "sha256": "48c6ebdc99023c6a08738d97544dab8cc45728cd9174093cb941af58f8e520cf"
+      }
+    ],
+    "schema": "hub-pr192-tt-step102-evidence-manifest-v1",
+    "status": "technical diagnostics only; legal sufficiency not approved"
+  },
+  "helper_manifest": {
+    "files": [
+      {
+        "bytes": 17898,
+        "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+        "git_blob": "a56a40efc1a1a66546b731f4ea03b96df4340e6b",
+        "path": "wave_diagnostic.py",
+        "sha256": "1546d4db2d750792f3fd5828d3637087cf7ebb4e0f40d659d26deed98c9b087c"
+      },
+      {
+        "bytes": 4320,
+        "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+        "git_blob": "c202b9a97726f00c3c8813b7ec12a7328c00c5fd",
+        "path": "pcm_reference.py",
+        "sha256": "ca7f8eb6dbb5e7bb540036d9c53e04d7225746169522e9faa11f8850d7f9af57"
+      },
+      {
+        "bytes": 1075,
+        "git_blob": "c9978caa138227ab874fa7549ed671f748cad1c7",
+        "path": "LICENSE-MIT.txt",
+        "scope": "wave_diagnostic.py and pcm_reference.py original code only",
+        "sha256": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021"
+      }
+    ],
+    "license_scope": "The MIT notice applies only to original code in the two listed helper files. It does not grant rights to third-party materials or the mixed recipient archive.",
+    "schema": "tt-step102-helper-supplement-v1",
+    "source_commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+    "source_repository": "DOKOS-TAYOS/Microsoft-Store"
+  },
+  "lock_reconciliation": {
+    "inner_tar": {
+      "bytes": 122880,
+      "name": "recipes/hub-step34b-native-adapters.tar",
+      "sha256": "1a28f5f06cf3891c92f12416f8644b1e2b215829d16cb08c7fd868080c31e408"
+    },
+    "locks": [
+      {
+        "commit_lf_bytes": 91,
+        "commit_lf_git_blob": "be2c2ba53c3d0f785a16669aba26ec120ce9a542",
+        "commit_lf_sha256": "954be98193e1759c8f63bfc30394bbbefec94c8cc96b2671023f8074a512df52",
+        "line_count": 1,
+        "name": "bootstrap.lock.txt",
+        "tar_bytes": 92,
+        "tar_git_blob": "5245a289d4c1e6551e6ce64e361beb32f7f4e92f",
+        "tar_sha256": "0dd3f59d4f40bf4afba7e144114723aeff37feb37b181fdc543f271b76c1f110",
+        "verified_difference": "only LF-to-CRLF"
+      },
+      {
+        "commit_lf_bytes": 874,
+        "commit_lf_git_blob": "07dfc659d9c2f205d1ea8a71d56d31e1cb63ef8e",
+        "commit_lf_sha256": "bc9d8223edbbb5cf8d4f54c0002d26cd0d0bf6ff43acb112c4360d84a93856b4",
+        "line_count": 9,
+        "name": "build.lock.txt",
+        "tar_bytes": 883,
+        "tar_git_blob": "2882c1e3360a575e842d63723f1697ec466be69b",
+        "tar_sha256": "c66ad0e5bb3a4fe3e672b6c6430dcd74c1b5138bd22da570af6f04d3b47383d0",
+        "verified_difference": "only LF-to-CRLF"
+      },
+      {
+        "commit_lf_bytes": 660,
+        "commit_lf_git_blob": "9ab1a7dfd2587879c92bf96b489136c64586a88a",
+        "commit_lf_sha256": "3649da725a77cc91032250d900b50e22c1e389c536a98c985d257035a911eb6a",
+        "line_count": 7,
+        "name": "test.lock.txt",
+        "tar_bytes": 667,
+        "tar_git_blob": "8eab43071b39cc8f7ae1744cdb60f9cce908bc5a",
+        "tar_sha256": "1f3f77b9a06d75a62ee40d955186cbfd7f25933080092ee5f76cee6666b653a7",
+        "verified_difference": "only LF-to-CRLF"
+      }
+    ],
+    "recipient_zip_sha256": "a6be9dc9cd195e49bad55e9e83f129f89c3548461dd82afd18a881f313ce5f13",
+    "schema": "tt-step102-lock-reconciliation-v1",
+    "source_archives": [
+      {
+        "bytes": 175870,
+        "member": "soxr/source/soxr-1.2.0.tar.gz",
+        "path": "soxr-1.2.0.tar.gz",
+        "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef"
+      },
+      {
+        "bytes": 1145390,
+        "member": "soxr/source/nanobind-3.1.0.tar.gz",
+        "path": "nanobind-3.1.0.tar.gz",
+        "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3"
+      }
+    ],
+    "source_commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+    "supplement_archive": {
+      "bytes": 9311,
+      "members": [
+        "LICENSE-MIT.txt",
+        "manifest.json",
+        "pcm_reference.py",
+        "wave_diagnostic.py"
+      ],
+      "path": "hub-pr192-tt-step102-helper-supplement.zip",
+      "sha256": "083eaf9a35a921c436f3eba45eb23572733c24618b30a23daff053b3e53a3e7c"
+    },
+    "supplement_files": [
+      {
+        "bytes": 17898,
+        "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+        "git_blob": "a56a40efc1a1a66546b731f4ea03b96df4340e6b",
+        "path": "wave_diagnostic.py",
+        "sha256": "1546d4db2d750792f3fd5828d3637087cf7ebb4e0f40d659d26deed98c9b087c"
+      },
+      {
+        "bytes": 4320,
+        "commit": "64aa2ace39d2c794b8277bd44a8877be9efff190",
+        "git_blob": "c202b9a97726f00c3c8813b7ec12a7328c00c5fd",
+        "path": "pcm_reference.py",
+        "sha256": "ca7f8eb6dbb5e7bb540036d9c53e04d7225746169522e9faa11f8850d7f9af57"
+      },
+      {
+        "bytes": 1075,
+        "git_blob": "c9978caa138227ab874fa7549ed671f748cad1c7",
+        "path": "LICENSE-MIT.txt",
+        "scope": "wave_diagnostic.py and pcm_reference.py original code only",
+        "sha256": "4e61acae1d644148c824ac0e28452fba67e35bc87d2b221837db889b21fad021"
+      },
+      {
+        "bytes": 1203,
+        "path": "manifest.json",
+        "sha256": "d5a3b609ac7e914f63476a8ca4d608f673ce3132e5c5e9490c42d3f1c4995740"
+      }
+    ]
+  },
+  "input_receipt": {
+    "architecture": "AMD64",
+    "certifi_sdist": {
+      "bytes": 128901,
+      "expected_sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+      "filename": "certifi-2026.11.20.tar.gz",
+      "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+      "state": "downloaded-from-official-PyPI-metadata-and-verified"
+    },
+    "downloads_from_fixed_public_urls": [
+      "cmake-4.5.1-py3-none-win_amd64.whl",
+      "nanobind-3.1.0-py3-none-any.whl",
+      "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "pathspec-1.1.1-py3-none-any.whl",
+      "pip-26.3.1-py3-none-any.whl",
+      "scikit_build_core-1.1.2-py3-none-any.whl",
+      "setuptools_scm-10.3.4-py3-none-any.whl",
+      "vcs_versioning-2.6.0-py3-none-any.whl"
+    ],
+    "fixed_manifest_inputs": 18,
+    "python_target": "3.12.10",
+    "reused_existing_verified_inputs": [
+      "colorama-0.4.6-py2.py3-none-any.whl",
+      "iniconfig-2.3.1-py3-none-any.whl",
+      "packaging-26.4-py3-none-any.whl",
+      "pluggy-1.7.0-py3-none-any.whl",
+      "pygments-2.21.0-py3-none-any.whl",
+      "pytest-9.2.0-py3-none-any.whl",
+      "setuptools-84.2.1-py3-none-any.whl",
+      "soxr-1.2.0-cp312-abi3-win_amd64.whl"
+    ],
+    "schema": "tt-step102-input-receipt-v1",
+    "verified_inputs": [
+      {
+        "bytes": 1951159,
+        "filename": "pip-26.3.1-py3-none-any.whl",
+        "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 316917,
+        "filename": "nanobind-3.1.0-py3-none-any.whl",
+        "sha256": "96984dbe8154ffb86e653b1b60aaeed6985c710c5e75ad0279eb87943c66292d",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 295520,
+        "filename": "scikit_build_core-1.1.2-py3-none-any.whl",
+        "sha256": "7f4f959a467692db50bdd1ea7ce1507f2c7972e6023b753ee302d169bc4cec85",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 876263,
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "source": "reused from existing CP314 wheelhouse; size and SHA-256 verified"
+      },
+      {
+        "bytes": 33366,
+        "filename": "setuptools_scm-10.3.4-py3-none-any.whl",
+        "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 140049,
+        "filename": "packaging-26.4-py3-none-any.whl",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "source": "reused from existing CP314 wheelhouse; size and SHA-256 verified"
+      },
+      {
+        "bytes": 57328,
+        "filename": "pathspec-1.1.1-py3-none-any.whl",
+        "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 123154,
+        "filename": "vcs_versioning-2.6.0-py3-none-any.whl",
+        "sha256": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 43911938,
+        "filename": "cmake-4.5.1-py3-none-win_amd64.whl",
+        "sha256": "0ed06e4d5cee956328663a33ad6b76f0ec36a8df611dba8b212c282776263fdb",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 12580189,
+        "filename": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+        "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+        "source": "downloaded from the exact URL in pinned inputs.json; size and SHA-256 verified"
+      },
+      {
+        "bytes": 411776,
+        "filename": "pytest-9.2.0-py3-none-any.whl",
+        "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+        "source": "reused from retained step34B input set; size and SHA-256 verified"
+      },
+      {
+        "bytes": 27082,
+        "filename": "pluggy-1.7.0-py3-none-any.whl",
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+        "source": "reused from retained step34B input set; size and SHA-256 verified"
+      },
+      {
+        "bytes": 25335,
+        "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+        "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+        "source": "reused from retained step34B input set; size and SHA-256 verified"
+      },
+      {
+        "bytes": 7552,
+        "filename": "iniconfig-2.3.1-py3-none-any.whl",
+        "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+        "source": "reused from retained step34B input set; size and SHA-256 verified"
+      },
+      {
+        "bytes": 1250147,
+        "filename": "pygments-2.21.0-py3-none-any.whl",
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "source": "reused from retained step34B input set; size and SHA-256 verified"
+      },
+      {
+        "bytes": 394527,
+        "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+        "sha256": "a1e43e0fef9b87e58eddf4b760b0b3d5c23a58e29bf2a16b72f6b0b8880ec02c",
+        "source": "reused from existing CP314 wheelhouse; size and SHA-256 verified"
+      },
+      {
+        "bytes": 175870,
+        "filename": "soxr-1.2.0.tar.gz",
+        "sha256": "e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef",
+        "source": "reused from pinned step90 recipient ZIP; size and SHA-256 verified"
+      },
+      {
+        "bytes": 1145390,
+        "filename": "nanobind-3.1.0.tar.gz",
+        "sha256": "6661e3dc1434d78781ccf7913442d90361dab395c3424efadb63bbb6ddea7ea3",
+        "source": "reused from pinned step90 recipient ZIP; size and SHA-256 verified"
+      }
+    ],
+    "wheel_count": 16
+  },
+  "technical_status": {
+    "certifi_sdist": "PASS",
+    "cp312_historical_probe": "PASS",
+    "cp312_historical_regression": "PASS",
+    "cp314_abi3_synthetic": "PASS",
+    "docs_diff": "PASS",
+    "helper_supplement": "PASS",
+    "legal_redistribution_sufficiency": "NOT_APPROVED",
+    "libsndfile_native_audit": "PASS",
+    "lock_reconciliation": "PASS",
+    "soxr_marked_variant": "PASS"
+  },
+  "operator_scope": {
+    "PR196_ledger_or_stage_tools_run": false,
+    "application_installed_or_launched": false,
+    "certificates_modified": false,
+    "libsndfile_recompiled": false,
+    "libsndfile_wav_roundtrip_repeated": false,
+    "msix_packaged_or_signed": false,
+    "previous_candidates_modified": false,
+    "publications_or_releases": false,
+    "repositories_modified": false,
+    "retained_source_archive_unchanged": true,
+    "soxr_baseline_rebuilt": false
+  },
+  "libsndfile": {
+    "baseline_sha256": "22518c16f9d13eda5ae5adf999c4740d7d16cc2d6b178b36dd4ac2f759a38559",
+    "candidate_sha256": "10fff419a427fc0cac45a25742a8dae895685d3502922fb5e5353c37cfa15cc1",
+    "missing_sf_exports": [],
+    "required_sf_exports": 41,
+    "result": "PASS",
+    "schema": "tt-step102-libsndfile-native-audit-summary-v1",
+    "scope": "Read-only PE import/export audit. This does not establish static-link completeness or legal redistribution sufficiency.",
+    "unexpected_candidate_imports": []
+  },
+  "soxr_build": {
+    "architecture": "AMD64",
+    "baseline_build_repeated": false,
+    "build_flags": [
+      "USE_SYSTEM_LIBSOXR=OFF",
+      "BUILD_SHARED_LIBS=OFF",
+      "WITH_OPENMP=OFF",
+      "WITH_LSR_BINDINGS=OFF",
+      "BUILD_TESTS=OFF",
+      "PYSOXR_STUB_GEN=ON"
+    ],
+    "build_lock_rows": 9,
+    "cmake": {
+      "bytes": 14344776,
+      "sha256": "0c723a8c556113b61cc6b764cfce999783c6a9e4e6f2fd91e45576c58429d392",
+      "version": "4.5.1"
+    },
+    "compilation_invocations": 1,
+    "python": "3.12.10",
+    "schema": "tt-step102-soxr-build-v1",
+    "source_after_sha256": "c353d5e7a62ca34c656fc97de6b1eda02880f23e52fe52c4bce81bc4d680f558",
+    "source_patch_sha256": "65a8fbe84c8c1d268c758aca9542efa196a1b5f60d5a6b6cf52d1ee06efef732",
+    "source_variant": "marker",
+    "wheel": {
+      "bytes": 207908,
+      "filename": "soxr-1.2.0-cp312-abi3-win_amd64.whl",
+      "sha256": "aa391ecd3d4017e73f27a3b14dc252a6631b46711cbb72ad21891c8957ad6d18"
+    }
+  },
+  "soxr_cp312_regression": {
+    "schema": "tt-r171-soxr-regression-v1",
+    "role": "marker",
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "soxr": "1.2.0",
+    "libsoxr": "0.1.3-28-g88eeb1a",
+    "extension": {
+      "member": "soxr/soxr_ext.pyd",
+      "identity": {
+        "sha256": "e6cbeb1ccc2aa03483aa57d42918011761ab15ddc1abd0d6784abb4389551958",
+        "bytes": 422912
+      },
+      "native_loaded_path_verified": true
+    },
+    "crt": {
+      "member": "msvcp140.dll",
+      "identity": {
+        "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+        "bytes": 652136
+      },
+      "native_loaded_path_verified": true
+    },
+    "engines": {
+      "HQ": "tt-r170-user-recombined-libsoxr",
+      "VHQ": "tt-r170-user-recombined-libsoxr"
+    },
+    "random_seed": 171,
+    "collected": 390,
+    "status_counts": {
+      "passed": 390,
+      "failed": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "errors": 0
+    },
+    "unexpected_xfails": 0,
+    "pytest_exit_code": 0,
+    "pass": true
+  },
+  "soxr_cp314_synthetic": {
+    "architecture": "AMD64",
+    "extension": {
+      "bytes": 422912,
+      "member": "soxr/soxr_ext.pyd",
+      "sha256": "e6cbeb1ccc2aa03483aa57d42918011761ab15ddc1abd0d6784abb4389551958",
+      "source_marker_returned": true
+    },
+    "libsoxr": "0.1.3-28-g88eeb1a",
+    "numpy": "2.5.5",
+    "python": "3.14.11",
+    "schema": "tt-step102-soxr-cp314-synthetic-v1",
+    "soxr": "1.2.0",
+    "synthetic_resample": {
+      "finite": true,
+      "input_frames": 4800,
+      "input_rate": 48000,
+      "output_frames": 4410,
+      "output_rate": 44100,
+      "peak_abs": 1.0000231266021729,
+      "quality": "HQ",
+      "result": "PASS"
+    }
+  },
+  "original_docs_diff": {
+    "base_commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+    "files": [
+      {
+        "base_sha256": "d4765017078e48a23b61b139a977103c760ea3229ad9781ed80a3e319f2707cd",
+        "bytes_after": 548020,
+        "bytes_before": 545758,
+        "draft_sha256": "c73f332674378b8936c91ae3f19923b7eff4d89c7c522258678afabfa21eda7d",
+        "path": "docs/RELEASE_STATUS.md"
+      },
+      {
+        "base_sha256": "f158a75a77f85564f92ecdab93d2bcd29eae26427b6fd309136a483768c1b3ae",
+        "bytes_after": 6227,
+        "bytes_before": 4851,
+        "draft_sha256": "3b5e5a7e349d1dbbf7de27502a8826b9af41d35b34ac1ab9f8ca2b9e84f09cc4",
+        "path": "docs/recipient-materials/TRANSTOOLS-README.md"
+      }
+    ],
+    "patch": {
+      "applied_to_shared_checkout": false,
+      "bytes": 4524,
+      "git_apply_check": "PASS",
+      "new_lines_trailing_whitespace": false,
+      "sha256": "48c6ebdc99023c6a08738d97544dab8cc45728cd9174093cb941af58f8e520cf"
+    },
+    "schema": "tt-step102-docs-diff-v1"
+  },
+  "integration_notes": [
+    "Initial diagnostic invocation used the wrong path and did not execute the probe; corrected invocation and regression passed.",
+    "No repeat compilation, WACK, packaging or installation is required solely for this checkpoint.",
+    "Preserve original ZIPs, candidates and locks; do not use marked wheel as a production input.",
+    "PR #196 merged separately; synchronize the relevant branch before any ledger or staging tool reuse. Do not duplicate its changes.",
+    "Pillow payload-specific exclusion stands; separate source PR audit gates are not waived.",
+    "TNE material/notice review and focused live-import/DPI assessment remain separate and prioritized."
+  ]
+}

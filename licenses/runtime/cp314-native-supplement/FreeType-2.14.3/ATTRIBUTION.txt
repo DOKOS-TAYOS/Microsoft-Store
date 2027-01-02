@@ -1,0 +1,7 @@
+This software is based in part on the work of the FreeType Team.
+
+FreeType 2.14.3 — FreeType Project (https://freetype.org/).
+The FreeType License (FTL) is provided in FTL.TXT.
+
+Este software está basado en parte en el trabajo del equipo de FreeType.
+La licencia FreeType (FTL) se incluye en FTL.TXT.

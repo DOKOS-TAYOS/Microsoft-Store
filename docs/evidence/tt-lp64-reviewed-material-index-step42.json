@@ -1,0 +1,89 @@
+{
+  "schema": "tt-lp64-reviewed-material-manifest-index-v1",
+  "scope": "Independently reviewed retained prebuild and completed build evidence, not the complete postbuild object/material or recipient roster.",
+  "prebuild_material_manifest": {
+    "member": "TransTools/openblas-step39b-materials-manifest.json",
+    "sha256": "08d8185067119825dfacd385e1dc0c8e1980194fbcf04fb25c97a47e82337804"
+  },
+  "completed_build_evidence_manifest": {
+    "member": "evidence-manifest.json",
+    "sha256": "c00a95083bf5b286815666ce40b3030026e2f5ed4dc290ce46006a6167ea1869"
+  },
+  "candidate": {
+    "path": "source/libscipy_openblas.dll",
+    "bytes": 20262912,
+    "sha256": "eeebcb551abccf6c2402c07556e168b76a67e60e8e9018eb695bb410de573e64"
+  },
+  "build_evidence": [
+    {
+      "path": "abi-review.json",
+      "bytes": 1685595,
+      "sha256": "80494f93f999966b19ed5a74be52c0ddd8af111422b8d91e82e8fb998fd5b5ce"
+    },
+    {
+      "path": "baseline-probe.json",
+      "bytes": 605,
+      "sha256": "476f8039d889f8cbf2231663701dcc9df9358cecd78731315798b64f3841e684"
+    },
+    {
+      "path": "build-log.txt",
+      "bytes": 10562687,
+      "sha256": "aa8f956f67c808cbce21ba3287ee8de0f21c15bf3a81c5389282d0f21f82ee64"
+    },
+    {
+      "path": "candidate-probe.json",
+      "bytes": 605,
+      "sha256": "956e76169c44a046d17f269f9d0f39fab12ab89aa027024ce3f7b5b8aa61f923"
+    },
+    {
+      "path": "compiler-and-archives.txt",
+      "bytes": 4688,
+      "sha256": "272a12ebf2bcd69a2d81501202b240ccdc7a4ce786545ef4b90c13bfc71f413b"
+    },
+    {
+      "path": "effective-make-command.txt",
+      "bytes": 643,
+      "sha256": "2015d0430a4cd56ba5a96322ecf995f839856feb2cd0861147db6ec166b01a6c"
+    },
+    {
+      "path": "map-review.json",
+      "bytes": 597931,
+      "sha256": "78a157908ca0961545f3ba10df10edd1e8b21c2ec23999f88f4169f7b7068c80"
+    },
+    {
+      "path": "openblas-step41-result.json",
+      "bytes": 1649,
+      "sha256": "f044419a6e899727c12f2664052f79415d41fa9ece5a8a4e99c41b593c6b11af"
+    },
+    {
+      "path": "output.map",
+      "bytes": 6171829,
+      "sha256": "d1bccf7cee8bb937bc5b630a7833cab4e0646a9788c43f1072c333360dea5365"
+    },
+    {
+      "path": "probe-comparison.json",
+      "bytes": 771,
+      "sha256": "2c4c679c5cb22d5ccb32672d0771a7398897cbf30088975bb41dfc7bd0579645"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 1528,
+      "sha256": "15a080670dee1130be55be8627cd2310e5eca24d3dd391d0e763c32f86f939c1"
+    },
+    {
+      "path": "step41-openblas-build-transcript.txt",
+      "bytes": 2679,
+      "sha256": "c778b81f0f1f385ebdf864610a9c5f0b7adf6387984b75193299d9e55ccfd07f"
+    },
+    {
+      "path": "step41-openblas-probes-transcript.txt",
+      "bytes": 3705,
+      "sha256": "cfb449209b0e100ed4632e4a1e99708c78b3834f116f9b46590ceff00eb27053"
+    },
+    {
+      "path": "step41-openblas-review-transcript.txt",
+      "bytes": 3288,
+      "sha256": "de11be3f60e06f0eca556ea9c9598776daccb9eb84a0b538c40160256fd8f1b0"
+    }
+  ]
+}

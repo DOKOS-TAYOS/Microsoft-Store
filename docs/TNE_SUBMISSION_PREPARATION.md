@@ -2,6 +2,36 @@
 
 **Preparation and historical submission record; not a published listing.** Not a legal opinion or further authorization to upload, submit, install, sign, or distribute. Use the [current candidate record](TNE_PRIVATE_BUILD.md#2026-12-23--exact-replacement-msix-text-review-pass-conditional-upload-only-authorization-r182) and [confirmed product identity](../preflight/TensorNetworkEditorMSIX/store_identity.json). The previously retained r120 MSIX (26,802,443 bytes, SHA-256 `4fb777b853426e4dabc4ce1cd163b1f453cbb69bd1609b526c69b41830bea133`) is historical and inaccessible in the current builder; do not target it for the next upload. Do not alter the new private package, enable the matrix or purchase a certificate. Do not copy the existing products' live portal settings without confirming this product's audience, terms and declarations.
 
+## 2026-12-26 — current maintained package 1.2.0.0 (steps 32–35)
+
+The new private candidate, not the historical 1.1.1.0 package, is the intended
+next submission input after local acceptance and further owner authorization.
+The selected unsigned MSIX is 46,765,309 bytes, SHA-256
+`fc339b4dfba3b7d267b32fc9519deda20070500d0de58fe56a47e947624591a3`.
+The Windows postflight reported `packed-and-content-verified` for 1,406
+files; the independent receipt review verified all 22 evidence entries,
+exact 1,399-file assembled inventory, manifest and actual image pixels. The
+MSIX bytes are retained only on the owner's Windows host; independent
+coordinator inspection of the MSIX itself is not claimed. The owner authorized
+local acceptance with a separately signed temporary test copy and a specific
+temporary trust certificate; keep the unsigned MSIX unchanged. Never upload
+the test-signed copy, or treat local signing as Store certification. Installed
+functional acceptance/user feedback and cleanup of the temporary certificate
+remain pending until evidence is received.
+
+Re-use the approved bilingual titles, descriptions, terms, existing genuine
+repository images and public privacy/support links (review actual applicability
+and availability); no new screenshot or descriptive approval requested unless
+a real delta emerges. Spain/free/private owner audience/manual hold remains
+the owner-approved initial scope. The historical certified or in-certification
+submission has not been replaced, cancelled or published by this preparation;
+check actual Partner Center state before any new upload. After installed
+acceptance and final material/security review, request exact candidate upload
+permission, retain manual hold, then certification-only permission as applicable.
+Private availability and final public release remain distinct approvals. Do not
+assume the new candidate inherits the earlier certification, IARC or WACK
+result; no public publication has been authorized. No new MSIX build indicated.
+
 ## 2026-12-23 — submission sent to certification (r192)
 
 Publisher-relayed Codex result: after the owner's r191 explicit permission, existing Submission 1 was sent **only to certification**. Partner Center displayed **En proceso de certificación**: submission complete, preprocessing in progress, certification had not begun. All sections were complete, the existing exact MSIX was Validated, and the private audience/manual hold remained unchanged; the portal waits for the owner to select Publish now. No publication (including private release), installation, rebuild or duplicate upload. WACK and installed acceptance remain NOT TESTED. Coordinator did not independently access the authenticated portal or receive the local updated handoff. Codex reports preserving unrelated edits and not advancing its dirty r189 checkout.

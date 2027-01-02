@@ -1,0 +1,95 @@
+{
+  "schema": "tne-tt-step113-zstd-sanitized-receipt-v1",
+  "source_report": {
+    "bytes": 6771,
+    "sha256": "a513f5fcde89744b1cf24e640a507d95506ef2430d9e563904827bfb4d4a605d",
+    "canonical_sha256": "abd057fb592e098450ed5940fbf2ceddeac44b4931f901bc0b72669bbba4428a",
+    "integrity": "PASS",
+    "scope": "Original report kept private; publisher and package identity names omitted."
+  },
+  "plan": {
+    "verified_ref": "f888a302ba8003f5f2d650cfa811457c31689c85",
+    "git_blob": "5fb867d42fad36438bbc22727e0165296aba5483",
+    "sha256": "c5859d378548ab7a56a426f8a78de41d93ac41fdc0416ce0359e80a54f78b5df",
+    "match_report_plan_sha256": true
+  },
+  "applications": {
+    "tne": {
+      "store_version": "1.2.0.0",
+      "architecture": "x64",
+      "msix": {
+        "sha256": "f09c8ffa8ce293bc5d83dca995322218b38a07c62ebb275917e312a83a66ed95",
+        "bytes": 46612149,
+        "matches_expected": true
+      },
+      "manifest_sha256": "8bb2df70bbceb8b2a1e91775d0257d5944d51cbd128f43761140a9b5f5774a6c",
+      "inventory": {
+        "sha256": "481a3b448f306e94be3cae15cbae6128f39d272d21bd1deb7ea0e8753d746ac2",
+        "matches_plan": true
+      },
+      "zstd_member": {
+        "name": "_internal/_zstd.pyd",
+        "bytes": 503008,
+        "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31",
+        "matches_retained_inventory_row": true
+      },
+      "inventory_row_matches": true,
+      "payload_matches_inventory": true,
+      "planned_notice_count": 102,
+      "notice_bytes_match_count": 102,
+      "notices_verified_against_payload_and_msix": true,
+      "threading_attribution": {
+        "classification": "absent",
+        "exact_header_bytes": 468,
+        "exact_header_sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934",
+        "exact_substring_matches": 0,
+        "partial_matches": 0
+      }
+    },
+    "transtools": {
+      "store_version": "1.0.0.0",
+      "architecture": "x64",
+      "msix": {
+        "sha256": "8c3e240b747c5db3f8306e5f8fca34de61e3876723415175536570655402cd21",
+        "bytes": 150895077,
+        "matches_expected": true
+      },
+      "manifest_sha256": "cbd9e7014eabadf6eaa47c276e08ff0d0b05c98b1f7ae2402c9b10d6ece6d099",
+      "inventory": {
+        "sha256": "18b3f68095779d9ba09d485b312f0bfa59174a0d9c622aff7a8dcee5c989200c",
+        "matches_plan": true
+      },
+      "zstd_member": {
+        "name": "_internal/_zstd.pyd",
+        "bytes": 503008,
+        "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31",
+        "matches_retained_inventory_row": true
+      },
+      "inventory_row_matches": true,
+      "payload_matches_inventory": true,
+      "planned_notice_count": 248,
+      "notice_bytes_match_count": 248,
+      "notices_verified_against_payload_and_msix": true,
+      "threading_attribution": {
+        "classification": "absent",
+        "exact_header_bytes": 468,
+        "exact_header_sha256": "bc7cabc82e9e352141083bba3fd2b193c53fa6efc47de4997061d868f0999934",
+        "exact_substring_matches": 0,
+        "partial_matches": 0
+      }
+    }
+  },
+  "materials_availability": {
+    "status": "NOT_LOCATED_IN_STEP113_LOCAL_REVIEW",
+    "files": [
+      "tne-1.2.0.0-notices.zip",
+      "transtools-1.0.0.0-notices.zip",
+      "openblas-ilp64-e73e883d0291-source-materials.zip",
+      "transtools-1.0.0.0-rebuild-source-materials.zip"
+    ],
+    "scope": "No newly verified ZIP bytes. Does not invalidate prior evidence or prove irrecoverable deletion. Locate exact retained bytes or plan separately authorized reconstruction with new identities if unavailable."
+  },
+  "step107": "NOT_VERIFIED_NO_DEDICATED_REPORT_LOCATED",
+  "legal_sufficiency": "NOT_APPROVED",
+  "scope": "Read-only operator report, independently checked report integrity and exact remote plan. Reviewer did not reopen local MSIX or ZIP bytes. No build, execution, package, signature, installation, release or source offer."
+}

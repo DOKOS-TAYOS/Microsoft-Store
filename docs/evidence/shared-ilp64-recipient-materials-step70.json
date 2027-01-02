@@ -1,0 +1,293 @@
+{
+  "schema": "shared-ilp64-notice-and-source-material-selection-v1",
+  "status": "prepared-for-final-review-not-authorized-for-distribution",
+  "scope": "Independent, additive references for the unchanged NumPy ILP64 library in TNE and TT. No claim that every reference component is actually linked, that the GCC exception applies to every object, or that source delivery or legal approval is complete. Do not modify previous candidates.",
+  "applies_to": {
+    "dll_sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+    "reference_wheel": "scipy_openblas64-0.3.34.237.2-py3-none-win_amd64.whl",
+    "wheel_sha256": "a9115196d496c31db5065144b214d2906835843bd150b25ea051993f0c44d",
+    "retain_original_notice": {
+      "path": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/LICENSE.txt",
+      "bytes": 46462,
+      "sha256": "7317b3a9eb806cc83a0cc6b1c7c2fbe6018eed556daa9996e6e3a727a2a5bfbe"
+    }
+  },
+  "private_source_inputs": [
+    {
+      "file": "openblas-ilp64-source.tar",
+      "component": "OpenBLAS source",
+      "commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+      "tree": "e7f527d234c6d020962007ecf039ea72203a569f",
+      "bytes": 195686400,
+      "sha256": "d0fb6f45da2cc5b9f6d4ac014a5f734e9b5129a41d9a85566d3ea6af32545a94",
+      "files": 12622,
+      "member_manifest_sha256": "74d08bca31b556a6be5651858b5bb93f7f93ba0d0b56d4d0be57f4ced1e0c0dc",
+      "retention_evidence": "Step 64 receipt, received step 66; reported exact raw Git blob readback, not a local re-read of archive bytes."
+    },
+    {
+      "file": "openblas-ilp64-recipe.tar",
+      "component": "MacPython publishing recipe",
+      "commit": "596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+      "tree": "c2ef989a093a65b0d1907486348299487cbf139f",
+      "bytes": 2252800,
+      "sha256": "cd5bbfd1e1a23f89f500d11f25acea9a6c6137629bbada096dd97c4cb3bd0d62",
+      "files": 49,
+      "member_manifest_sha256": "4be1dc5981c29663475d07dc2dafc66093d9ef715085a3a6a1e26b93f3750682",
+      "gitlink": {
+        "path": "OpenBLAS",
+        "commit": "1ad90fb122f1e5d06646c40d807c7d48f38f7d9b"
+      },
+      "retention_evidence": "Same receipt. The source archive supplies the separately retained gitlink tree."
+    },
+    {
+      "file": "gcc-10.3.0.tar.xz",
+      "bytes": 76692288,
+      "sha256": "64f404c1a650f27fc33da242e1f2df54952e3963a49e06e73f6940f3223ac344",
+      "retention_evidence": "Publisher reported signed source retention r116; no independent local archive read in step 70."
+    },
+    {
+      "file": "gcc-10.3.0.tar.xz.sig",
+      "bytes": 310,
+      "sha256": "38b618d5e3de8c1bde92547bfb19fd1e7c41c9b7ad715e3a968a516a951fbec2",
+      "retention_evidence": "Publisher reported signature verification r116. Retain signature and source together."
+    }
+  ],
+  "upstream_references": {
+    "openblas": "https://github.com/OpenMathLib/OpenBLAS/tree/1ad90fb122f1e5d06646c40d807c7d48f38f7d9b",
+    "recipe": "https://github.com/MacPython/openblas-libs/tree/596ed7c42625e6a85b03cd1112b019d2e4c4b350",
+    "gcc_source": "https://ftp.gnu.org/gnu/gcc/gcc-10.3.0/",
+    "gcc_rtools_recipe": "https://github.com/r-windows/rtools-ucrt/tree/c5344cc8c7e310ee4eee513b2381af2e75d65cb9/mingw-w64-gcc",
+    "mingw_source": "https://github.com/mingw-w64/mingw-w64/tree/acc9b9d9eb63a13d8122cbac4882eb5f4ee2f679",
+    "mingw_rtools_recipe": "https://github.com/r-windows/rtools-ucrt/tree/7829913d813f0afaeb75083987286196710c1f94",
+    "toolchain_limit": "Rtools GCC recipe correspondence strongly supported, not historical compile attestation; MinGW/CRT/winpthreads source and recipe references from existing LP64 review, winpthreads pkgrel discrepancy unresolved. Do not assert ILP64 member linkage. If an obligation for additional source material is established, ensure exact applicable source/patch/build materials are available prior to distribution, not just links."
+  },
+  "notice_files": [
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/gcc-10.3.0/COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "git_blob": "e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING.RUNTIME",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/gcc-10.3.0/COPYING.RUNTIME",
+        "bytes": 3324,
+        "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/gcc-10.3.0/COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "git_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/gcc-10.3.0/COPYING3",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/gcc-10.3.0/COPYING3",
+        "bytes": 35147,
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-source.tar",
+      "member": "lapack-netlib/LICENSE",
+      "bytes": 2266,
+      "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+      "git_blob": "96b04c9885751071d9513ee9871b400d75379ea8",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/LAPACK/LICENSE",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/LAPACK/LICENSE",
+        "bytes": 2266,
+        "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-source.tar",
+      "member": "lapack-netlib/LAPACKE/LICENSE",
+      "bytes": 1545,
+      "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843",
+      "git_blob": "2c954cd605ce885eeb5b0018882cc74026ef689e",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/LAPACKE/LICENSE",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/LAPACKE/LICENSE",
+        "bytes": 1545,
+        "sha256": "871f415ebd2fd06c7ab8cc3c0016aa2d26b918622345116e2d0c740b688d4843",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-recipe.tar",
+      "member": "tools/LICENSE_win32.txt",
+      "bytes": 44231,
+      "sha256": "1ce4c83d89bc30a0a97d4bc18d72ccaa9d3cb7c90ba1408c6b3e29ebf0c5a71c",
+      "git_blob": "686114181ae99af3e14673455bf4c7b9f1c96008",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/MacPython/LICENSE_win32.txt",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/MacPython/LICENSE_win32.txt",
+        "bytes": 45111,
+        "sha256": "a16660d901baa2bf9471e3cceec62e3eeec6c1e9536a08950ba6ff4100f9826f",
+        "equality": "LF-normalized-only"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-recipe.tar",
+      "member": "LICENSE.txt",
+      "bytes": 1319,
+      "sha256": "8bcce7698314809161cc3c9a1bcad21af2c754f4219f269bbd0056b3a6e1f4a8",
+      "git_blob": "b1dbb57acb876439b5b34e0a748403d57d6ef123",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/MacPython/LICENSE.txt",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/MacPython/LICENSE.txt",
+        "bytes": 1344,
+        "sha256": "f91d56c46132504271b8d63395c92ce7f40b6b9a9947fae859ca06aa3793adae",
+        "equality": "LF-normalized-only"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "git_blob": "28fa9514c036c2ae6a545fc9fe75c37baecf596d",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/COPYING",
+        "bytes": 2326,
+        "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 10936,
+      "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
+      "git_blob": "ca6a077e24b81d4f0ae9b952b6fbcaf370a78d6a",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+        "bytes": 10936,
+        "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+      "git_blob": "decbf46bde9d87a0c2250fe33ece1b7e0724ee6e",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+        "bytes": 5905,
+        "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/DISCLAIMER",
+      "bytes": 2245,
+      "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340",
+      "git_blob": "51261a8ec4b5c5b6b074317fab1d7f506eb30425",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/DISCLAIMER",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/DISCLAIMER",
+        "bytes": 2245,
+        "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/DISCLAIMER.PD",
+      "bytes": 454,
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+      "git_blob": "91fb0d6dc9d1f65394cbec575a857e635868ed74",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/DISCLAIMER.PD",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/DISCLAIMER.PD",
+        "bytes": 454,
+        "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "hub_file",
+      "source": "licenses/runtime/tt-lp64-references/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "git_blob": "3507701238b798b1ddbf4d5ffe16f285f4458963",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/mingw-w64/mingw-w64-libraries/winpthreads/COPYING",
+        "bytes": 2883,
+        "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-source.tar",
+      "member": "LICENSE",
+      "bytes": 1548,
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+      "git_blob": "22745000fc9132da66655b83e0a1659155db4f51",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/OpenBLAS/LICENSE",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/OpenBLAS/LICENSE",
+        "bytes": 1548,
+        "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-source.tar",
+      "member": "reference/LICENSE",
+      "bytes": 963,
+      "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da",
+      "git_blob": "85061f29fe7a173e634837f80a42a999b904092f",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/reference/LICENSE",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/reference/LICENSE",
+        "bytes": 963,
+        "sha256": "c1ceeff23f242ddac805ba9d332f58b559454ec00447e65540c0e818f7de69da",
+        "equality": "exact"
+      }
+    },
+    {
+      "source_kind": "tar_member",
+      "archive": "openblas-ilp64-source.tar",
+      "member": "relapack/LICENSE",
+      "bytes": 1079,
+      "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a",
+      "git_blob": "edeb4046e18322226ff17f2d2fbb51cc93b1cc0b",
+      "tne_destination": "licenses/runtime/cp314-native-supplement/OpenBLAS-ILP64-0.3.34.237.2/references/ReLAPACK/LICENSE",
+      "tt_existing_reference": {
+        "path": "licenses/native-replacements/lp64/ReLAPACK/LICENSE",
+        "bytes": 1079,
+        "sha256": "abd17b9664b38cfab093e7cca625ac08d3a686fc63142ea58c27bae15969dd3a",
+        "equality": "exact"
+      }
+    }
+  ],
+  "delivery": {
+    "proposed_shared_component_release_tag": "openblas-ilp64-0.3.34.237.2-source-materials",
+    "status": "proposed-no-release-or-assets-created",
+    "reuse": "One reviewed component-version bundle may serve both applications while DLL hash and applicable source/notice and material obligations are unchanged. Link from respective final package-specific indexes. Do not publish raw source TARs without final rights/content/privacy review; do not include Rtools/VS/SDK binaries, logs, signing material or private paths. Attach no live offer until actual authorized no-charge access is verified."
+  },
+  "constraints": [
+    "For TNE add the selected references only to the next authorized final assembly; no stand-alone freeze or repack. Verify both whole retained TAR identities and selected member bytes before use; paths below are exact raw-blob archive paths. Existing hub reference files must match exact SHA-256.",
+    "For TT preserve the existing separate LP64 notice roster and attribute the same texts separately to the ILP64 component in its final component index; raw-text equality is exact for five sources and eight toolchain texts, and normalized-LF equality only for two MacPython texts. If final assembly requires exact raw ILP64 copies, use the same seven TAR members and eight hub references. The original ILP64 wheel notice must not be dropped.",
+    "Recheck only changed components if corrected Pillow or servicing changes the final payload. Final package ledger, applicable rights, source selection/availability, privacy and approval remain independent gates."
+  ]
+}

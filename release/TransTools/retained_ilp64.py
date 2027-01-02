@@ -9,9 +9,11 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import shutil
+import stat
 import struct
 import subprocess
 import sys
+import tarfile
 import zipfile
 from typing import Any
 
@@ -25,6 +27,12 @@ EVIDENCE = REPO / "docs/evidence/tt-r174-ilp64-source-preparation.json"
 EVIDENCE_SHA = "1572de4bd12edc612a644976ebff58fedaf04c3197845486394bef7b14b57a11"
 BUILD_SHA = "0079c6ce4d544e8ecb2b57c6345270efac58d3c7832a5f3d58f3226618cec77e"
 DLL_SHA = "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a"
+# Exact locally retained and read-back source TARs (steps 64, 70 and 75).
+# These pins identify the archives, not their redistribution clearance.
+SOURCE_ARCHIVE = (195686400, "d0fb6f45da2cc5b9f6d4ac014a5f734e9b5129a41d9a85566d3ea6af32545a94",
+                  "74d08bca31b556a6be5651858b5bb93f7f93ba0d0b56d4d0be57f4ced1e0c0dc")
+WRAPPER_ARCHIVE = (2252800, "cd5bbfd1e1a23f89f500d11f25acea9a6c6137629bbada096dd97c4cb3bd0d62",
+                   "4be1dc5981c29663475d07dc2dafc66093d9ef715085a3a6a1e26b93f3750682")
 require = lp_prepare.require
 sha = lp_prepare.sha
 file_sha = lp_prepare.file_sha
@@ -95,6 +103,51 @@ def retain_tree(checkout: Path, members: dict, work: Path, output: Path) -> str:
     return digest
 
 
+def check_archive(archive: Path, pin: tuple[int, str, str]) -> None:
+    require(archive.is_file() and not archive.is_symlink() and
+            not getattr(archive.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+            "Expected a regular retained source TAR")
+    require(archive.stat().st_size == pin[0] and file_sha(archive) == pin[1],
+            "Retained source TAR differs from reviewed bytes")
+
+
+def retain_archive(archive: Path, members: dict, work: Path, output: Path,
+                   pin: tuple[int, str, str]) -> str:
+    """Materialize exactly the pinned TAR against the pinned raw Git roster.
+
+    Never use extractall, Git blob retrieval, or checkout filters. The caller
+    has checked the complete archive byte identity before creating the root.
+    """
+    ordered = sorted(members.values())
+    manifest = b"".join(f"{oid}\t{path}\n".encode() for path, oid in ordered)
+    require(sha(manifest) == pin[2], "Retained TAR Git roster differs")
+    work.mkdir()
+    output.mkdir()
+    (work / "source-blob-requests.txt").write_bytes(
+        b"".join(oid.encode("ascii") + b"\n" for _, oid in ordered))
+    with tarfile.open(archive, "r:") as tar:
+        for count, (path, oid) in enumerate(ordered, 1):
+            member = tar.next()
+            require(member is not None and member.name == path and member.isfile()
+                    and member.mode in (0o644, 0o755) and 0 <= member.size <= 128 * 1024**2,
+                    "Unexpected retained TAR member: " + path)
+            with tar.extractfile(member) as stream:
+                data = stream.read(member.size + 1)
+            require(len(data) == member.size and lp_prepare.blob(data) == oid,
+                    "Retained TAR raw blob differs: " + path)
+            dest = output / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("xb") as stream:
+                stream.write(data)
+            if count % 500 == 0:
+                print(f"Materialized {count}/{len(ordered)} retained TAR blobs", flush=True)
+        require(tar.next() is None, "Unexpected additional retained TAR member")
+    require(lp_prepare.verify_retained_tree(members, work, output) == pin[2],
+            "Retained TAR materialization differs")
+    (work / "members.tsv").write_bytes(manifest)
+    return pin[2]
+
+
 def patch_source(source: Path, wrapper: Path, evidence: dict) -> dict[str, str]:
     """Apply the exact two r174 Windows patches and the single version edit."""
     patches = evidence["openblas"]["patched_files_from_partial_scratch_copy"]
@@ -123,11 +176,23 @@ def patch_source(source: Path, wrapper: Path, evidence: dict) -> dict[str, str]:
     return result
 
 
-def prepare(source: Path, wrapper: Path, root: Path) -> None:
+def prepare(source: Path, wrapper: Path, root: Path, *,
+            source_archive: Path | None = None, wrapper_archive: Path | None = None) -> None:
     evidence = pinned_evidence(EVIDENCE.read_bytes())
+    require((source_archive is None) == (wrapper_archive is None),
+            "Provide both exact source TARs or neither")
     for checkout, key in ((source, "openblas"), (wrapper, "wrapper")):
         row = evidence[key]
-        lp_prepare.require_checkout(checkout, row["commit"], row["tree_metadata"]["root_tree"])
+        if source_archive is None:
+            lp_prepare.require_checkout(checkout, row["commit"], row["tree_metadata"]["root_tree"])
+        else:
+            # Archive route reads only pinned Git metadata, not checkout files.
+            require(lp_prepare.git(checkout, "rev-parse", "HEAD").decode().strip() == row["commit"]
+                    and lp_prepare.git(checkout, "rev-parse", "HEAD^{tree}").decode().strip() ==
+                    row["tree_metadata"]["root_tree"], "Wrong retained Git commit/tree")
+    if source_archive is not None and wrapper_archive is not None:
+        check_archive(source_archive, SOURCE_ARCHIVE)
+        check_archive(wrapper_archive, WRAPPER_ARCHIVE)
     require(not root.exists() and not root.is_symlink() and
             all(p != root and p not in root.parents and root not in p.parents
                 for p in (REPO, source, wrapper)), "Need a fresh private root outside all checkouts")
@@ -137,8 +202,13 @@ def prepare(source: Path, wrapper: Path, root: Path) -> None:
     root.mkdir()
     pristine = root / "pristine"
     raw_wrapper = root / "wrapper"
-    source_sha = retain_tree(source, members, root / "source-evidence", pristine)
-    wrapper_sha = retain_tree(wrapper, wrapper_members, root / "wrapper-evidence", raw_wrapper)
+    if source_archive is not None and wrapper_archive is not None:
+        source_sha = retain_archive(source_archive, members, root / "source-evidence", pristine, SOURCE_ARCHIVE)
+        wrapper_sha = retain_archive(wrapper_archive, wrapper_members, root / "wrapper-evidence",
+                                     raw_wrapper, WRAPPER_ARCHIVE)
+    else:
+        source_sha = retain_tree(source, members, root / "source-evidence", pristine)
+        wrapper_sha = retain_tree(wrapper, wrapper_members, root / "wrapper-evidence", raw_wrapper)
     build = root / "source"
     shutil.copytree(pristine, build)
     modified = patch_source(build, raw_wrapper, evidence)
@@ -156,6 +226,9 @@ def prepare(source: Path, wrapper: Path, root: Path) -> None:
         "wrapper_commit": evidence["wrapper"]["commit"], "wrapper_files": len(wrapper_members),
         "wrapper_member_manifest_sha256": wrapper_sha, "modified_git_blobs": modified,
         "base_script_sha256": BUILD_SHA, "derived_script_sha256": sha(script),
+        "materialization": "retained-exact-tars" if source_archive is not None else "raw-git-blobs",
+        "retained_tar_sha256": {"source": SOURCE_ARCHIVE[1], "wrapper": WRAPPER_ARCHIVE[1]}
+        if source_archive is not None else None,
         "scope": "Pristine raw trees and exact patched build tree retained; no build executed.",
     })
 
@@ -265,12 +338,16 @@ def main() -> None:
         cmd = sub.add_parser(name)
         for arg in args:
             cmd.add_argument(arg, type=Path)
+        if name == "prepare":
+            cmd.add_argument("--source-archive", type=Path)
+            cmd.add_argument("--wrapper-archive", type=Path)
         if name == "probe":
             cmd.add_argument("--expected-sha256", required=True)
     a = p.parse_args()
     evidence = pinned_evidence(EVIDENCE.read_bytes())
     if a.command == "prepare":
-        prepare(a.source.resolve(), a.wrapper.resolve(), a.root.resolve())
+        prepare(a.source.resolve(), a.wrapper.resolve(), a.root.resolve(),
+                source_archive=a.source_archive, wrapper_archive=a.wrapper_archive)
     elif a.command == "extract":
         extract(a.wheel, a.output, evidence)
     elif a.command == "review":

@@ -1,0 +1,25 @@
+Third-party OpenBLAS ILP64 replacement — Tensor Network Editor Store edition
+
+The OpenBLAS ILP64 library delivered with this application has been rebuilt
+from the following exact upstream source and recipe revisions, using the
+reviewed Windows x64 GCC/GFortran 10.3.0 recipe.
+
+OpenBLAS: 1ad90fb122f1e5d06646c40d807c7d48f38f7d9b
+https://github.com/OpenMathLib/OpenBLAS/tree/1ad90fb122f1e5d06646c40d807c7d48f38f7d9b
+MacPython build recipe: 596ed7c42625e6a85b03cd1112b019d2e4c4b350
+https://github.com/MacPython/openblas-libs/tree/596ed7c42625e6a85b03cd1112b019d2e4c4b350
+
+The build applies the original wrapper's two Windows patches and its
+version edit (OpenBLAS 0.3.34.237.2), with the reviewed ILP64 build adapter.
+The historical wheel DLL is not the redistributed DLL. It is replaced at
+the original NumPy library path to retain the application's import ABI.
+
+Historical DLL SHA-256:
+4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a
+Rebuilt DLL SHA-256:
+e73e883d02912264233c7b4ff580df99f9b187432350c5ac1bf449768a1b47db
+
+Original and supplementary component notices remain alongside this notice.
+The application's own MIT license and all applicable third-party rights
+remain unchanged. This notice is not an assertion that the historical
+wheel and the rebuilt library are byte-identical.

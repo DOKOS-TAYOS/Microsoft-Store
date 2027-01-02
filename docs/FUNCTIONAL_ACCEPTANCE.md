@@ -54,6 +54,22 @@ Independent calculations: AB+C = 2*3*5 + 2*5*7; BC+A = 3*5*7 + 2*3*7; partial AB
 | Preferences, draft and lifecycle | Observe actual per-user redirected application data directories; close and reopen synthetic unsaved draft, clear explicitly, verify no real profile/data used. Exercise Done/Cancel, clean shutdown and released loopback port, second launch, and expected handling of multiple windows. Observe network/loaded modules (loopback only for editor, distinguish WebView2 service activity and explicit links); no default persistent diagnostic leak. |
 | Consumer accessibility and servicing | Record actual OS/build, 100/150/200% DPI where feasible, keyboard/screen reader, modal dialogs, package install/update/uninstall and data retention. Missing independent WebView2, old Windows, upgrade or other unavailable scenarios remain NOT TESTED; no install of runtime or policy changes without agreement. |
 
+**CP314 corrective rendering acceptance:** after authorization to launch the exact
+reviewed frozen candidate (before any MSIX selection), use the existing isolated
+synthetic user profile and loopback listener. Create a nonempty MPS via the
+actual editor or its token-protected `POST /api/template` with
+`{"template":"mps"}`; use its returned `spec` with
+`POST /api/render` for `svg`, `png` and `pdf`. The latter returns
+`ok`, `format`, `content_type` and either `text` (SVG) or `base64`
+(PNG/PDF). Require success, SVG XML root, valid nonempty PNG (signature and
+dimensions) and PDF header/EOF with nonempty content. Inspect visible tensor
+labels/bonds on the actual editor/export; retain synthetic output hashes,
+sizes and results, not the ephemeral session token. Use the existing
+`X-TNE-Session-Token` only from the actual loopback application's
+`tne-runtime-config` element; never use a source-side fallback, unauthenticated
+or non-loopback server. This targeted smoke does not replace installed acceptance
+or the separate passive application-component and ImageMath checks.
+
 Record each as PASS/FAIL/NOT TESTED with concrete evidence, and separate WACK/local preflight from Partner Center certification and real consumer acceptance. Keep test-only signed or Store-signed artifacts separate from retained unsigned source MSIX. A suitable no-cost test route is described in the [playbook](STORE_RELEASE_PLAYBOOK.md#zero-cost-msix-signing-and-staged-test-route-r119); none has been executed or authorized here.
 
 ### Source-only observations (r139, 2026-12-18)
