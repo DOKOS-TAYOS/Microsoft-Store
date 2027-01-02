@@ -1,6 +1,13 @@
 # Current release checkpoint
 
-Last updated: 2027-01-02 (steps 124–129, TNE/TT PR #192 remains open).
+Last updated: 2027-01-02 (Step130; TNE/TT PR #192 remains open).
+
+## Resume here (step 130): TNE functional blocker; patched Pillow source CI
+
+- [Independent receipt](evidence/hub-pr192-step130-tne-live-import.SANITIZED.json): attached text-only ZIP hash, four members, CRC and manifest 3/3 verified. Operator confirms startup, manual consent, normal close and original inventory revalidation PASS; visible import and runner response FAIL; network-value comparison and screenshot NOT VERIFIED. Step107 remains NOT VERIFIED; no dedicated earlier report. One same-identity child is consistent with the previously inspected dispatch issue, not proof by itself. Retain the Step127/129 candidate as evidence, not a successful live-import candidate.
+- At the pinned candidate source and latest TNE source draft, the importer/runner blobs are identical. The importer starts `[sys.executable, runner_path]`; the actual Store entry calls the WebView2/editor flow without worker dispatch. The Windows windowed PyInstaller bootloader also may leave standard streams unavailable ([PyInstaller 6.22.3 documentation](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#sys-stdin-sys-stdout-and-sys-stderr-in-noconsole-windowed-applications-windows-only)). The fixture exposes three compatible globals unless `network` is selected; selection was not recorded. Correct only the verified problem and test explicit selection, supported IPC independent of missing console streams, timeout/error, cleanup, no secondary GUI, and unchanged consent/local-only policy. No automated consent or hidden generic execution switch. Determine worker design in isolated source/hub worktrees; no freeze or package before review of source/recipe delta and private wheel/notice/rights plan.
+- Pillow 13.1.0 source remediation is verified at [TNE #27](https://github.com/DOKOS-TAYOS/Tensor-Network-Editor/pull/27) `a4f8423626ac4d0ce369f6780f6cf632170e4dfb` ([CI](https://github.com/DOKOS-TAYOS/Tensor-Network-Editor/actions/runs/53290776861), [optional security](https://github.com/DOKOS-TAYOS/Tensor-Network-Editor/actions/runs/53290776882)) and [TT #103](https://github.com/DOKOS-TAYOS/TransTools/pull/103) `778ba4b1aecdf9054f4e4883255d4068ad3fd9d2` ([CI](https://github.com/DOKOS-TAYOS/TransTools/actions/runs/53290803047)): applicable audits and required checks PASS; manual TNE heavy job skipped. Source PRs remain draft. Do not relabel old Store bytes as 13.1.0. New prospective locks require exact official wheel byte/metadata/native/notice delta review, and historical source/build pins remain immutable.
+- Recipient delivery/VC145 and OpenBLAS/TT rights remain separate; no release, offer, signing, WACK, installation, main merge or certification. TNE first, TT independent; see Step129 below.
 
 ## Resume here (step 129): directly verified private unsigned packages
 

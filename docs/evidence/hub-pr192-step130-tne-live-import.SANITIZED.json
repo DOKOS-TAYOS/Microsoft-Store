@@ -1,0 +1,86 @@
+{
+  "step": 130,
+  "review": "independent verification of the supplied text-only evidence archive, not independent observation of Windows execution",
+  "evidence_zip": {
+    "name": "hub-pr192-step130-tne-live-import-evidence.zip",
+    "bytes": 3220,
+    "sha256": "cc74bf763d4181b3b9ee2d20d58df2c8b40c2d3f6f22dfab69fec56adafe09a3",
+    "crc": "PASS",
+    "manifest_members_verified": 3,
+    "members": [
+      [
+        "report.json",
+        4165,
+        "24db957deb16e78d0e340dbf9490603806d704966f89f7d4562f0bca5ffbb7ba"
+      ],
+      [
+        "sanitized-events.jsonl",
+        756,
+        "8b70978eb5b4749ab64ba135213617e67a16935b78b7bd79078761aee4721036"
+      ],
+      [
+        "synthetic-two-tensor-network.py",
+        466,
+        "28d603aa2c66131f86b1c01c265dfefc75a474b7e7e09f72c6a8a2217c901be4"
+      ],
+      [
+        "evidence-manifest.json",
+        647,
+        "52656e91bff105e7b73e04c6af9cde50c47d51e9047bea605eb5d856ce9351c5"
+      ]
+    ]
+  },
+  "candidate": {
+    "hub_checkpoint": "c418042afc3a28a2affd72d7a4635401c87ea4cb",
+    "source_commit": "9ff7d3eae19b0cc36e80366268e1a3191ba2bf92",
+    "exe_sha256": "c5326411fe8445849aaaea604dbd68418035924686aca9ce057d99bf0e4781ed",
+    "inventory_sha256": "11c59c29d8dbfffe8c2bd92caa499801df45f1e19f6f05b12141f9936d828628",
+    "inventory_rows": 1377,
+    "unsigned_msix_sha256": "ca80d9a59c581045fd0a171def5bddd29ea4aa6c928cc298856ca2164ebcad26"
+  },
+  "operator_outcomes": {
+    "startup": "PASS",
+    "manual_consent": "PASS",
+    "visible_import": "FAIL",
+    "runner_response": "FAIL",
+    "network_comparison": "NOT VERIFIED",
+    "screenshot": "NOT VERIFIED",
+    "normal_close": "PASS",
+    "original_identity_revalidation": "PASS"
+  },
+  "limitations": [
+    "One observed same-identity child; no runner JSON captured. Same EXE identity alone does not distinguish an intended worker from erroneous editor relaunch.",
+    "The exact warning was not captured. The fixture is a Quimb-shaped stand-in, not actual installed Quimb.",
+    "Fixture exposes left, right and network as compatible globals; no explicit python_object_name was recorded. A corrected test must select network explicitly or leave a single compatible global."
+  ],
+  "static_reconciliation": {
+    "source_importer_blob": "36456968f54977af402d8ab1abc92aab8efe6547",
+    "source_runner_blob": "bb0427df8f81f44e6919884a1bb2d0e60c65fac8",
+    "source_draft_head": "a4f8423626ac4d0ce369f6780f6cf632170e4dfb",
+    "source_blobs_same_as_candidate_commit": true,
+    "hub_entry_blob": "52c5d3e6932efb73e1be18d47df697f18699922e",
+    "hub_launcher_blob": "789c621a402c3d0b61d055734f441b3c9456e79b",
+    "finding": "Source uses [sys.executable, runner_path], but frozen EXE dispatches only to WebView2/editor flow. The runner is present in PYZ, not a separately executed script. This is a concrete incompatible dispatch path. Correcting dispatch alone is insufficient for a Windows windowed bootloader: standard streams may be None; verify supported IPC, error, timeout, cleanup, and consent boundary. No shell, external interpreter discovery, generic execution switch, or consent bypass."
+  },
+  "pillow_source_ci": {
+    "TNE": {
+      "pr": 27,
+      "head": "a4f8423626ac4d0ce369f6780f6cf632170e4dfb",
+      "runs": [
+        53290776861,
+        53290776882
+      ],
+      "results": "SUCCESS; applicable core, balanced and focused torch audits passed; manual heavy job skipped"
+    },
+    "TransTools": {
+      "pr": 103,
+      "head": "778ba4b1aecdf9054f4e4883255d4068ad3fd9d2",
+      "runs": [
+        53290803047
+      ],
+      "results": "SUCCESS; all four runtime/platform pip-audit steps passed"
+    },
+    "scope": "Source CI only; old package identities/exclusions unchanged."
+  },
+  "disposition": "TNE Store candidate functional blocker confirmed by operator; no code or package change, no retry, no build, no signing, installation, WACK, release or legal clearance. Develop correction in isolated source and hub branches, preserve original artifacts and approval gates."
+}
