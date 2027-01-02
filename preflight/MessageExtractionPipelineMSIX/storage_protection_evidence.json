@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-24",
+  "openpyxl_wheel": {
+    "name": "openpyxl-3.1.5-py2.py3-none-any.whl",
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+  },
+  "schema": "mep-storage-protection-preflight/v1",
+  "source_head": "8b22331e97c481b7578b6ff1def08f6122c366b2",
+  "source_scope": "Synthetic Linux component checks only, no Windows or MEP execution; SQLCipher wheel passive only.",
+  "sqlcipher3_passive": {
+    "delay_import_directory_zero": true,
+    "license_members": [
+      "sqlcipher3-0.7.0.dist-info/licenses/LICENSE"
+    ],
+    "name": "sqlcipher3-0.7.0-cp314-cp314-win_amd64.whl",
+    "native_member": "sqlcipher3/_sqlite3.cp314-win_amd64.pyd",
+    "native_sha256": "995d480b318b6f102c926a0083786231c7466d6272dc10b8249aee16988a11a9",
+    "native_size": 6095872,
+    "normal_imports": [
+      "python314.dll",
+      "KERNEL32.dll",
+      "VCRUNTIME140.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "WS2_32.dll",
+      "ADVAPI32.dll",
+      "CRYPT32.dll",
+      "USER32.dll"
+    ],
+    "observed_binary_strings": [
+      "OpenSSL 3.5.10 1 Dec 2026",
+      "3.55.0"
+    ],
+    "record_rows": 8,
+    "security_directory_zero": true,
+    "sha256": "dbfeaac40caccf685da0e096066727a77c5a51dab1a7f9ad867119163bfde209",
+    "size": 2646942,
+    "wheel_executed": false
+  },
+  "sqlite_negative": {
+    "cipher_version_no_rows": true,
+    "marker_present_in_main_after_close": true,
+    "marker_present_in_wal": true,
+    "plain_main_header": true,
+    "sqlite_version": "3.55.0",
+    "unsupported_key_pragma_returns_no_rows_or_error": true
+  },
+  "xlsx_negative": {
+    "failed": true,
+    "failure_plaintext_remnant_before_exit": true,
+    "normal": true,
+    "normal_remnant_count": 0
+  }
+}

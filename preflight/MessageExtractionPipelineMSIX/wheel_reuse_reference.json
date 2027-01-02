@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "scope": "Documentary acquisition cross-reference only; not a new lock, actual file verification, install report or redistribution approval.",
+  "mep_reference": {
+    "commit": "a7ec74f6d4b0f6aba109cfecd85aa60a009a69b5",
+    "path": "preflight/MessageExtractionPipelineMSIX/dependency_preflight_evidence.json",
+    "proposal": "cp314_target_closure with cp314_alternative.replacement_rapidfuzz",
+    "lock_sha256": "1b71d4e37bb8b61eac82203776aa4d32cad050de5e612be2a4602f3e8f0ed345"
+  },
+  "transtools_reference": {
+    "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+    "path": "docs/evidence/tt-cp314-acquisition-candidate-2026-12-26.json",
+    "blob": "2522d9bd70397f9868fc1f45ca4eafb19d084e2c",
+    "tne_basis": "reuse_exact_tne_input_if_rehashed flag from the TransTools manifest"
+  },
+  "counts": {
+    "mep_proposed_wheels": 32,
+    "exact_cross_reference": 13,
+    "tne_via_tt_and_tt": 8,
+    "tt_only": 5,
+    "not_matched": 19
+  },
+  "wheels": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "reference": [
+        "TransTools"
+      ]
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "reference": [
+        "TransTools"
+      ]
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "reference": [
+        "TransTools"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+      "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "reference": [
+        "TransTools"
+      ]
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "reference": [
+        "TransTools"
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "reference": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ]
+    }
+  ]
+}

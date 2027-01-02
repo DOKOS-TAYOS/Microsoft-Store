@@ -1,0 +1,52 @@
+{
+  "source_pin": "8b22331e97c481b7578b6ff1def08f6122c366b2",
+  "tree": "979a2b7baedbe80689d1393edfaa6f519c52bac9",
+  "git_blobs": {
+    "pipeline.py": "3583d72fe88e8b20cc8e92c300ebb43c952ecc22",
+    "privacy.py": "edb9ebe012d5386275c49993ed715aa8484dc772",
+    "providers.py": "29257aa5f7aff8a9d02adaa7dbd5439cbac101ca",
+    "observability.py": "e4dbe5aac21dede7ab4b73cb03c955fa6941d1dd"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0"
+  },
+  "scope": "Synthetic StructuredRequest, actual shared pipeline and actual OpenAI/LlamaCpp provider serializers with MockTransport; no actual service, model, GPU, Windows, account, credential or network",
+  "mock_calls": {
+    "openai": 2,
+    "llama_cpp": 1
+  },
+  "same_scope_results": {
+    "covered_masked": {
+      "email": true,
+      "phone": true,
+      "dni": true,
+      "spanish_iban": true,
+      "known_sender": true
+    },
+    "residual_retained": {
+      "name": true,
+      "address": true,
+      "obfuscated_email": true,
+      "foreign_phone": true,
+      "sender_variant": true,
+      "order_reference": true,
+      "date_time": true,
+      "specific_item": true,
+      "numeric_reference": true
+    }
+  },
+  "repeated_exact_token_within_call": true,
+  "different_random_tokens_across_all_three_calls": true,
+  "local_known_token_restoration": true,
+  "no_original_covered_values_in_observer": true,
+  "no_mask_mapping_in_sample_request_data": true,
+  "negative_controls": {
+    "recognized_numeric": true,
+    "sensitive_structural_key": true,
+    "unknown_token_restore": true
+  },
+  "http_network_requests": 0,
+  "limitations": "One bounded fixture, not a population-wide anonymisation, order-domain client or leakage rate test. Presence checks include payload-only values; not actual provider policy/control, Windows, model, full app or actual message data. Synthetic markers only; no request payload/token retained."
+}

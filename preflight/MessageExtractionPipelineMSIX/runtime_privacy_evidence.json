@@ -1,0 +1,121 @@
+{
+  "combined_portable_recipe_tests": 57,
+  "date": "2026-12-24",
+  "policy_decision": "Owner explicitly requested no Microsoft contact now; missing interpretations and affected functionality remain pending.",
+  "probe_guard_tests": 10,
+  "reproduction_driver_sha256": {
+    "verify_purge_boundary.py": "706ab21c8919a49c849a0b1ea4103bb40cd45d9566a4b5c712ceb3e48fdea34d",
+    "verify_source_contract.py": "b7fde777a3da6da4fe67640b4eb5ab301ed7e379406863b6710a971b8c600a27"
+  },
+  "retention_method_harness": {
+    "cases": {
+      "base_snapshot_proposal_order_audit_retained": true,
+      "checkpoint_after_reader_close": 0,
+      "checkpoint_busy_with_reader": 1,
+      "id_and_customer_retained": true,
+      "old_marker_absent_in_current_database_after_checkpoint": true,
+      "old_marker_in_main_database_with_reader": false,
+      "old_marker_in_wal_with_reader": true,
+      "old_reader_snapshot_retained_after_purge": true,
+      "old_resolved_text_and_result_issues_cleared": true,
+      "pending_text_retained": true,
+      "wal_size_after_successful_truncate": 0
+    },
+    "scope": "synthetic selective source-method harness, not full source/Windows application test or physical erasure proof",
+    "source_blobs": {
+      "app/db_identity.py": "7a75f8f4b46c1fd3cbf703889e23c487e187ed19",
+      "app/module_spec.py": "0fb2045a90ab078b2804e6da1d94080bc13cdffd",
+      "app/security.py": "155f288f6b9d2bd43dbbe0ac4646cf4e1560058a",
+      "app/store.py": "c2870ccd705163b2c8afe8a9f895550377672878"
+    },
+    "source_head": "8b22331e97c481b7578b6ff1def08f6122c366b2",
+    "sqlite_version": "3.55.0"
+  },
+  "schema": "mep-runtime-privacy-preflight/v1",
+  "scope": "Private synthetic review, not real runtime, installed Windows, encryption, erasure, legal or Store certification evidence. No external service, account, model, GPU, actual customer data or network request.",
+  "source_adapter_mock": {
+    "cases": {
+      "bad_json": {
+        "calls": 1,
+        "expected": {
+          "reason": "response_contract",
+          "status": "FAIL"
+        }
+      },
+      "extra_field": {
+        "calls": 1,
+        "expected": {
+          "reason": "response_contract",
+          "status": "FAIL"
+        }
+      },
+      "redirect": {
+        "calls": 1,
+        "expected": {
+          "reason": "http_status",
+          "status": "FAIL"
+        }
+      },
+      "refused": {
+        "calls": 1,
+        "expected": {
+          "reason": "response_contract",
+          "status": "FAIL"
+        }
+      },
+      "timeout": {
+        "calls": 1,
+        "expected": {
+          "reason": "transport_error",
+          "status": "FAIL"
+        }
+      },
+      "truncated": {
+        "calls": 1,
+        "expected": {
+          "reason": "response_contract",
+          "status": "FAIL"
+        }
+      },
+      "unauthorized": {
+        "calls": 1,
+        "expected": {
+          "reason": "http_status",
+          "status": "FAIL"
+        }
+      },
+      "valid": {
+        "calls": 1,
+        "expected": {
+          "reason": "fictional_record_matched",
+          "status": "PASS"
+        }
+      },
+      "wrong_quantity": {
+        "calls": 1,
+        "expected": {
+          "reason": "unexpected_fictional_record",
+          "status": "FAIL"
+        }
+      },
+      "wrong_type": {
+        "calls": 1,
+        "expected": {
+          "reason": "response_contract",
+          "status": "FAIL"
+        }
+      }
+    },
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "python": "3.12.16",
+    "scope": "MockTransport only, no real runtime, server, socket, data, GPU or model.",
+    "source_blobs": {
+      "app/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "app/observability.py": "e4dbe5aac21dede7ab4b73cb03c955fa6941d1dd",
+      "app/providers.py": "29257aa5f7aff8a9d02adaa7dbd5439cbac101ca"
+    },
+    "source_head": "8b22331e97c481b7578b6ff1def08f6122c366b2"
+  },
+  "source_pr_49": "8b22331e97c481b7578b6ff1def08f6122c366b2"
+}

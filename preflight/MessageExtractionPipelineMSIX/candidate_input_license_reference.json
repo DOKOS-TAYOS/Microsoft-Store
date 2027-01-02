@@ -1,0 +1,1406 @@
+{
+  "schema": "mep-cp314-candidate-input-license-reference-v1",
+  "date": "2026-12-29",
+  "scope": "Reference-only reconciliation of existing reviewed wheel and source evidence. No inspection of the current Windows filesystem, private wheelhouse or final collected/frozen payload; no approval to freeze or redistribute. Local byte verification and applicability review required. Notice-member counts include broad filename candidates, including source files; not all are legal notices. Same bytes never erase distinct attribution.",
+  "basis": {
+    "mep": {
+      "commit": "57ede03bb9fd5584645836e80fc4efed76bf28d7",
+      "dependency_evidence": {
+        "path": "preflight/MessageExtractionPipelineMSIX/dependency_preflight_evidence.json",
+        "blob": "45d3175b123ac829a3b4f9ff6330578d0c815bd3"
+      },
+      "diagnostic_evidence": {
+        "path": "preflight/MessageExtractionPipelineMSIX/diagnostic_license_evidence.json",
+        "blob": "8be2de8553bd94384aaccbb594db6475b617c40c"
+      },
+      "wheel_reuse": {
+        "path": "preflight/MessageExtractionPipelineMSIX/wheel_reuse_reference.json",
+        "blob": "8d8fb0a6e0bc278ac080a61dd6556d4b608c982c"
+      },
+      "proposed_lock_sha256": "1b71d4e37bb8b61eac82203776aa4d32cad050de5e612be2a4602f3e8f0ed345",
+      "proposal": "CPython 3.14.11 Windows x64, RapidFuzz 4.0.1 alternative"
+    },
+    "shared": {
+      "tne-tt-cp314-notice-plan-step21.json": {
+        "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+        "path": "docs/evidence/tne-tt-cp314-notice-plan-step21.json",
+        "blob": "c7c59a352af5bb00d480ee7baf0df70bf7b48737"
+      },
+      "tne-cp314-notice-crosswalk-step80.json": {
+        "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+        "path": "docs/evidence/tne-cp314-notice-crosswalk-step80.json",
+        "blob": "a89b4f769198e71c7021f5aa914e00d8e0ed03ee"
+      },
+      "tt-cp314-notice-crosswalk-step80b.json": {
+        "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+        "path": "docs/evidence/tt-cp314-notice-crosswalk-step80b.json",
+        "blob": "9c4f106baceb2f93f6687c92ecf3f311e8b62fa3"
+      },
+      "tt-r161-vc145-reference-summary.json": {
+        "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+        "path": "docs/evidence/tt-r161-vc145-reference-summary.json",
+        "blob": "7bb61d326afeaa34f7423e3bb95804eb01e35f0e"
+      },
+      "supplemental_crate_notices": {
+        "commit": "a6d09f313caffd6807c38146d0ca7d3f9c736bf7",
+        "path": "docs/evidence/tt-cp314-supplemental-notices-step28.json",
+        "blob": "06e5b5b5f18e4cc8118acdeac0ac73ac0c19b17b"
+      }
+    }
+  },
+  "counts": {
+    "wheel_rows": 32,
+    "exact_diagnostic_wheels": 29,
+    "exact_shared_wheels": 13,
+    "notice_member_candidates": 58,
+    "notice_members_with_hash_reference": 56,
+    "notice_members_with_exact_diagnostic_wheel_reference": 55,
+    "shared_wheel_notice_rows": 39,
+    "shared_notice_rows_with_direct_or_deferred_reference": 33,
+    "native_member_candidates": 23,
+    "missing_license_expression": 13
+  },
+  "shared_matching_rule": "step21_additional: same wheel filename/hash, distribution, member, bytes and SHA-256; step21_deferred: same member and text hash, wheel identity separately via acquisition cross-reference, no bytes field in deferred row; step80/80b: same wheel and notice member/relative path, size and digest. Counts are unique MEP attribution rows, not independent license grants.",
+  "wheels": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "altgraph-0.17.5.dist-info/LICENSE",
+          "reference": {
+            "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+            "bytes": 1002,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_deferred": true
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+            "bytes": 1086,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+            "bytes": 1083,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "anyio-4.16.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+            "bytes": 1081,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MPL-2.0",
+      "shared_wheel_references": [
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+            "bytes": 989,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/certifi/certifi-2026.11.20.dist-info/licenses/LICENSE"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "reference": {
+            "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+            "bytes": 1475,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+      "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "PSFL",
+      "notice_members": [
+        {
+          "member": "defusedxml-0.7.1.dist-info/LICENSE",
+          "reference": {
+            "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+            "bytes": 2409,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "shared_wheel_references": [
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "reference": {
+            "sha256": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107",
+            "bytes": 82,
+            "basis": "exact_diagnostic_wheel"
+          }
+        },
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "reference": {
+            "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+            "bytes": 14688,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/et-xmlfile/et_xmlfile-2.0.0.dist-info/LICENCE.python"
+            ]
+          }
+        },
+        {
+          "member": "et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "reference": {
+            "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+            "bytes": 1131,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/et-xmlfile/et_xmlfile-2.0.0.dist-info/LICENCE.rst"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.163.2",
+      "filename": "fastapi-0.163.2-py3-none-any.whl",
+      "sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "fastapi-0.163.2.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+            "bytes": 1086,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "reference": {
+            "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+            "bytes": 1124,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "reference": {
+            "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+            "bytes": 1518,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "filename": "httpx-0.29.0-py3-none-any.whl",
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "httpx-0.29.0.dist-info/licenses/LICENSE.md",
+          "reference": {
+            "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+            "bytes": 1508,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "filename": "idna-3.21-py3-none-any.whl",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "idna-3.21.dist-info/licenses/LICENSE.md",
+          "reference": {
+            "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+            "bytes": 1541,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause wording in retained exact license text (metadata omitted SPDX)",
+      "notice_members": [
+        {
+          "member": "jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+          "reference": {
+            "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+            "bytes": 1475,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+      "sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": false,
+      "notice_members": [
+        {
+          "member": "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+          "reference": null,
+          "historical_comparison_only": {
+            "member": "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+            "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+            "bytes": 1503
+          }
+        }
+      ],
+      "native_members": [
+        "markupsafe/_speedups.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "shared_wheel_references": [
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "reference": {
+            "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+            "bytes": 1131,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/openpyxl/openpyxl-3.1.5.dist-info/LICENCE.rst"
+            ]
+          }
+        },
+        {
+          "member": "openpyxl/comments/author.py",
+          "reference": {
+            "sha256": "3d907f7e342a8849bc05d1c36e56dfcc1d20ce416f1025aae62d6348778965ca",
+            "bytes": 388,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+      "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+      "license_expression": "Apache-2.0",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "Apache-2.0",
+      "notice_members": [
+        {
+          "member": "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "bytes": 11357,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "Apache-2.0 OR BSD-2-Clause",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+            "bytes": 197,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "_internal/packaging-26.4.dist-info/licenses/LICENSE"
+            ],
+            "tt_step80b": [
+              "licenses/python/packaging/packaging-26.4.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "reference": {
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "bytes": 10174,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "_internal/packaging-26.4.dist-info/licenses/LICENSE.APACHE"
+            ],
+            "tt_step80b": [
+              "licenses/python/packaging/packaging-26.4.dist-info/licenses/LICENSE.APACHE"
+            ]
+          }
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "reference": {
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+            "bytes": 1344,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "_internal/packaging-26.4.dist-info/licenses/LICENSE.BSD"
+            ],
+            "tt_step80b": [
+              "licenses/python/packaging/packaging-26.4.dist-info/licenses/LICENSE.BSD"
+            ]
+          }
+        },
+        {
+          "member": "packaging/licenses/__init__.py",
+          "reference": {
+            "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+            "bytes": 8414,
+            "basis": "exact_diagnostic_wheel"
+          }
+        },
+        {
+          "member": "packaging/licenses/_spdx.py",
+          "reference": {
+            "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+            "bytes": 51121,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "pefile-2024.8.26.dist-info/LICENSE",
+          "reference": {
+            "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
+            "bytes": 1083,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_deferred": true
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+            "bytes": 1129,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+      "sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": false,
+      "notice_members": [
+        {
+          "member": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "reference": null,
+          "historical_comparison_only": {
+            "member": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+            "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+            "bytes": 1101
+          }
+        }
+      ],
+      "native_members": [
+        "pydantic_core/_pydantic_core.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "GPL with bundle exception and selected Apache-2.0 files; inspect exact terms",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt",
+          "reference": {
+            "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+            "bytes": 32604,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_additional": true,
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "licenses/python/pyinstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+            ],
+            "tt_step80b": [
+              "licenses/python/pyinstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+            ]
+          }
+        }
+      ],
+      "native_members": [
+        "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "mixed licensing as described in retained exact license text; runtime-hook attribution pending",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+            "bytes": 27666,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+      "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "shared_wheel_references": [
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+            "bytes": 1556,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/python-dotenv/python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt",
+          "reference": {
+            "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+            "bytes": 1644,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_deferred": true
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "rapidfuzz",
+      "version": "4.0.1",
+      "filename": "rapidfuzz-4.0.1-cp314-cp314-win_amd64.whl",
+      "sha256": "e2b762c7cb3e73c1cecc3234ae1138b562fa2a0ae3dc5ecbf01901a98f5ac101",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": false,
+      "notice_members": [
+        {
+          "member": "rapidfuzz-4.0.1.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683",
+            "bytes": 1092,
+            "basis": "exact_cp314_rapidfuzz_passive_wheel_review"
+          }
+        }
+      ],
+      "native_members": [
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "rapidfuzz/_feature_detector_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/_initialize_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/metrics_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/metrics_cpp_x86_64_v3.cp314-win_amd64.pyd",
+        "rapidfuzz/fuzz_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/fuzz_cpp_x86_64_v3.cp314-win_amd64.pyd",
+        "rapidfuzz/process_cpp_impl.cp314-win_amd64.pyd",
+        "rapidfuzz/utils_cpp.cp314-win_amd64.pyd"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "shared_wheel_references": [
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "setuptools-84.2.1.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+            "bytes": 1023,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools-84.2.1.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "reference": {
+            "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+            "bytes": 7634,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "reference": {
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+            "bytes": 1023,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+            "bytes": 10278,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "reference": {
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+            "bytes": 1023,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+            "bytes": 1076,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+            "bytes": 1076,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+            "bytes": 1053,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+            "bytes": 197,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "reference": {
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "bytes": 10174,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "reference": {
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+            "bytes": 1344,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/packaging/licenses/__init__.py",
+          "reference": {
+            "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b",
+            "bytes": 7859,
+            "basis": "exact_diagnostic_wheel"
+          }
+        },
+        {
+          "member": "setuptools/_vendor/packaging/licenses/_spdx.py",
+          "reference": {
+            "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314",
+            "bytes": 51122,
+            "basis": "exact_diagnostic_wheel"
+          }
+        },
+        {
+          "member": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+            "bytes": 1089,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+            "bytes": 1072,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "reference": {
+            "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+            "bytes": 1107,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+            "bytes": 1076,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_deferred": true,
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/config/NOTICE",
+          "reference": {
+            "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+            "bytes": 493,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/config/NOTICE"
+            ]
+          }
+        },
+        {
+          "member": "setuptools/config/_validate_pyproject/NOTICE",
+          "reference": {
+            "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+            "bytes": 18737,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tt_step80b": [
+              "licenses/python/setuptools/setuptools/config/_validate_pyproject/NOTICE"
+            ]
+          }
+        }
+      ],
+      "native_members": [
+        "setuptools/cli-32.exe",
+        "setuptools/cli-64.exe",
+        "setuptools/cli-arm64.exe",
+        "setuptools/cli.exe",
+        "setuptools/gui-32.exe",
+        "setuptools/gui-64.exe",
+        "setuptools/gui-arm64.exe",
+        "setuptools/gui.exe"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "filename": "starlette-1.10.0-py3-none-any.whl",
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "starlette-1.10.0.dist-info/licenses/LICENSE.md",
+          "reference": {
+            "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+            "bytes": 1518,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "license_expression": "PSF-2.0",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "PSF-2.0",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+            "bytes": 13936,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tne_step21_additional": true,
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "licenses/python/typing-extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+            ],
+            "tt_step80b": [
+              "licenses/python/typing-extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "license_expression": "MIT",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "MIT",
+      "notice_members": [
+        {
+          "member": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+            "bytes": 1090,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "license_expression": null,
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "Apache-2.0",
+      "shared_wheel_references": [
+        "TNE (as referenced by TransTools)",
+        "TransTools"
+      ],
+      "notice_members": [
+        {
+          "member": "tzdata-2026.6.dist-info/licenses/LICENSE",
+          "reference": {
+            "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+            "bytes": 625,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "_internal/tzdata-2026.6.dist-info/licenses/LICENSE"
+            ],
+            "tt_step80b": [
+              "licenses/python/tzdata/tzdata-2026.6.dist-info/licenses/LICENSE"
+            ]
+          }
+        },
+        {
+          "member": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+          "reference": {
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "bytes": 11357,
+            "basis": "exact_diagnostic_wheel"
+          },
+          "shared_notice_references": {
+            "tt_step21_additional": true,
+            "tne_step80": [
+              "_internal/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+            ],
+            "tt_step80b": [
+              "licenses/python/tzdata/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+            ]
+          }
+        }
+      ],
+      "native_members": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "filename": "uvicorn-0.55.0-py3-none-any.whl",
+      "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "license_expression": "BSD-3-Clause",
+      "diagnostic_exact_wheel": true,
+      "diagnostic_license_description": "BSD-3-Clause",
+      "notice_members": [
+        {
+          "member": "uvicorn-0.55.0.dist-info/licenses/LICENSE.md",
+          "reference": {
+            "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+            "bytes": 1526,
+            "basis": "exact_diagnostic_wheel"
+          }
+        }
+      ],
+      "native_members": []
+    }
+  ],
+  "compiled_source_references": {
+    "markupsafe": {
+      "source_license": {
+        "repository": "pallets/markupsafe",
+        "commit": "ece26078ec168ebac69f02877238e68d4b376c91",
+        "path": "LICENSE.txt",
+        "blob": "9d227a0cc43c3268d15722b763bd94ad298645a1",
+        "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+      },
+      "scope": "Same package version; upstream LICENSE bytes differ from historical diagnostic wheel notice. Compare actual CP314 member; inspect relevant compiled source notices."
+    },
+    "pydantic_core": {
+      "source_license": {
+        "repository": "pydantic/pydantic",
+        "commit": "1642a816171707dd8c58da6fff8061a59348402c",
+        "path": "pydantic-core/LICENSE",
+        "blob": "0716871caabdbbb3e77a0371d49936cef1923ea1",
+        "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+      },
+      "cargo_manifest": {
+        "path": "pydantic-core/Cargo.toml",
+        "blob": "3ee529b03cbb76210f23ea1fd19c61d83ae5fbcd",
+        "version": "2.50.5"
+      },
+      "cargo_lock": {
+        "path": "pydantic-core/Cargo.lock",
+        "blob": "885c0350027a9ccbfee4b9efce060ab774ecc284",
+        "sha256": "1ddf927d1c3788643c4b92a25060ef5bea64d0b081bda7c517193fb531506444",
+        "packages": 102,
+        "registry_entries": 101
+      },
+      "shared_crate_notice_rows": [
+        {
+          "component": "base64",
+          "version": "0.23.1",
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847,
+          "source": "https://github.com/marshallpierce/rust-base64/blob/069bf7067b949f5c0a92b6ceb82492920502f2c2/LICENSE-APACHE"
+        },
+        {
+          "component": "base64",
+          "version": "0.23.1",
+          "member": "LICENSE-MIT",
+          "sha256": "ab499c75a0f0da8e0fe83bf9ba3a27e5c39705310f07107c6c66b69958d2401c",
+          "bytes": 1093,
+          "source": "https://github.com/marshallpierce/rust-base64/blob/069bf7067b949f5c0a92b6ceb82492920502f2c2/LICENSE-MIT"
+        },
+        {
+          "component": "heck",
+          "version": "0.5.0",
+          "member": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847,
+          "source": "https://github.com/marshallpierce/rust-base64/blob/069bf7067b949f5c0a92b6ceb82492920502f2c2/LICENSE-APACHE"
+        },
+        {
+          "component": "heck",
+          "version": "0.5.0",
+          "member": "LICENSE-MIT",
+          "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+          "bytes": 1071,
+          "source": "https://github.com/withoutboats/heck/blob/070693322aee7c5c7fbee7c9964bf8d7d3a29c96/LICENSE-MIT"
+        },
+        {
+          "component": "proc-macro2",
+          "version": "1.0.107",
+          "member": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "bytes": 9723,
+          "source": "https://github.com/dtolnay/itoa/blob/9339ca99a43c550b5ee36e2afe524d1c90413461/LICENSE-APACHE"
+        },
+        {
+          "component": "proc-macro2",
+          "version": "1.0.107",
+          "member": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023,
+          "source": "https://github.com/dtolnay/itoa/blob/9339ca99a43c550b5ee36e2afe524d1c90413461/LICENSE-MIT"
+        },
+        {
+          "component": "pyo3-ffi",
+          "version": "0.30.1",
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "bytes": 9807,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-APACHE"
+        },
+        {
+          "component": "pyo3-ffi",
+          "version": "0.30.1",
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "bytes": 1107,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-MIT"
+        },
+        {
+          "component": "pyo3-macros-backend",
+          "version": "0.30.1",
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "bytes": 9807,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-APACHE"
+        },
+        {
+          "component": "pyo3-macros-backend",
+          "version": "0.30.1",
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "bytes": 1107,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-MIT"
+        },
+        {
+          "component": "pyo3-macros",
+          "version": "0.30.1",
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "bytes": 9807,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-APACHE"
+        },
+        {
+          "component": "pyo3-macros",
+          "version": "0.30.1",
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "bytes": 1107,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-MIT"
+        },
+        {
+          "component": "pyo3",
+          "version": "0.30.1",
+          "member": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "bytes": 9807,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-APACHE"
+        },
+        {
+          "component": "pyo3",
+          "version": "0.30.1",
+          "member": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "bytes": 1107,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-MIT"
+        },
+        {
+          "component": "pyo3",
+          "version": "0.30.1",
+          "member": "pyo3-runtime/LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "bytes": 9807,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-APACHE"
+        },
+        {
+          "component": "pyo3",
+          "version": "0.30.1",
+          "member": "pyo3-runtime/LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "bytes": 1107,
+          "source": "https://github.com/pyo3/pyo3/blob/f168538672f2c32e32f7c1b702a502ee92de1edf/pyo3-ffi/LICENSE-MIT"
+        }
+      ],
+      "scope": "Matching name/version across source lock and TT notice corpus is a retrieval lead only; verify exact crate source identity/checksum, Windows target dependency/features, build-only versus embedded/generated code, actual wheel provenance and applicable notice scope. Source root LICENSE bytes differ from historical diagnostic wheel notice."
+    },
+    "rapidfuzz": {
+      "source_license": {
+        "repository": "rapidfuzz/RapidFuzz",
+        "commit": "9357ccc947b138149f39ef36a0cb0a31d8e008af",
+        "path": "LICENSE",
+        "blob": "42c23b2103346d5439dd72582ed6d4a0d8d7b27b",
+        "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+      },
+      "cmake_blob": "7d9fe2b6baf1c6f40595d704075d450e494558de",
+      "cpp_gitlink": {
+        "repository": "rapidfuzz/rapidfuzz-cpp",
+        "commit": "9947fcb3e2183caad69652f7f7eec7eee21413f2",
+        "license_blob": "5955fc63286f6ecee7d829cf0da9cf29f3aabf23",
+        "license_sha256": "529ac8f069bd6aa633a2da2bea8de4299f43dec428aa407585f2b460dd98944f"
+      },
+      "scope": "CMake first requests a suitable system RapidFuzz C++ package at version 4.1.0, otherwise packaged gitlink; verify selected wheel's actual build provenance and embedded header/generated source scope, do not claim gitlink necessarily compiled. Python project LICENSE matches previously reviewed CP314 wheel member."
+    }
+  },
+  "microsoft_runtime_delta": {
+    "rapidfuzz_member": "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+    "bytes": 575056,
+    "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+    "diagnostic_exact_match": true,
+    "shared_reviewed_vc145_msvcp140": {
+      "bytes": 652136,
+      "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+      "file_version": "14.52.37029.0"
+    },
+    "same_bytes": false,
+    "scope": "Do not reuse historical signature/rights or other apps' selected providers automatically. Check actual ordinary and delay imports and exports, exact source/licensed redistributable eligibility, servicing, package loader behavior and downstream terms. Review framework vs official app-local route; do not normalize or replace by default."
+  },
+  "remaining": [
+    "Verify actual 32 wheels and extracted notice/native member hashes; compare two unknown CP314 notice hashes against sources and diagnostic only as reference.",
+    "Review selected CPython 3.14.11 installer runtime/LICENSE/SBOM and actual component bytes against TNE/TT exact references; source versus provider identities separate.",
+    "Resolve compiled source/notice and supported Microsoft provider route with applicable owner/qualified review. Keep build-tool attribution and certifi/MPL material-access evidence distinct.",
+    "Separate authorization for private freeze; inspect actual archive/native graph/final notice contents and source availability. No public release, package, sign or install authorized."
+  ]
+}

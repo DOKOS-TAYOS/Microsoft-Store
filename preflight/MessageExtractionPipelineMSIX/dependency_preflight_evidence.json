@@ -1,0 +1,1512 @@
+{
+  "cp314_alternative": {
+    "all_other_wheels_and_dependency_edges_identical": true,
+    "constraints_sha256": "ba1aa139c811714e08fc04269efce7b66b05d1c7002513c308bf20031dae91eb",
+    "lock_sha256": "1b71d4e37bb8b61eac82203776aa4d32cad050de5e612be2a4602f3e8f0ed345",
+    "replacement_rapidfuzz": {
+      "filename": "rapidfuzz-4.0.1-cp314-cp314-win_amd64.whl",
+      "license_expression": "MIT",
+      "name": "rapidfuzz",
+      "native_member_candidates": [
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+        "rapidfuzz/_feature_detector_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/_initialize_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/metrics_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/distance/metrics_cpp_x86_64_v3.cp314-win_amd64.pyd",
+        "rapidfuzz/fuzz_cpp.cp314-win_amd64.pyd",
+        "rapidfuzz/fuzz_cpp_x86_64_v3.cp314-win_amd64.pyd",
+        "rapidfuzz/process_cpp_impl.cp314-win_amd64.pyd",
+        "rapidfuzz/utils_cpp.cp314-win_amd64.pyd"
+      ],
+      "notice_member_candidates": [
+        "rapidfuzz-4.0.1.dist-info/licenses/LICENSE"
+      ],
+      "record_members_verified": 74,
+      "requires_python": ">=3.11",
+      "sha256": "e2b762c7cb3e73c1cecc3234ae1138b562fa2a0ae3dc5ecbf01901a98f5ac101",
+      "version": "4.0.1"
+    },
+    "requirements_sha256": "5e89998046d60bfab68f3dd5cbcd18181f60c25ee7e697438e422af8ad69705c",
+    "roots": [
+      "PyInstaller==6.22.3",
+      "defusedxml==0.7.1",
+      "fastapi==0.163.2",
+      "httpx==0.29.0",
+      "jinja2==3.1.6",
+      "openpyxl==3.1.5",
+      "pydantic==2.14.4",
+      "python-dotenv==1.2.4",
+      "rapidfuzz==4.0.1",
+      "tzdata==2026.6; sys_platform == \"win32\"",
+      "uvicorn==0.55.0"
+    ]
+  },
+  "cp314_target_closure": {
+    "constraints_sha256": "20f2853eb8bd8f8e4e206004ca6d22c3cb4b2f4da40273a3f553d24968987601",
+    "dependency_edges": [
+      {
+        "from": "anyio",
+        "requires": "idna>=2.8"
+      },
+      {
+        "from": "anyio",
+        "requires": "typing_extensions>=4.16.0; python_version < \"3.15\""
+      },
+      {
+        "from": "fastapi",
+        "requires": "annotated-doc>=0.0.2"
+      },
+      {
+        "from": "fastapi",
+        "requires": "anyio>=4.1.0"
+      },
+      {
+        "from": "fastapi",
+        "requires": "opentelemetry-api>=1.44.0"
+      },
+      {
+        "from": "fastapi",
+        "requires": "pydantic>=2.9.0"
+      },
+      {
+        "from": "fastapi",
+        "requires": "starlette>=0.46.0"
+      },
+      {
+        "from": "fastapi",
+        "requires": "typing-extensions>=4.8.0"
+      },
+      {
+        "from": "fastapi",
+        "requires": "typing-inspection>=0.4.2"
+      },
+      {
+        "from": "httpcore",
+        "requires": "certifi"
+      },
+      {
+        "from": "httpcore",
+        "requires": "h11>=0.16"
+      },
+      {
+        "from": "httpx",
+        "requires": "anyio"
+      },
+      {
+        "from": "httpx",
+        "requires": "certifi"
+      },
+      {
+        "from": "httpx",
+        "requires": "httpcore==1.*"
+      },
+      {
+        "from": "httpx",
+        "requires": "idna"
+      },
+      {
+        "from": "jinja2",
+        "requires": "MarkupSafe>=2.0"
+      },
+      {
+        "from": "openpyxl",
+        "requires": "et-xmlfile"
+      },
+      {
+        "from": "opentelemetry-api",
+        "requires": "typing-extensions>=4.5.0"
+      },
+      {
+        "from": "pydantic",
+        "requires": "annotated-types>=0.6.0"
+      },
+      {
+        "from": "pydantic",
+        "requires": "pydantic-core==2.50.5"
+      },
+      {
+        "from": "pydantic",
+        "requires": "typing-extensions>=4.16.0"
+      },
+      {
+        "from": "pydantic",
+        "requires": "typing-inspection>=0.4.4"
+      },
+      {
+        "from": "pydantic-core",
+        "requires": "typing-extensions>=4.16.0"
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "altgraph"
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "packaging>=22.0"
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "pefile>=2022.5.30; sys_platform == \"win32\""
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "pyinstaller-hooks-contrib>=2026.7"
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "pywin32-ctypes>=0.2.1; sys_platform == \"win32\""
+      },
+      {
+        "from": "pyinstaller",
+        "requires": "setuptools>=42.0.0"
+      },
+      {
+        "from": "pyinstaller-hooks-contrib",
+        "requires": "packaging>=22.0"
+      },
+      {
+        "from": "starlette",
+        "requires": "anyio<5,>=4.0.0"
+      },
+      {
+        "from": "typing-inspection",
+        "requires": "typing-extensions>=4.15.0"
+      },
+      {
+        "from": "uvicorn",
+        "requires": "click>=7.0"
+      },
+      {
+        "from": "uvicorn",
+        "requires": "h11>=0.8"
+      }
+    ],
+    "lock_sha256": "f3e8d1af47732ceb52bceff5a46970f8e720d1ac179732b54d5b5f496f5e20e4",
+    "packaging_version": "26.4",
+    "requirements_sha256": "2225acc22ac98f189ae4d4686162c65ff9978d19246071208a65376a1cbda31d",
+    "roots": [
+      "PyInstaller==6.22.3",
+      "defusedxml==0.7.1",
+      "fastapi==0.163.2",
+      "httpx==0.29.0",
+      "jinja2==3.1.6",
+      "openpyxl==3.1.5",
+      "pydantic==2.14.4",
+      "python-dotenv==1.2.4",
+      "rapidfuzz==3.14.7",
+      "tzdata==2026.6; sys_platform == \"win32\"",
+      "uvicorn==0.55.0"
+    ],
+    "scope": "passive target wheel closure only; no installation, freeze or redistribution clearance",
+    "target": {
+      "extra": "",
+      "implementation_name": "cpython",
+      "implementation_version": "3.14.11",
+      "os_name": "nt",
+      "platform_machine": "AMD64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "11",
+      "platform_system": "Windows",
+      "platform_version": "10.0.26200",
+      "python_full_version": "3.14.11",
+      "python_version": "3.14",
+      "sys_platform": "win32"
+    },
+    "wheels": [
+      {
+        "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+        "license_expression": "",
+        "name": "altgraph",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "altgraph-0.17.5.dist-info/LICENSE"
+        ],
+        "record_members_verified": 13,
+        "requires_python": "",
+        "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+        "version": "0.17.5"
+      },
+      {
+        "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "annotated-doc",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 8,
+        "requires_python": ">=3.11",
+        "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+        "version": "0.0.7"
+      },
+      {
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "annotated-types",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 7,
+        "requires_python": ">=3.10",
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "version": "0.8.0"
+      },
+      {
+        "filename": "anyio-4.16.0-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "anyio",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "anyio-4.16.0.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 53,
+        "requires_python": ">=3.10",
+        "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+        "version": "4.16.0"
+      },
+      {
+        "filename": "certifi-2026.11.20-py3-none-any.whl",
+        "license_expression": "",
+        "name": "certifi",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "certifi-2026.11.20.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 12,
+        "requires_python": ">=3.7",
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "version": "2026.11.20"
+      },
+      {
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "click",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "click-8.5.1.dist-info/licenses/LICENSE.txt"
+        ],
+        "record_members_verified": 22,
+        "requires_python": ">=3.10",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "version": "8.5.1"
+      },
+      {
+        "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+        "license_expression": "",
+        "name": "defusedxml",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "defusedxml-0.7.1.dist-info/LICENSE"
+        ],
+        "record_members_verified": 16,
+        "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+        "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+        "version": "0.7.1"
+      },
+      {
+        "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+        "license_expression": "",
+        "name": "et-xmlfile",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "et_xmlfile-2.0.0.dist-info/LICENCE.rst"
+        ],
+        "record_members_verified": 10,
+        "requires_python": ">=3.8",
+        "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+        "version": "2.0.0"
+      },
+      {
+        "filename": "fastapi-0.163.2-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "fastapi",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "fastapi-0.163.2.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 67,
+        "requires_python": ">=3.11",
+        "sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+        "version": "0.163.2"
+      },
+      {
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "license_expression": "",
+        "name": "h11",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+        ],
+        "record_members_verified": 17,
+        "requires_python": ">=3.8",
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "version": "0.16.0"
+      },
+      {
+        "filename": "httpcore-1.0.9-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "httpcore",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+        ],
+        "record_members_verified": 36,
+        "requires_python": ">=3.8",
+        "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+        "version": "1.0.9"
+      },
+      {
+        "filename": "httpx-0.29.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "httpx",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "httpx-0.29.0.dist-info/licenses/LICENSE.md"
+        ],
+        "record_members_verified": 29,
+        "requires_python": ">=3.10",
+        "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+        "version": "0.29.0"
+      },
+      {
+        "filename": "idna-3.21-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "idna",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "idna-3.21.dist-info/licenses/LICENSE.md"
+        ],
+        "record_members_verified": 16,
+        "requires_python": ">=3.10",
+        "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+        "version": "3.21"
+      },
+      {
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "license_expression": "",
+        "name": "jinja2",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+        ],
+        "record_members_verified": 31,
+        "requires_python": ">=3.7",
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "version": "3.1.6"
+      },
+      {
+        "filename": "markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "markupsafe",
+        "native_member_candidates": [
+          "markupsafe/_speedups.cp314-win_amd64.pyd"
+        ],
+        "notice_member_candidates": [
+          "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+        ],
+        "record_members_verified": 11,
+        "requires_python": ">=3.9",
+        "sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+        "version": "3.0.4"
+      },
+      {
+        "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+        "license_expression": "",
+        "name": "openpyxl",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "openpyxl/comments/author.py"
+        ],
+        "record_members_verified": 195,
+        "requires_python": ">=3.8",
+        "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+        "version": "3.1.5"
+      },
+      {
+        "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+        "license_expression": "Apache-2.0",
+        "name": "opentelemetry-api",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 47,
+        "requires_python": ">=3.10",
+        "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+        "version": "1.45.2"
+      },
+      {
+        "filename": "packaging-26.4-py3-none-any.whl",
+        "license_expression": "Apache-2.0 OR BSD-2-Clause",
+        "name": "packaging",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "packaging-26.4.dist-info/licenses/LICENSE",
+          "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "packaging/licenses/__init__.py",
+          "packaging/licenses/_spdx.py"
+        ],
+        "record_members_verified": 29,
+        "requires_python": ">=3.10",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "version": "26.4"
+      },
+      {
+        "filename": "pefile-2024.8.26-py3-none-any.whl",
+        "license_expression": "",
+        "name": "pefile",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "pefile-2024.8.26.dist-info/LICENSE"
+        ],
+        "record_members_verified": 11,
+        "requires_python": ">=3.6.0",
+        "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+        "version": "2024.8.26"
+      },
+      {
+        "filename": "pydantic-2.14.4-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "pydantic",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "pydantic-2.14.4.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 112,
+        "requires_python": ">=3.10",
+        "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+        "version": "2.14.4"
+      },
+      {
+        "filename": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+        "license_expression": "MIT",
+        "name": "pydantic-core",
+        "native_member_candidates": [
+          "pydantic_core/_pydantic_core.cp314-win_amd64.pyd"
+        ],
+        "notice_member_candidates": [
+          "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 11,
+        "requires_python": ">=3.10",
+        "sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+        "version": "2.50.5"
+      },
+      {
+        "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+        "license_expression": "",
+        "name": "pyinstaller",
+        "native_member_candidates": [
+          "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+          "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+          "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+          "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe"
+        ],
+        "notice_member_candidates": [
+          "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+        ],
+        "record_members_verified": 571,
+        "requires_python": "<3.16,>=3.8",
+        "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+        "version": "6.22.3"
+      },
+      {
+        "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+        "license_expression": "",
+        "name": "pyinstaller-hooks-contrib",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 729,
+        "requires_python": ">=3.8",
+        "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+        "version": "2026.11"
+      },
+      {
+        "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+        "license_expression": "",
+        "name": "python-dotenv",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 15,
+        "requires_python": ">=3.10",
+        "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+        "version": "1.2.4"
+      },
+      {
+        "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+        "license_expression": "",
+        "name": "pywin32-ctypes",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt"
+        ],
+        "record_members_verified": 39,
+        "requires_python": ">=3.6",
+        "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+        "version": "0.2.3"
+      },
+      {
+        "filename": "rapidfuzz-3.14.7-cp314-cp314-win_amd64.whl",
+        "license_expression": "MIT",
+        "name": "rapidfuzz",
+        "native_member_candidates": [
+          "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "rapidfuzz/_feature_detector_cpp.cp314-win_amd64.pyd",
+          "rapidfuzz/distance/_initialize_cpp.cp314-win_amd64.pyd",
+          "rapidfuzz/distance/metrics_cpp.cp314-win_amd64.pyd",
+          "rapidfuzz/distance/metrics_cpp_avx2.cp314-win_amd64.pyd",
+          "rapidfuzz/fuzz_cpp.cp314-win_amd64.pyd",
+          "rapidfuzz/fuzz_cpp_avx2.cp314-win_amd64.pyd",
+          "rapidfuzz/process_cpp_impl.cp314-win_amd64.pyd",
+          "rapidfuzz/utils_cpp.cp314-win_amd64.pyd"
+        ],
+        "notice_member_candidates": [
+          "rapidfuzz-3.14.7.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 69,
+        "requires_python": ">=3.11",
+        "sha256": "7951e2b5cb245cafa177948ac2a2a462458ce86816af59dc1e6682bfc173ce8a",
+        "version": "3.14.7"
+      },
+      {
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "setuptools",
+        "native_member_candidates": [
+          "setuptools/cli-32.exe",
+          "setuptools/cli-64.exe",
+          "setuptools/cli-arm64.exe",
+          "setuptools/cli.exe",
+          "setuptools/gui-32.exe",
+          "setuptools/gui-64.exe",
+          "setuptools/gui-arm64.exe",
+          "setuptools/gui.exe"
+        ],
+        "notice_member_candidates": [
+          "setuptools-84.2.1.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+          "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+          "setuptools/_vendor/packaging/licenses/__init__.py",
+          "setuptools/_vendor/packaging/licenses/_spdx.py",
+          "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+          "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+          "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+          "setuptools/config/NOTICE",
+          "setuptools/config/_validate_pyproject/NOTICE"
+        ],
+        "record_members_verified": 348,
+        "requires_python": ">=3.10",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "version": "84.2.1"
+      },
+      {
+        "filename": "starlette-1.10.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "starlette",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+        ],
+        "record_members_verified": 41,
+        "requires_python": ">=3.11",
+        "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+        "version": "1.10.0"
+      },
+      {
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "license_expression": "PSF-2.0",
+        "name": "typing-extensions",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 5,
+        "requires_python": ">=3.9",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "version": "4.16.0"
+      },
+      {
+        "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+        "license_expression": "MIT",
+        "name": "typing-inspection",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+        ],
+        "record_members_verified": 9,
+        "requires_python": ">=3.10",
+        "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+        "version": "0.4.5"
+      },
+      {
+        "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+        "license_expression": "",
+        "name": "tzdata",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "tzdata-2026.6.dist-info/licenses/LICENSE",
+          "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+        ],
+        "record_members_verified": 633,
+        "requires_python": ">=2",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "version": "2026.6"
+      },
+      {
+        "filename": "uvicorn-0.55.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause",
+        "name": "uvicorn",
+        "native_member_candidates": [],
+        "notice_member_candidates": [
+          "uvicorn-0.55.0.dist-info/licenses/LICENSE.md"
+        ],
+        "record_members_verified": 52,
+        "requires_python": ">=3.11",
+        "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+        "version": "0.55.0"
+      }
+    ]
+  },
+  "date": "2026-12-24",
+  "dependabot_pr_50": {
+    "base": "afdb1b6bee4e37d6f5141b0c91436cf5736df6ad",
+    "constraints_blob": "e794803fc9ff99d44a8acaed6b4e6b3b9317c7d2",
+    "decision": "favorable for review; do not merge without approval and integrated source checks",
+    "head": "24cb15a0e462a93a8f3c6f42f0a988e052d7e5b1",
+    "requirements_blob": "11db280ab69155dbce54d4eba0a67618d085db81",
+    "successful_workflow_run_ids": [
+      51234663924,
+      51234663889,
+      51234663946,
+      51234664356
+    ]
+  },
+  "extra_wheel_rejection": "colorama 0.4.6 was explicitly downloaded but not reachable from target roots, refused; not included in either 32-wheel set.",
+  "limitations": [
+    "static objdump -p normal import listing; no delay imports/provider export proof, CPU feature compatibility or frozen Windows executable validation",
+    "identical package MIT notice does not establish compiled nested dependencies or Microsoft CRT redistributability",
+    "full upstream current main after merge and actual Windows target offline pip install, pip check, actual native and fallback freeze/acceptance still pending",
+    "no GPU/model/real account calls"
+  ],
+  "linux_comparison": {
+    "cohorts": {
+      "3.14.7-cpp": {
+        "counts": {
+          "contexts": 1131,
+          "matches": 1125,
+          "retrieval": 30
+        },
+        "output_sha256": "eca8e643aba5de5f30cdb47ae0cf00e7d1ff7502e397d43b5af0048257b64bf6",
+        "pytest_log_sha256": "fb7738ea99442e009fbd507624954c0d75d4c99d14bf8587ba1ea4368a929839",
+        "raw_result_sha256": "4408650e7783e33f73fffc9f831f2263d49ef0356060d7b2dd8304eb90a61e25",
+        "tests_passed": 42
+      },
+      "3.14.7-python": {
+        "counts": {
+          "contexts": 1131,
+          "matches": 1125,
+          "retrieval": 30
+        },
+        "output_sha256": "eca8e643aba5de5f30cdb47ae0cf00e7d1ff7502e397d43b5af0048257b64bf6",
+        "pytest_log_sha256": "7fb1eee054ea4dac20a17c28dd967ef9d82f3e1e9a0ff717b59b5e5cba79122b",
+        "raw_result_sha256": "93611ca7f24380131db4c3300956114629a2adc9ecc94becdb5e144ef490d9ff",
+        "tests_passed": 42
+      },
+      "4.0.1-cpp": {
+        "counts": {
+          "contexts": 1131,
+          "matches": 1125,
+          "retrieval": 30
+        },
+        "output_sha256": "eca8e643aba5de5f30cdb47ae0cf00e7d1ff7502e397d43b5af0048257b64bf6",
+        "pytest_log_sha256": "4e0fbbc1b52570179d2cc9f7132178df8fbc64f1eafc8ae9b8c2e41ae2431d16",
+        "raw_result_sha256": "9f6fb05a1f48db3354adf049310fc55c48aa5635c804ae7126ce923c9953986f",
+        "tests_passed": 42
+      },
+      "4.0.1-python": {
+        "counts": {
+          "contexts": 1131,
+          "matches": 1125,
+          "retrieval": 30
+        },
+        "output_sha256": "eca8e643aba5de5f30cdb47ae0cf00e7d1ff7502e397d43b5af0048257b64bf6",
+        "pytest_log_sha256": "56766cb10fe0678cf7712a9930fddb21266c1e8ab7422f506390b018c1585beb",
+        "raw_result_sha256": "9f6fb05a1f48db3354adf049310fc55c48aa5635c804ae7126ce923c9953986f",
+        "tests_passed": 42
+      }
+    },
+    "fixture_driver_sha256": "2afdb289ac48a624112540db62c0db30e3a848a42576bee232ba2eed0f3afd65",
+    "forced_implementations": [
+      "cpp",
+      "python"
+    ],
+    "implementation_check": "actual type and loaded modules (4.0.1 public __module__ not sufficient); 3.14.7 fuzz_cpp_avx2, 4.0.1 fuzz_cpp_x86_64_v3",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0",
+    "python": "3.12.16",
+    "source_git_blobs_verified_at_pr_50_head": {
+      "app/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "app/domain.py": "eebca75b0aed3a2e56babfc70a26143ca40c1536",
+      "app/order_review.py": "4ca7d199d5df4453c8c9ac1bac4e0c528f25ad76",
+      "app/order_safety.py": "8ba9d4ad098e29899d18c0440ff94fdb7680f5e7",
+      "app/privacy.py": "edb9ebe012d5386275c49993ed715aa8484dc772",
+      "app/time_catalog.py": "b81c6e5b66b40b44c43f13a758ba6e1fe5d1723b",
+      "app/time_retrieval.py": "61deeb65dcedabb83a16a852e617179c7ee3b216",
+      "scripts/demo.py": "7ea17cb351605a07efaf20bb4d0749efbe2e6d37",
+      "tests/fixtures/time_tracking/assignments.csv": "59367da0637c8aafb4553cbac057626ec996192a",
+      "tests/fixtures/time_tracking/bindings.csv": "4f2a9b722dd19c9152add86f5ceb7596e6405865",
+      "tests/fixtures/time_tracking/epics.csv": "d46d0617c342cd1e8a398b8cc703f9b09954cf7e",
+      "tests/fixtures/time_tracking/issues.csv": "21f0b7d8a775dc125620b32dcdc25ea0b657b4c6",
+      "tests/fixtures/time_tracking/periods.csv": "7c86a2d0a85a4f777db07a9c9dae2b3355caaef5",
+      "tests/fixtures/time_tracking/projects.csv": "c8bb8d3ac2f2851209198825d407375415af05e8",
+      "tests/fixtures/time_tracking/users.csv": "fdd7d09d738bacd7836fddf9415f0f01bc27f5bf",
+      "tests/test_order_safety.py": "b34961c511d46f4fe2e035690ed5fc0dea434e4f",
+      "tests/test_order_semantic_review.py": "fc95578a9ff2779f17a26a0fcd20530f82a8af5a",
+      "tests/test_order_unit_aliases.py": "7f392aea05b6dd3c58bc93f3e8e5ed6e3062bf45",
+      "tests/test_order_validation_context.py": "1d91565592ca06a8077de831731840d5e391d4c6",
+      "tests/test_time_retrieval.py": "7defd6db39e7b77c6216418b2f8e07f34d9a6df5"
+    },
+    "test_files": [
+      "tests/test_order_unit_aliases.py",
+      "tests/test_order_validation_context.py",
+      "tests/test_time_retrieval.py"
+    ],
+    "warnings": "one unrelated anyio pytest plugin deprecation per cohort"
+  },
+  "rapidfuzz_wheel_inspection": {
+    "rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+      "bytes": 3177681,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 72,
+      "native": {
+        "rapidfuzz/_feature_detector_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 45416,
+          "sha256": "fb883b2e05ff407607acab0773352a84120062f4ead90a09396a9c7431eeca54"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 318616,
+          "sha256": "c92a8915bda5711425591c15c385b25a70fd15b421d01ef566439995a29a7ec4"
+        },
+        "rapidfuzz/distance/metrics_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 2984360,
+          "sha256": "382a00db61787d4e8ebfa42514e4f5ed83121879a30a378f09ef0c5345524eb3"
+        },
+        "rapidfuzz/distance/metrics_cpp_avx2.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 3070344,
+          "sha256": "a597fe723763622fb74d4ece661d9ab3ae73d53415bb9d90f7dcdc91ae35b5d6"
+        },
+        "rapidfuzz/fuzz_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 2209000,
+          "sha256": "47c8b4f9632e819ffe36771c7f436b10a52e1868bde981960b38d54aff12f82e"
+        },
+        "rapidfuzz/fuzz_cpp_avx2.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 2221288,
+          "sha256": "ad4c6a4fea788e3b21d5ed70837e07e0f0ce4ef34066b1581a3ee13c86b02260"
+        },
+        "rapidfuzz/process_cpp_impl.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 683880,
+          "sha256": "b6afe9d05270d90fb83152e99956ac6fca0d049d68bd6b28b4f4ebca8583db02"
+        },
+        "rapidfuzz/utils_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 221864,
+          "sha256": "e36876dc0f315db41016c48b852c6bb2662eade2dbcb873871a4650d6cb1674f"
+        }
+      },
+      "notices": {
+        "rapidfuzz-3.14.7.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "0dab0fd94a80613a9f3f5425e1f3dd4e0227c95deba776d64c1d4a7ac749bd45",
+      "version": "3.14.7"
+    },
+    "rapidfuzz-3.14.7-cp312-cp312-win_amd64.whl": {
+      "bytes": 1695945,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 74,
+      "native": {
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": {
+          "bytes": 575056,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+        },
+        "rapidfuzz/_feature_detector_cpp.cp312-win_amd64.pyd": {
+          "bytes": 34816,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll"
+          ],
+          "sha256": "b6609b8069b515be01941067848c3f5e302e606ae2af56c68e30a99c581390ac"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cp312-win_amd64.pyd": {
+          "bytes": 236032,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "08f3e049d943f1bb79f447cd89b0476ed134d70fb9f2e8a947991d726e9579e9"
+        },
+        "rapidfuzz/distance/metrics_cpp.cp312-win_amd64.pyd": {
+          "bytes": 1532928,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "0a4dd092ec7bdbe0c3935dbd1cb516aee52e03266b5b896d9b10df4c2f44ed8c"
+        },
+        "rapidfuzz/distance/metrics_cpp_avx2.cp312-win_amd64.pyd": {
+          "bytes": 1537536,
+          "format": "pei-x86-64",
+          "imports": [
+            "python312.dll"
+          ],
+          "sha256": "6fc6d421527d96d90fae836daefe9a8c6c74f1472c1525385dd71052af572287"
+        },
+        "rapidfuzz/fuzz_cpp.cp312-win_amd64.pyd": {
+          "bytes": 790528,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "e6a9de3b3c9ac8c976a26ad9236282d6c5454c1f646d0c77b4cc18fa3e6424c4"
+        },
+        "rapidfuzz/fuzz_cpp_avx2.cp312-win_amd64.pyd": {
+          "bytes": 799744,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "1cd32e6cc2f356ba71b7686a4025adc19d8be2d58c125ed1338a50aea17d7b29"
+        },
+        "rapidfuzz/process_cpp_impl.cp312-win_amd64.pyd": {
+          "bytes": 511488,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "6a50ab580a6627b3c5508f63d2f11fff03cebca525e6d2c88244b009a96ae1b9"
+        },
+        "rapidfuzz/utils_cpp.cp312-win_amd64.pyd": {
+          "bytes": 162304,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "c32a5308dadc2953fbb9ef89b9d771893f0a10b735ad29c235333557833e75ea"
+        }
+      },
+      "notices": {
+        "rapidfuzz-3.14.7.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "9c01f61711fd1edaf5221583e6260b88d982cceb3a47e1c6c82857f8ee6518df",
+      "version": "3.14.7"
+    },
+    "rapidfuzz-3.14.7-cp314-cp314-win_amd64.whl": {
+      "bytes": 1748933,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 69,
+      "native": {
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": {
+          "bytes": 575056,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll"
+          ],
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+        },
+        "rapidfuzz/_feature_detector_cpp.cp314-win_amd64.pyd": {
+          "bytes": 35328,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "python314.dll"
+          ],
+          "sha256": "7b1b79ccc2e51a8db0a13251097d0cab7799207618361c5e96a58e25265ecfb6"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cp314-win_amd64.pyd": {
+          "bytes": 239104,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "b74382c6b16915dce6520eee6e800c8ef9f244b489c9fa94e4acb9c9aa9cb0c2"
+        },
+        "rapidfuzz/distance/metrics_cpp.cp314-win_amd64.pyd": {
+          "bytes": 1536512,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "c486faf27279ecad96ed6c2353192b833133e11402a00828540ddcc1bf29fc1a"
+        },
+        "rapidfuzz/distance/metrics_cpp_avx2.cp314-win_amd64.pyd": {
+          "bytes": 1541120,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "dac3117155be3f7ad7610e9e44fe0d2523a0dcedc30c4e08fea5d57759ce04fc"
+        },
+        "rapidfuzz/fuzz_cpp.cp314-win_amd64.pyd": {
+          "bytes": 791040,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "26e65a16e496f5979754bebc6c7156cf0f059a043187edc70cca6c6e519fe5aa"
+        },
+        "rapidfuzz/fuzz_cpp_avx2.cp314-win_amd64.pyd": {
+          "bytes": 801280,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "353d8ec8c3ee3cebd28f1f50661e74a2d6bc4494eae4d93c7ab07ba91ada3c56"
+        },
+        "rapidfuzz/process_cpp_impl.cp314-win_amd64.pyd": {
+          "bytes": 517632,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "c0d0156d2b1b51e1a8f009832975c1f7db9183855262419f80c3696f43330c44"
+        },
+        "rapidfuzz/utils_cpp.cp314-win_amd64.pyd": {
+          "bytes": 162304,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "e046e2b4cd2a2f8a58097362b4b3a2f3b8ca6352fa86e0c6819aa7479472b8b7"
+        }
+      },
+      "notices": {
+        "rapidfuzz-3.14.7.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "7951e2b5cb245cafa177948ac2a2a462458ce86816af59dc1e6682bfc173ce8a",
+      "version": "3.14.7"
+    },
+    "rapidfuzz-4.0.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": {
+      "bytes": 3121361,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 77,
+      "native": {
+        "rapidfuzz/_feature_detector_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 45416,
+          "sha256": "9919e7f83a0189647ba6efb99ff25c9a128e80a8f6d67d16cf1594b650ff9d71"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 359256,
+          "sha256": "e5e8aebb9e227e8f463a93f84fc1284bb26d5a1f7aba96c89dfd64d4342079c1"
+        },
+        "rapidfuzz/distance/metrics_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 3066640,
+          "sha256": "8b5ede8f73431579de39bda80de53c0b002bb266a34a9f1fdeeba473a9a6e133"
+        },
+        "rapidfuzz/distance/metrics_cpp_x86_64_v3.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 3234576,
+          "sha256": "0701d0d857b1f4a0df2dd396e637f0d198f8495e6093fc542120494e864656aa"
+        },
+        "rapidfuzz/fuzz_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 1193192,
+          "sha256": "61a85323a036251aa9ac623adf3ec6658acfc78629886468763ce858f076b3cf"
+        },
+        "rapidfuzz/fuzz_cpp_x86_64_v3.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 1221864,
+          "sha256": "742da4aac4ba2677338bc128721cb574336bed29cc7e5ca9d398c3edde88da24"
+        },
+        "rapidfuzz/process_cpp_impl.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 1101760,
+          "sha256": "c4335834743f6374b1357a766cadc00b428b5fa0dff8e0506fd0393c348c3d67"
+        },
+        "rapidfuzz/utils_cpp.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 267080,
+          "sha256": "9c08b0fb8d841519b7a3495dd7581b7fa4c7546a0254aeb16fb1c4d1964eb8c3"
+        }
+      },
+      "notices": {
+        "rapidfuzz-4.0.1.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "af16996530786497938b279207f8648975d67568b0f96b805df29c22d6698be7",
+      "version": "4.0.1"
+    },
+    "rapidfuzz-4.0.1-cp312-cp312-win_amd64.whl": {
+      "bytes": 1990012,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 79,
+      "native": {
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": {
+          "bytes": 575056,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+        },
+        "rapidfuzz/_feature_detector_cpp.cp312-win_amd64.pyd": {
+          "bytes": 34816,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll"
+          ],
+          "sha256": "93d6b2baea9616147087bc3bc6323e5c6fbf2fe9325211f3a58ca14546d4e0f7"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cp312-win_amd64.pyd": {
+          "bytes": 234496,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "bcf83f2c6a34ca21c422a22df4ada52e66a2a16267b76a4e5dee9cb5bdccf267"
+        },
+        "rapidfuzz/distance/metrics_cpp.cp312-win_amd64.pyd": {
+          "bytes": 2111488,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "c62b8d04e46b5948a8e0585b83f56e17967765e8eec05aa28bcdfa42b67a9c27"
+        },
+        "rapidfuzz/distance/metrics_cpp_x86_64_v3.cp312-win_amd64.pyd": {
+          "bytes": 2115584,
+          "format": "pei-x86-64",
+          "imports": [
+            "python312.dll"
+          ],
+          "sha256": "2c5374a7c059dd50ae66f2ec4ebada43d4af054fa9524b348a4d940f73e253e4"
+        },
+        "rapidfuzz/fuzz_cpp.cp312-win_amd64.pyd": {
+          "bytes": 730112,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "09511dc132584b47fe8041d188577f24fc4a6c8f7e1ae7bc952797a2826f54d2"
+        },
+        "rapidfuzz/fuzz_cpp_x86_64_v3.cp312-win_amd64.pyd": {
+          "bytes": 732672,
+          "format": "pei-x86-64",
+          "imports": [
+            "python312.dll"
+          ],
+          "sha256": "f5aa601233e43dc5a30238fa5a440bd43ede9dd6995f862fab3c0981c8307fd7"
+        },
+        "rapidfuzz/process_cpp_impl.cp312-win_amd64.pyd": {
+          "bytes": 673280,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "874888ba69a385e3e6794656620baa3ec79e2e66b196c9c855d907f83d63cc0d"
+        },
+        "rapidfuzz/utils_cpp.cp312-win_amd64.pyd": {
+          "bytes": 184832,
+          "format": "pei-x86-64",
+          "imports": [
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "KERNEL32.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python312.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "sha256": "41b257ca4e984b1980e7f16bdba769b2ecf4824cd6a3250cb7b7d68815a7d4f5"
+        }
+      },
+      "notices": {
+        "rapidfuzz-4.0.1.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "fbd24a5401095d25a24de48797d675b1771b178b5c708f0e133b23896348d3d1",
+      "version": "4.0.1"
+    },
+    "rapidfuzz-4.0.1-cp314-cp314-win_amd64.whl": {
+      "bytes": 2056216,
+      "license_expression": "MIT",
+      "license_files": [],
+      "members": 74,
+      "native": {
+        "rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": {
+          "bytes": 575056,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll"
+          ],
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+        },
+        "rapidfuzz/_feature_detector_cpp.cp314-win_amd64.pyd": {
+          "bytes": 35328,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "python314.dll"
+          ],
+          "sha256": "026156fff9eb65319d0926288f78c5b5081b4855c91864fdfe75636b400d9528"
+        },
+        "rapidfuzz/distance/_initialize_cpp.cp314-win_amd64.pyd": {
+          "bytes": 237056,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "49040079d3202e3406782d32f1ab8ac8468929e368a07281767aa7a7dc18a8ef"
+        },
+        "rapidfuzz/distance/metrics_cpp.cp314-win_amd64.pyd": {
+          "bytes": 2117120,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "22889bd3f51f9bdd869a0b649e4eac3a767cd848f583d9ca553802941b13eb02"
+        },
+        "rapidfuzz/distance/metrics_cpp_x86_64_v3.cp314-win_amd64.pyd": {
+          "bytes": 2121728,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "701ad3314bfa9780430c496e8dfcf88dffa1573f02f5b655fdb18aba4cd09064"
+        },
+        "rapidfuzz/fuzz_cpp.cp314-win_amd64.pyd": {
+          "bytes": 731648,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "1d425602a94b85945fe55a576a55202c1f56d886af229121dad04e0960d54f92"
+        },
+        "rapidfuzz/fuzz_cpp_x86_64_v3.cp314-win_amd64.pyd": {
+          "bytes": 734208,
+          "format": "pei-x86-64",
+          "imports": [
+            "python314.dll"
+          ],
+          "sha256": "d7c6b1bae4b46e14b060c82748d90422826fc77f551ec69e8ebf298465159abc"
+        },
+        "rapidfuzz/process_cpp_impl.cp314-win_amd64.pyd": {
+          "bytes": 677376,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "7c5aad68aeec377704cf51f0741577b66d4c9a369fa7d0d28e1a08c0b2239806"
+        },
+        "rapidfuzz/utils_cpp.cp314-win_amd64.pyd": {
+          "bytes": 185344,
+          "format": "pei-x86-64",
+          "imports": [
+            "KERNEL32.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "python314.dll"
+          ],
+          "sha256": "648af363b1dc0d2d0f9d6fe26d95bb580ce958de1a494e9de4c4cdadf6384d37"
+        }
+      },
+      "notices": {
+        "rapidfuzz-4.0.1.dist-info/licenses/LICENSE": {
+          "bytes": 1092,
+          "sha256": "f34ccdffdff56fc417785915eedf18601d5479755df3c472b2c754c29802d683"
+        }
+      },
+      "record_verified": true,
+      "requires_dist": [
+        "numpy; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "e2b762c7cb3e73c1cecc3234ae1138b562fa2a0ae3dc5ecbf01901a98f5ac101",
+      "version": "4.0.1"
+    }
+  },
+  "schema": "mep-dependency-preflight/v1",
+  "scope": "Historical review only; not a selected candidate, release lock, installation, security or redistribution clearance. Wheels downloaded via pip on Linux; byte/RECORD checks not independent provenance attestation. Windows marker environment is proposed, not observed on Windows.",
+  "source_pr_49": {
+    "constraints_blob": "ecd3a6dd2bb5ca77fa4588f5833f0367419d5a69",
+    "head": "8b22331e97c481b7578b6ff1def08f6122c366b2",
+    "requirements_blob": "152e0e4fe8b5035ec946a4ec4b2cfebbce05efc7"
+  }
+}
